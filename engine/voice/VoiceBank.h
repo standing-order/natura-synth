@@ -52,7 +52,7 @@ private:
   std::array<std::array<double,128>,channels> pressure_{};
   std::array<double,maxVoices> leftGain_{},rightGain_{};
   std::array<bool,maxVoices> renderVoice_{};
-  dsp::Interpolator input_{};bool inputRunning_{};double normalization_{1};
+  dsp::Interpolator input_{};bool inputRunning_{},previousMono_{true};double normalization_{1};
   dsp::Decimator leftDecimator_{},rightDecimator_{};
   Topology topology_{};
   double rate_{48000},dcPole_{},previousLeft_{},previousRight_{},blockedLeft_{},blockedRight_{},preLimiterPeak_{};

@@ -1,91 +1,91 @@
 {
-  "methodology": "Three alternating process-CPU trials, 70 audio seconds, High 4x, same original mono patch and seed. M2 DNA is disabled to match features present in M1. Process CPU includes CLI startup; neither run uses warmup. Default-DNA results are in the separate full benchmark report. This is an Apple M3 comparison, not M1 hardware acceptance.",
+  "methodology": "Three alternating process-CPU trials, 70 audio seconds, High 4x, same original mono patch and seed. M2 DNA disabled to match M1 features. Process CPU includes startup; neither run uses warmup. Apple M3, not M1 hardware acceptance.",
   "results": [
     {
       "label": "M1 reference",
       "trial": 1,
-      "cpuSeconds": 1.325656,
-      "oneCorePercent": 1.8937942857142855,
+      "cpuSeconds": 1.341834,
+      "oneCorePercent": 1.9169057142857142,
       "cliReport": {
         "audioSeconds": 70,
-        "renderSeconds": 1.3237,
-        "cpuSeconds": 1.3222,
-        "oneCorePercent": 1.88886,
+        "renderSeconds": 1.33945,
+        "cpuSeconds": 1.33869,
+        "oneCorePercent": 1.91241,
         "oversampling": 4
       }
     },
     {
       "label": "M2 matching controls",
       "trial": 1,
-      "cpuSeconds": 1.524629,
-      "oneCorePercent": 2.178041428571429,
+      "cpuSeconds": 1.4560710000000001,
+      "oneCorePercent": 2.080101428571429,
       "cliReport": {
         "audioSeconds": 70,
         "warmupSeconds": 0,
-        "renderSeconds": 1.52046,
-        "cpuSeconds": 1.5204,
-        "oneCorePercent": 2.172,
+        "renderSeconds": 1.45176,
+        "cpuSeconds": 1.45111,
+        "oneCorePercent": 2.07302,
         "oversampling": 4
       }
     },
     {
       "label": "M1 reference",
       "trial": 2,
-      "cpuSeconds": 1.3147100000000005,
-      "oneCorePercent": 1.8781571428571435,
+      "cpuSeconds": 1.313682,
+      "oneCorePercent": 1.8766885714285715,
       "cliReport": {
         "audioSeconds": 70,
-        "renderSeconds": 1.31136,
-        "cpuSeconds": 1.31134,
-        "oneCorePercent": 1.87335,
+        "renderSeconds": 1.31143,
+        "cpuSeconds": 1.31143,
+        "oneCorePercent": 1.87348,
         "oversampling": 4
       }
     },
     {
       "label": "M2 matching controls",
       "trial": 2,
-      "cpuSeconds": 1.4993679999999996,
-      "oneCorePercent": 2.1419542857142853,
+      "cpuSeconds": 1.4408219999999998,
+      "oneCorePercent": 2.0583171428571427,
       "cliReport": {
         "audioSeconds": 70,
         "warmupSeconds": 0,
-        "renderSeconds": 1.49537,
-        "cpuSeconds": 1.49537,
-        "oneCorePercent": 2.13625,
+        "renderSeconds": 1.43686,
+        "cpuSeconds": 1.43686,
+        "oneCorePercent": 2.05266,
         "oversampling": 4
       }
     },
     {
       "label": "M1 reference",
       "trial": 3,
-      "cpuSeconds": 1.315246,
-      "oneCorePercent": 1.878922857142857,
+      "cpuSeconds": 1.313497,
+      "oneCorePercent": 1.8764242857142857,
       "cliReport": {
         "audioSeconds": 70,
-        "renderSeconds": 1.31215,
-        "cpuSeconds": 1.31214,
-        "oneCorePercent": 1.87448,
+        "renderSeconds": 1.30989,
+        "cpuSeconds": 1.30989,
+        "oneCorePercent": 1.87127,
         "oversampling": 4
       }
     },
     {
       "label": "M2 matching controls",
       "trial": 3,
-      "cpuSeconds": 1.4948810000000015,
-      "oneCorePercent": 2.1355442857142877,
+      "cpuSeconds": 1.426619000000001,
+      "oneCorePercent": 2.0380271428571444,
       "cliReport": {
         "audioSeconds": 70,
         "warmupSeconds": 0,
-        "renderSeconds": 1.49158,
-        "cpuSeconds": 1.49158,
-        "oneCorePercent": 2.13083,
+        "renderSeconds": 1.42309,
+        "cpuSeconds": 1.42309,
+        "oneCorePercent": 2.03299,
         "oversampling": 4
       }
     }
   ],
   "medians": {
-    "M1 reference": 1.878922857142857,
-    "M2 matching controls": 2.1419542857142853
+    "M1 reference": 1.8766885714285715,
+    "M2 matching controls": 2.0583171428571427
   },
-  "changePercent": 13.99905416933409
+  "changePercent": 9.678141285333886
 }

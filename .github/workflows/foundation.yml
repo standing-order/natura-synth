@@ -2,6 +2,9 @@ name: Polyphony and input
 on:
   push:
   pull_request:
+concurrency:
+  group: natura-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

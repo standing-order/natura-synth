@@ -2,6 +2,8 @@ import { chromium } from '@playwright/test';
 import { mkdirSync,writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
+import { createHash } from 'node:crypto';
+const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const seconds=Number(process.env.SOAK_SECONDS||600);
 if(!Number.isFinite(seconds)||seconds<1||seconds>1800)throw Error('Invalid soak duration');
 const browser=await chromium.launch({channel:process.env.SOAK_CHROME?'chrome':undefined});
@@ -13,6 +15,7 @@ try{
   });
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5174');
+  const engineSha256=createHash('sha256').update(await(await page.request.get('/engine/natura-wasm.wasm')).body()).digest('hex');
   await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption('8');
   await page.getByText('Diagnostics',{exact:true}).click();
   await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();
@@ -31,7 +34,7 @@ try{
     if(Date.now()-started>(seconds+60)*1000)throw Error('Audio clock stopped advancing');
     if(samples.length%3===1)console.log(JSON.stringify({type:'progress',audioSeconds:last.contextSeconds-first.contextSeconds,missedQuanta:last.missedQuanta}));
   }
-  const report={date:new Date().toISOString(),revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors,errors,methodology:'Headless browser, muted output; eight-voice C++ looping audition, High 4x. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.',samples};
+  const report={date:new Date().toISOString(),revision,engineSha256,hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors,errors,methodology:'Headless browser, muted output; eight-voice C++ looping audition, High 4x. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.',samples};
   const firstStats=first.playbackStats,lastStats=last.playbackStats;
   report.playbackStatsAvailable=Boolean(lastStats&&(lastStats.totalDuration||lastStats.totalFramesDuration)>0);
   if(report.playbackStatsAvailable){

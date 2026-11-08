@@ -64,7 +64,8 @@ void MonoVoice::beginFrame(const Values& p) noexcept {
   }
   drift_+=driftStep_;
   const double dna=get(p,Param::voice_dna);
-  driftMultiplier_=dsp::exp2(drift_*6*dna*get(p,Param::dna_drift)/1200);
+  const double driftDepth=dna*get(p,Param::dna_drift);
+  driftMultiplier_=driftDepth==0?1:dsp::exp2(drift_*6*dna*get(p,Param::dna_drift)/1200);
   if(glideFrame_<glideFrames_){const double u=static_cast<double>(++glideFrame_)/glideFrames_;pitch_=glideFrom_+(glideTo_-glideFrom_)*(1-dsp::exp(-5*u))/(1-dsp::exp(-5));}else pitch_=glideTo_;
   const double env=contour_.tick(),amp=amp_.tick(),velocity=static_cast<double>(velocity_)/127;
   ampLevel_=amp*(1-get(p,Param::ampenv_velocity)*(1-velocity))*expression_.volume*(1+expression_.pressure*get(p,Param::midi_pressure)*0.5)*(1+genes_.gain*dna*get(p,Param::dna_vca)*0.05);

@@ -184,8 +184,11 @@ bool Engine::render(std::size_t frames) noexcept {
     audio.left=audio.left*(1-blend)+tone*values_[index(Param::master_volume)]*blend;audio.right=audio.right*(1-blend)+tone*values_[index(Param::master_volume)]*blend;
     if(crossfade_){auto previous=oldBlend<1?oldBank_.frame(oldValues_,oldExpressions_,external):Stereo{};previous.left=previous.left*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;previous.right=previous.right*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;const double fade=static_cast<double>(crossfade_--)/crossfadeLength_;audio.left=audio.left*(1-fade)+previous.left*fade;audio.right=audio.right*(1-fade)+previous.right*fade;}
     if(blend>0||(crossfade_&&oldBlend>0)){phase_+=(blend>0?values_[index(Param::test_frequency)]:oldValues_[index(Param::test_frequency)])/sampleRate_;if(phase_>=1)phase_-=1;}
-    const double samples[2]{audio.left*power_,audio.right*power_};
-    for(unsigned c=0;c<2;c++){double value=samples[c];const double limiter=values_[index(Param::master_limiter)];if(limiter>0){const double safe=std::clamp(value,-0.9660508789898133,0.9660508789898133);value+=limiter*(safe-value);}const float sample=std::isfinite(value)?static_cast<float>(value):0;output_[c][i]=sample;peak_=std::max(peak_,std::abs(sample));sum+=static_cast<double>(sample)*sample;}
+    const double limiter=values_[index(Param::master_limiter)];
+    const auto output=[&](double value){value*=power_;if(limiter>0){const double safe=std::clamp(value,-0.9660508789898133,0.9660508789898133);value+=limiter*(safe-value);}return std::isfinite(value)?static_cast<float>(value):0.f;};
+    const float left=output(audio.left),right=audio.left==audio.right?left:output(audio.right);
+    output_[0][i]=left;output_[1][i]=right;peak_=std::max(peak_,std::max(std::abs(left),std::abs(right)));
+    sum+=static_cast<double>(left)*left;sum+=static_cast<double>(right)*right;
     ++clock_;if(!crossfade_&&pendingPatch_<basicPatches.size()){const auto next=pendingPatch_;pendingPatch_=~0u;loadBasicPatch(next);}
   }
   rms_=frames?static_cast<float>(std::sqrt(sum/(frames*2))):0;return true;

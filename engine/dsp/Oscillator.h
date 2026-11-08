@@ -20,10 +20,9 @@ class Oscillator {
 public:
   struct Shape {
     double triangle{}, saw{}, pulse{}, duty{0.5};
-    double asymmetry{},curvature{};
     double wrapStep{},wrapSlope{},cornerSlope{},pulseStep{},pulseSlope{};
     void analog(double asym,double curve) noexcept {
-      asymmetry=asym;curvature=curve;
+      asymmetry=asym;curvature=curve;altered_=asym!=0||curve!=0;
       wrapStep=value(0)-value(1);wrapSlope=slope(0)-slope(1);
       cornerSlope=-8*triangle*(1+2*asymmetry*raw(0.5,0.5<duty));
       const double left=raw(duty,true),right=raw(duty,false);
@@ -40,7 +39,7 @@ public:
       s.duty = normalized<=0.5 ? minimum+(nominal-minimum)*normalized*2 : nominal+(maximum-nominal)*(normalized-0.5)*2;
       return s;
     }
-    bool altered() const noexcept { return asymmetry!=0 || curvature!=0; }
+    bool altered() const noexcept { return altered_; }
     double raw(double p,bool high) const noexcept {
       return triangle*(1-4*std::abs(p-0.5))+saw*(2*p-1)+pulse*((high?1.0:-1.0)-(2*duty-1))+saw*curvature*(p*p-p);
     }
@@ -50,6 +49,8 @@ public:
     }
     double derivative(double p) const noexcept { return triangle*(p<0.5?4:-4)+saw*(2+curvature*(2*p-1)); }
     double slope(double p) const noexcept { return altered()?derivative(p)*(1+2*asymmetry*raw(p,p<duty)):triangle*(p<0.5?4:-4)+2*saw; }
+  private:
+    double asymmetry{},curvature{};bool altered_{};
   };
   void reset(double phase = 0) noexcept { phase_ = wrap(phase); raw_.fill(0); correction_.fill(0); cursor_ = 0; }
   double phase() const noexcept { return phase_; }

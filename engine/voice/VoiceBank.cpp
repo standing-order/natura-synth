@@ -10,7 +10,7 @@ Topology Topology::from(const Values& p) noexcept {
   const auto quality=static_cast<unsigned>(std::round(get(p,Param::quality_mode)));t.factor=quality==0?2:quality==2?8:4;return t;
 }
 void VoiceBank::prepare(double rate,unsigned factor) noexcept {
-  rate_=rate;inputRunning_=false;normalization_=1;topology_={0,1,1,factor};serial_=steals_=0;seed_=1;latestNote_=69;
+  rate_=rate;inputRunning_=false;previousMono_=true;normalization_=1;topology_={0,1,1,factor};serial_=steals_=0;seed_=1;latestNote_=69;
   for(auto& channel:held_){channel.fill({});}
   groups_.fill({});pedals_.fill(false);renderVoice_.fill(false);
   for(unsigned i=0;i<voices_.size();i++)voices_[i].prepare(rate,factor,i);
@@ -125,10 +125,12 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
       const double position=stack>1?(2.0*u/(stack-1)-1):(topology_.capacity>1?2.0*g/(topology_.capacity-1)-1:0);
       voice.setDetune((position<0?-1:1)*position*position*get(p,Param::unison_detune)*(stack>1?1:0));
       const auto& performance=expressions[group.channel];
-      if(held_[group.channel][group.note].down)group.frozen=performance.note;
-      auto expression=performance.mpe&&!held_[group.channel][group.note].down?group.frozen:performance.note;
-      expression.bend+=performance.global.bend;expression.pressure=std::min(1.0,expression.pressure+performance.global.pressure);
-      expression.slide=std::clamp(expression.slide+performance.global.slide,-1.0,1.0);expression.volume*=performance.global.volume;expression.pan=std::clamp(expression.pan+performance.global.pan,-1.0,1.0);
+      auto expression=performance.note;
+      if(performance.mpe){
+        if(held_[group.channel][group.note].down)group.frozen=performance.note;else expression=group.frozen;
+        expression.bend+=performance.global.bend;expression.pressure=std::min(1.0,expression.pressure+performance.global.pressure);
+        expression.slide=std::clamp(expression.slide+performance.global.slide,-1.0,1.0);expression.volume*=performance.global.volume;expression.pan=std::clamp(expression.pan+performance.global.pan,-1.0,1.0);
+      }
       if(pressure_[group.channel][group.note]>=0)expression.pressure=pressure_[group.channel][group.note];
       voice.setExpression(expression);
       if(!group.active){voice.idleFrame(p);continue;}
@@ -148,9 +150,13 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
     for(unsigned i=0;i<topology_.capacity*stack;i++)if(renderVoice_[i]){const double value=voices_[i].tickOversampled(p,input[sub]);l+=value*leftGain_[i];r+=value*rightGain_[i];}
     left[sub]=master(l);right[sub]=l==r?left[sub]:master(r);mono&=l==r;
   }
+  // A dormant right decimator receives the previous mono state exactly once,
+  // before its first stereo frame. Copying it every mono sample wastes work.
+  if(!mono&&previousMono_)rightDecimator_=leftDecimator_;
   const double l=leftDecimator_.tick(left,topology_.factor);const double r=mono?l:rightDecimator_.tick(right,topology_.factor);
-  if(mono)rightDecimator_=leftDecimator_;
-  blockedLeft_=dsp::flush(l-previousLeft_+dcPole_*blockedLeft_);blockedRight_=dsp::flush(r-previousRight_+dcPole_*blockedRight_);previousLeft_=l;previousRight_=r;
+  previousMono_=mono;
+  const bool identicalDc=mono&&previousLeft_==previousRight_&&blockedLeft_==blockedRight_;
+  blockedLeft_=dsp::flush(l-previousLeft_+dcPole_*blockedLeft_);blockedRight_=identicalDc?blockedLeft_:dsp::flush(r-previousRight_+dcPole_*blockedRight_);previousLeft_=l;previousRight_=r;
   for(unsigned g=0;g<topology_.capacity;g++){
     auto& group=groups_[g];if(group.rise)--group.rise;
     if(group.fade&&!--group.fade){const auto pending=group.pending;if(pending.valid&&held_[pending.channel][pending.note].velocity)start(g,pending.note,pending.velocity,pending.channel,p,false,true);else{for(unsigned u=0;u<stack;u++)voices_[g*stack+u].clearEnvelopes();group.active=group.held=false;group.pending.valid=false;}}
