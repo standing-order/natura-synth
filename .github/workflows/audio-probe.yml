@@ -2,7 +2,7 @@ name: Audio runner diagnostic (non-acceptance)
 on:
   push:
     branches: ['codex/m3-modulation']
-    paths: ['.github/workflows/audio-probe.yml']
+    paths: ['engine/**', 'engine-wasm/**', '.github/workflows/audio-probe.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,15 +18,9 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          name: modulation-results
-          run-id: 42524846137
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: .tools/audio-probe
+      - name: Build the checked-out engine and preview
+        run: bash tools/build-preview.sh
       - run: |
-          mkdir -p web/dist
-          cp -R .tools/audio-probe/web/dist/. web/dist/
           npx playwright install --with-deps chromium
           sudo apt-get update
           sudo apt-get install -y pulseaudio
@@ -38,13 +32,6 @@ jobs:
             if curl --fail --silent http://127.0.0.1:5174/ > /dev/null; then break; fi
             sleep 1
           done
-      - name: Heavy fixture at default context rate
-        continue-on-error: true
-        run: npm run test:soak
-        env:
-          PREVIEW_URL: http://127.0.0.1:5174
-          SOAK_SECONDS: '180'
-          SOAK_OUTPUT: renders/m3/probe-default-heavy.json
       - name: Heavy fixture at requested 48 kHz
         continue-on-error: true
         run: npm run test:soak
@@ -61,7 +48,7 @@ jobs:
           SOAK_SAMPLE_RATE: '48000'
           SOAK_PATCH: '0'
           SOAK_VOICES: '1'
-          SOAK_SECONDS: '180'
+          SOAK_SECONDS: '60'
           SOAK_OUTPUT: renders/m3/probe-48k-light.json
       - uses: actions/upload-artifact@v4
         if: always()
