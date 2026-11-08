@@ -6,7 +6,10 @@ if [ ! -x .tools/venv/bin/cmake ]; then
   "$NATURA_PYTHON" -m venv .tools/venv
   .tools/venv/bin/python -m pip install cmake==4.4.4 ninja==1.13.2
 fi
-if [ ! -d .tools/emsdk ]; then
+if [ ! -x .tools/emsdk/emsdk ]; then
+  # Hosting caches can restore a partial SDK directory without its launcher.
+  # This path contains only disposable, bootstrap-owned toolchain files.
+  rm -rf -- .tools/emsdk
   git clone --depth 1 https://github.com/emscripten-core/emsdk.git .tools/emsdk
 fi
 export EMSDK_PYTHON="$NATURA_PYTHON"
