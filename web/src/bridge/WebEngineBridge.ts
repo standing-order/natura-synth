@@ -36,6 +36,8 @@ export class WebEngineBridge implements EngineBridge {
   private lastStateRequest=0;
   private stateRequestPending=false;
   private controlErrors=0;
+  private readonly pendingRoutes=new Map<number,{sequence:number;route:ModulationState['routes'][number]}>();
+  private readonly pendingTargets=new Map<number,{sequence:number;target:ModulationState['macros'][number]['targets'][number]}>();
   private storedMappingRevision=0;
   private requestId=0;
   private requests=new Map<number,{resolve:(text:string)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
@@ -167,13 +169,22 @@ export class WebEngineBridge implements EngineBridge {
   private storeMappings(text:string):void {try{localStorage.setItem('natura.midi.v1',text);}catch{this.onError('MIDI mappings are active but could not be saved in this browser. Export a backup.');}}
   private acceptState(state:ModulationState):void {
     const decoder=new TextDecoder();for(const macro of state.macros)macro.label=decoder.decode(Uint8Array.from(macro.label,c=>c.charCodeAt(0)));
+    for(const [slot,pending] of this.pendingRoutes){if(pending.sequence>state.sequence)state.routes[slot]=pending.route;else this.pendingRoutes.delete(slot);}
+    for(const [key,pending] of this.pendingTargets){if(pending.sequence>state.sequence)state.macros[Math.floor(key/modulation.macroTargets)].targets[key%modulation.macroTargets]=pending.target;else this.pendingTargets.delete(key);}
+    if(this.pendingRoutes.size||this.pendingTargets.size)this.rangeDirty=true;
     this.modulationState=state;
   }
   getModulationState():ModulationState|undefined{return this.modulationState;}
-  private mod(op:number,a=0,b=0,c=0,d=0,e=0):void {if(!this.powered)throw new Error('Turn POWER on before configuring modulation.');this.send(Op.Modulation,op,a,b,c,d,e);}
-  setRoute(slot:number,source:number,destination:number,via:number,curve:number):void {this.mod(0,slot,source,destination,via,curve);}
+  private mod(op:number,a=0,b=0,c=0,d=0,e=0):number {if(!this.powered)throw new Error('Turn POWER on before configuring modulation.');this.rangeDirty=true;return this.send(Op.Modulation,op,a,b,c,d,e);}
+  setRoute(slot:number,source:number,destination:number,via:number,curve:number):void {
+    const sequence=this.mod(0,slot,source,destination,via,curve),route={source,destination,via,curve};
+    if(slot>=0&&slot<modulation.slots&&this.modulationState){this.pendingRoutes.set(slot,{sequence,route});this.modulationState={...this.modulationState,routes:this.modulationState.routes.map((r,i)=>i===slot?route:r)};}
+  }
   assignModulation(source:number,destination:number):void {this.mod(1,source,destination);}
-  setMacroTarget(macro:number,slot:number,destination:number,low:number,high:number):void {this.mod(2,macro,slot,destination,low,high);}
+  setMacroTarget(macro:number,slot:number,destination:number,low:number,high:number):void {
+    const sequence=this.mod(2,macro,slot,destination,low,high),target={destination,low,high};
+    if(macro>=0&&macro<modulation.macroCount&&slot>=0&&slot<modulation.macroTargets&&this.modulationState){this.pendingTargets.set(macro*modulation.macroTargets+slot,{sequence,target});this.modulationState={...this.modulationState,macros:this.modulationState.macros.map((m,i)=>i===macro?{...m,targets:m.targets.map((t,j)=>j===slot?target:t)}:m)};}
+  }
   assignMacro(macro:number,destination:number):void {this.mod(3,macro,destination);}
   setMacroLabel(macro:number,label:string):void {if(!this.powered)throw new Error('Turn POWER on before editing macro labels.');this.node!.port.postMessage({type:'label',macro,bytes:new TextEncoder().encode(label),barrier:this.sequence});}
   learnMidi(parameter:number,perPatch:boolean,omni:boolean,low:number,high:number):void {this.mod(4,parameter,Number(perPatch),Number(omni),low,high);}
@@ -259,7 +270,7 @@ export class WebEngineBridge implements EngineBridge {
       if (this.pending[i] > into[47]) into[80 + i] = this.values.get(parameters[i].id)!;
       else {if(this.values.get(parameters[i].id)!==into[80+i])this.rangeDirty=true;this.values.set(parameters[i].id, into[80 + i]);}
     }
-    if(into[STATE_OFFSET+3]>this.controlErrors){this.controlErrors=into[STATE_OFFSET+3];this.onError('That routing, macro label or MIDI mapping could not be applied. Check the destination, range, label length and available slots.');}
+    if(into[STATE_OFFSET+3]>this.controlErrors){this.controlErrors=into[STATE_OFFSET+3];this.rangeDirty=true;this.onError('That routing, macro label or MIDI mapping could not be applied. Check the destination, range, label length and available slots.');}
     if(!this.stateRequestPending&&performance.now()-this.lastStateRequest>50&&(this.rangeDirty||this.modulationState?.revision!==into[STATE_OFFSET]||this.modulationState?.mappingRevision!==into[STATE_OFFSET+1])){
       this.lastStateRequest=performance.now();this.rangeDirty=false;this.stateRequestPending=true;this.node?.port.postMessage({type:'state'});
     }

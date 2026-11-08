@@ -58,10 +58,10 @@
       "description": "Classic oscillator-three wheel vibrato and filter movement with a feedback growl.",
       "file": "copper-circuit.wav",
       "seconds": 6,
-      "peakDbFS": -9.911541291945042,
-      "rmsDbFS": -18.45270231068102,
-      "dc": 0.00007557380254540154,
-      "sha256": "08d632c2e7cd90ec7a8ca2f646f131cfc0866a2c50418c329d58ec292826b1bc",
+      "peakDbFS": -9.911540481653214,
+      "rmsDbFS": -18.452702324342077,
+      "dc": 0.0000755741760294232,
+      "sha256": "1604c9d92d93db6ba450999a5a03bbe7a7a027c1900787e5bc0de2e270c25f55",
       "listen": "Listen for classic wheel vibrato and filter motion without losing the bass centre."
     },
     {

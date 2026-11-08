@@ -49,7 +49,8 @@ public:
     text.remove_prefix(header.size());mappings.fill({});unsigned count=0;
     const auto token=[&](std::string_view& row){const auto at=row.find(' ');const auto out=row.substr(0,at);row=at==std::string_view::npos?std::string_view{}:row.substr(at+1);return out;};
     while(!text.empty()){
-      if(count==learnMappings)return false;const auto end=text.find('\n');if(end==std::string_view::npos)return false;
+      if(count==learnMappings)return false;
+      const auto end=text.find('\n');if(end==std::string_view::npos)return false;
       auto row=text.substr(0,end);text.remove_prefix(end+1);const auto id=token(row);unsigned p=0;while(p<parameters.size()&&parameters[p].id!=id)++p;
       if(p==parameters.size()||!parameters[p].automatable)return false;
       std::array<std::uint64_t,5> numbers{};

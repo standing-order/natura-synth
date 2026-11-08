@@ -149,3 +149,7 @@ TEST_CASE("M3 audio sources update destinations within a base-rate frame", "[mod
   mod::VoiceMod voice;voice.prepare(48000,0);std::array<mod::Lfo,2> global{};voice.noteOn(p,true);voice.frame(p,plan,global);
   for(unsigned sub=0;sub<8;sub++){const double value=sub/4.0-1;voice.audio(p,plan,value,-value);REQUIRE(voice.effective[index(Param::filter_cutoff)]==Catch::Approx(mod::physical(index(Param::filter_cutoff),mod::normalized(index(Param::filter_cutoff),p[index(Param::filter_cutoff)])+.1*value)).epsilon(1e-10));REQUIRE(voice.effective[index(Param::osc1_fm)]==Catch::Approx(mod::physical(index(Param::osc1_fm),mod::normalized(index(Param::osc1_fm),p[index(Param::osc1_fm)])-.1*value)).margin(1e-10));}
 }
+
+TEST_CASE("M3 Constant offsets include the base value in the visual range", "[modulation]"){
+  Engine e;e.prepare(48000);e.setRoute(0,src(mod::Source::Constant),index(Param::filter_cutoff),0,0);e.setParameter(index(Param::matrix1_amount),.1f);REQUIRE(e.modulationRange(index(Param::filter_cutoff),false)==e.target(index(Param::filter_cutoff)));REQUIRE(e.modulationRange(index(Param::filter_cutoff),true)>e.target(index(Param::filter_cutoff)));
+}

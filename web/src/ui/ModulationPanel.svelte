@@ -9,8 +9,8 @@
   const amountIndices=parameters.map((p,index)=>p.group==='Matrix'?index:-1).filter(i=>i>=0);
   const none=parameters.length;
   const displayRange=(value:number)=>Number(value.toPrecision(10));
-  function route(slot:number,field:'source'|'destination'|'via'|'curve',value:number){const r={source:0,destination:none,via:0,curve:0,...state?.routes[slot],[field]:value};safe(()=>bridge.setRoute(slot,r.source,r.destination,r.via,r.curve));}
-  function target(m:number,t:number,field:'destination'|'low'|'high',value:number){const old=state?.macros[m].targets[t]??{destination:none,low:0,high:1};const next={...old,[field]:value};if(field==='destination'&&value<parameters.length){next.low=values[value];next.high=parameters[value].max;}safe(()=>bridge.setMacroTarget(m,t,next.destination,next.low,next.high));}
+  function route(slot:number,field:'source'|'destination'|'via'|'curve',value:number){const r={source:0,destination:none,via:0,curve:0,...bridge.getModulationState()?.routes[slot],[field]:value};safe(()=>bridge.setRoute(slot,r.source,r.destination,r.via,r.curve));}
+  function target(m:number,t:number,field:'destination'|'low'|'high',value:number){const old=bridge.getModulationState()?.macros[m].targets[t]??{destination:none,low:0,high:1};const next={...old,[field]:value};if(field==='destination'&&value<parameters.length){next.low=values[value];next.high=parameters[value].max;}safe(()=>bridge.setMacroTarget(m,t,next.destination,next.low,next.high));}
 </script>
 {#if macrosOnly}
   <section class="macro-bar" aria-label="Performance macros">
@@ -24,7 +24,7 @@
 {:else}
   <section aria-labelledby="modulation-title">
     <p class="eyebrow">SOURCES · ROUTES · PERFORMANCE</p><h2 id="modulation-title">Modulation</h2>
-    <p>Drag a source jack onto a continuous control, or open its ••• menu. Green ranges and dots show the engine’s modulation.</p>
+    <p>Drag a source jack onto a continuous control, or open its ••• menu. Green spans show the potential range; dots show the live value.</p>
     <div class="source-jacks" aria-label="Modulation source jacks">
       {#each modulation.sources.filter(s=>s.id!==0) as source}
         <button class="source-jack" draggable={powered} disabled={!powered} aria-label={source.name+' source jack'}

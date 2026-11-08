@@ -14,6 +14,7 @@ export interface BasicPatch {
 export interface AuditionKey { note: number; label: string; }
 export interface ModulationState {
   revision:number;
+  sequence:number;
   mappingRevision:number;
   routes:{source:number;destination:number;via:number;curve:number}[];
   macros:{label:string;targets:{destination:number;low:number;high:number}[]}[];

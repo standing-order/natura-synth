@@ -165,19 +165,24 @@ bool Engine::setMacroTarget(unsigned macro,unsigned slot,unsigned destination,do
 }
 bool Engine::assignMacro(unsigned macro,unsigned destination)noexcept {
   if(macro>=mod::macroCount||destination>=parameters.size()||!parameters[destination].modulatable)return false;
-  for(unsigned i=0;i<mod::macroTargets;i++)if(pendingPlan_.macros[macro][i].destination==mod::noDestination){const double n=mod::normalized(destination,target(destination));return setMacroTarget(macro,i,destination,mod::physical(destination,n),mod::physical(destination,std::min(1.0,n+mod::assignmentAmount)));}return false;
+  for(unsigned i=0;i<mod::macroTargets;i++){
+    if(pendingPlan_.macros[macro][i].destination==mod::noDestination){const double n=mod::normalized(destination,target(destination));return setMacroTarget(macro,i,destination,mod::physical(destination,n),mod::physical(destination,std::min(1.0,n+mod::assignmentAmount)));}
+  }
+  return false;
 }
 bool Engine::setMacroLabel(unsigned macro,const char* text,unsigned bytes)noexcept {if(!pendingPlan_.label(macro,text,bytes))return false;planDirty_=true;++stateRevision_;return true;}
 bool Engine::learn(unsigned p,bool perPatch,bool omni,double low,double high)noexcept {if(!learn_.arm(p,perPatch?(pendingPatch_==~0u?patch_:pendingPatch_)+1:0,omni,low,high))return false;++stateRevision_;return true;}
 bool Engine::importMappings(std::string_view text)noexcept {if(!learnStaging_.read(text,static_cast<unsigned>(basicPatches.size())))return false;learn_=learnStaging_;++stateRevision_;return true;}
 double Engine::modulationRange(unsigned i,bool high)const noexcept {
-  if(i>=parameters.size())return 0;double lo=0,hi=0;
+  if(i>=parameters.size())return 0;
+  double lo=0,hi=0;
   for(unsigned r=0;r<mod::slots;r++){const auto& route=pendingPlan_.routes[r];if(!route.source||route.destination!=i)continue;const auto a=mod::sourceBounds[route.source],b=route.via?mod::sourceBounds[route.via]:mod::Bounds{1,1};
     const std::array<double,4> products{mod::curve(a.low,route.curve)*b.low,mod::curve(a.low,route.curve)*b.high,mod::curve(a.high,route.curve)*b.low,mod::curve(a.high,route.curve)*b.high};const double amount=target(index(Param::matrix1_amount)+r)*parameters[i].modSpan;
-    double slotLo=products[0]*amount,slotHi=slotLo;for(double x:products){slotLo=std::min(slotLo,x*amount);slotHi=std::max(slotHi,x*amount);}lo+=slotLo;hi+=slotHi;
+    double slotLo=0,slotHi=0;for(double x:products){slotLo=std::min(slotLo,x*amount);slotHi=std::max(slotHi,x*amount);}lo+=slotLo;hi+=slotHi;
   }
-  for(const auto& macro:pendingPlan_.macros)for(const auto& t:macro)if(t.destination==i){lo+=std::min(t.low,t.high)-t.anchor;hi+=std::max(t.low,t.high)-t.anchor;}
-  return mod::physical(i,mod::normalized(i,target(i))+(high?hi:lo));
+  for(const auto& macro:pendingPlan_.macros)for(const auto& t:macro)if(t.destination==i){lo+=std::min(0.0,std::min(t.low,t.high)-t.anchor);hi+=std::max(0.0,std::max(t.low,t.high)-t.anchor);}
+  const double offset=high?hi:lo;
+  return offset==0?target(i):mod::physical(i,mod::normalized(i,target(i))+offset);
 }
 bool Engine::scheduleDemo() noexcept {
   const auto p=pendingPatch_<basicPatches.size()?pendingPatch_:patch_;

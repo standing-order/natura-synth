@@ -13,7 +13,8 @@ inline double normalized(unsigned i,double value)noexcept {
 }
 inline double physical(unsigned i,double value)noexcept {
   const auto& p=parameters[i];const double minimum=p.minimum,maximum=p.maximum;value=std::clamp(value,0.0,1.0);
-  if(value==0)return minimum;if(value==1)return maximum;
+  if(value==0)return minimum;
+  if(value==1)return maximum;
   return p.logarithmic?minimum*dsp::exp2(value*dsp::log2(maximum/minimum)):minimum+(maximum-minimum)*value;
 }
 inline double curve(double x,unsigned shape)noexcept {
@@ -49,7 +50,10 @@ struct Plan {
   }
   int assign(unsigned source,unsigned destination)noexcept {
     if(!source||source>=sourceCount||destination>=parameters.size()||!parameters[destination].modulatable)return -1;
-    for(unsigned i=0;i<slots;i++)if(!routes[i].source){setRoute(i,source,destination,0,0);return static_cast<int>(i);}return -1;
+    for(unsigned i=0;i<slots;i++){
+      if(!routes[i].source){setRoute(i,source,destination,0,0);return static_cast<int>(i);}
+    }
+    return -1;
   }
   bool setMacro(unsigned macro,unsigned slot,unsigned destination,double low,double high,double anchor)noexcept {
     if(macro>=macroCount||slot>=macroTargets||!std::isfinite(low)||!std::isfinite(high)||!std::isfinite(anchor))return false;
@@ -63,7 +67,8 @@ struct Plan {
       if(c>=32&&c<127){n=1;cp=c;}else if(c>=0xc2&&c<=0xdf){n=2;cp=c&31;}else if(c>=0xe0&&c<=0xef){n=3;cp=c&15;}else if(c>=0xf0&&c<=0xf4){n=4;cp=c&7;}else return false;
       if(i+n>bytes)return false;
       for(unsigned j=1;j<n;j++){const auto b=static_cast<unsigned char>(text[i+j]);if((b&0xc0)!=0x80)return false;cp=(cp<<6)|(b&63);}
-      if((n==2&&cp<128)||(n==3&&cp<2048)||(n==4&&cp<65536)||cp>0x10ffff||(cp>=0xd800&&cp<=0xdfff)||++points>labelCodepoints)return false;i+=n;
+      if((n==2&&cp<128)||(n==3&&cp<2048)||(n==4&&cp<65536)||cp>0x10ffff||(cp>=0xd800&&cp<=0xdfff)||++points>labelCodepoints)return false;
+      i+=n;
     }
     labels[macro].fill(0);std::memcpy(labels[macro].data(),text,bytes);return true;
   }

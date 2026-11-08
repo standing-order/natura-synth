@@ -58,3 +58,14 @@ test('six modulation renders decode and their downloads retain measured stereo b
   await page.goto('/renders/m3/index.html');await expect(page.getByRole('heading',{name:'Modulation listening room',exact:true})).toBeVisible();const players=page.locator('audio');await expect(players).toHaveCount(6);await expect.poll(()=>players.evaluateAll(nodes=>nodes.filter(n=>n.duration===6&&n.readyState>=1).length)).toBe(6);
   const metadata=await(await page.request.get('/renders/m3/metrics.json')).json();expect(metadata.results).toHaveLength(6);for(const item of metadata.results){const wav=await page.request.get('/renders/m3/'+item.file);expect(wav.ok()).toBe(true);const bytes=await wav.body();expect(bytes.length).toBe(2304044);expect(bytes.readUInt16LE(22)).toBe(2);expect(item.peakDbFS).toBeLessThan(0);}
 });
+
+test('rapid matrix edits retain every field until the C++ acknowledgment',async({page})=>{
+  await power(page);
+  await page.evaluate(({destination})=>{
+    const select=(name:string,value:string)=>{const node=document.querySelector<HTMLSelectElement>('select[aria-label="'+name+'"]')!;node.value=value;node.dispatchEvent(new Event('change',{bubbles:true}));};
+    select('Slot 1 source','1');select('Slot 1 destination',destination);select('Slot 1 via','11');select('Slot 1 curve','3');
+  },{destination:index('filter.cutoff')});
+  await page.waitForTimeout(150);
+  await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');await expect(page.getByRole('combobox',{name:'Slot 1 destination',exact:true})).toHaveValue(index('filter.cutoff'));await expect(page.getByRole('combobox',{name:'Slot 1 via',exact:true})).toHaveValue('11');await expect(page.getByRole('combobox',{name:'Slot 1 curve',exact:true})).toHaveValue('3');
+  await page.getByRole('switch',{name:'POWER'}).click();
+});

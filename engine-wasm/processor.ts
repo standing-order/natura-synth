@@ -93,7 +93,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
       const label=Array.from(memory.slice(at,end)).map(b=>String.fromCharCode(b)).join('');
       return {label,targets:Array.from({length:modulation.macroTargets},(_,t)=>({destination:get(4,m,t),low:get(5,m,t),high:get(6,m,t)}))};
     });
-    return {revision:get(12),mappingRevision:get(13),armed:get(14)!==0,macros,
+    return {revision:get(12),sequence:this.ack,mappingRevision:get(13),armed:get(14)!==0,macros,
       routes:Array.from({length:modulation.slots},(_,r)=>({source:get(0,r),destination:get(1,r),via:get(2,r),curve:get(3,r)})),
       ranges:Array.from({length:e.natura_parameter_count()},(_,p)=>({low:get(9,p),high:get(10,p)})),
       mappings:Array.from({length:modulation.learnMappings},(_,slot)=>({slot,parameter:get(15,slot),cc:get(16,slot),channel:get(17,slot),scope:get(18,slot),low:get(19,slot),high:get(20,slot)})).filter(m=>m.parameter<e.natura_parameter_count())};
