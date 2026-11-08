@@ -1,6 +1,8 @@
 # Human listening review
 
-## Milestone 1 · Awaiting DJ Natural Selection
+## Milestone 1 · Continuation authorized; reference check open
+
+2026-11-08: the owner wrote "continue" after the core voice report, then answered "No—keep the M1 check open" when asked about reference hardware. The performance follow-up preserves the engine and all eight listening files byte for byte.
 
 - Deep Current: does the bass stay heavy as Emphasis rises toward 8?
 - Copper Pulse: is the hollow pulse tone smooth rather than brittle?
@@ -9,7 +11,7 @@
 - Slow Tide: does the long note bloom and release naturally?
 - Do POWER, patch changes and All notes off stay quiet on your normal interface?
 
-Record browser, audio device, sound name and settings with each complaint. Pair it with a measurement or regression test and a fix. Listening approval remains pending.
+Record browser, audio device, sound name and settings with each complaint. Pair it with a measurement or regression test and a fix. No specific listening comments were supplied at this continuation.
 
 ## Milestone 0 · Approved by DJ Natural Selection
 

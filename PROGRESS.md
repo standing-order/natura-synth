@@ -4,21 +4,22 @@
 
 Owner approved Foundation and wrote "continue" on 2026-11-08. Branch: [codex/m1-core-voice](https://github.com/standing-order/natura-synth/tree/codex/m1-core-voice). Phase 1 only.
 
-- [Open the playable core voice](https://natura-synth-eh1pnt39z-campus-chaos.vercel.app/) — Vercel sign-in required.
-- [Listen to the eight renders](https://natura-synth-eh1pnt39z-campus-chaos.vercel.app/renders/m1/index.html) — in-browser players and WAV downloads.
-- [Core voice CI — passed](https://github.com/standing-order/natura-synth/actions/runs/42456008474). Implementation/preview SHA: 0f8801794f5a6c140ff13e577584e9b551e50460. Later report changes are documentation only.
+- [Open the playable core voice](https://natura-synth-nhnxv433z-campus-chaos.vercel.app/) — Vercel sign-in required.
+- [Run the silent engine speed check](https://natura-synth-nhnxv433z-campus-chaos.vercel.app/benchmark.html) — cancellable, with downloadable JSON.
+- [Listen to the eight renders](https://natura-synth-nhnxv433z-campus-chaos.vercel.app/renders/m1/index.html) — in-browser players and WAV downloads.
+- [Core voice CI — passed](https://github.com/standing-order/natura-synth/actions/runs/42466280150). Implementation/preview SHA: b83b1d9f6ee2519ead0910284860cf2b99da2b79. Later report changes are documentation only.
 
 Implemented three morphing band-limited oscillators, sync and through-zero FM, saturating mixer, four-mode implicit nonlinear ladder with bass compensation, two ADSRs with three curves, VCA/output, mono priorities, sample-offset notes, glide and 10 ms patch changes. The generated UI exposes 57 parameters through EngineBridge and eight original C++ basic patches.
 
-### Performance follow-up · Local verification passed
+### Performance follow-up · Verified and deployed; M1 reference open
 
-The owner wrote "continue" and answered "No—keep the M1 check open" on 2026-11-08. Added a silent worker benchmark through EngineBridge, cancellation/retry, downloadable reports with engine hash, and a matching native warm-up option. Candidate DSP/compiler optimizations did not establish a reliable gain and were removed. The engine binary and listening audio remain unchanged. The installed-Chrome, three-trial M3 report records native medians of 1.976–2.063% and browser worker elapsed/audio medians of 2.048–2.165% across the eight patches. The engine SHA-256 remains 518977a7b4bd6cc355134614494afd0053fde61ef22d2c4de423e2899c4234ea. Raw measurements: docs/measurements/m1-m3-2026-11-08.json. All 25 built-preview browser checks pass, including the WebKit cancellation/restart regression and exact downloaded report contents. Types have zero errors/warnings, generation/licenses/build pass, and all 64 parity pairs remain bit-identical. New CI/preview verification will be recorded after deployment.
+The owner wrote "continue" and answered "No—keep the M1 check open" on 2026-11-08. Added a silent worker benchmark through EngineBridge, cancellation/retry, downloadable reports with engine hash, and a matching native warm-up option. Candidate DSP/compiler optimizations did not establish a reliable gain and were removed. The engine binary and listening audio remain unchanged. The installed-Chrome, three-trial M3 report records native medians of 1.976–2.063% and browser worker elapsed/audio medians of 2.048–2.165% across the eight patches. The engine SHA-256 remains 518977a7b4bd6cc355134614494afd0053fde61ef22d2c4de423e2899c4234ea. Raw measurements: docs/measurements/m1-m3-2026-11-08.json. All 25 built-preview browser checks pass, including the WebKit cancellation/restart regression and exact downloaded report contents. Types have zero errors/warnings, generation/licenses/build pass, and all 64 parity pairs remain bit-identical. Final protected preview: 25/25 hosted checks pass, including Chrome, Edge, Firefox, Chromium and WebKit. CI run 42466280150 is green: 23 native cases, 3 Vitest tests, 15 built-preview browser checks and 64 bit-identical parity pairs. Benchmark cancellation/retry and downloaded report contents pass; no audio device opens. Placeholder contrast uses the muted token. All eight hosted WAV hashes and the 43,359-byte engine hash match the originals. Anonymous visits redirect to Vercel sign-in; COOP/COEP stay enabled. Implementation SHA is b83b1d9; subsequent report updates are documentation only.
 
-### Measured local results
+### Initial core-voice sound measurements
 
 - Native: 23/23 cases, 2,374,576 assertions. CTest 100% pass. Three Vitest tests pass. Types: zero errors/warnings. Production build and permissive-license inventory pass.
 - Native/WASM: 64/64 bit-identical (8 patches × 4 rates × High/Ultra); maximum difference 0.
-- Five-browser local suite: 20/20 pass, including eight WAV decoders and core musical controls.
+- Five-browser local suite: 25/25 pass, including eight WAV decoders and core musical controls.
 - Worst saw/narrow-pulse High alias: -99.77 dB re fundamental; sync/FM: -116.65/-73.89 dB. All exceed the required rejection.
 - Pitch worst 0.0028 cent; self-oscillation octave checkpoints worst 0.681 cent; all ladder modes within 0.05260 dB of the small-signal reference.
 - Default bass compensation: worst 50 Hz loss 1.887 dB. All three envelope curves within 5% timing at four rates.
@@ -29,17 +30,17 @@ The owner wrote "continue" and answered "No—keep the M1 check open" on 2026-11
 
 ### Hosted and CI verification
 
-- GitHub Linux CI is green: 23 native cases, 3 Vitest tests, 12 browser checks, types/build, generated metadata, license check and 64 bit-identical native/WASM pairs.
-- Exact protected preview above: 20/20 checks pass across Chromium, installed Chrome, extracted Edge 157, Firefox 159 and WebKit. All eight six-second WAVs decode. Their SHA-256 hashes match the published metrics; hosted WASM is byte-identical to the locally tested build (43,359 bytes).
+- GitHub Linux CI is green: 23 native cases, 3 Vitest tests, 15 browser checks, types/build, generated metadata, license check and 64 bit-identical native/WASM pairs.
+- Exact protected preview above: 25/25 checks pass across Chromium, installed Chrome, extracted Edge 157, Firefox 159 and WebKit. All eight six-second WAVs decode. Their SHA-256 hashes match the published metrics; hosted WASM is byte-identical to the locally tested build (43,359 bytes).
 - Authenticated page/assets return 200; anonymous page requests redirect with 302 to Vercel sign-in. COOP is same-origin; COEP is require-corp; crossOriginIsolated is true. No feedback toolbar is injected. This is a preview, with no production target.
-- Linux runner CPU: 60 seconds rendered in 1.9865 CPU seconds, 3.31083% of one core. This is a different host, not the M1 reference target.
-- Local evidence: renders/m1-native-tests.txt, renders/m1/parity.json, renders/m1-native-cpu.json, renders/m1-wasm-cpu.json and hosted screenshots. CI artifacts include the CTest log, parity JSON, browser results and web build.
+- Linux runner CPU: after 10 audio seconds of warm-up, 60 seconds rendered in 1.93619 CPU seconds, 3.22699% of one core. This is a different host, not the M1 reference target.
+- Local evidence: renders/m1-native-tests.txt, renders/m1/parity.json, renders/m1-native-cpu.json, renders/m1-wasm-cpu.json and hosted screenshots. CI artifacts include the CTest log, parity JSON, warmed native CPU JSON, browser results/report attachments and web build.
 
 See docs/CORE_VOICE.md for methods and limits.
 
 ### Open verification and human review
 
-Apple M1/current Chrome reference performance and Windows/physical-device tests remain unverified. The M3 browser measurement is close to 2%; performance sign-off remains open. M1 is not marked done while this hard requirement is unverified. Listening approval is pending in docs/SOUND_REVIEW.md. Stop here for review before any Milestone 2 work.
+Apple M1/current Chrome reference performance and Windows/physical-device tests remain unverified. The M3 browser measurement is close to 2%; performance sign-off remains open. M1 is not marked done while this hard requirement is unverified. The owner authorized continuation; no specific listening comments were supplied. See docs/SOUND_REVIEW.md. Stop here for review before any Milestone 2 work.
 
 ### Deferred by milestone order
 
