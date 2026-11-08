@@ -157,3 +157,8 @@ TEST_CASE("Randomized polyphonic feedback and input survive sixty seconds at eve
     const double dc=sum/(rate*60);std::cout<<"M2 RANDOM rate="<<rate<<" seconds=60 peak="<<peak<<" dc="<<dc<<'\n';REQUIRE(peak<8);REQUIRE(std::abs(dc)<0.005);REQUIRE(energy>1);
   }
 }
+TEST_CASE("Live mono priority changes apply before notes on the next sample"){
+  natura::Engine e;REQUIRE(e.prepare(48000));e.setPower(true);e.noteOn(48,100);e.noteOn(67,100);advance(e,1000);REQUIRE(e.note()==67);
+  set(e,Param::voice_priority,1);e.noteOn(60,100);advance(e,1);REQUIRE(e.note()==48);
+  set(e,Param::voice_priority,2);e.noteOn(55,100);advance(e,1);REQUIRE(e.note()==67);
+}

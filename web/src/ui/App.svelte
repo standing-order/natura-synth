@@ -46,6 +46,7 @@
     function paint(){
       if(bridge.readTelemetry(telemetry)){
         frameText.textContent=Math.trunc(telemetry[0]).toLocaleString();peakText.textContent=telemetry[1].toFixed(4);
+        if(selectedPatch!==telemetry[39])selectedPatch=telemetry[39];
         noteText.textContent=String(telemetry[36]);levelText.textContent=telemetry[37].toFixed(4);
         activeText.textContent=String(telemetry[40]);stealsText.textContent=String(telemetry[41]);
         keyboardText.textContent='C'+telemetry[42]+' · velocity '+telemetry[43];gapsText.textContent=String(telemetry[44]);

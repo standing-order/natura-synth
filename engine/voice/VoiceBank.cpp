@@ -10,7 +10,7 @@ Topology Topology::from(const Values& p) noexcept {
   const auto quality=static_cast<unsigned>(std::round(get(p,Param::quality_mode)));t.factor=quality==0?2:quality==2?8:4;return t;
 }
 void VoiceBank::prepare(double rate,unsigned factor) noexcept {
-  rate_=rate;inputRunning_=false;previousMono_=true;normalization_=1;topology_={0,1,1,factor};serial_=steals_=0;seed_=1;latestNote_=69;
+  rate_=rate;inputRunning_=false;previousMono_=true;normalization_=1;topology_={0,1,1,factor};serial_=steals_=0;seed_=1;latestNote_=69;priority_=0;
   for(auto& channel:held_){channel.fill({});}
   groups_.fill({});pedals_.fill(false);renderVoice_.fill(false);
   for(unsigned i=0;i<voices_.size();i++)voices_[i].prepare(rate,factor,i);
@@ -33,7 +33,7 @@ void VoiceBank::start(unsigned group,unsigned note,unsigned velocity,unsigned ch
 }
 void VoiceBank::monoSelect(const Values& p,bool retrigger,bool legato) noexcept {
   unsigned note=0,channel=0;bool found=false;
-  const auto priority=static_cast<unsigned>(std::round(get(p,Param::voice_priority)));
+  const auto priority=priority_;
   for(unsigned c=0;c<channels;c++)for(unsigned n=0;n<128;n++)if(held_[c][n].velocity){
     if(!found||(priority==0&&held_[c][n].order>held_[channel][note].order)||(priority==1&&n<note)||(priority==2&&n>note)){note=n;channel=c;found=true;}
   }
@@ -80,7 +80,7 @@ void VoiceBank::allNotesOff(bool panic) noexcept {
 void VoiceBank::latchExpression(unsigned channel,unsigned note,const Performance& p) noexcept {
   for(unsigned g=0;g<topology_.capacity;g++)if(groups_[g].active&&groups_[g].channel==channel&&groups_[g].note==note)groups_[g].frozen=p.note;
 }
-void VoiceBank::priorityChanged(const Values& p) noexcept {if(topology_.mode!=2)monoSelect(p,false,true);}
+void VoiceBank::priorityChanged(const Values& p,const Values& targets) noexcept {priority_=static_cast<unsigned>(std::round(get(targets,Param::voice_priority)));if(topology_.mode!=2)monoSelect(p,false,true);}
 void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Values& p) noexcept {
   *this=source;topology_=topology;normalization_=1/std::sqrt(static_cast<double>(topology.capacity*topology.stack));
   if(topology.mode==source.topology_.mode&&topology.capacity==source.topology_.capacity&&topology.stack==source.topology_.stack){
@@ -95,7 +95,7 @@ void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Val
         while(at&&candidates[at-1].order<value.order){candidates[at]=candidates[at-1];--at;}candidates[at]=value;count=std::min(count+1,topology.capacity);
       }
     }else{
-      const auto priority=static_cast<unsigned>(std::round(get(p,Param::voice_priority)));
+      const auto priority=priority_;
       for(unsigned c=0;c<channels;c++)for(unsigned n=0;n<128;n++)if(held_[c][n].velocity){const auto& h=held_[c][n];if(!count||(priority==0&&h.order>candidates[0].order)||(priority==1&&n<candidates[0].note)||(priority==2&&n>candidates[0].note)){candidates[0]={n,c,h.velocity,h.order};count=1;}}
     }
     for(unsigned g=0;g<count;g++){

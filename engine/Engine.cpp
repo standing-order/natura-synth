@@ -170,10 +170,10 @@ bool Engine::render(std::size_t frames) noexcept {
   peak_=0;double sum=0;
   for(unsigned i=0;i<frames;i++){
     tickParameters();configureZones();
+    if(priorityDirty_){const auto priority=static_cast<unsigned>(std::round(targets_[index(Param::voice_priority)]));if(priority!=lastPriority_){lastPriority_=priority;bank_.priorityChanged(values_,targets_);}priorityDirty_=false;}
     if(!crossfade_&&topologyDirty_){const auto topology=Topology::from(targets_);if(!(bank_.topology()==topology))transition(topology);topologyDirty_=false;}
     if(looping_&&clock_>=nextDemo_){if(targets_[index(Param::audition_loop)]>0.5)scheduleDemo();else looping_=false;}
     while(eventCount_&&events_[0].frame<=clock_){dispatch(events_[0]);for(unsigned j=1;j<eventCount_;j++)events_[j-1]=events_[j];--eventCount_;}
-    if(priorityDirty_){const auto priority=static_cast<unsigned>(std::round(targets_[index(Param::voice_priority)]));if(priority!=lastPriority_){lastPriority_=priority;bank_.priorityChanged(targets_);}priorityDirty_=false;}
     if(expressionDirty_)updateExpressions();
     if(powerFrames_){power_+=powerStep_;if(!--powerFrames_)power_=powerTarget_;}
     const auto clean=[](float x){return std::isfinite(x)?std::clamp(static_cast<double>(x),-16.0,16.0):0;};

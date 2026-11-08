@@ -35,6 +35,8 @@ test('Web MIDI requests permission only on Connect and transports MPE notes and 
   await page.waitForTimeout(600);await expect.poll(()=>number(page,'active-voices')).toBe(2);
   await page.evaluate(()=>(window as any).__midiFixture.input.onmidimessage({data:new Uint8Array([0xb0,64,0]),timeStamp:performance.now()}));
   await expect.poll(()=>number(page,'active-voices')).toBe(0);
+  await page.evaluate(()=>(window as any).__midiFixture.input.onmidimessage({data:new Uint8Array([0xc0,8]),timeStamp:performance.now()}));
+  await expect(page.getByRole('combobox',{name:'Basic patch'})).toHaveValue('8');
   await page.getByRole('button',{name:'Disconnect MIDI',exact:true}).click();await page.getByRole('switch',{name:'POWER'}).click();
 });
 test('External input uses an explicit connection and stops its stream on disconnect', async ({ page }) => {

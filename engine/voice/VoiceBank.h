@@ -21,7 +21,7 @@ public:
   void channelOff(unsigned channel,const Values& values) noexcept;
   void latchExpression(unsigned channel,unsigned note,const Performance& p) noexcept;
   void polyPressure(unsigned channel,unsigned note,double value) noexcept { if(channel<channels&&note<128)pressure_[channel][note]=value; }
-  void priorityChanged(const Values& values) noexcept;
+  void priorityChanged(const Values& values,const Values& targets) noexcept;
   Stereo frame(const Values& values,const std::array<Performance,channels>& expressions,double external) noexcept;
   const Topology& topology()const noexcept { return topology_; }
   unsigned note()const noexcept { return topology_.mode==2?latestNote_:groups_[0].note; }
@@ -56,7 +56,7 @@ private:
   dsp::Decimator leftDecimator_{},rightDecimator_{};
   Topology topology_{};
   double rate_{48000},dcPole_{},previousLeft_{},previousRight_{},blockedLeft_{},blockedRight_{},preLimiterPeak_{};
-  unsigned fadeLength_{144},latestNote_{69};
+  unsigned fadeLength_{144},latestNote_{69},priority_{};
   std::uint64_t serial_{},steals_{};std::uint32_t seed_{1};
 };
 }
