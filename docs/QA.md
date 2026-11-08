@@ -1,5 +1,14 @@
 # Natura Synth QA
 
+## Milestone 2 validation
+
+The engine has passed 37 native cases with 8,102,960 assertions before the additional full-engine random-settings stress case. Both stereo channels match bit for bit in all 144 native/WASM combinations: 12 basic patches, four sample rates and Eco/High/Ultra. The five-browser built-preview suite passes 45 checks, including keyboard chords, held-note quality changes, MPE/sustain, explicit device requests, stream cleanup on disconnect and connection failure, and the four new stereo WAVs. Ring tests also prove that a panic request survives a full command queue.
+
+Numerical measurements include a worst transition residual of -64.5448 dBFS, worst maximum-DNA waveform alias spur of -99.7659 dB, and input-resampling passband error below 0.000335 dB at the tested 100 Hz, 1 kHz and 15 kHz points. Extreme feedback/external values remain finite in twelve rate/quality combinations. The five-second watchdog smoke test records zero missed quanta, zero host-clock divergence and zero browser playback underruns. The final ten-minute report and performance figures are recorded in PROGRESS.md after the gates complete.
+
+See MIDI.md for the implemented CC map, zones, computer keys and input connections. Physical Apple M1, Intel i5, Windows, MIDI/MPE hardware and audio-interface checks remain open. Full effects and the editable sequencer are later milestones, so their combined performance and soak are release gates rather than claims of this milestone.
+
+
 ## Milestone 1 local validation
 
 2026-11-08: 23 native cases pass (2,374,576 assertions); 3 Vitest tests pass; Svelte/TypeScript reports zero errors and warnings. All 64 native/WASM combinations are bit-identical. The full local browser suite passes 25/25 checks in Chromium, installed Google Chrome, extracted Microsoft Edge 157, Playwright Firefox 159 and WebKit.

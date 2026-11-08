@@ -1,5 +1,16 @@
 # Human listening review
 
+## Milestone 2 · Awaiting producer listening
+
+- Forest Choir: can you hear the chord notes clearly, with useful width and a smooth tail?
+- Orbit: does the unison feel wide and alive without losing its centre?
+- Understory: does feedback add growl while the bass stays solid through legato notes?
+- Cross Current: do the separate bends, pressure and timbre movements stay clear through Filter 2?
+- On your normal audio device, are stealing, quality changes, patch changes and All notes off free of clicks?
+- With your controller, do sustain and MPE release tails behave naturally?
+
+The owner authorized implementation with "ok continue". No Milestone 2 listening judgment has been supplied yet. Record each observation with browser, audio device, patch and settings; turn complaints into measurements and fixes.
+
 ## Milestone 1 · Continuation authorized; reference check open
 
 2026-11-08: the owner wrote "continue" after the core voice report, then answered "No—keep the M1 check open" when asked about reference hardware. The performance follow-up preserves the engine and all eight listening files byte for byte.

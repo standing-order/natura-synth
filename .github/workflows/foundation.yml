@@ -1,4 +1,4 @@
-name: Core voice
+name: Polyphony and input
 on:
   push:
   pull_request:
@@ -7,7 +7,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,15 +43,23 @@ jobs:
             sleep 1
           done
           npm run test:parity
-      - name: Core voice CPU measurement
-        run: build/native/natura-render --benchmark --seconds 60 --warmup 10 | tee renders/m1/native-cpu.json
+      - name: Ten-minute eight-voice AudioWorklet soak
+        run: npm run test:soak
+        env:
+          PREVIEW_URL: http://127.0.0.1:5173
+      - name: Polyphony and input CPU measurement
+        run: |
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m2/native-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 8 | tee renders/m2/native-poly-cpu.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: core-voice-results
+          name: polyphony-input-results
           path: |
-            renders/m1/parity.json
-            renders/m1/native-cpu.json
+            renders/m2/parity.json
+            renders/m2/native-cpu.json
+            renders/m2/native-poly-cpu.json
+            renders/m2/soak.json
             build/native/Testing/Temporary/LastTest.log
             test-results/
             web/dist/

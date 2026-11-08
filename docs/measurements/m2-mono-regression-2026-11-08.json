@@ -1,0 +1,91 @@
+{
+  "methodology": "Three alternating process-CPU trials, 70 audio seconds, High 4x, same original mono patch and seed. M2 DNA is disabled to match features present in M1. Process CPU includes CLI startup; neither run uses warmup. Default-DNA results are in the separate full benchmark report. This is an Apple M3 comparison, not M1 hardware acceptance.",
+  "results": [
+    {
+      "label": "M1 reference",
+      "trial": 1,
+      "cpuSeconds": 1.325656,
+      "oneCorePercent": 1.8937942857142855,
+      "cliReport": {
+        "audioSeconds": 70,
+        "renderSeconds": 1.3237,
+        "cpuSeconds": 1.3222,
+        "oneCorePercent": 1.88886,
+        "oversampling": 4
+      }
+    },
+    {
+      "label": "M2 matching controls",
+      "trial": 1,
+      "cpuSeconds": 1.524629,
+      "oneCorePercent": 2.178041428571429,
+      "cliReport": {
+        "audioSeconds": 70,
+        "warmupSeconds": 0,
+        "renderSeconds": 1.52046,
+        "cpuSeconds": 1.5204,
+        "oneCorePercent": 2.172,
+        "oversampling": 4
+      }
+    },
+    {
+      "label": "M1 reference",
+      "trial": 2,
+      "cpuSeconds": 1.3147100000000005,
+      "oneCorePercent": 1.8781571428571435,
+      "cliReport": {
+        "audioSeconds": 70,
+        "renderSeconds": 1.31136,
+        "cpuSeconds": 1.31134,
+        "oneCorePercent": 1.87335,
+        "oversampling": 4
+      }
+    },
+    {
+      "label": "M2 matching controls",
+      "trial": 2,
+      "cpuSeconds": 1.4993679999999996,
+      "oneCorePercent": 2.1419542857142853,
+      "cliReport": {
+        "audioSeconds": 70,
+        "warmupSeconds": 0,
+        "renderSeconds": 1.49537,
+        "cpuSeconds": 1.49537,
+        "oneCorePercent": 2.13625,
+        "oversampling": 4
+      }
+    },
+    {
+      "label": "M1 reference",
+      "trial": 3,
+      "cpuSeconds": 1.315246,
+      "oneCorePercent": 1.878922857142857,
+      "cliReport": {
+        "audioSeconds": 70,
+        "renderSeconds": 1.31215,
+        "cpuSeconds": 1.31214,
+        "oneCorePercent": 1.87448,
+        "oversampling": 4
+      }
+    },
+    {
+      "label": "M2 matching controls",
+      "trial": 3,
+      "cpuSeconds": 1.4948810000000015,
+      "oneCorePercent": 2.1355442857142877,
+      "cliReport": {
+        "audioSeconds": 70,
+        "warmupSeconds": 0,
+        "renderSeconds": 1.49158,
+        "cpuSeconds": 1.49158,
+        "oneCorePercent": 2.13083,
+        "oversampling": 4
+      }
+    }
+  ],
+  "medians": {
+    "M1 reference": 1.878922857142857,
+    "M2 matching controls": 2.1419542857142853
+  },
+  "changePercent": 13.99905416933409
+}

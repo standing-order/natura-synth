@@ -1,0 +1,56 @@
+{
+  "sampleRate": 48000,
+  "format": "stereo float32 WAV",
+  "oversampling": 8,
+  "seed": 123,
+  "results": [
+    {
+      "index": 8,
+      "name": "Forest Choir",
+      "description": "Eight seeded voice cards spread into a warm, slowly opening chord.",
+      "file": "forest-choir.wav",
+      "seconds": 6,
+      "peakDbFS": -7.776015870449275,
+      "rmsDbFS": -22.951136989509678,
+      "dc": -0.000002499139850808113,
+      "sha256": "5b2b06de37fa5993be16412e5aaa681b76740343585d6ff27853eec4e2a5d3b2",
+      "listen": "Listen for eight distinct notes, stereo width and a smooth chord release."
+    },
+    {
+      "index": 9,
+      "name": "Orbit",
+      "description": "Four detuned, randomly phased voices on each mono note.",
+      "file": "orbit.wav",
+      "seconds": 6,
+      "peakDbFS": -10.555262384679562,
+      "rmsDbFS": -24.24102430807407,
+      "dc": -0.000008142851160790913,
+      "sha256": "26d31b0db9b0031830c2206e89f3ece600f1843d39e1b4c9f8afb1a2b7c606c4",
+      "listen": "Listen for a wide, moving unison body and quiet changes between notes."
+    },
+    {
+      "index": 10,
+      "name": "Understory",
+      "description": "A legato bass thickened by bounded post-filter feedback.",
+      "file": "understory.wav",
+      "seconds": 6,
+      "peakDbFS": -8.327436016246693,
+      "rmsDbFS": -14.997606289439101,
+      "dc": 0.00016052203071376158,
+      "sha256": "ac81e55bd6d5f50f1ce16380aefdaf095632f04472243920d0ca169f19b45053",
+      "listen": "Listen for feedback growl, solid bass and smooth legato movement."
+    },
+    {
+      "index": 11,
+      "name": "Cross Current",
+      "description": "Polyphonic bandpass Filter 2, ready for independent MPE expression.",
+      "file": "cross-current.wav",
+      "seconds": 6,
+      "peakDbFS": -15.30134874202395,
+      "rmsDbFS": -33.12143522554489,
+      "dc": 3.9569267491184423e-7,
+      "sha256": "8d44fff045b2a3c5f8aa2a86f913663ba71480dcfdc0779385f864fd35bc39d2",
+      "listen": "Listen for the second filter carving a clear band through the chord."
+    }
+  ]
+}

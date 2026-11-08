@@ -1,0 +1,46 @@
+import { chromium } from '@playwright/test';
+import { mkdirSync,writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+const seconds=Number(process.env.SOAK_SECONDS||600);
+if(!Number.isFinite(seconds)||seconds<1||seconds>1800)throw Error('Invalid soak duration');
+const browser=await chromium.launch({channel:process.env.SOAK_CHROME?'chrome':undefined});
+try{
+  const context=await browser.newContext({storageState:process.env.PREVIEW_STORAGE_STATE||undefined});
+  await context.addInitScript(()=>{
+    const NativeContext=AudioContext,NativeNode=AudioWorkletNode;
+    Object.assign(window,{AudioContext:class extends NativeContext {constructor(options){super(options);window.__soakContext=this;}},AudioWorkletNode:class extends NativeNode{constructor(context,name,options){super(context,name,options);window.__soakTelemetry=options.processorOptions.telemetry;}}});
+  });
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5174');
+  await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption('8');
+  await page.getByText('Diagnostics',{exact:true}).click();
+  await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid="active-voices"]')?.textContent==='8');
+  const read=()=>page.evaluate(()=>{
+    const context=window.__soakContext,buffer=window.__soakTelemetry,indices=new Int32Array(buffer,0,4),width=(buffer.byteLength-16)/(256*8),head=Atomics.load(indices,0),slot=(head+255)%256,data=new Float64Array(buffer,16+slot*width*8,width);
+    const stats=context.playbackStats||context.playoutStats;
+    return {contextSeconds:context.currentTime,sampleRate:context.sampleRate,frames:data[0],quanta:data[3],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],playbackStats:stats?.toJSON?.()||null};
+  });
+  const first=await read(),started=Date.now(),samples=[first];let last=first;
+  console.log(JSON.stringify({type:'started',seconds,sampleRate:first.sampleRate,activeVoices:first.activeVoices}));
+  while((last.frames-first.frames)/first.sampleRate<seconds){
+    await new Promise(resolve=>setTimeout(resolve,Math.min(10000,seconds*1000)));
+    last=await read();samples.push(last);
+    if(last.missedQuanta||last.eventErrors||errors.length)throw Error(JSON.stringify({last,errors}));
+    if(Date.now()-started>(seconds+60)*1000)throw Error('Audio clock stopped advancing');
+    if(samples.length%3===1)console.log(JSON.stringify({type:'progress',audioSeconds:last.contextSeconds-first.contextSeconds,missedQuanta:last.missedQuanta}));
+  }
+  const report={date:new Date().toISOString(),revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors,errors,methodology:'Headless browser, muted output; eight-voice C++ looping audition, High 4x. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.',samples};
+  const firstStats=first.playbackStats,lastStats=last.playbackStats;
+  report.playbackStatsAvailable=Boolean(lastStats&&(lastStats.totalDuration||lastStats.totalFramesDuration)>0);
+  if(report.playbackStatsAvailable){
+    report.underrunEvents=(lastStats.underrunEvents??lastStats.fallbackFramesEvents)-(firstStats?.underrunEvents??firstStats?.fallbackFramesEvents??0);
+    report.underrunDuration=(lastStats.underrunDuration??lastStats.fallbackFramesDuration)-(firstStats?.underrunDuration??firstStats?.fallbackFramesDuration??0);
+    if(report.underrunEvents!==0||report.underrunDuration!==0)throw Error('Browser playback underruns: '+JSON.stringify(lastStats));
+  }
+  if(report.clockDifferenceFrames!==0)throw Error('Host clock and rendered frames diverged');
+  mkdirSync('renders/m2',{recursive:true});writeFileSync(process.env.SOAK_OUTPUT||'renders/m2/soak.json',JSON.stringify(report,null,2)+'\n');
+  await page.getByRole('button',{name:'All notes off',exact:true}).click();await page.getByRole('switch',{name:'POWER'}).click();
+  console.log(JSON.stringify({type:'complete',seconds:report.seconds,renderedQuanta:report.renderedQuanta,missedQuanta:report.missedQuanta,clockDifferenceFrames:report.clockDifferenceFrames}));
+}finally{await browser.close();}

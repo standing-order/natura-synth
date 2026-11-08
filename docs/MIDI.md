@@ -1,0 +1,43 @@
+# MIDI and performance inputs · Milestone 2
+
+Turn POWER on, then choose Connect MIDI and approve the browser request. No MIDI permission or SysEx access is requested at page load. Choose an input from the list. Disconnect MIDI or All notes off clears held notes. Disconnecting a controller, leaving the page or switching POWER off also releases notes. Chrome, Edge and Firefox are the Web MIDI targets; Safari is best effort.
+
+Choose Poly for chords. Polyphony is 1–16 notes. Poly unison stacks 1–8 voices per note, sharing a 32-voice budget: for example, eight-note polyphony with four unison voices uses all 32. Unison mode by itself follows the mono note priority. A stolen voice fades for 3 ms before its slot starts the new note, so allocation can add up to 3 ms under a full bank.
+
+## MPE
+
+Enable MPE mode, or choose Cross Current. The lower zone defaults to manager channel 1 with members 2–16, and per-note bend defaults to ±48 semitones. Upper MPE members optionally creates a zone below manager channel 16. The most recently edited zone wins any overlap. RPN 6 can configure either or both zones; a zone change safely stops the previous notes and resets its controller state.
+
+RPN 0 overrides the bend sensitivity for a manager or all members of its zone. MIDI channel pitch bend and channel pressure combine with the zone manager. CC74 moves each member's timbre; manager CC74 supplies a global offset. Member pitch, pressure and slide are retained on a released tail when the controller reuses that channel for a new note. Manager expression remains live. Polyphonic key pressure works on conventional channels. MIDI note-on velocity zero is a note-off.
+
+Manager-channel sustain holds its members. Per-note expression is smoothed over 5 ms; expression already present before a new note opens is applied immediately. Soft, Linear, Hard and Fixed velocity curves are available in the MIDI controls.
+
+## Default CC map
+
+| Message | Behavior |
+| --- | --- |
+| Pitch bend | Separate up/down ranges; MPE members use their per-note range |
+| Channel pressure / poly pressure | VCA response, controlled by Pressure response |
+| CC5 | Glide time, using the generated parameter taper |
+| CC7 / CC11 | Channel volume / expression |
+| CC10 | Channel pan |
+| CC64 | Sustain; MPE manager applies to its zone |
+| CC71 | Ladder emphasis |
+| CC72 / CC73 | Loudness release / attack |
+| CC74 | Ladder cutoff in conventional MIDI; member/manager slide in MPE |
+| CC100 / CC101, CC6 / CC38 | RPN selection and data entry |
+| CC120 / CC123 | Channel or zone sound-off / note-off |
+| CC121 | Reset controllers and release sustain |
+| Program change | Select an implemented basic patch by zero-based index |
+
+MPE member channels accept their expressive controllers and RPN messages; zone-wide controllers belong on the manager. CC1 is reserved for the Milestone 3 modulation source. MIDI learn belongs with controller routing in that milestone. Clock, Start, Stop and Continue become transport features in Milestone 4.
+
+## Computer keyboard
+
+A W S E D F T G Y H U J K play the chromatic notes C through the next C. Z/X move the octave; C/V lower/raise velocity. A held key releases its original note even if the octave changes. Typing in text fields and selecting menus does not play notes. On-screen keys, the computer keyboard and MIDI have separate note sources. All notes off, window blur and document hiding clear held computer keys.
+
+## Audio input
+
+Connect audio input requests microphone or line input only after a click. Browser echo cancellation, automatic gain and noise suppression are disabled in the request. Choose External as the fifth mixer source, enable Feedback / input on, raise its level and hold a note to open the VCA. Use headphones to avoid acoustic feedback. C++ sums the input to mono and runs it through each active voice. Feedback uses a bounded post-filter signal instead of the external source.
+
+Disconnect audio input and POWER off stop every acquired track. If connection fails, acquired tracks are stopped as well. Physical MIDI/MPE controllers, microphones and interfaces remain on the manual QA list; simulated-device tests establish the browser/engine connection and cleanup behavior.

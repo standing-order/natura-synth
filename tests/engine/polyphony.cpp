@@ -143,3 +143,17 @@ TEST_CASE("Velocity curves and default CC maps use the generated parameter defin
   }
   REQUIRE(energy[0]>energy[1]);REQUIRE(energy[1]>energy[2]);REQUIRE(energy[3]>energy[0]);
 }
+TEST_CASE("Randomized polyphonic feedback and input survive sixty seconds at every rate"){
+  constexpr std::array<Param,13> controls{Param::filter_cutoff,Param::filter_emphasis,Param::filter_drive,Param::filter_mode,Param::filter2_cutoff,Param::filter2_resonance,Param::filter2_mode,Param::filter2_routing,Param::mixer_fifth,Param::input_source,Param::voice_dna,Param::dna_asymmetry,Param::dna_curvature};
+  for(unsigned rate:{44100u,48000u,96000u,192000u}){
+    natura::Engine e;REQUIRE(e.prepare(rate));set(e,Param::voice_mode,2);set(e,Param::mixer_fifth_enabled,1);set(e,Param::master_limiter,0);e.setSeed(123);e.setPower(true);e.holdFixture();
+    std::uint32_t random=123;double peak=0,sum=0,energy=0;
+    for(unsigned at=0;at<rate*60;){
+      if(at%16384==0){for(auto control:controls){const auto& p=natura::definition(control);const double u=natura::randomStep(random)/4294967296.0;set(e,control,p.minimum+u*(p.maximum-p.minimum));}set(e,Param::quality_mode,natura::randomStep(random)%3);}
+      const auto n=std::min(128u,rate*60-at);
+      for(unsigned i=0;i<n;i++){const float input=static_cast<float>(natura::randomStep(random)/2147483648.0-1)*16;e.inputLeft()[i]=input;e.inputRight()[i]=input*0.75f;}
+      REQUIRE(e.render(n));for(unsigned i=0;i<n;i++){REQUIRE(std::isfinite(e.left()[i]));REQUIRE(std::isfinite(e.right()[i]));peak=std::max(peak,static_cast<double>(std::abs(e.left()[i])));sum+=e.left()[i];energy+=static_cast<double>(e.left()[i])*e.left()[i];}at+=n;
+    }
+    const double dc=sum/(rate*60);std::cout<<"M2 RANDOM rate="<<rate<<" seconds=60 peak="<<peak<<" dc="<<dc<<'\n';REQUIRE(peak<8);REQUIRE(std::abs(dc)<0.005);REQUIRE(energy>1);
+  }
+}
