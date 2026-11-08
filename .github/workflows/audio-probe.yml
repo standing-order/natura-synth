@@ -1,0 +1,67 @@
+name: Audio runner diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: modulation-results
+          run-id: 42524846137
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .tools/audio-probe
+      - run: |
+          mkdir -p web/dist
+          cp -R .tools/audio-probe/web/dist/. web/dist/
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=natura_ci rate=48000
+          pactl set-default-sink natura_ci
+          npm exec vite preview -- --config web/vite.config.ts --port 5174 > /tmp/natura-probe.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:5174/ > /dev/null; then break; fi
+            sleep 1
+          done
+      - name: Heavy fixture at default context rate
+        continue-on-error: true
+        run: npm run test:soak
+        env:
+          PREVIEW_URL: http://127.0.0.1:5174
+          SOAK_SECONDS: '180'
+          SOAK_OUTPUT: renders/m3/probe-default-heavy.json
+      - name: Heavy fixture at requested 48 kHz
+        continue-on-error: true
+        run: npm run test:soak
+        env:
+          PREVIEW_URL: http://127.0.0.1:5174
+          SOAK_SAMPLE_RATE: '48000'
+          SOAK_SECONDS: '180'
+          SOAK_OUTPUT: renders/m3/probe-48k-heavy.json
+      - name: Light fixture at requested 48 kHz
+        continue-on-error: true
+        run: npm run test:soak
+        env:
+          PREVIEW_URL: http://127.0.0.1:5174
+          SOAK_SAMPLE_RATE: '48000'
+          SOAK_PATCH: '0'
+          SOAK_VOICES: '1'
+          SOAK_SECONDS: '180'
+          SOAK_OUTPUT: renders/m3/probe-48k-light.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audio-runner-probe
+          path: renders/m3/probe-*.json

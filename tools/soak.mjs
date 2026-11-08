@@ -5,21 +5,23 @@ import os from 'node:os';
 import { createHash } from 'node:crypto';
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const seconds=Number(process.env.SOAK_SECONDS||600);
+const requestedRate=Number(process.env.SOAK_SAMPLE_RATE||0),patch=Number(process.env.SOAK_PATCH||12),expectedVoices=Number(process.env.SOAK_VOICES||8);
 if(!Number.isFinite(seconds)||seconds<1||seconds>1800)throw Error('Invalid soak duration');
+if((requestedRate!==0&&![44100,48000,96000,192000].includes(requestedRate))||!Number.isInteger(patch)||patch<0||!Number.isInteger(expectedVoices)||expectedVoices<1||expectedVoices>32)throw Error('Invalid soak fixture');
 const browser=await chromium.launch({channel:process.env.SOAK_CHROME?'chrome':undefined});
 try{
   const context=await browser.newContext({storageState:process.env.PREVIEW_STORAGE_STATE||undefined});
-  await context.addInitScript(()=>{
+  await context.addInitScript(({requestedRate})=>{
     const NativeContext=AudioContext,NativeNode=AudioWorkletNode;
-    Object.assign(window,{AudioContext:class extends NativeContext {constructor(options){super(options);window.__soakContext=this;}},AudioWorkletNode:class extends NativeNode{constructor(context,name,options){super(context,name,options);window.__soakTelemetry=options.processorOptions.telemetry;}}});
-  });
+    Object.assign(window,{AudioContext:class extends NativeContext {constructor(options){super(requestedRate?{...options,sampleRate:requestedRate}:options);window.__soakContext=this;}},AudioWorkletNode:class extends NativeNode{constructor(context,name,options){super(context,name,options);window.__soakTelemetry=options.processorOptions.telemetry;}}});
+  },{requestedRate});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5174');
   const engineSha256=createHash('sha256').update(await(await page.request.get(new URL('/engine/natura-wasm.wasm',page.url()).href)).body()).digest('hex');
-  await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption('12');
+  await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption(String(patch));
   await page.getByText('Diagnostics',{exact:true}).click();
   await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector('[data-testid="active-voices"]')?.textContent==='8');
+  await page.waitForFunction(expected=>document.querySelector('[data-testid="active-voices"]')?.textContent===String(expected),expectedVoices);
   const read=()=>page.evaluate(()=>{
     const context=window.__soakContext,buffer=window.__soakTelemetry,indices=new Int32Array(buffer,0,4),width=(buffer.byteLength-16)/(256*8),head=Atomics.load(indices,0),slot=(head+255)%256,data=new Float64Array(buffer,16+slot*width*8,width);
     const stats=context.playbackStats||context.playoutStats;
@@ -34,7 +36,7 @@ try{
     if(Date.now()-started>(seconds+60)*1000)throw Error('Audio clock stopped advancing');
     if(samples.length%3===1)console.log(JSON.stringify({type:'progress',audioSeconds:last.contextSeconds-first.contextSeconds,missedQuanta:last.missedQuanta}));
   }
-  const report={date:new Date().toISOString(),revision,engineSha256,hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors,errors,methodology:'Headless browser, muted output; eight-voice C++ looping audition, High 4x. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.',samples};
+  const report={date:new Date().toISOString(),revision,engineSha256,patch,requestedRate,hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors,errors,methodology:'Headless browser, muted output; C++ looping audition, High 4x; fixture and requested rate are recorded. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.',samples};
   const firstStats=first.playbackStats,lastStats=last.playbackStats;
   report.playbackStatsAvailable=Boolean(lastStats&&(lastStats.totalDuration||lastStats.totalFramesDuration)>0);
   if(report.playbackStatsAvailable){
