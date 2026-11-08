@@ -1,0 +1,74 @@
+[
+  {
+    "patch": 0,
+    "m2": "9d88379c4b3eb11955d5764697a910877300f0b3b613f46ed3913aaaca5326df",
+    "m3": "9d88379c4b3eb11955d5764697a910877300f0b3b613f46ed3913aaaca5326df",
+    "bitIdentical": true
+  },
+  {
+    "patch": 1,
+    "m2": "60f195844417742f2cd58a0615a26913e38a54c04b745974e45e083169dbb3b8",
+    "m3": "60f195844417742f2cd58a0615a26913e38a54c04b745974e45e083169dbb3b8",
+    "bitIdentical": true
+  },
+  {
+    "patch": 2,
+    "m2": "ebce776e8ef461f172afc3c5c37dbc680d66fb70bff4d48c9f895a171bb34f23",
+    "m3": "ebce776e8ef461f172afc3c5c37dbc680d66fb70bff4d48c9f895a171bb34f23",
+    "bitIdentical": true
+  },
+  {
+    "patch": 3,
+    "m2": "1810772aea23b7c8bb07c6cfb706b51c2999ec7f97e86fd24e6ac0b35467aa39",
+    "m3": "1810772aea23b7c8bb07c6cfb706b51c2999ec7f97e86fd24e6ac0b35467aa39",
+    "bitIdentical": true
+  },
+  {
+    "patch": 4,
+    "m2": "adf187abb910531c89aeef349431b22b6ff8724bd0551267f2a306175a51af9a",
+    "m3": "adf187abb910531c89aeef349431b22b6ff8724bd0551267f2a306175a51af9a",
+    "bitIdentical": true
+  },
+  {
+    "patch": 5,
+    "m2": "bb880ec177ba5cb86dca4e03fd1e4ee34a674d3a89234582d56c93662334c47e",
+    "m3": "bb880ec177ba5cb86dca4e03fd1e4ee34a674d3a89234582d56c93662334c47e",
+    "bitIdentical": true
+  },
+  {
+    "patch": 6,
+    "m2": "fb82c40da95d1eab884ec1c11522c27fa895c138d63cc2c17b00a2c3cbc94098",
+    "m3": "fb82c40da95d1eab884ec1c11522c27fa895c138d63cc2c17b00a2c3cbc94098",
+    "bitIdentical": true
+  },
+  {
+    "patch": 7,
+    "m2": "e8b0e81b84442a5459147a823ac94f04c9e1edcf3a544ef2f781d0918094f8ce",
+    "m3": "e8b0e81b84442a5459147a823ac94f04c9e1edcf3a544ef2f781d0918094f8ce",
+    "bitIdentical": true
+  },
+  {
+    "patch": 8,
+    "m2": "b24e3f25aa36e1d366ff9c17509c13c29f280be63d4d017f2228cb466f93cab8",
+    "m3": "b24e3f25aa36e1d366ff9c17509c13c29f280be63d4d017f2228cb466f93cab8",
+    "bitIdentical": true
+  },
+  {
+    "patch": 9,
+    "m2": "51eda4a8d18a8b6aca6655e99b27d8d7e48adfb875f99b6e0ad039c9f9aa75c8",
+    "m3": "51eda4a8d18a8b6aca6655e99b27d8d7e48adfb875f99b6e0ad039c9f9aa75c8",
+    "bitIdentical": true
+  },
+  {
+    "patch": 10,
+    "m2": "1d22df0b9d93c412de5261d48c77953974cf65db1f4067b418355c7eae1dc81b",
+    "m3": "1d22df0b9d93c412de5261d48c77953974cf65db1f4067b418355c7eae1dc81b",
+    "bitIdentical": true
+  },
+  {
+    "patch": 11,
+    "m2": "37f7e2b086e20e7cdea66f0aaa797cb4470eb4626e42082d2e6ab1c9dc91cd89",
+    "m3": "37f7e2b086e20e7cdea66f0aaa797cb4470eb4626e42082d2e6ab1c9dc91cd89",
+    "bitIdentical": true
+  }
+]

@@ -1,0 +1,721 @@
+{
+  "engineSha256": "7ec74d1df02f4bdf7257502c08a52b466ad7750ad8aac0909076aafdcf02e21d",
+  "appVersion": "0.3.0",
+  "date": "2026-11-08T22:25:36.710Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "sampleRate": 48000,
+  "oversampling": 4,
+  "block": 128,
+  "audioSeconds": 60,
+  "warmupSeconds": 10,
+  "trials": 3,
+  "methodology": "Median of independent trials after warm-up. Offline elapsed time divided by audio duration, including scheduling pauses. This is not AudioWorklet CPU or an underrun measurement. Hardware identity must be supplied by the tester. Native percentage is process CPU/audio time, measured separately after the browser worker completes.",
+  "results": [
+    {
+      "patch": 0,
+      "name": "First Light",
+      "wallSeconds": [
+        1.6264200000762938,
+        1.618335000038147,
+        1.6126550002098083
+      ],
+      "medianWallAudioPercent": 2.6972250000635785,
+      "memoryBytes": 16777216,
+      "peak": 0.07707086205482483,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.39131,
+          "cpuSeconds": 1.39128,
+          "oneCorePercent": 2.3188,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.39171,
+          "cpuSeconds": 1.39171,
+          "oneCorePercent": 2.31952,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.42813,
+          "cpuSeconds": 1.40628,
+          "oneCorePercent": 2.34379,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.31952
+    },
+    {
+      "patch": 1,
+      "name": "Deep Current",
+      "wallSeconds": [
+        1.6057300000190735,
+        1.6027650003433227,
+        1.628135000228882
+      ],
+      "medianWallAudioPercent": 2.6762166666984557,
+      "memoryBytes": 16777216,
+      "peak": 0.2592981159687042,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.38814,
+          "cpuSeconds": 1.38812,
+          "oneCorePercent": 2.31353,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43457,
+          "cpuSeconds": 1.39857,
+          "oneCorePercent": 2.33096,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.40924,
+          "cpuSeconds": 1.40275,
+          "oneCorePercent": 2.33792,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.33096
+    },
+    {
+      "patch": 2,
+      "name": "Copper Pulse",
+      "wallSeconds": [
+        1.625789999961853,
+        1.6286499996185302,
+        1.6490149998664856
+      ],
+      "medianWallAudioPercent": 2.7144166660308837,
+      "memoryBytes": 16777216,
+      "peak": 0.06589485704898834,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43824,
+          "cpuSeconds": 1.43772,
+          "oneCorePercent": 2.39621,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.42794,
+          "cpuSeconds": 1.42793,
+          "oneCorePercent": 2.37988,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.42417,
+          "cpuSeconds": 1.42413,
+          "oneCorePercent": 2.37356,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.37988
+    },
+    {
+      "patch": 3,
+      "name": "Contour Brass",
+      "wallSeconds": [
+        1.6110750002861023,
+        1.6130250000953674,
+        1.6119050002098083
+      ],
+      "medianWallAudioPercent": 2.686508333683014,
+      "memoryBytes": 16777216,
+      "peak": 0.11953619122505188,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.39261,
+          "cpuSeconds": 1.3926,
+          "oneCorePercent": 2.321,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.39349,
+          "cpuSeconds": 1.39349,
+          "oneCorePercent": 2.32248,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.40266,
+          "cpuSeconds": 1.4026,
+          "oneCorePercent": 2.33766,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.32248
+    },
+    {
+      "patch": 4,
+      "name": "Glass Triangle",
+      "wallSeconds": [
+        1.6259300003051758,
+        1.6302549996376037,
+        1.6301449999809265
+      ],
+      "medianWallAudioPercent": 2.7169083333015442,
+      "memoryBytes": 16777216,
+      "peak": 0.06622648239135742,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43018,
+          "cpuSeconds": 1.43016,
+          "oneCorePercent": 2.38359,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43483,
+          "cpuSeconds": 1.43476,
+          "oneCorePercent": 2.39126,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43619,
+          "cpuSeconds": 1.43535,
+          "oneCorePercent": 2.39224,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.39126
+    },
+    {
+      "patch": 5,
+      "name": "Hard Sun",
+      "wallSeconds": [
+        1.6900199999809264,
+        1.6882599997520447,
+        1.6892350001335144
+      ],
+      "medianWallAudioPercent": 2.8153916668891905,
+      "memoryBytes": 16777216,
+      "peak": 0.18053287267684937,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.50032,
+          "cpuSeconds": 1.49946,
+          "oneCorePercent": 2.4991,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.49628,
+          "cpuSeconds": 1.49611,
+          "oneCorePercent": 2.49352,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.49854,
+          "cpuSeconds": 1.4985,
+          "oneCorePercent": 2.49751,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.49751
+    },
+    {
+      "patch": 6,
+      "name": "Zero Crossing",
+      "wallSeconds": [
+        1.657125,
+        1.653125,
+        1.6641349997520447
+      ],
+      "medianWallAudioPercent": 2.7618750000000003,
+      "memoryBytes": 16777216,
+      "peak": 0.20475350320339203,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.46272,
+          "cpuSeconds": 1.46269,
+          "oneCorePercent": 2.43781,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.46176,
+          "cpuSeconds": 1.46175,
+          "oneCorePercent": 2.43624,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.463,
+          "cpuSeconds": 1.46299,
+          "oneCorePercent": 2.43832,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.43781
+    },
+    {
+      "patch": 7,
+      "name": "Slow Tide",
+      "wallSeconds": [
+        1.664970000267029,
+        1.6274800000190734,
+        1.6267350001335144
+      ],
+      "medianWallAudioPercent": 2.7124666666984556,
+      "memoryBytes": 16777216,
+      "peak": 0.15648502111434937,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43551,
+          "cpuSeconds": 1.43547,
+          "oneCorePercent": 2.39246,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43436,
+          "cpuSeconds": 1.43434,
+          "oneCorePercent": 2.39056,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.4305,
+          "cpuSeconds": 1.43048,
+          "oneCorePercent": 2.38413,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.39056
+    },
+    {
+      "patch": 8,
+      "name": "Forest Choir",
+      "wallSeconds": [
+        10.120889999866485,
+        10.125504999637604,
+        10.111990000247955
+      ],
+      "medianWallAudioPercent": 16.868149999777472,
+      "memoryBytes": 16777216,
+      "peak": 0.16458706557750702,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 9.00638,
+          "cpuSeconds": 8.97524,
+          "oneCorePercent": 14.9587,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 8.9317,
+          "cpuSeconds": 8.93107,
+          "oneCorePercent": 14.8851,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 9.02328,
+          "cpuSeconds": 8.96523,
+          "oneCorePercent": 14.9421,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 14.9421
+    },
+    {
+      "patch": 9,
+      "name": "Orbit",
+      "wallSeconds": [
+        5.300534999847412,
+        5.314539999961853,
+        5.296569999694825
+      ],
+      "medianWallAudioPercent": 8.834224999745686,
+      "memoryBytes": 16777216,
+      "peak": 0.19891870021820068,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 4.839,
+          "cpuSeconds": 4.8352,
+          "oneCorePercent": 8.05867,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 4.83458,
+          "cpuSeconds": 4.83456,
+          "oneCorePercent": 8.05759,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 4.8428,
+          "cpuSeconds": 4.84243,
+          "oneCorePercent": 8.07072,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 8.05867
+    },
+    {
+      "patch": 10,
+      "name": "Understory",
+      "wallSeconds": [
+        1.7008999996185303,
+        1.6976749997138978,
+        1.7084749999046325
+      ],
+      "medianWallAudioPercent": 2.8348333326975506,
+      "memoryBytes": 16777216,
+      "peak": 0.24916014075279236,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.56237,
+          "cpuSeconds": 1.56229,
+          "oneCorePercent": 2.60381,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.56713,
+          "cpuSeconds": 1.56712,
+          "oneCorePercent": 2.61186,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.56114,
+          "cpuSeconds": 1.56103,
+          "oneCorePercent": 2.60172,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.60381
+    },
+    {
+      "patch": 11,
+      "name": "Cross Current",
+      "wallSeconds": [
+        11.16525,
+        11.414509999752045,
+        11.136434999942779
+      ],
+      "medianWallAudioPercent": 18.60875,
+      "memoryBytes": 16777216,
+      "peak": 0.14830435812473297,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 10.6773,
+          "cpuSeconds": 10.6771,
+          "oneCorePercent": 17.7951,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 10.6898,
+          "cpuSeconds": 10.6738,
+          "oneCorePercent": 17.7897,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 10.7279,
+          "cpuSeconds": 10.6974,
+          "oneCorePercent": 17.8291,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 17.7951
+    },
+    {
+      "patch": 12,
+      "name": "Canopy Motion",
+      "wallSeconds": [
+        11.954150000095368,
+        11.982940000057221,
+        11.957639999866485
+      ],
+      "medianWallAudioPercent": 19.929399999777473,
+      "memoryBytes": 16777216,
+      "peak": 0.2207014411687851,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 10.3769,
+          "cpuSeconds": 10.3767,
+          "oneCorePercent": 17.2945,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 10.3765,
+          "cpuSeconds": 10.3763,
+          "oneCorePercent": 17.2939,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 10.4246,
+          "cpuSeconds": 10.4166,
+          "oneCorePercent": 17.361,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 17.2945
+    },
+    {
+      "patch": 13,
+      "name": "Pollen Pulse",
+      "wallSeconds": [
+        1.9678650002479554,
+        1.9950849995613098,
+        1.9656399998664855
+      ],
+      "medianWallAudioPercent": 3.279775000413259,
+      "memoryBytes": 16777216,
+      "peak": 0.09270896762609482,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.7726,
+          "cpuSeconds": 1.77258,
+          "oneCorePercent": 2.9543,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.76781,
+          "cpuSeconds": 1.76776,
+          "oneCorePercent": 2.94627,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.76957,
+          "cpuSeconds": 1.76957,
+          "oneCorePercent": 2.94928,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.94928
+    },
+    {
+      "patch": 14,
+      "name": "Tidal Steps",
+      "wallSeconds": [
+        1.7810099997520448,
+        1.7831100001335145,
+        1.783539999961853
+      ],
+      "medianWallAudioPercent": 2.971850000222524,
+      "memoryBytes": 16777216,
+      "peak": 0.07013420015573502,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.53887,
+          "cpuSeconds": 1.53885,
+          "oneCorePercent": 2.56476,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.5408,
+          "cpuSeconds": 1.54074,
+          "oneCorePercent": 2.56791,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.54263,
+          "cpuSeconds": 1.54239,
+          "oneCorePercent": 2.57064,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 2.56791
+    },
+    {
+      "patch": 15,
+      "name": "Glass Orbit",
+      "wallSeconds": [
+        6.4776550002098086,
+        6.464755000114441,
+        6.478244999885559
+      ],
+      "medianWallAudioPercent": 10.796091667016347,
+      "memoryBytes": 16777216,
+      "peak": 0.15535950660705566,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 5.6631,
+          "cpuSeconds": 5.66309,
+          "oneCorePercent": 9.43848,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 5.6727,
+          "cpuSeconds": 5.67187,
+          "oneCorePercent": 9.45312,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 5.75198,
+          "cpuSeconds": 5.74362,
+          "oneCorePercent": 9.57269,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 9.45312
+    },
+    {
+      "patch": 16,
+      "name": "Copper Circuit",
+      "wallSeconds": [
+        2.526635000228882,
+        2.518739999771118,
+        2.5163849997520447
+      ],
+      "medianWallAudioPercent": 4.19789999961853,
+      "memoryBytes": 16777216,
+      "peak": 0.18313807249069214,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 2.271,
+          "cpuSeconds": 2.27083,
+          "oneCorePercent": 3.78472,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 2.2782,
+          "cpuSeconds": 2.27507,
+          "oneCorePercent": 3.79179,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 2.26063,
+          "cpuSeconds": 2.2605,
+          "oneCorePercent": 3.7675,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 3.78472
+    },
+    {
+      "patch": 17,
+      "name": "Wild Current",
+      "wallSeconds": [
+        3.1400199999809266,
+        3.1393449997901914,
+        3.1445599999427793
+      ],
+      "medianWallAudioPercent": 5.233366666634877,
+      "memoryBytes": 16777216,
+      "peak": 0.1379568725824356,
+      "native": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 2.73392,
+          "cpuSeconds": 2.73388,
+          "oneCorePercent": 4.55647,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 2.72994,
+          "cpuSeconds": 2.72984,
+          "oneCorePercent": 4.54974,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 2.76987,
+          "cpuSeconds": 2.75296,
+          "oneCorePercent": 4.58827,
+          "oversampling": 4
+        }
+      ],
+      "nativeOneCorePercent": 4.55647
+    }
+  ],
+  "testerHardware": "Apple M3 / arm64",
+  "revision": "2a20fba87257c805d19bb372acd52add5f0175ba",
+  "platform": "darwin",
+  "architecture": "arm64"
+}

@@ -1,0 +1,99 @@
+{
+  "revision": "63828f611e6a13de10d60de98e47aad22a1b89a2",
+  "method": "Five alternating matched First Light trials, 48k High 4x, seed123, warmup10 and measured60 audio seconds; process CPU / audio duration",
+  "m2Median": 2.09561,
+  "m3Median": 2.21671,
+  "increasePercent": 5.778746999680262,
+  "trials": [
+    {
+      "m2": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.25966,
+        "cpuSeconds": 1.25737,
+        "oneCorePercent": 2.09561,
+        "oversampling": 4
+      },
+      "m3": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.31799,
+        "cpuSeconds": 1.31776,
+        "oneCorePercent": 2.19626,
+        "oversampling": 4
+      }
+    },
+    {
+      "m3": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.30882,
+        "cpuSeconds": 1.30778,
+        "oneCorePercent": 2.17963,
+        "oversampling": 4
+      },
+      "m2": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.25109,
+        "cpuSeconds": 1.25074,
+        "oneCorePercent": 2.08457,
+        "oversampling": 4
+      }
+    },
+    {
+      "m2": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.24907,
+        "cpuSeconds": 1.24894,
+        "oneCorePercent": 2.08157,
+        "oversampling": 4
+      },
+      "m3": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.33201,
+        "cpuSeconds": 1.33003,
+        "oneCorePercent": 2.21671,
+        "oversampling": 4
+      }
+    },
+    {
+      "m3": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.44443,
+        "cpuSeconds": 1.36506,
+        "oneCorePercent": 2.2751,
+        "oversampling": 4
+      },
+      "m2": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.27015,
+        "cpuSeconds": 1.26997,
+        "oneCorePercent": 2.11662,
+        "oversampling": 4
+      }
+    },
+    {
+      "m2": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.26194,
+        "cpuSeconds": 1.26176,
+        "oneCorePercent": 2.10293,
+        "oversampling": 4
+      },
+      "m3": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 1.33328,
+        "cpuSeconds": 1.33306,
+        "oneCorePercent": 2.22176,
+        "oversampling": 4
+      }
+    }
+  ]
+}

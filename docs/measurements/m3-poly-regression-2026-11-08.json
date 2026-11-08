@@ -1,0 +1,135 @@
+{
+  "engineRevision": "baa3b1c88581e9c4ba4ef99d39a11173f74750c5",
+  "validationRevision": "2a20fba87257c805d19bb372acd52add5f0175ba",
+  "method": "Alternating matched trials on Apple M3/arm64, 48k High 4x, seed123, warmup10 measured60 audio seconds; process CPU/audio",
+  "results": [
+    {
+      "revision": "2a20fba87257c805d19bb372acd52add5f0175ba",
+      "patch": 8,
+      "method": "Alternating matched trials on Apple M3/arm64, 48k High 4x, seed123, warmup10 measured60 audio seconds; process CPU/audio",
+      "m2Median": 13.9339,
+      "m3Median": 14.8802,
+      "increasePercent": 6.791350591004686,
+      "trials": [
+        {
+          "m2": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 8.25878,
+            "cpuSeconds": 8.2496,
+            "oneCorePercent": 13.7493,
+            "oversampling": 4
+          },
+          "m3": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 8.87407,
+            "cpuSeconds": 8.86291,
+            "oneCorePercent": 14.7715,
+            "oversampling": 4
+          }
+        },
+        {
+          "m3": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 8.95492,
+            "cpuSeconds": 8.95257,
+            "oneCorePercent": 14.921,
+            "oversampling": 4
+          },
+          "m2": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 8.39259,
+            "cpuSeconds": 8.38909,
+            "oneCorePercent": 13.9818,
+            "oversampling": 4
+          }
+        },
+        {
+          "m2": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 8.36042,
+            "cpuSeconds": 8.36035,
+            "oneCorePercent": 13.9339,
+            "oversampling": 4
+          },
+          "m3": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 8.93125,
+            "cpuSeconds": 8.92815,
+            "oneCorePercent": 14.8802,
+            "oversampling": 4
+          }
+        }
+      ]
+    },
+    {
+      "revision": "2a20fba87257c805d19bb372acd52add5f0175ba",
+      "patch": 11,
+      "method": "Alternating matched trials on Apple M3/arm64, 48k High 4x, seed123, warmup10 measured60 audio seconds; process CPU/audio",
+      "m2Median": 16.5264,
+      "m3Median": 17.7973,
+      "increasePercent": 7.690120050343707,
+      "trials": [
+        {
+          "m2": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.0992,
+            "cpuSeconds": 10.0302,
+            "oneCorePercent": 16.7171,
+            "oversampling": 4
+          },
+          "m3": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.705,
+            "cpuSeconds": 10.6784,
+            "oneCorePercent": 17.7973,
+            "oversampling": 4
+          }
+        },
+        {
+          "m3": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.66,
+            "cpuSeconds": 10.6599,
+            "oneCorePercent": 17.7664,
+            "oversampling": 4
+          },
+          "m2": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 9.91609,
+            "cpuSeconds": 9.91586,
+            "oneCorePercent": 16.5264,
+            "oversampling": 4
+          }
+        },
+        {
+          "m2": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 9.90449,
+            "cpuSeconds": 9.90341,
+            "oneCorePercent": 16.5057,
+            "oversampling": 4
+          },
+          "m3": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.7141,
+            "cpuSeconds": 10.6882,
+            "oneCorePercent": 17.8136,
+            "oversampling": 4
+          }
+        }
+      ]
+    }
+  ]
+}
