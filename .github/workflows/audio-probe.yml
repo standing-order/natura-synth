@@ -1,5 +1,8 @@
-name: Audio runner diagnostic
+name: Audio runner diagnostic (non-acceptance)
 on:
+  push:
+    branches: ['codex/m3-modulation']
+    paths: ['.github/workflows/audio-probe.yml']
   workflow_dispatch:
 permissions:
   contents: read
