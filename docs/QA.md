@@ -1,18 +1,25 @@
-# Foundation QA
+# Natura Synth QA
 
-Automated browser checks cover POWER defaults, nonzero WASM output, parameter changes, mute, suspend/resume, cross-origin isolation, and MessagePort fallback. Native/WASM parity runs in headless Chromium.
+## Milestone 1 local validation
 
-Final hosted build: 10/10 tests pass on 2026-11-08, with no page errors. Linux CI: 6/6 browser tests pass with PulseAudio. The listening WAV and index return 200; anonymous requests redirect to Vercel authentication. Hardware listening remains pending.
+2026-11-08: 23 native cases pass (2,374,576 assertions); 3 Vitest tests pass; Svelte/TypeScript reports zero errors and warnings. All 64 native/WASM combinations are bit-identical. The full local browser suite passes 20/20 checks in Chromium, installed Google Chrome, extracted Microsoft Edge 157, Playwright Firefox 159 and WebKit.
+
+Browser checks cover POWER, mute, resume, diagnostic controls, SharedArrayBuffer isolation, MessagePort fallback, C++ patch catalog, held notes, demo phrase, panic, and eight decodable six-second WAVs. Desktop and 390 px mobile screens were inspected; the page has no horizontal overflow at 390 px. The audition keyboard scrolls horizontally within its own region.
+
+Hosted validation and CI links are recorded in PROGRESS.md after deployment. Automated WebKit does not establish Safari hardware behavior. Apple M1 reference performance and Windows testing remain open; never infer these from this M3 host.
 
 ## Manual browser and device matrix
 
 | Surface | Status |
 | --- | --- |
-| Google Chrome on macOS | Both automated audio-path tests pass; physical-device listening pending |
-| Microsoft Edge 157.0.4341.42 on macOS | Both tests pass using an officially signed browser extracted inside .tools/; no system install |
-| Firefox on macOS | Both tests pass in Playwright Firefox 159; physical-device listening pending |
-| Chrome / Edge / Firefox on Windows | Not tested on this host |
-| Safari on macOS | Best effort; automated WebKit is not Safari hardware verification |
-| USB MIDI, MPE, clock loopback, interface, Bluetooth, offline PWA | Later milestones |
+| Chrome on macOS | Automated core voice tests pass; owner listening pending |
+| Edge 157.0.4341.42 on macOS | Automated tests pass using an officially signed browser extracted inside .tools/ |
+| Firefox on macOS | Automated tests pass in Playwright Firefox 159; physical-device listening pending |
+| Chrome / Edge / Firefox on Windows | Unverified |
+| Safari on macOS | Best effort; WebKit automation passes |
+| Apple M1, current Chrome, 48 kHz High | Reference CPU requirement unverified |
+| USB MIDI, MPE, clock loopback, Bluetooth, offline PWA | Later milestones |
 
-For Foundation, flip POWER, change the test frequency and level, then switch off and on. Listen for a steady tone, a quiet transition and silence while off. Confirm there are no console errors.
+For this milestone, begin at a low interface level. Flip POWER, choose a basic patch and use Play phrase or hold an on-screen note. Check patch changes, glide and note releases for clicks; use All notes off. Check the eight listening-room examples in your everyday browser. Record feedback in SOUND_REVIEW.md.
+
+Milestone 0 had 10/10 hosted and 6/6 Linux CI browser checks. The owner approved its diagnostic sound on 2026-11-08.

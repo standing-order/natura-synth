@@ -1,5 +1,23 @@
 # Engineering decisions
 
+## 2026-11-08 · Milestone 1
+
+- Owner approved the Foundation listening check and requested "continue". Work remains limited to Milestone 1 on codex/m1-core-voice.
+- Oscillators use original closed-form quartic BLEP corrections (integrated cubic cardinal B-splines) and fifth-degree BLAMP corrections. Fractional edge/corner events are accumulated into fixed eight-sample correction rings with a two-internal-sample delay. Signed phase increments support through-zero FM; sync splits the sample at the master's exact wrap fraction and corrects both value and slope jumps.
+- Oversample the complete mono voice 4x in High and 8x for offline Ultra. These exceed the oscillator's 2x minimum when sync/FM is active. Eco and per-user quality switching remain Milestone 2 scope.
+- Original polyphase IIR halfband coefficients are reproduced by tools/design-halfband.py. Each branch has six first-order allpasses; the designed stopband is approximately -109.12 dB from 0.55 times Nyquist. SIMD evaluates the two independent branches together on Clang/GCC, with a scalar standard-C++ fallback for other compilers. Finite/denormal guards are preserved.
+- Ladder: four trapezoidal one-pole sections, a smooth rational nonlinearity at every pole input, and nonlinear global feedback. Scalar Newton solves the implicit loop in one to three iterations with a 1e-10 residual threshold. No feedback sample delay is inserted. The small-signal reference is the exact prewarped TPT four-pole response. A fixed startup perturbation starts self-oscillation deterministically.
+- Bass compensation uses b*(2-b) to restore gain progressively. The fifty-percent control position must keep 50 Hz loss within 3 dB as Emphasis moves from 0 to 8.
+- Envelopes run per sample with a 1.3 attack target and exponential decay/release with small overshoot. Coefficients are cached when controls are unchanged and refreshed on a fixed sample-clock cadence while controls move. Note priority, overlapping-note handling, curved glide, all-notes-off and the fixed demo fixture all live in C++.
+- Pulse width is a relative trim about each shape detent: centre preserves 50/30/10 percent duty for Square/Wide/Narrow; endpoints reach the schema's 5/95 percent bounds. Shape morphing is continuous. The control description states this behavior.
+- Basic patches are immutable C++ tables, not the versioned preset library scheduled for Milestone 8. Patch changes retain an old voice/value snapshot and crossfade over 10 ms; rapid changes queue the latest request. The worklet sends patch/key metadata once at initialization, including control values from C++. TypeScript only presents and transports that data.
+- Diagnostic IDs test.frequency and master.volume remain unchanged. test.enabled adds a smoothed diagnostic/voice crossfade, off by default. Musical notes are required for the core voice.
+- Development-only numerical tools: NumPy 2.5.4 and SciPy 1.18.1, both BSD-3-Clause, installed in ignored .tools/analysis. They are used to reproduce coefficients; no runtime library or third-party DSP code is added.
+- Both ADSRs expose Analog, Linear and Snappy curves. The alternate exponential target and overshoot preserve displayed durations; linear ramps preserve current level on retrigger. All three curves are measured at all four sample rates.
+- Drive and limiter switches use continuous wet blending while smoothing; ladder mode switches interpolate adjacent pole mixes. The HP tap uses the same nonlinear feedback input as the implicit solver to preserve cancellation. Click residual tests cover note/release, patch changes and cutoff sweeps.
+- CPU reports now include process CPU seconds separately from wall time. The one-core percentage uses CPU time, avoiding preemption being misreported as engine work. Measurements identify the actual host; Apple M1 and physical-device checks are not inferred from Apple M3 results.
+- References for mathematical background only: [Esqueda, Välimäki and Bilbao, 2016](https://research.spa.aalto.fi/publications/papers/dafx16-blamp/), [Huovilainen, 2004](https://dafx.de/paper-archive/2004/P_061.PDF), and [continuous-time convolution antialiasing, 2016](https://www.dafx.de/paper-archive/2016/dafxpapers/20-DAFx-16_paper_41-PN.pdf). All shipped implementations and coefficients are original.
+
 ## 2026-11-07 · Milestone 0
 
 - Scope: Foundation only. Implement a diagnostic sine, POWER, parameter control and telemetry. The playable voice starts in Milestone 1. Phase 2 remains gated.

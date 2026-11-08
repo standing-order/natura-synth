@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0] · 2026-11-08 · Embryo Core voice preview
+
+- Three quartic BLEP/BLAMP oscillators, morphing waves, hard sync and through-zero FM.
+- Saturating mixer, four-mode nonlinear ladder, bass compensation, two ADSRs with three curves and VCA.
+- Sample-scheduled mono notes, priorities, glide, panic and 10 ms patch crossfades.
+- Generated controls, C++ patch bank, eight original listening renders and browser listening page.
+- Measured spectral, envelope, stability, allocation, block and parity checks; see docs/CORE_VOICE.md.
+
 ## [0.0.0] · 2026-11-08 · Embryo Foundation preview
 
 ### Added

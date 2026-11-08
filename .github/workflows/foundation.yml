@@ -1,4 +1,4 @@
-name: Foundation
+name: Core voice
 on:
   push:
   pull_request:
@@ -41,13 +41,14 @@ jobs:
             sleep 1
           done
           npm run test:parity
-      - name: Diagnostic CPU measurement
+      - name: Core voice CPU measurement
         run: build/native/natura-render --benchmark --seconds 60
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: foundation-results
+          name: core-voice-results
           path: |
-            renders/m0/parity.json
+            renders/m1/parity.json
+            build/native/Testing/Temporary/LastTest.log
             test-results/
             web/dist/

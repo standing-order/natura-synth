@@ -29,6 +29,8 @@ Full portable npm license/copyright notices are bundled in docs/licenses/npm-not
 | CMake | 4.4.4 locally, >=3.24 supported | BSD-3-Clause; Copyright Kitware and contributors |
 | Ninja | 1.13.2 locally | Apache-2.0; Copyright Google and contributors |
 | Python | >=3.10 | PSF-2.0; Copyright Python Software Foundation |
+| NumPy (offline filter design only) | 2.5.4 | BSD-3-Clause; Copyright NumPy Developers |
+| SciPy (offline filter design only) | 1.18.1 | BSD-3-Clause; Copyright SciPy Developers |
 | Node.js | >=22.12 | MIT and bundled third-party notices; Copyright Node.js contributors |
 | Vercel CLI | 65.12.1 | Apache-2.0; Copyright Vercel |
 | GitHub checkout / setup-node / upload-artifact actions | v4 | MIT; Copyright GitHub |

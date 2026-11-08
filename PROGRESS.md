@@ -1,5 +1,34 @@
 # Natura Synth progress
 
+## Milestone 1 · Core voice · Deployment verification in progress
+
+Owner approved Foundation and wrote "continue" on 2026-11-08. Branch: codex/m1-core-voice. Phase 1 only.
+
+Implemented three morphing band-limited oscillators, sync and through-zero FM, saturating mixer, four-mode implicit nonlinear ladder with bass compensation, two ADSRs with three curves, VCA/output, mono priorities, sample-offset notes, glide and 10 ms patch changes. The generated UI exposes 57 parameters through EngineBridge and eight original C++ basic patches.
+
+### Measured local results
+
+- Native: 23/23 cases, 2,374,576 assertions. CTest 100% pass. Three Vitest tests pass. Types: zero errors/warnings. Production build and permissive-license inventory pass.
+- Native/WASM: 64/64 bit-identical (8 patches × 4 rates × High/Ultra); maximum difference 0.
+- Five-browser local suite: 20/20 pass, including eight WAV decoders and core musical controls.
+- Worst saw/narrow-pulse High alias: -99.77 dB re fundamental; sync/FM: -116.65/-73.89 dB. All exceed the required rejection.
+- Pitch worst 0.0028 cent; self-oscillation octave checkpoints worst 0.681 cent; all ladder modes within 0.05260 dB of the small-signal reference.
+- Default bass compensation: worst 50 Hz loss 1.887 dB. All three envelope curves within 5% timing at four rates.
+- Note/release, patch and cutoff-step click residual peaks: -75.03/-64.58/-75.03 dBFS through an 8 kHz high-pass, below -50 dBFS.
+- Random audio-rate ladder modulation: 60 seconds each at 44.1/48/96/192 kHz, no NaN/Inf, maximum pre-limiter peak 3.2 (+10.1 dBFS), maximum DC 0.0000108. No rendering allocations; sample offsets and block independence pass.
+- Apple M3 native CPU: 60 audio seconds / 1.14472 CPU seconds = 1.90787% of one core. Chromium WASM: 1.20391 wall seconds = 2.00652% wall/audio proxy; fixed 16 MiB. This does not verify the Apple M1 hard target.
+- Eight six-second, 48 kHz Ultra stereo WAVs exist in renders/m1 and web/public/renders/m1, with an HTML listening page, INDEX.md and SHA-256 metrics. No normalization or effects.
+
+See docs/CORE_VOICE.md for methods and limits. CI, hosted verification and the exact preview URL will be recorded after deployment.
+
+### Open verification and human review
+
+Apple M1/current Chrome reference performance and Windows/physical-device tests remain unverified. The M3 browser measurement is close to 2%; performance sign-off remains open. M1 is not marked done while this hard requirement is unverified. Listening approval is pending in docs/SOUND_REVIEW.md. Stop here for review before any Milestone 2 work.
+
+### Deferred by milestone order
+
+Milestone 2: poly/unison/legato modes, DNA, feedback/external input, Filter 2, user quality settings, Web MIDI/MPE and full computer-keyboard playing. Later: modulation matrix, editable sequencer/transport, effects, designed panel, versioned preset/project storage, factory fitness/loudness matching and PWA. The current phrase is a fixed C++ test fixture. No section 13 work. The existing three low-severity development-only npm advisories remain unchanged.
+
 ## Milestone 0 · Foundation · Ready for human review
 
 Owner: DJ Natural Selection. Phase 1 only. Stop for human review when this milestone passes.
@@ -47,7 +76,7 @@ Do not mark complete until the native/WASM/browser checks pass, CI is green, the
 
 ### Human review gate
 
-Technical Foundation exit criteria pass. Stop here and wait for "continue", as required by SPEC.md section 12.1 rule 4. Milestone 1 has not started.
+Technical Foundation exit criteria pass. Stop here and wait for "continue", as required by SPEC.md section 12.1 rule 4. At this Foundation gate, Milestone 1 had not started.
 
 Listen with your usual interface or wired headphones:
 
