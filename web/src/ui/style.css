@@ -65,3 +65,35 @@ details .controls { margin-top: var(--space-lg); grid-template-columns: repeat(a
 .voice-leds { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
 .voice-leds span { width: var(--space-sm); height: var(--space-sm); border-radius: var(--radius-button); background: var(--color-line); }
 .voice-leds span[data-active="true"] { background: var(--color-active); }
+
+.parameter { position: relative; }
+.configure-control { position: absolute; right: 0; top: 0; z-index: 1; min-height: var(--space-xl); padding: 0 var(--space-sm); font-size: var(--size-small); }
+.parameter:has(.configure-control) label > span { padding-right: var(--size-control); }
+.slider-control svg path.mod-range { stroke: var(--color-mod); stroke-width: var(--size-focus); }
+.slider-control svg circle.mod-live { fill: var(--color-mod); }
+.macro-bar { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--space-xl); }
+.macro-knob { display: grid; gap: var(--space-lg); }
+.source-jacks { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-xl) 0; }
+.source-jack { gap: var(--space-sm); padding: var(--space-sm); font-size: var(--size-small); }
+.source-jack span { color: var(--color-mod); }
+.source-jack meter { width: var(--size-control); height: var(--space-sm); accent-color: var(--color-mod); }
+.matrix { display: grid; gap: var(--space-md); margin: var(--space-xl) 0; }
+.matrix-row { display: grid; grid-template-columns: var(--space-xl) repeat(5,minmax(0,1fr)) auto; align-items: end; gap: var(--space-sm); padding-bottom: var(--space-md); border-bottom: var(--size-rule) solid var(--color-line); }
+.matrix-row label { font-size: var(--size-small); }
+.matrix-row .parameter small { display: none; }
+.slot-number { align-self: center; font-family: var(--font-mono); color: var(--color-mod); }
+select, input { min-width: 0; max-width: 100%; }
+.macro-target, .mapping-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md); margin: var(--space-lg) 0; }
+.macro-target label { flex: 1; min-width: var(--layout-controls-min); }
+input[type="text"], input[type="number"], .macro-knob input { background: var(--color-panel); color: var(--color-text); border: var(--size-rule) solid var(--color-muted); border-radius: var(--radius-button); font: inherit; padding: var(--space-sm); }
+.control-menu { position: fixed; z-index: 2; right: var(--space-lg); bottom: var(--space-lg); width: min(calc(100vw - var(--space-lg) * 2),calc(var(--layout-controls-min) * 2 + var(--space-xl))); max-height: calc(100vh - var(--space-section)); overflow: auto; border-color: var(--color-active); display: grid; gap: var(--space-md); }
+.inline-label { flex-direction: row; align-items: center; }
+.inline-label input { width: var(--space-xl); }
+@media (max-width: 600px) {
+  .macro-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .matrix-row { grid-template-columns: var(--space-xl) repeat(2,minmax(0,1fr)); }
+  .matrix-row .parameter { grid-column: 2 / 4; }
+  .matrix-row > button { grid-column: 2 / 4; }
+}
+
+dialog.control-menu { top: auto; left: auto; margin: 0; color: var(--color-text); background: var(--color-raised); padding: var(--space-xl); border: var(--size-rule) solid var(--color-active); border-radius: var(--radius-card); }

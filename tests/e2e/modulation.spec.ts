@@ -1,0 +1,60 @@
+import {test,expect,type Page} from '@playwright/test';
+import {parameters} from '../../web/src/generated/parameters';
+import {readFile} from 'node:fs/promises';
+const index=(id:string)=>String(parameters.findIndex(p=>p.id===id));
+async function power(page:Page){await page.goto('/');await page.getByRole('switch',{name:'POWER'}).click();await expect(page.getByRole('switch',{name:'POWER'})).toHaveAttribute('aria-checked','true');}
+async function configure(page:Page,name:string){await page.getByRole('button',{name:'Configure '+name,exact:true}).click();await expect(page.getByRole('dialog')).toBeVisible();}
+async function mockMidi(page:Page){await page.addInitScript(()=>{
+  const input={id:'fixture',name:'MIDI fixture',state:'connected',onmidimessage:null,open:async()=>{},close:async()=>{}};Object.assign(window,{__modMidi:input});
+  Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map([['fixture',input]]),onstatechange:null})});
+});}
+async function cc(page:Page,cc:number,value:number){await page.evaluate(({cc,value})=>(window as any).__modMidi.onmidimessage({data:new Uint8Array([0xb0,cc,value]),timeStamp:performance.now()}),{cc,value});}
+test('source drop context menu curves via and live modulation travel through C++',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await power(page);
+  const data=await page.evaluateHandle(()=>{const data=new DataTransfer();data.setData('application/x-natura-source','1');return data;});
+  const knob=page.getByRole('group',{name:'Cutoff control',exact:true});await knob.dispatchEvent('drop',{dataTransfer:data});
+  await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');
+  await expect(page.getByRole('combobox',{name:'Slot 1 destination',exact:true})).toHaveValue(index('filter.cutoff'));
+  await page.getByRole('combobox',{name:'Slot 1 via',exact:true}).selectOption('11');await expect(page.getByRole('combobox',{name:'Slot 1 via',exact:true})).toHaveValue('11');
+  await page.getByRole('combobox',{name:'Slot 1 curve',exact:true}).selectOption('2');await expect(page.getByRole('combobox',{name:'Slot 1 curve',exact:true})).toHaveValue('2');
+  await configure(page,'OSC 1 pulse width');await page.getByRole('combobox',{name:'Modulate with',exact:true}).selectOption('2');await page.getByRole('button',{name:'Add modulation',exact:true}).click();
+  await expect(page.getByRole('combobox',{name:'Slot 2 source',exact:true})).toHaveValue('2');
+  await expect(page.getByRole('group',{name:'OSC 1 pulse width control',exact:true}).locator('.mod-live')).toHaveAttribute('visibility','visible');
+  await page.getByRole('button',{name:'Clear slot 1',exact:true}).click();await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('0');
+  await expect(page.getByRole('slider',{name:'Slot 1 amount',exact:true})).toHaveValue('0.5');
+  await page.getByRole('switch',{name:'POWER'}).click();expect(errors).toEqual([]);
+});
+test('four macros retain UTF-8 labels and useful target ranges',async({page})=>{
+  await power(page);await configure(page,'Cutoff');await page.getByRole('button',{name:'Assign to Macro 1',exact:true}).click();
+  await page.getByText('Macro target ranges',{exact:true}).click();
+  await expect(page.getByRole('combobox',{name:'Macro 1 target 1',exact:true})).toHaveValue(index('filter.cutoff'));
+  await page.getByRole('textbox',{name:'Macro 1 label',exact:true}).fill('ÉCHO');await page.getByRole('textbox',{name:'Macro 1 label',exact:true}).press('Tab');
+  await expect(page.getByRole('textbox',{name:'Macro 1 label',exact:true})).toHaveValue('ÉCHO');
+  const low=page.getByRole('spinbutton',{name:'Macro 1 target 1 low',exact:true});await low.fill('100');await low.press('Tab');await expect(low).toHaveValue('100');
+  const high=page.getByRole('spinbutton',{name:'Macro 1 target 1 high',exact:true});await high.fill('1000');await high.press('Tab');await expect(high).toHaveValue('1000');
+  await page.getByRole('slider',{name:'Macro 1',exact:true}).fill('1');
+  await page.getByRole('combobox',{name:'Basic patch'}).selectOption('12');await expect(page.getByRole('textbox',{name:'Macro 1 label',exact:true})).toHaveValue('GROWL');
+  await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');await page.getByRole('switch',{name:'POWER'}).click();
+});
+test('MIDI learn edits ranges persists across reload and imports an opaque backup',async({page})=>{
+  await mockMidi(page);await power(page);await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();
+  await configure(page,'Cutoff');await page.getByRole('spinbutton',{name:'MIDI learn low range',exact:true}).fill('20');await page.getByRole('spinbutton',{name:'MIDI learn high range',exact:true}).fill('80');await page.getByRole('button',{name:'MIDI Learn',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cancel MIDI learn',exact:true})).toBeVisible();await cc(page,20,127);
+  await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();
+  const high=page.getByRole('spinbutton',{name:'Mapping 0 high',exact:true});await high.fill('60');await page.getByRole('button',{name:'Save range',exact:true}).click();await expect(high).toHaveValue('60');
+  await expect.poll(()=>page.evaluate(()=>localStorage.getItem('natura.midi.v1'))).toContain('filter.cutoff');
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export MIDI mappings',exact:true}).click()]);const text=await readFile((await download.path())!,'utf8');expect(text).toMatch(/^NATURA-MIDI-1\n/);
+  await page.getByRole('switch',{name:'POWER'}).click();await page.reload();await page.getByRole('switch',{name:'POWER'}).click();await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();await expect(page.getByRole('spinbutton',{name:'Mapping 0 high',exact:true})).toHaveValue('60');
+  await page.getByRole('button',{name:'Remove mapping 0',exact:true}).click();await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toHaveCount(0);
+  await page.getByLabel('Import MIDI mappings',{exact:true}).setInputFiles({name:'backup.naturamidi',mimeType:'text/plain',buffer:Buffer.from(text)});await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();
+  await page.getByLabel('Import MIDI mappings',{exact:true}).setInputFiles({name:'invalid.naturamidi',mimeType:'text/plain',buffer:Buffer.from('NATURA-MIDI-9\n')});await expect(page.getByRole('alert')).toContainText('Existing mappings were preserved');await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();await page.getByRole('switch',{name:'POWER'}).click();
+});
+test('MessagePort fallback applies routing and macro labels',async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(globalThis,'crossOriginIsolated',{value:false}));await power(page);
+  await configure(page,'Cutoff');await page.getByRole('button',{name:'Add modulation',exact:true}).click();await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');
+  await page.getByRole('textbox',{name:'Macro 2 label',exact:true}).fill('MOTION');await page.getByRole('textbox',{name:'Macro 2 label',exact:true}).press('Tab');await expect(page.getByRole('textbox',{name:'Macro 2 label',exact:true})).toHaveValue('MOTION');await page.getByRole('switch',{name:'POWER'}).click();
+});
+test('six modulation renders decode and their downloads retain measured stereo bytes',async({page})=>{
+  await page.goto('/renders/m3/index.html');await expect(page.getByRole('heading',{name:'Modulation listening room',exact:true})).toBeVisible();const players=page.locator('audio');await expect(players).toHaveCount(6);await expect.poll(()=>players.evaluateAll(nodes=>nodes.filter(n=>n.duration===6&&n.readyState>=1).length)).toBe(6);
+  const metadata=await(await page.request.get('/renders/m3/metrics.json')).json();expect(metadata.results).toHaveLength(6);for(const item of metadata.results){const wav=await page.request.get('/renders/m3/'+item.file);expect(wav.ok()).toBe(true);const bytes=await wav.body();expect(bytes.length).toBe(2304044);expect(bytes.readUInt16LE(22)).toBe(2);expect(item.peakDbFS).toBeLessThan(0);}
+});
