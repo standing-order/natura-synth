@@ -45,7 +45,7 @@ test('C++ patch bank, held notes, demo phrase and panic work through EngineBridg
   await page.goto('/');
   await page.getByRole('switch', { name: 'POWER' }).click();
   const bank=page.getByRole('combobox',{name:'Basic patch'});
-  await expect(bank.locator('option')).toHaveCount(12);
+  await expect(bank.locator('option')).toHaveCount(18);
   await bank.selectOption('1');
   const key=page.getByRole('button',{name:'Play C3',exact:true});
   await key.focus();await page.keyboard.down('Space');
@@ -73,11 +73,12 @@ test('Listening room exposes eight decodable six-second WAVs', async ({ page }) 
     const bytes=await wav.body();expect(bytes.length).toBe(2304044);expect(bytes.toString('ascii',0,4)).toBe('RIFF');
   }
 });
-test('Offline benchmark cancels, recovers and reports twelve sounds without opening audio', async ({ page }) => {
+test('Offline benchmark cancels, recovers and reports eighteen sounds without opening audio', async ({ page }) => {
   test.setTimeout(180000);
   await page.addInitScript(()=>{Object.defineProperty(globalThis,'AudioContext',{value:class{constructor(){throw new Error('Offline benchmark must not open an audio device');}}});});
   await page.goto('/benchmark.html');
   await page.getByRole('combobox',{name:'Trials per sound',exact:true}).selectOption('1');
+  await page.getByRole('combobox',{name:'Measurement length',exact:true}).selectOption({label:'Short functional check · 2 seconds'});
   await page.getByRole('button',{name:'Run benchmark',exact:true}).click();
   await page.getByRole('button',{name:'Cancel',exact:true}).click();
   await expect(page.getByRole('status')).toHaveText('Benchmark cancelled.');
@@ -86,7 +87,7 @@ test('Offline benchmark cancels, recovers and reports twelve sounds without open
   await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(page.getByRole('status')).toHaveText('Benchmark complete');
   const report=JSON.parse((await page.locator('#benchmark-report').textContent())!);
-  expect(report.trials).toBe(1);expect(report.results).toHaveLength(12);
+  expect(report.trials).toBe(1);expect(report.results).toHaveLength(18);
   expect(report.engineSha256).toMatch(/^[a-f0-9]{64}$/);
   await test.info().attach('offline-benchmark.json',{body:JSON.stringify(report,null,2),contentType:'application/json'});
   for(const result of report.results){expect(result.wallSeconds).toHaveLength(1);expect(result.wallSeconds[0]).toBeGreaterThan(0);expect(result.peak).toBeGreaterThan(0.001);expect(result.memoryBytes).toBe(16777216);}

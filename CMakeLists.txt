@@ -18,7 +18,7 @@ if(EMSCRIPTEN)
   target_link_options(natura-wasm PRIVATE --no-entry -msimd128
     -sSTANDALONE_WASM=1 -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=16777216
     -sSTACK_SIZE=65536 -sFILESYSTEM=0 -sMALLOC=none
-    "-sEXPORTED_FUNCTIONS=['_natura_init','_natura_init_quality','_natura_set_parameter','_natura_set_power','_natura_render','_natura_left','_natura_right','_natura_peak','_natura_rms','_natura_note_on','_natura_note_off','_natura_panic','_natura_play_demo','_natura_set_seed','_natura_load_patch','_natura_note','_natura_voice_level','_natura_event_errors','_natura_current_patch','_natura_parameter_count','_natura_patch_count','_natura_patch_name','_natura_patch_description','_natura_patch_value','_natura_audition_count','_natura_audition_note','_natura_audition_name','_natura_input_left','_natura_input_right','_natura_midi','_natura_host_frame','_natura_keyboard','_natura_keyboard_count','_natura_keyboard_code','_natura_keyboard_octave','_natura_keyboard_velocity','_natura_active_voices','_natura_voice_led','_natura_steals','_natura_parameter_target','_natura_screen','_natura_hold_fixture']")
+    "-sEXPORTED_FUNCTIONS=['_natura_init','_natura_init_quality','_natura_set_parameter','_natura_set_power','_natura_render','_natura_left','_natura_right','_natura_peak','_natura_rms','_natura_note_on','_natura_note_off','_natura_panic','_natura_play_demo','_natura_set_seed','_natura_load_patch','_natura_note','_natura_voice_level','_natura_event_errors','_natura_current_patch','_natura_parameter_count','_natura_patch_count','_natura_patch_name','_natura_patch_description','_natura_patch_value','_natura_audition_count','_natura_audition_note','_natura_audition_name','_natura_input_left','_natura_input_right','_natura_midi','_natura_host_frame','_natura_keyboard','_natura_keyboard_count','_natura_keyboard_code','_natura_keyboard_octave','_natura_keyboard_velocity','_natura_active_voices','_natura_voice_led','_natura_steals','_natura_parameter_target','_natura_screen','_natura_hold_fixture','_natura_mod_command','_natura_mod_value','_natura_macro_label','_natura_state_buffer','_natura_state_capacity','_natura_macro_label_set','_natura_mappings_export','_natura_mappings_import']")
 else()
   add_executable(natura-render tools/natura-render/main.cpp)
   target_link_libraries(natura-render PRIVATE natura-engine)
@@ -27,7 +27,7 @@ else()
     include(FetchContent)
     FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(Catch2)
-    add_executable(natura-tests tests/engine/foundation.cpp tests/engine/core-dsp.cpp tests/engine/core-voice.cpp tests/engine/polyphony.cpp)
+    add_executable(natura-tests tests/engine/foundation.cpp tests/engine/core-dsp.cpp tests/engine/core-voice.cpp tests/engine/polyphony.cpp tests/engine/modulation.cpp)
     target_link_libraries(natura-tests PRIVATE natura-engine Catch2::Catch2WithMain)
     list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
     include(Catch)

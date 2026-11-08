@@ -1,4 +1,5 @@
 import { parameters } from '../generated/parameters';
+import { modulation } from '../generated/modulation';
 // Single producer / single consumer. Publish payload before the write index.
 // Each direction has its own queue; neither endpoint writes the other's index.
 export const CAPACITY = 256;
@@ -32,5 +33,8 @@ export class Ring {
   }
 }
 export const COMMAND_WIDTH = 10;
-export const TELEMETRY_WIDTH = 80 + parameters.length;
-export const Op = { Power: 1, Parameter: 2, NoteOn: 3, NoteOff: 4, Panic: 5, Demo: 6, Patch: 7, Midi: 8, Keyboard: 9 } as const;
+export const LIVE_OFFSET = 80 + parameters.length;
+export const SOURCE_OFFSET = LIVE_OFFSET + parameters.length;
+export const STATE_OFFSET = SOURCE_OFFSET + modulation.sources.length;
+export const TELEMETRY_WIDTH = STATE_OFFSET + 4;
+export const Op = { Power: 1, Parameter: 2, NoteOn: 3, NoteOff: 4, Panic: 5, Demo: 6, Patch: 7, Midi: 8, Keyboard: 9, Modulation: 10 } as const;

@@ -1,0 +1,548 @@
+[
+  {
+    "id": "test.frequency",
+    "min": 20,
+    "max": 2000,
+    "default": 220
+  },
+  {
+    "id": "master.volume",
+    "min": 0,
+    "max": 1,
+    "default": 0.2
+  },
+  {
+    "id": "test.enabled",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "osc1.range",
+    "min": 0,
+    "max": 4,
+    "default": 2
+  },
+  {
+    "id": "osc1.shape",
+    "min": 0,
+    "max": 5,
+    "default": 2
+  },
+  {
+    "id": "osc1.width",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.5
+  },
+  {
+    "id": "osc2.range",
+    "min": 0,
+    "max": 4,
+    "default": 2
+  },
+  {
+    "id": "osc2.shape",
+    "min": 0,
+    "max": 5,
+    "default": 2
+  },
+  {
+    "id": "osc2.width",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.5
+  },
+  {
+    "id": "osc2.tune",
+    "min": -7,
+    "max": 7,
+    "default": 0
+  },
+  {
+    "id": "osc3.range",
+    "min": 0,
+    "max": 5,
+    "default": 2
+  },
+  {
+    "id": "osc3.shape",
+    "min": 0,
+    "max": 5,
+    "default": 0
+  },
+  {
+    "id": "osc3.width",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.5
+  },
+  {
+    "id": "osc3.tune",
+    "min": -7,
+    "max": 7,
+    "default": 0
+  },
+  {
+    "id": "osc2.sync",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "osc1.fm",
+    "min": 0,
+    "max": 4,
+    "default": 0
+  },
+  {
+    "id": "osc3.keyboard",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "osc3.lowrate",
+    "min": 0.1,
+    "max": 30,
+    "default": 3
+  },
+  {
+    "id": "osc.reset",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "mixer.osc1",
+    "min": 0,
+    "max": 10,
+    "default": 4
+  },
+  {
+    "id": "mixer.osc1.enabled",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "mixer.osc2",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "mixer.osc2.enabled",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "mixer.osc3",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "mixer.osc3.enabled",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "mixer.noise",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "mixer.noise.enabled",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "noise.color",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "filter.cutoff",
+    "min": 20,
+    "max": 20000,
+    "default": 1600
+  },
+  {
+    "id": "filter.emphasis",
+    "min": 0,
+    "max": 10,
+    "default": 1
+  },
+  {
+    "id": "filter.contour",
+    "min": -8,
+    "max": 8,
+    "default": 2
+  },
+  {
+    "id": "filter.keytrack",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "filter.drive",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "filter.basscomp",
+    "min": 0,
+    "max": 1,
+    "default": 0.5
+  },
+  {
+    "id": "filter.mode",
+    "min": 0,
+    "max": 3,
+    "default": 0
+  },
+  {
+    "id": "filterenv.attack",
+    "min": 0.0005,
+    "max": 10,
+    "default": 0.01
+  },
+  {
+    "id": "filterenv.decay",
+    "min": 0.001,
+    "max": 20,
+    "default": 0.25
+  },
+  {
+    "id": "filterenv.release",
+    "min": 0.001,
+    "max": 20,
+    "default": 0.25
+  },
+  {
+    "id": "filterenv.sustain",
+    "min": 0,
+    "max": 1,
+    "default": 0.3
+  },
+  {
+    "id": "filterenv.releasetie",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "filterenv.velocity",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "ampenv.attack",
+    "min": 0.0005,
+    "max": 10,
+    "default": 0.01
+  },
+  {
+    "id": "ampenv.decay",
+    "min": 0.001,
+    "max": 20,
+    "default": 0.25
+  },
+  {
+    "id": "ampenv.release",
+    "min": 0.001,
+    "max": 20,
+    "default": 0.25
+  },
+  {
+    "id": "ampenv.sustain",
+    "min": 0,
+    "max": 1,
+    "default": 0.8
+  },
+  {
+    "id": "ampenv.releasetie",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "ampenv.velocity",
+    "min": 0,
+    "max": 1,
+    "default": 0.6
+  },
+  {
+    "id": "voice.priority",
+    "min": 0,
+    "max": 2,
+    "default": 0
+  },
+  {
+    "id": "voice.glide",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "voice.glidemode",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "voice.glidelegato",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "voice.retrigger",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "master.tune",
+    "min": -100,
+    "max": 100,
+    "default": 0
+  },
+  {
+    "id": "master.reference",
+    "min": 415,
+    "max": 466,
+    "default": 440
+  },
+  {
+    "id": "master.drive",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "master.limiter",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "voice.curve",
+    "min": 0,
+    "max": 2,
+    "default": 0
+  },
+  {
+    "id": "voice.mode",
+    "min": 0,
+    "max": 3,
+    "default": 0
+  },
+  {
+    "id": "voice.polyphony",
+    "min": 1,
+    "max": 16,
+    "default": 8
+  },
+  {
+    "id": "unison.enabled",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "unison.count",
+    "min": 1,
+    "max": 8,
+    "default": 4
+  },
+  {
+    "id": "unison.detune",
+    "min": 0,
+    "max": 50,
+    "default": 12
+  },
+  {
+    "id": "voice.spread",
+    "min": 0,
+    "max": 1,
+    "default": 0.5
+  },
+  {
+    "id": "voice.dna",
+    "min": 0,
+    "max": 1,
+    "default": 0.35
+  },
+  {
+    "id": "dna.tuning",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "dna.drift",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "dna.filter",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "dna.envelope",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "dna.vca",
+    "min": 0,
+    "max": 1,
+    "default": 1
+  },
+  {
+    "id": "dna.asymmetry",
+    "min": 0,
+    "max": 1,
+    "default": 0.5
+  },
+  {
+    "id": "dna.curvature",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "quality.mode",
+    "min": 0,
+    "max": 2,
+    "default": 1
+  },
+  {
+    "id": "mixer.fifth",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "mixer.fifth.enabled",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "input.source",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "filter2.cutoff",
+    "min": 20,
+    "max": 20000,
+    "default": 1800
+  },
+  {
+    "id": "filter2.resonance",
+    "min": 0,
+    "max": 10,
+    "default": 0
+  },
+  {
+    "id": "filter2.keytrack",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "filter2.mode",
+    "min": 0,
+    "max": 3,
+    "default": 0
+  },
+  {
+    "id": "filter2.routing",
+    "min": 0,
+    "max": 2,
+    "default": 0
+  },
+  {
+    "id": "midi.mpe",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "midi.members",
+    "min": 0,
+    "max": 15,
+    "default": 15
+  },
+  {
+    "id": "midi.bendup",
+    "min": 0,
+    "max": 24,
+    "default": 2
+  },
+  {
+    "id": "midi.benddown",
+    "min": 0,
+    "max": 24,
+    "default": 2
+  },
+  {
+    "id": "midi.mpebend",
+    "min": 0,
+    "max": 96,
+    "default": 48
+  },
+  {
+    "id": "midi.pressure",
+    "min": 0,
+    "max": 1,
+    "default": 0.5
+  },
+  {
+    "id": "midi.slide",
+    "min": 0,
+    "max": 4,
+    "default": 2
+  },
+  {
+    "id": "midi.velocitycurve",
+    "min": 0,
+    "max": 3,
+    "default": 1
+  },
+  {
+    "id": "midi.fixedvelocity",
+    "min": 1,
+    "max": 127,
+    "default": 100
+  },
+  {
+    "id": "audition.loop",
+    "min": 0,
+    "max": 1,
+    "default": 0
+  },
+  {
+    "id": "midi.uppermembers",
+    "min": 0,
+    "max": 15,
+    "default": 0
+  }
+]

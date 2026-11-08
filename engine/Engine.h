@@ -1,5 +1,6 @@
 #pragma once
 #include "voice/VoiceBank.h"
+#include "mod/MidiLearn.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -11,7 +12,7 @@ public:
   bool prepare(double sampleRate,unsigned oversampling=4) noexcept;
   bool setParameter(unsigned index,float value) noexcept;
   double parameter(unsigned i)const noexcept {return i<parameters.size()?values_[i]:0;}
-  double target(unsigned i)const noexcept {return i<parameters.size()?targets_[i]:0;}
+  double target(unsigned i)const noexcept {return i<parameters.size()?(pendingPatch_!=~0u&&queuedOverrides_[i]?queuedValues_[i]:targets_[i]):0;}
   void setPower(bool enabled) noexcept;
   void setSeed(std::uint32_t seed) noexcept;
   bool noteOn(unsigned note,unsigned velocity,unsigned offset=0,unsigned channel=16) noexcept;
@@ -44,13 +45,30 @@ public:
   unsigned patch()const noexcept {return patch_;}
   unsigned eventErrors()const noexcept {return eventErrors_;}
   double expressionBend(unsigned channel)const noexcept {return channel<expressions_.size()?expressions_[channel].note.bend+expressions_[channel].global.bend:0;}
+  bool setRoute(unsigned slot,unsigned source,unsigned destination,unsigned via,unsigned curve)noexcept;
+  bool assignModulation(unsigned source,unsigned destination)noexcept;
+  bool setMacroTarget(unsigned macro,unsigned slot,unsigned destination,double low,double high)noexcept;
+  bool assignMacro(unsigned macro,unsigned destination)noexcept;
+  bool setMacroLabel(unsigned macro,const char* text,unsigned bytes)noexcept;
+  const mod::Plan& modulation()const noexcept{return pendingPlan_;}
+  unsigned stateRevision()const noexcept{return stateRevision_;}
+  double modulationValue(unsigned i)const noexcept{return bank_.modulationValue(i,values_);}
+  double modulationSource(unsigned i)const noexcept{return bank_.modulationSource(i);}
+  double modulationRange(unsigned i,bool high)const noexcept;
+  bool learn(unsigned parameter,bool perPatch,bool omni,double low=0,double high=1)noexcept;
+  void cancelLearn()noexcept {learn_.cancel();++stateRevision_;}
+  bool removeMapping(unsigned slot)noexcept {const auto ok=learn_.remove(slot);if(ok)++stateRevision_;return ok;}
+  bool setMappingRange(unsigned slot,double low,double high)noexcept {const auto ok=learn_.range(slot,low,high);if(ok)++stateRevision_;return ok;}
+  const mod::MidiLearn& midiLearn()const noexcept{return learn_;}
+  unsigned exportMappings(char* output,unsigned capacity)const noexcept{return learn_.write(output,capacity);}
+  bool importMappings(std::string_view text)noexcept;
 private:
   enum class Kind {Note,Midi};
   struct Event {std::uint64_t frame;Kind kind;unsigned status,one,two;};
   struct Channel {
     unsigned bend{8192},pressure{},slide{64},volume{127},expression{127},pan{64},wheel{};
     unsigned rpnMsb{127},rpnLsb{127},dataMsb{},dataLsb{};double bendRange{-1};
-    bool pedal{};
+    bool pedal{},wheelSeen{};
   };
   bool enqueue(Event event) noexcept;
   void dispatch(const Event& event) noexcept;
@@ -62,6 +80,7 @@ private:
   void tickParameters() noexcept;
   void transition(const Topology& topology) noexcept;
   bool scheduleDemo() noexcept;
+  void applyPatch(unsigned patch,bool queued)noexcept;
   Values values_{},targets_{},steps_{},oldValues_{};
   std::array<std::uint32_t,parameters.size()> remaining_{};
   std::array<unsigned,parameters.size()> changing_{};
@@ -79,5 +98,9 @@ private:
   double sampleRate_{48000},phase_{},power_{},powerStep_{},powerTarget_{};
   unsigned powerFrames_{},crossfade_{},crossfadeLength_{480};
   float peak_{},rms_{};
+  mod::Plan pendingPlan_{};bool planDirty_{};
+  unsigned stateRevision_{};
+  mod::MidiLearn learn_{},learnStaging_{};
+  Values queuedValues_{};std::array<bool,parameters.size()> queuedOverrides_{};
 };
 }

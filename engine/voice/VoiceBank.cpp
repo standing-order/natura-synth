@@ -10,25 +10,26 @@ Topology Topology::from(const Values& p) noexcept {
   const auto quality=static_cast<unsigned>(std::round(get(p,Param::quality_mode)));t.factor=quality==0?2:quality==2?8:4;return t;
 }
 void VoiceBank::prepare(double rate,unsigned factor) noexcept {
-  rate_=rate;inputRunning_=false;previousMono_=true;normalization_=1;topology_={0,1,1,factor};serial_=steals_=0;seed_=1;latestNote_=69;priority_=0;
+  plan_=mod::Plan{};referenceVoice_=0;rate_=rate;inputRunning_=false;previousMono_=true;normalization_=1;topology_={0,1,1,factor};serial_=steals_=0;seed_=1;latestNote_=69;priority_=0;
   for(auto& channel:held_){channel.fill({});}
   groups_.fill({});pedals_.fill(false);renderVoice_.fill(false);
   for(unsigned i=0;i<voices_.size();i++)voices_[i].prepare(rate,factor,i);
   for(auto& row:pressure_)row.fill(-1);
   leftDecimator_.reset();rightDecimator_.reset();input_.reset();
   previousLeft_=previousRight_=blockedLeft_=blockedRight_=preLimiterPeak_=0;
+  setSeed(1);
   dcPole_=dsp::exp(-2*dsp::pi*2.5/rate);fadeLength_=std::max(1u,static_cast<unsigned>(rate*0.003));
 }
-void VoiceBank::setSeed(std::uint32_t seed) noexcept {seed_=seed?seed:1;for(unsigned i=0;i<voices_.size();i++)voices_[i].setSeed(seed_,i);}
+void VoiceBank::setSeed(std::uint32_t seed) noexcept {seed_=seed?seed:1;modRandom_=seed_^0xa511e9b3u;for(unsigned i=0;i<2;i++)globalLfo_[i].seed(seed_^(0x85ebca6bu*(i+1)));for(unsigned i=0;i<voices_.size();i++)voices_[i].setSeed(seed_,i);}
 double VoiceBank::groupLoudness(unsigned group)const noexcept {double level=0;for(unsigned u=0;u<topology_.stack;u++)level=std::max(level,voices_[group*topology_.stack+u].loudness());return level;}
 double VoiceBank::groupLevel(unsigned group)const noexcept {double level=0;for(unsigned u=0;u<topology_.stack;u++)level=std::max(level,voices_[group*topology_.stack+u].level());return level;}
 void VoiceBank::start(unsigned group,unsigned note,unsigned velocity,unsigned channel,const Values& p,bool legato,bool fresh) noexcept {
-  auto& g=groups_[group];g.note=note;g.channel=channel;g.active=g.held=true;g.started=++serial_;g.pending.valid=false;g.fade=0;g.rise=fresh?fadeLength_:0;latestNote_=note;
+  auto& g=groups_[group];g.note=note;g.channel=channel;g.active=g.held=true;g.started=++serial_;g.pending.valid=false;g.fade=0;g.rise=fresh?fadeLength_:0;latestNote_=note;referenceVoice_=group*topology_.stack;
   for(unsigned u=0;u<topology_.stack;u++){
     auto& voice=voices_[group*topology_.stack+u];
     if(fresh)voice.clearEnvelopes();
     if(topology_.stack>1&&!legato)voice.randomizePhase();
-    voice.noteOn(note,velocity,legato,p);
+    voice.noteOn(note,velocity,legato,voice.effective(p));
   }
 }
 void VoiceBank::monoSelect(const Values& p,bool retrigger,bool legato) noexcept {
@@ -37,14 +38,14 @@ void VoiceBank::monoSelect(const Values& p,bool retrigger,bool legato) noexcept 
   for(unsigned c=0;c<channels;c++)for(unsigned n=0;n<128;n++)if(held_[c][n].velocity){
     if(!found||(priority==0&&held_[c][n].order>held_[channel][note].order)||(priority==1&&n<note)||(priority==2&&n>note)){note=n;channel=c;found=true;}
   }
-  if(!found){if(groups_[0].held)for(unsigned u=0;u<topology_.stack;u++)voices_[u].noteOff();groups_[0].held=false;return;}
+  if(!found){if(groups_[0].held)for(unsigned u=0;u<topology_.stack;u++)voices_[u].noteOff(held_[groups_[0].channel][groups_[0].note].releaseVelocity);groups_[0].held=false;return;}
   const auto& g=groups_[0];
   if(!g.active||g.note!=note||g.channel!=channel||retrigger||groupLevel(0)==0)start(0,note,held_[channel][note].velocity,channel,p,legato,false);
 }
 void VoiceBank::noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& p) noexcept {
   if(note>=128||channel>=channels||!velocity)return;
   bool legato=false;for(const auto& row:held_)for(const auto& h:row)legato|=h.velocity>0;
-  held_[channel][note]={++serial_,velocity,true};pressure_[channel][note]=-1;latestNote_=note;
+  held_[channel][note]={++serial_,velocity,true,static_cast<double>(randomStep(modRandom_))/4294967296.0,64};pressure_[channel][note]=-1;latestNote_=note;
   if(topology_.mode!=2){monoSelect(p,groups_[0].note==note&&groups_[0].channel==channel,legato);return;}
   unsigned chosen=0;bool found=false;
   for(unsigned i=0;i<topology_.capacity;i++)if(groups_[i].active&&groups_[i].note==note&&groups_[i].channel==channel){chosen=i;found=true;break;}
@@ -61,10 +62,10 @@ void VoiceBank::release(unsigned note,unsigned channel,const Values& p) noexcept
   if(topology_.mode!=2){monoSelect(p,false,true);return;}
   for(unsigned i=0;i<topology_.capacity;i++){
     auto& g=groups_[i];if(g.pending.valid&&g.pending.note==note&&g.pending.channel==channel)g.pending.valid=false;
-    if(g.active&&g.note==note&&g.channel==channel){for(unsigned u=0;u<topology_.stack;u++)voices_[i*topology_.stack+u].noteOff();g.held=false;g.released=++serial_;}
+    if(g.active&&g.note==note&&g.channel==channel){for(unsigned u=0;u<topology_.stack;u++)voices_[i*topology_.stack+u].noteOff(held_[channel][note].releaseVelocity);g.held=false;g.released=++serial_;}
   }
 }
-void VoiceBank::noteOff(unsigned note,unsigned channel,const Values& p) noexcept {if(note>=128||channel>=channels)return;held_[channel][note].down=false;if(!pedals_[channel])release(note,channel,p);}
+void VoiceBank::noteOff(unsigned note,unsigned channel,const Values& p,unsigned releaseVelocity) noexcept {if(note>=128||channel>=channels)return;held_[channel][note].releaseVelocity=releaseVelocity;held_[channel][note].down=false;if(!pedals_[channel])release(note,channel,p);}
 void VoiceBank::pedal(unsigned channel,bool down,const Values& p) noexcept {if(channel>=channels)return;pedals_[channel]=down;if(!down)for(unsigned n=0;n<128;n++)if(held_[channel][n].velocity&&!held_[channel][n].down)release(n,channel,p);}
 void VoiceBank::channelOff(unsigned channel,const Values& p) noexcept {if(channel>=channels)return;pedals_[channel]=false;for(unsigned n=0;n<128;n++)if(held_[channel][n].velocity){held_[channel][n].down=false;release(n,channel,p);}}
 void VoiceBank::channelPanic(unsigned channel) noexcept {
@@ -78,7 +79,7 @@ void VoiceBank::allNotesOff(bool panic) noexcept {
   for(unsigned g=0;g<topology_.capacity;g++){groups_[g].held=false;groups_[g].pending.valid=false;for(unsigned u=0;u<topology_.stack;u++){auto& voice=voices_[g*topology_.stack+u];if(panic)voice.panic();else voice.noteOff();}}
 }
 void VoiceBank::latchExpression(unsigned channel,unsigned note,const Performance& p) noexcept {
-  for(unsigned g=0;g<topology_.capacity;g++)if(groups_[g].active&&groups_[g].channel==channel&&groups_[g].note==note)groups_[g].frozen=p.note;
+  for(unsigned g=0;g<topology_.capacity;g++)if(groups_[g].active&&groups_[g].channel==channel&&groups_[g].note==note){groups_[g].frozen=p.note;groups_[g].frozenBend=p.bendUnit;}
 }
 void VoiceBank::priorityChanged(const Values& p,const Values& targets) noexcept {priority_=static_cast<unsigned>(std::round(get(targets,Param::voice_priority)));if(topology_.mode!=2)monoSelect(p,false,true);}
 void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Values& p) noexcept {
@@ -127,27 +128,31 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
       const auto& performance=expressions[group.channel];
       auto expression=performance.note;
       if(performance.mpe){
-        if(held_[group.channel][group.note].down)group.frozen=performance.note;else expression=group.frozen;
+        if(held_[group.channel][group.note].down){group.frozen=performance.note;group.frozenBend=performance.bendUnit;}else expression=group.frozen;
         expression.bend+=performance.global.bend;expression.pressure=std::min(1.0,expression.pressure+performance.global.pressure);
         expression.slide=std::clamp(expression.slide+performance.global.slide,-1.0,1.0);expression.volume*=performance.global.volume;expression.pan=std::clamp(expression.pan+performance.global.pan,-1.0,1.0);
       }
       if(pressure_[group.channel][group.note]>=0)expression.pressure=pressure_[group.channel][group.note];
       voice.setExpression(expression);
-      if(!group.active){voice.idleFrame(p);continue;}
-      voice.beginFrame(p);const double pan=std::clamp(position*spread+voice.pan(),-1.0,1.0);
+      if(plan_.active){auto modulationPerformance=performance;if(performance.mpe&&!held_[group.channel][group.note].down){modulationPerformance.note=group.frozen;modulationPerformance.bendUnit=group.frozenBend;}voice.modulate(p,plan_,globalLfo_,modulationPerformance,pressure_[group.channel][group.note],held_[group.channel][group.note].random,stack>1?position:0);}
+      else voice.modulate(p,plan_,globalLfo_,performance,0,0,0);
+      const auto& effective=voice.effective(p);
+      if(!group.active){voice.idleFrame(effective);continue;}
+      voice.beginFrame(effective);const double pan=std::clamp(position*spread+voice.pan()+effective[index(Param::voice_pan)],-1.0,1.0);
       leftGain_[slot]=(pan==0?1:std::sqrt(1-pan))*normalization*fade;rightGain_[slot]=(pan==0?1:std::sqrt(1+pan))*normalization*fade;
     }
   }
   std::array<double,8> input{},left{},right{};
   if(get(p,Param::mixer_fifth_enabled)>0&&get(p,Param::mixer_fifth)>0&&get(p,Param::input_source)>0){input=input_.tick(external,topology_.factor);inputRunning_=true;}
   else if(inputRunning_){input_.reset();inputRunning_=false;}
-  const double drive=get(p,Param::master_drive),gain=1+drive*0.6,compensation=drive>0?1/(1+drive*0.1):1,wet=std::min(drive,1.0),volume=get(p,Param::master_volume),limiter=get(p,Param::master_limiter);
+  const auto& masterValues=plan_.active?voices_[referenceVoice_].effective(p):p;
+  const double drive=get(masterValues,Param::master_drive),gain=1+drive*0.6,compensation=drive>0?1/(1+drive*0.1):1,wet=std::min(drive,1.0),volume=get(masterValues,Param::master_volume),limiter=get(p,Param::master_limiter);
   constexpr double ceiling=0.9660508789898133;
   const auto master=[&](double sample){if(drive>0)sample+=(dsp::soft(sample*gain)*compensation-sample)*wet;sample*=volume;preLimiterPeak_=std::max(preLimiterPeak_,std::abs(sample));if(limiter>0){const double limited=ceiling*dsp::soft(sample/ceiling);sample=limiter==1?limited:sample+(limited-sample)*limiter;}return sample;};
   bool mono=true;
   for(unsigned sub=0;sub<topology_.factor;sub++){
     double l=0,r=0;
-    for(unsigned i=0;i<topology_.capacity*stack;i++)if(renderVoice_[i]){const double value=voices_[i].tickOversampled(p,input[sub]);l+=value*leftGain_[i];r+=value*rightGain_[i];}
+    for(unsigned i=0;i<topology_.capacity*stack;i++)if(renderVoice_[i]){const double value=voices_[i].tickOversampled(p,input[sub],plan_);l+=value*leftGain_[i];r+=value*rightGain_[i];}
     left[sub]=master(l);right[sub]=l==r?left[sub]:master(r);mono&=l==r;
   }
   // A dormant right decimator receives the previous mono state exactly once,
@@ -161,6 +166,7 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
     auto& group=groups_[g];if(group.rise)--group.rise;
     if(group.fade&&!--group.fade){const auto pending=group.pending;if(pending.valid&&held_[pending.channel][pending.note].velocity)start(g,pending.note,pending.velocity,pending.channel,p,false,true);else{for(unsigned u=0;u<stack;u++)voices_[g*stack+u].clearEnvelopes();group.active=group.held=false;group.pending.valid=false;}}
   }
+  for(unsigned i=0;i<2;i++){const auto setting=mod::settings(masterValues,i);globalLfo_[i].advance(mod::lfoFrequency(setting,masterValues)/rate_);}
   return {blockedLeft_,blockedRight_};
 }
 double VoiceBank::level()const noexcept {double value=0;for(unsigned g=0;g<topology_.capacity;g++)if(groups_[g].active)value=std::max(value,groupLevel(g));return value;}

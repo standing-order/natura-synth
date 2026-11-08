@@ -3,13 +3,14 @@
   import { WebEngineBridge } from '../bridge/WebEngineBridge';
   import type { EngineBridge, BenchmarkReport } from '../bridge/EngineBridge';
   const bridge: EngineBridge = new WebEngineBridge();
+  let quick=$state(false);
   let trials = $state(3), running = $state(false), completed = $state(0), total = $state(0);
   let error = $state(''), machine = $state(''), report = $state<BenchmarkReport>();
   let cancelled = $state(false);
   let reportText = $derived(report ? JSON.stringify({ ...report, testerHardware: machine.trim() || 'Not supplied' }, null, 2) : '');
   async function run() {
     running = true; cancelled = false; error = ''; report = undefined; completed = total = 0;
-    try { report = await bridge.benchmark(trials, (done, count) => { completed = done; total = count; }); }
+    try { report = await bridge.benchmark(trials, (done, count) => { completed = done; total = count; },quick); }
     catch (cause) { if (!cancelled) error = cause instanceof Error ? cause.message : String(cause); }
     finally { running = false; }
   }
@@ -21,14 +22,15 @@
 </script>
 <main>
   <p class="eyebrow">NATURA · ENGINEERING CHECK</p><h1>Engine speed check</h1>
-  <p><a href="/">Playable synth</a> · <a href="/renders/m2/index.html">Listening room</a></p>
+  <p><a href="/">Playable synth</a> · <a href="/renders/m3/index.html">Listening room</a></p>
   <section>
     <h2>Measure this computer</h2>
-    <p>This silent test runs all twelve C++ basic patches at 48 kHz, High 4x, in fixed 128-frame blocks. Poly patches hold an eight-note C++ chord. Each trial warms up for 10 audio seconds, then measures 60 audio seconds. The work runs in a worker so this page stays responsive.</p>
+    <p>This silent test runs all C++ basic patches at 48 kHz, High 4x, in fixed 128-frame blocks. Poly patches hold an eight-note C++ chord. Standard trials warm up for 10 audio seconds and measure 60 audio seconds. The short functional check warms up for 0.256 seconds and measures 2 seconds; use Standard for CPU comparisons. The work runs in a worker so this page stays responsive.</p>
     <p>Close other synth tabs and pause heavy tasks before running. Keep this tab visible. The report lists every trial and the median elapsed/audio percentage.</p>
     <div class="controls benchmark-controls">
       <label>Computer model (optional)<input aria-label="Computer model" type="text" bind:value={machine} placeholder="Enter the actual processor and model" /></label>
-      <label>Trials per sound<select aria-label="Trials per sound" bind:value={trials} disabled={running}><option value={1}>1 · quick check</option><option value={3}>3 · standard</option><option value={5}>5 · extended</option></select></label>
+      <label>Measurement length<select aria-label="Measurement length" bind:value={quick} disabled={running}><option value={false}>Standard · 60 seconds</option><option value={true}>Short functional check · 2 seconds</option></select></label>
+      <label>Trials per sound<select aria-label="Trials per sound" bind:value={trials} disabled={running}><option value={1}>1 · single trial</option><option value={3}>3 · standard</option><option value={5}>5 · extended</option></select></label>
     </div>
     <div class="power-row"><button disabled={running} onclick={run}>Run benchmark</button><button disabled={!running} onclick={()=>{cancelled=true;bridge.cancelBenchmark();}}>Cancel</button><button disabled={!report || running} onclick={download}>Download report</button></div>
     <p role="status">{running ? total ? `${completed} of ${total} trials complete` : 'Loading the engine…' : report ? 'Benchmark complete' : cancelled ? 'Benchmark cancelled.' : 'Ready. No audio device will open.'}</p>

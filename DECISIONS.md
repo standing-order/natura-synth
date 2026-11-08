@@ -70,3 +70,15 @@
 - Cross-platform startup: resume AudioContext synchronously in the POWER gesture before awaiting engine downloads. Bound audio-device startup with a visible timeout. Linux CI uses a PulseAudio null sink so Firefox has an output backend; this is an OS test service, never linked or shipped with Natura.
 - Hosting isolation: disable Vercel's preview feedback toolbar on this project. Its injected vercel.live script failed cross-origin loading in WebKit under COEP. Keep the app isolated and authentication enabled; no external script is needed by the app.
 - Clean hosting rebuilds validate the SDK launcher, not merely its directory. Vercel restored a partial SDK cache on the second branch deployment; incomplete bootstrap-owned SDK files are discarded and fetched again.
+
+
+## 2026-11-08 · Milestone 3
+
+- Add tempo and meter reference controls solely for synchronized LFO rates. Transport, clock input, sequencer and arpeggiator remain Milestone 4. Sequencer modulation sources and effects destinations appear with their actual implementations in later milestones.
+- Keep all shipped parameter indices, ranges and defaults. Append new controls; routing configurations and macro target lists are fixed-size C++ state, with amounts as stable parameters. All limits, source names and controller ranges originate in parameters.json.
+- Matrix amounts add in musical normalized space: logarithmic controls in octaves, others linearly. Oscillator pitch has a twelve-semitone span per full amount. Curves preserve the sign. Global destinations follow the most recently played voice, with one sample of causal delay for feedback.
+- Macro targets use physical low/high endpoints and an assignment-time anchor. Multiple targets add their offsets to the base value. Four macros have at most eight targets each.
+- MIDI mappings are global by default, optionally scoped to the current basic patch. The C++ registry owns capture, ranges and precedence; JavaScript only persists the opaque versioned preferences. New preview domains have separate browser storage.
+- No dependency added. Designed panel artwork remains Milestone 6; Milestone 3 adds usable generated controls and routing interaction.
+
+- CC1 is channel-specific; MPE members use their manager wheel and ignore member CC1 unless explicitly learned. The on-screen wheel supplies the audition value until a channel receives CC1. Wheel depth is smoothed for five milliseconds. OSC3 self-pitch feedback is causal by one internal sample; oscillator 1/2 pitch, FM and cutoff use the current internal source sample. Per-preset MIDI bindings replace global bindings for the same control even when learned from a different CC.

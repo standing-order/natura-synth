@@ -43,6 +43,14 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_audition_count: () => number;
   natura_audition_note: (key: number) => number;
   natura_audition_name: (key: number) => number;
+  natura_mod_command: (op:number,a:number,b:number,c:number,d:number,e:number,f:number)=>number;
+  natura_mod_value: (kind:number,a:number,b:number)=>number;
+  natura_macro_label: (macro:number)=>number;
+  natura_state_buffer: ()=>number;
+  natura_state_capacity: ()=>number;
+  natura_macro_label_set: (macro:number,bytes:number)=>number;
+  natura_mappings_export: ()=>number;
+  natura_mappings_import: (bytes:number)=>number;
 }
 export function instantiate(module: WebAssembly.Module, rate: number): WasmEngine {
   const instance = new WebAssembly.Instance(module, {

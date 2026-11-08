@@ -1,6 +1,6 @@
 #include "Engine.h"
 #include "patch/BasicPatches.h"
-namespace { natura::Engine engine; }
+namespace { natura::Engine engine;std::array<char,natura::mod::stateBytes> state; }
 extern "C" {
 int natura_init(double rate) { return engine.prepare(rate); }
 int natura_init_quality(double rate,unsigned factor) { return engine.prepare(rate,factor); }
@@ -44,4 +44,36 @@ double natura_patch_value(unsigned p,unsigned parameter) { return natura::basicV
 unsigned natura_audition_count() { return natura::auditionNotes.size(); }
 unsigned natura_audition_note(unsigned n) { return n<natura::auditionNotes.size()?natura::auditionNotes[n]:0; }
 const char* natura_audition_name(unsigned n) { return n<natura::auditionNames.size()?natura::auditionNames[n]:""; }
+int natura_mod_command(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f) {
+  switch(op){
+    case 0:return engine.setRoute(a,b,c,static_cast<unsigned>(d),static_cast<unsigned>(e));
+    case 1:return engine.assignModulation(a,b);
+    case 2:return engine.setMacroTarget(a,b,c,d,e);
+    case 3:return engine.assignMacro(a,b);
+    case 4:return engine.learn(a,b!=0,c!=0,d,e);
+    case 5:engine.cancelLearn();return 1;
+    case 6:return engine.removeMapping(a);
+    case 7:return engine.setMappingRange(a,d,e);
+    default:(void)f;return 0;
+  }
+}
+double natura_mod_value(unsigned kind,unsigned a,unsigned b) {
+  const auto& p=engine.modulation();
+  if(kind<4&&a<natura::mod::slots){const auto& r=p.routes[a];return kind==0?r.source:kind==1?r.destination:kind==2?r.via:r.curve;}
+  if(kind>=4&&kind<=7&&a<natura::mod::macroCount&&b<natura::mod::macroTargets){const auto& t=p.macros[a][b];if(kind==4)return t.destination;if(t.destination>=natura::parameters.size())return 0;return kind==5?natura::mod::physical(t.destination,t.low):kind==6?natura::mod::physical(t.destination,t.high):t.anchor;}
+  if(kind==8)return engine.modulationValue(a);
+  if(kind==9||kind==10)return engine.modulationRange(a,kind==10);
+  if(kind==11)return engine.modulationSource(a);
+  if(kind==12)return engine.stateRevision();
+  if(kind==13)return engine.midiLearn().revision();
+  if(kind==14)return engine.midiLearn().armed();
+  if(kind>=15&&kind<=20&&a<natura::mod::learnMappings){const auto& m=engine.midiLearn().mappings[a];return kind==15?m.parameter:kind==16?m.cc:kind==17?m.channel:kind==18?m.scope:kind==19?m.low:m.high;}
+  return 0;
+}
+const char* natura_macro_label(unsigned m){return m<natura::mod::macroCount?engine.modulation().labels[m].data():"";}
+char* natura_state_buffer(){return state.data();}
+unsigned natura_state_capacity(){return state.size();}
+int natura_macro_label_set(unsigned m,unsigned bytes){return bytes<=state.size()&&engine.setMacroLabel(m,state.data(),bytes);}
+unsigned natura_mappings_export(){return engine.exportMappings(state.data(),state.size());}
+int natura_mappings_import(unsigned bytes){return bytes<=state.size()&&engine.importMappings({state.data(),bytes});}
 }

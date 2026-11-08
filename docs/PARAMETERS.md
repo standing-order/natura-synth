@@ -95,3 +95,61 @@ Generated from params/parameters.json. Only implemented controls are exposed. Gr
 | midi.fixedvelocity | Fixed velocity | 1 to 127  | 100 | Sets the Fixed velocity curve value. Sets the Fixed velocity curve value. |
 | audition.loop | Loop demo phrase | 0 to 1  | 0 | Repeats the fixed C++ audition phrase; All notes off stops it. Repeats the fixed C++ audition phrase; All notes off stops it. |
 | midi.uppermembers | Upper MPE members | 0 to 15  | 0 | Number of upper-zone MPE member channels below manager channel 16. Zero disables the upper zone. The lower zone defaults to fifteen members. Zones never overlap. |
+| osc1.pitch | Oscillator 1 pitch | -48 to 48 st | 0 | Oscillator 1 pitch. Double-click to restore the default. |
+| osc2.pitch | Oscillator 2 pitch | -48 to 48 st | 0 | Oscillator 2 pitch. Double-click to restore the default. |
+| osc3.pitch | Oscillator 3 pitch | -48 to 48 st | 0 | Oscillator 3 pitch. Double-click to restore the default. |
+| amp.level | Voice amplitude | 0 to 1  | 1 | Voice amplitude. Double-click to restore the default. |
+| voice.pan | Voice pan | -1 to 1  | 0 | Voice pan. Double-click to restore the default. |
+| lfo1.rate | LFO 1 rate | 0.01 to 50 Hz | 1 | LFO 1 rate. Double-click to restore the default. |
+| lfo1.shape | LFO 1 shape | 0 to 6  | 0 | LFO 1 shape. Double-click to restore the default. |
+| lfo1.sync | LFO 1 tempo sync | 0 to 1  | 0 | LFO 1 tempo sync. Double-click to restore the default. |
+| lfo1.division | LFO 1 division | 0 to 29  | 15 | LFO 1 division. Double-click to restore the default. |
+| lfo1.fade | LFO 1 fade-in | 0 to 10 s | 0 | LFO 1 fade-in. Double-click to restore the default. |
+| lfo1.phase | LFO 1 phase | 0 to 1  | 0 | LFO 1 phase. Double-click to restore the default. |
+| lfo1.bipolar | LFO 1 bipolar | 0 to 1  | 1 | LFO 1 bipolar. Double-click to restore the default. |
+| lfo1.trigger | LFO 1 trigger | 0 to 2  | 2 | LFO 1 trigger. Double-click to restore the default. |
+| lfo1.depth | LFO 1 depth | 0 to 1  | 1 | LFO 1 depth. Double-click to restore the default. |
+| lfo2.rate | LFO 2 rate | 0.01 to 50 Hz | 1 | LFO 2 rate. Double-click to restore the default. |
+| lfo2.shape | LFO 2 shape | 0 to 6  | 0 | LFO 2 shape. Double-click to restore the default. |
+| lfo2.sync | LFO 2 tempo sync | 0 to 1  | 0 | LFO 2 tempo sync. Double-click to restore the default. |
+| lfo2.division | LFO 2 division | 0 to 29  | 15 | LFO 2 division. Double-click to restore the default. |
+| lfo2.fade | LFO 2 fade-in | 0 to 10 s | 0 | LFO 2 fade-in. Double-click to restore the default. |
+| lfo2.phase | LFO 2 phase | 0 to 1  | 0 | LFO 2 phase. Double-click to restore the default. |
+| lfo2.bipolar | LFO 2 bipolar | 0 to 1  | 1 | LFO 2 bipolar. Double-click to restore the default. |
+| lfo2.trigger | LFO 2 trigger | 0 to 2  | 2 | LFO 2 trigger. Double-click to restore the default. |
+| lfo2.depth | LFO 2 depth | 0 to 1  | 1 | LFO 2 depth. Double-click to restore the default. |
+| modenv.attack | Mod envelope attack | 0.001 to 10 s | 0.01 | Mod envelope attack. Double-click to restore the default. |
+| modenv.decay | Mod envelope decay | 0.001 to 10 s | 0.2 | Mod envelope decay. Double-click to restore the default. |
+| modenv.sustain | Mod envelope sustain | 0 to 1  | 0.5 | Mod envelope sustain. Double-click to restore the default. |
+| modenv.release | Mod envelope release | 0.001 to 10 s | 0.2 | Mod envelope release. Double-click to restore the default. |
+| modenv.loop | Mod envelope loop | 0 to 1  | 0 | Mod envelope loop. Double-click to restore the default. |
+| modenv.curve | Mod envelope curve | 0 to 2  | 0 | Mod envelope curve. Double-click to restore the default. |
+| controllers.mix | Mod Mix | 0 to 1  | 0 | Blends oscillator three into noise for classic wheel-controlled modulation. Double-click to restore the default. |
+| controllers.osc | Oscillator modulation | 0 to 1  | 0 | Oscillator modulation. Double-click to restore the default. |
+| controllers.filter | Filter modulation | 0 to 1  | 0 | Filter modulation. Double-click to restore the default. |
+| controllers.pitchdepth | Classic pitch depth | 0 to 12 st | 2 | Classic pitch depth. Double-click to restore the default. |
+| controllers.filterdepth | Classic filter depth | 0 to 4 oct | 2 | Classic filter depth. Double-click to restore the default. |
+| controllers.wheel | Mod wheel | 0 to 1  | 0 | Mod wheel. Double-click to restore the default. |
+| macro1.value | Macro 1 | 0 to 1  | 0 | Macro 1. Double-click to restore the default. |
+| macro2.value | Macro 2 | 0 to 1  | 0 | Macro 2. Double-click to restore the default. |
+| macro3.value | Macro 3 | 0 to 1  | 0 | Macro 3. Double-click to restore the default. |
+| macro4.value | Macro 4 | 0 to 1  | 0 | Macro 4. Double-click to restore the default. |
+| matrix1.amount | Slot 1 amount | -1 to 1  | 0 | Slot 1 amount. Double-click to restore the default. |
+| matrix2.amount | Slot 2 amount | -1 to 1  | 0 | Slot 2 amount. Double-click to restore the default. |
+| matrix3.amount | Slot 3 amount | -1 to 1  | 0 | Slot 3 amount. Double-click to restore the default. |
+| matrix4.amount | Slot 4 amount | -1 to 1  | 0 | Slot 4 amount. Double-click to restore the default. |
+| matrix5.amount | Slot 5 amount | -1 to 1  | 0 | Slot 5 amount. Double-click to restore the default. |
+| matrix6.amount | Slot 6 amount | -1 to 1  | 0 | Slot 6 amount. Double-click to restore the default. |
+| matrix7.amount | Slot 7 amount | -1 to 1  | 0 | Slot 7 amount. Double-click to restore the default. |
+| matrix8.amount | Slot 8 amount | -1 to 1  | 0 | Slot 8 amount. Double-click to restore the default. |
+| matrix9.amount | Slot 9 amount | -1 to 1  | 0 | Slot 9 amount. Double-click to restore the default. |
+| matrix10.amount | Slot 10 amount | -1 to 1  | 0 | Slot 10 amount. Double-click to restore the default. |
+| matrix11.amount | Slot 11 amount | -1 to 1  | 0 | Slot 11 amount. Double-click to restore the default. |
+| matrix12.amount | Slot 12 amount | -1 to 1  | 0 | Slot 12 amount. Double-click to restore the default. |
+| matrix13.amount | Slot 13 amount | -1 to 1  | 0 | Slot 13 amount. Double-click to restore the default. |
+| matrix14.amount | Slot 14 amount | -1 to 1  | 0 | Slot 14 amount. Double-click to restore the default. |
+| matrix15.amount | Slot 15 amount | -1 to 1  | 0 | Slot 15 amount. Double-click to restore the default. |
+| matrix16.amount | Slot 16 amount | -1 to 1  | 0 | Slot 16 amount. Double-click to restore the default. |
+| clock.tempo | Tempo reference | 20 to 300 BPM | 120 | Tempo reference. Double-click to restore the default. |
+| clock.numerator | Meter numerator | 1 to 16  | 4 | Meter numerator. Double-click to restore the default. |
+| clock.denominator | Meter denominator | 0 to 3  | 1 | Meter denominator. Double-click to restore the default. |

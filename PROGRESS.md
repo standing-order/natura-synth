@@ -1,5 +1,9 @@
 # Natura Synth progress
 
+## Milestone 3 · Modulation · In progress
+
+Owner authorized continuation with "sounds good! continue" on 2026-11-08. Branch: codex/m3-modulation. Building Phase 1 LFOs, looping Mod Env, sixteen modulation routes, four macros, classic wheel modulation and MIDI learn. Apple M1 and physical-device checks remain open. No Phase 2 work.
+
 ## Milestone 2 · Polyphony, analog and input · Ready for listening; reference hardware open
 
 Owner authorized continuation on 2026-11-08 and explicitly kept Apple M1 reference testing open. Phase 1 only, on [codex/m2-polyphony-input](https://github.com/standing-order/natura-synth/tree/codex/m2-polyphony-input). Implementation SHA: 55dfce6121ac154ca1a8e8f2e95648ca10c3dfb8. Subsequent report changes are documentation only.

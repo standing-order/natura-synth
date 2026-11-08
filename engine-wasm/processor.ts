@@ -1,6 +1,7 @@
 import { instantiate, type WasmEngine } from './abi';
-import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH } from '../web/src/audio/ring';
-import type { BasicPatch, AuditionKey } from '../web/src/bridge/EngineBridge';
+import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH, LIVE_OFFSET, SOURCE_OFFSET, STATE_OFFSET } from '../web/src/audio/ring';
+import { modulation } from '../web/src/generated/modulation';
+import type { BasicPatch, AuditionKey, ModulationState } from '../web/src/bridge/EngineBridge';
 declare const sampleRate: number;
 declare const currentFrame: number;
 declare abstract class AudioWorkletProcessor {
@@ -24,6 +25,11 @@ class NaturaProcessor extends AudioWorkletProcessor {
   private gaps = 0;
   private monitoring = false;
   private ack = 0;
+  private controlErrors = 0;
+  private readonly labelBytes=Array.from({length:modulation.macroCount},()=>new Uint8Array(modulation.labelBytes));
+  private readonly labelLengths=new Int16Array(modulation.macroCount).fill(-1);
+  private readonly labelBarriers=new Float64Array(modulation.macroCount);
+  private readonly stateBuffer:Uint8Array;
   private frames = 0;
   private quanta = 0;
   private readonly patches: BasicPatch[] = [];
@@ -32,6 +38,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
     super();
     const setup = options.processorOptions;
     this.engine = instantiate(setup.module, sampleRate);
+    this.stateBuffer=new Uint8Array(this.engine.memory.buffer,this.engine.natura_state_buffer(),this.engine.natura_state_capacity());
     this.left = new Float32Array(this.engine.memory.buffer, this.engine.natura_left(), 128);
     this.right = new Float32Array(this.engine.memory.buffer, this.engine.natura_right(), 128);
     this.inputLeft = new Float32Array(this.engine.memory.buffer, this.engine.natura_input_left(), 128);
@@ -44,6 +51,15 @@ class NaturaProcessor extends AudioWorkletProcessor {
       if (data.type === 'command') this.apply(data.values);
       // Fallback telemetry is requested at UI rate, outside process().
       if (data.type === 'read') this.port.postMessage({ type: 'telemetry', values: this.snapshot });
+      if (data.type === 'state') this.port.postMessage({type:'state',state:this.state(),mappingBytes:this.mappingBytes()});
+      if (data.type === 'label') {
+        if(!Number.isInteger(data.macro)||data.macro<0||data.macro>=modulation.macroCount||data.bytes.length>modulation.labelBytes)this.controlErrors++;
+        else {this.labelBytes[data.macro].set(data.bytes);this.labelLengths[data.macro]=data.bytes.length;this.labelBarriers[data.macro]=data.barrier;}
+      }
+      if(data.type==='mapping-export')this.port.postMessage({type:'mapping-result',id:data.id,bytes:this.mappingBytes()});
+      if(data.type==='mapping-import'){
+        const ok=this.restoreMappings(data.bytes);this.port.postMessage({type:'mapping-result',id:data.id,ok,bytes:ok?this.mappingBytes():undefined});
+      }
     };
     const bytes = new Uint8Array(this.engine.memory.buffer);
     const string = (pointer: number) => {
@@ -60,7 +76,27 @@ class NaturaProcessor extends AudioWorkletProcessor {
       this.keys.push({ note: this.engine.natura_audition_note(i), label: string(this.engine.natura_audition_name(i)) });
     const keyboardCodes: string[] = [];
     for (let i = 0; i < this.engine.natura_keyboard_count(); i++) keyboardCodes.push(string(this.engine.natura_keyboard_code(i)));
-    this.port.postMessage({ type: 'ready', keyboardCodes, patches: this.patches, keys: this.keys, parameterCount: this.engine.natura_parameter_count() });
+    const restored=!setup.mappingBytes||this.restoreMappings(setup.mappingBytes);
+    this.port.postMessage({ type: 'ready', keyboardCodes, patches: this.patches, keys: this.keys, parameterCount: this.engine.natura_parameter_count(),restored,state:this.state() });
+  }
+  private restoreMappings(bytes:Uint8Array):boolean {
+    const buffer=new Uint8Array(this.engine.memory.buffer,this.engine.natura_state_buffer(),this.engine.natura_state_capacity());
+    if(bytes.length>buffer.length)return false;buffer.set(bytes);return this.engine.natura_mappings_import(bytes.length)!==0;
+  }
+  private mappingBytes():Uint8Array {const count=this.engine.natura_mappings_export();return new Uint8Array(this.engine.memory.buffer,this.engine.natura_state_buffer(),count).slice();}
+  private state():ModulationState {
+    const e=this.engine,get=(kind:number,a=0,b=0)=>e.natura_mod_value(kind,a,b);
+    const memory=new Uint8Array(e.memory.buffer);
+    const macros=Array.from({length:modulation.macroCount},(_,m)=>{
+      const at=e.natura_macro_label(m);let end=at;while(end-at<modulation.labelBytes&&memory[end])end++;
+      // Decode UTF-8 on the main thread; TextDecoder is not required in a worklet.
+      const label=Array.from(memory.slice(at,end)).map(b=>String.fromCharCode(b)).join('');
+      return {label,targets:Array.from({length:modulation.macroTargets},(_,t)=>({destination:get(4,m,t),low:get(5,m,t),high:get(6,m,t)}))};
+    });
+    return {revision:get(12),mappingRevision:get(13),armed:get(14)!==0,macros,
+      routes:Array.from({length:modulation.slots},(_,r)=>({source:get(0,r),destination:get(1,r),via:get(2,r),curve:get(3,r)})),
+      ranges:Array.from({length:e.natura_parameter_count()},(_,p)=>({low:get(9,p),high:get(10,p)})),
+      mappings:Array.from({length:modulation.learnMappings},(_,slot)=>({slot,parameter:get(15,slot),cc:get(16,slot),channel:get(17,slot),scope:get(18,slot),low:get(19,slot),high:get(20,slot)})).filter(m=>m.parameter<e.natura_parameter_count())};
   }
   private apply(command: ArrayLike<number>): void {
     if (command[0] === Op.Power) {
@@ -75,6 +111,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
     if (command[0] === Op.Patch) this.engine.natura_load_patch(command[1]);
     if (command[0] === Op.Midi) this.engine.natura_midi(command[1], command[2], command[3], command[4], command[5], command[6]);
     if (command[0] === Op.Keyboard) this.engine.natura_keyboard(command[1], command[2]);
+    if(command[0]===Op.Modulation&&!this.engine.natura_mod_command(command[1],command[2],command[3],command[4],command[5],command[6],command[8]))this.controlErrors++;
     this.ack = command[7];
   }
   process(inputs: Float32Array[][], outputs: Float32Array[][]): boolean {
@@ -91,6 +128,11 @@ class NaturaProcessor extends AudioWorkletProcessor {
       // Bounded work even if the producer keeps adding commands.
       for (let i = 0; i < 255 && this.commands.read(this.command); i++) this.apply(this.command);
       if (panic) this.engine.natura_panic();
+    }
+    for(let m=0;m<modulation.macroCount;m++)if(this.labelLengths[m]>=0&&this.ack>=this.labelBarriers[m]){
+      for(let b=0;b<this.labelLengths[m];b++)this.stateBuffer[b]=this.labelBytes[m][b];
+      if(!this.engine.natura_macro_label_set(m,this.labelLengths[m]))this.controlErrors++;
+      this.labelLengths[m]=-1;
     }
     this.engine.natura_render(128);
     outputs[0][0].set(this.left);
@@ -116,6 +158,12 @@ class NaturaProcessor extends AudioWorkletProcessor {
     if ((this.quanta & 7) === 0) {
       for (let i = 0; i < 32; i++) this.snapshot[48 + i] = this.engine.natura_voice_led(i);
       for (let i = 0; i < this.engine.natura_parameter_count(); i++) this.snapshot[80 + i] = this.engine.natura_parameter_target(i);
+      for(let i=0;i<this.engine.natura_parameter_count();i++)this.snapshot[LIVE_OFFSET+i]=this.engine.natura_mod_value(8,i,0);
+      for(let i=0;i<modulation.sources.length;i++)this.snapshot[SOURCE_OFFSET+i]=this.engine.natura_mod_value(11,i,0);
+      this.snapshot[STATE_OFFSET]=this.engine.natura_mod_value(12,0,0);
+      this.snapshot[STATE_OFFSET+1]=this.engine.natura_mod_value(13,0,0);
+      this.snapshot[STATE_OFFSET+2]=this.engine.natura_mod_value(14,0,0);
+      this.snapshot[STATE_OFFSET+3]=this.controlErrors;
       this.telemetry?.write(this.snapshot);
     }
     return true;

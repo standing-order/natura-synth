@@ -1,8 +1,9 @@
 import workletUrl from '../../../engine-wasm/processor.ts?worker&url';
 import benchmarkWorkerUrl from '../audio/benchmark.worker.ts?worker&url';
 import { parameters, type ParameterId } from '../generated/parameters';
-import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH } from '../audio/ring';
-import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport } from './EngineBridge';
+import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH,STATE_OFFSET } from '../audio/ring';
+import { modulation } from '../generated/modulation';
+import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport,ModulationState } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private node?: AudioWorkletNode;
@@ -30,8 +31,16 @@ export class WebEngineBridge implements EngineBridge {
   private benchmarkWorker?: Worker;
   private benchmarkSerial = 0;
   private rejectBenchmark?: (cause: Error) => void;
+  private modulationState?:ModulationState;
+  private rangeDirty=false;
+  private lastStateRequest=0;
+  private stateRequestPending=false;
+  private controlErrors=0;
+  private storedMappingRevision=0;
+  private requestId=0;
+  private requests=new Map<number,{resolve:(text:string)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
   constructor(private readonly onError: (message: string) => void = () => {}) {}
-  benchmark(trials: number, progress: (completed: number, total: number) => void): Promise<BenchmarkReport> {
+  benchmark(trials: number, progress: (completed: number, total: number) => void,quick=false): Promise<BenchmarkReport> {
     if (this.powered) return Promise.reject(new Error('Turn POWER off before measuring offline performance.'));
     if (!Number.isInteger(trials) || trials < 1 || trials > 7) return Promise.reject(new Error('Choose 1–7 benchmark trials.'));
     this.cancelBenchmark();
@@ -50,7 +59,7 @@ export class WebEngineBridge implements EngineBridge {
         if (data.type === 'error') { finish(); reject(new Error(data.message)); }
       };
       worker.onerror = event => { event.preventDefault(); if (this.benchmarkWorker !== worker) return; finish(); reject(new Error('The offline benchmark stopped. Reload and try again.')); };
-      worker.postMessage({ trials });
+      worker.postMessage({ trials,quick });
     });
   }
   cancelBenchmark(): void {
@@ -79,7 +88,7 @@ export class WebEngineBridge implements EngineBridge {
       }
       const node = new AudioWorkletNode(context, 'natura-engine', {
         numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
-        processorOptions: { module, commands, telemetry },
+        processorOptions: { module, commands, telemetry,mappingBytes:this.savedMappings() },
       });
       this.node = node;
       await new Promise<void>((resolve, reject) => {
@@ -90,8 +99,20 @@ export class WebEngineBridge implements EngineBridge {
             clearTimeout(timeout);
             if (data.parameterCount !== parameters.length) { reject(new Error('The engine and controls have different versions. Reload the page.')); return; }
             this.patches = data.patches; this.keys = data.keys; this.keyboardCodes = data.keyboardCodes; resolve();
+            this.acceptState(data.state);
+            this.storedMappingRevision=data.state.mappingRevision;
+            if(!data.restored)this.onError('Saved MIDI mappings could not be restored. The stored copy has been preserved; import a valid backup or learn a new mapping.');
           }
           if (data.type === 'telemetry') { this.latest.set(data.values); this.fresh = true; }
+          if(data.type==='state'){
+            this.stateRequestPending=false;this.acceptState(data.state);
+            if(data.state.mappingRevision!==this.storedMappingRevision){this.storeMappings(new TextDecoder().decode(data.mappingBytes));this.storedMappingRevision=data.state.mappingRevision;}
+          }
+          if(data.type==='mapping-result'){
+            const request=this.requests.get(data.id);if(!request)return;clearTimeout(request.timeout);this.requests.delete(data.id);
+            if(data.ok===false)request.reject(new Error('Invalid or unsupported MIDI mapping file. Existing mappings were preserved.'));
+            else {const text=new TextDecoder().decode(data.bytes);if(data.ok)this.storeMappings(text);request.resolve(text);this.rangeDirty=true;}
+          }
         };
       });
       for (const p of parameters) this.setParameter(p.id, this.values.get(p.id)!);
@@ -140,7 +161,32 @@ export class WebEngineBridge implements EngineBridge {
     if (index < 0 || !Number.isFinite(value)) throw new Error('Invalid parameter');
     // The engine validates and clamps. The UI never computes musical data.
     this.values.set(id, value); this.pending[index] = this.send(Op.Parameter, index, value) || Infinity;
+    this.rangeDirty=true;
   }
+  private savedMappings():Uint8Array|undefined {try {const text=localStorage.getItem('natura.midi.v1');return text?new TextEncoder().encode(text):undefined;}catch{this.onError('Browser storage is unavailable. Export MIDI mappings to keep a backup.');return undefined;}}
+  private storeMappings(text:string):void {try{localStorage.setItem('natura.midi.v1',text);}catch{this.onError('MIDI mappings are active but could not be saved in this browser. Export a backup.');}}
+  private acceptState(state:ModulationState):void {
+    const decoder=new TextDecoder();for(const macro of state.macros)macro.label=decoder.decode(Uint8Array.from(macro.label,c=>c.charCodeAt(0)));
+    this.modulationState=state;
+  }
+  getModulationState():ModulationState|undefined{return this.modulationState;}
+  private mod(op:number,a=0,b=0,c=0,d=0,e=0):void {if(!this.powered)throw new Error('Turn POWER on before configuring modulation.');this.send(Op.Modulation,op,a,b,c,d,e);}
+  setRoute(slot:number,source:number,destination:number,via:number,curve:number):void {this.mod(0,slot,source,destination,via,curve);}
+  assignModulation(source:number,destination:number):void {this.mod(1,source,destination);}
+  setMacroTarget(macro:number,slot:number,destination:number,low:number,high:number):void {this.mod(2,macro,slot,destination,low,high);}
+  assignMacro(macro:number,destination:number):void {this.mod(3,macro,destination);}
+  setMacroLabel(macro:number,label:string):void {if(!this.powered)throw new Error('Turn POWER on before editing macro labels.');this.node!.port.postMessage({type:'label',macro,bytes:new TextEncoder().encode(label),barrier:this.sequence});}
+  learnMidi(parameter:number,perPatch:boolean,omni:boolean,low:number,high:number):void {this.mod(4,parameter,Number(perPatch),Number(omni),low,high);}
+  cancelLearn():void{this.mod(5);}
+  removeMapping(slot:number):void{this.mod(6,slot);}
+  setMappingRange(slot:number,low:number,high:number):void{this.mod(7,slot,0,0,low,high);}
+  private mappingRequest(type:'mapping-export'|'mapping-import',bytes?:Uint8Array):Promise<string> {
+    if(!this.powered)return Promise.reject(new Error('Turn POWER on before importing or exporting MIDI mappings.'));
+    const id=++this.requestId;
+    return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{this.requests.delete(id);reject(new Error('The mapping request timed out. Try again with POWER on.'));},5000);this.requests.set(id,{resolve,reject,timeout});this.node!.port.postMessage({type,id,bytes});});
+  }
+  exportMappings():Promise<string>{return this.mappingRequest('mapping-export');}
+  async importMappings(text:string):Promise<void>{const bytes=new TextEncoder().encode(text);if(bytes.length>modulation.stateBytes)throw new Error('The MIDI mapping file is too large.');await this.mappingRequest('mapping-import',bytes);}
   beginGesture(id: ParameterId): void { this.gestures.add(id); }
   endGesture(id: ParameterId): void { this.gestures.delete(id); }
   getPatches(): readonly BasicPatch[] { return this.patches; }
@@ -211,7 +257,11 @@ export class WebEngineBridge implements EngineBridge {
   private acceptTelemetry(into: Float64Array): void {
     for (let i = 0; i < parameters.length; i++) {
       if (this.pending[i] > into[47]) into[80 + i] = this.values.get(parameters[i].id)!;
-      else this.values.set(parameters[i].id, into[80 + i]);
+      else {if(this.values.get(parameters[i].id)!==into[80+i])this.rangeDirty=true;this.values.set(parameters[i].id, into[80 + i]);}
+    }
+    if(into[STATE_OFFSET+3]>this.controlErrors){this.controlErrors=into[STATE_OFFSET+3];this.onError('That routing, macro label or MIDI mapping could not be applied. Check the destination, range, label length and available slots.');}
+    if(!this.stateRequestPending&&performance.now()-this.lastStateRequest>50&&(this.rangeDirty||this.modulationState?.revision!==into[STATE_OFFSET]||this.modulationState?.mappingRevision!==into[STATE_OFFSET+1])){
+      this.lastStateRequest=performance.now();this.rangeDirty=false;this.stateRequestPending=true;this.node?.port.postMessage({type:'state'});
     }
   }
   readTelemetry(into: Float64Array): boolean {
@@ -231,5 +281,6 @@ export class WebEngineBridge implements EngineBridge {
     this.cancelBenchmark(); this.disconnectInput(); this.disconnectMidi();
     this.node?.disconnect(); await this.context?.close();
     this.context = undefined; this.node = undefined; this.initialization = undefined; this.powered = false;
+    for(const request of this.requests.values()){clearTimeout(request.timeout);request.reject(new Error('The audio engine closed.'));}this.requests.clear();
   }
 }

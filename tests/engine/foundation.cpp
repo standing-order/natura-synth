@@ -52,6 +52,9 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   engine.setParameter(natura::index(natura::Param::unison_enabled),1);
   engine.setParameter(natura::index(natura::Param::unison_count),4);
   engine.setParameter(natura::index(natura::Param::filter2_routing),2);
+  accepted &= engine.assignModulation(static_cast<unsigned>(natura::mod::Source::Lfo1),natura::index(natura::Param::filter_cutoff));
+  accepted &= engine.assignMacro(0,natura::index(natura::Param::filter_drive));
+  accepted &= engine.learn(natura::index(natura::Param::filter_emphasis),false,true);engine.midi(0xb0,20,64);
   engine.midi(0xb0,64,127);engine.midi(0x91,60,100);engine.keyboard(0,true);
   for (int i = 0; i < 1024; i++) { accepted &= engine.render(128); if(i==256)engine.setParameter(natura::index(natura::Param::quality_mode),2);
     if(i==512){accepted &= engine.noteOff(48);engine.midi(0xb0,64,0);engine.keyboard(0,false);}
@@ -63,7 +66,7 @@ TEST_CASE("Invalid inputs cannot contaminate the output") {
   natura::Engine engine;
   REQUIRE_FALSE(engine.prepare(0)); REQUIRE_FALSE(engine.prepare(INFINITY));
   REQUIRE(engine.prepare(48000));
-  REQUIRE_FALSE(engine.setParameter(99, 1)); REQUIRE_FALSE(engine.setParameter(0, NAN));
+  REQUIRE_FALSE(engine.setParameter(static_cast<unsigned>(natura::parameters.size()), 1)); REQUIRE_FALSE(engine.setParameter(0, NAN));
   REQUIRE_FALSE(engine.render(4097)); REQUIRE(engine.render(0)); REQUIRE(engine.rms() == 0);
   REQUIRE(engine.setParameter(1, 999)); engine.setPower(true); REQUIRE(engine.render(4096));
   REQUIRE(engine.peak() <= 1);

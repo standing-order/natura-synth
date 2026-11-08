@@ -27,6 +27,15 @@ inline double exp2(double x) noexcept {
   return p * std::bit_cast<double>(static_cast<std::uint64_t>(integer + 1023) << 52);
 }
 inline double exp(double x) noexcept { return exp2(x * 1.44269504088896340736); }
+// Positive, normal inputs only. Identical operation order on native and WASM.
+inline double log2(double x) noexcept {
+  const auto bits=std::bit_cast<std::uint64_t>(x);
+  const int exponent=static_cast<int>((bits>>52)&2047)-1023;
+  const double m=std::bit_cast<double>((bits&0xfffffffffffffull)|(std::uint64_t{1023}<<52));
+  const double z=(m-1)/(m+1),z2=z*z;
+  double sum=0;for(int k=25;k>=1;k-=2)sum=1.0/k+z2*sum;
+  return exponent+2*z*sum*1.44269504088896340736;
+}
 inline double sine(double phase) noexcept {
   double t = phase < 0.5 ? phase : phase - 1;
   if (t > 0.25) t = 0.5 - t;

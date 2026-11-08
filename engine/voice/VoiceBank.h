@@ -16,7 +16,7 @@ public:
   void setSeed(std::uint32_t seed) noexcept;
   void remap(const VoiceBank& source,const Topology& topology,const Values& values) noexcept;
   void noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& values) noexcept;
-  void noteOff(unsigned note,unsigned channel,const Values& values) noexcept;
+  void noteOff(unsigned note,unsigned channel,const Values& values,unsigned releaseVelocity=64) noexcept;
   void pedal(unsigned channel,bool down,const Values& values) noexcept;
   void allNotesOff(bool panic=true) noexcept;
   void channelOff(unsigned channel,const Values& values) noexcept;
@@ -34,12 +34,16 @@ public:
   double voiceLevel(unsigned index)const noexcept { return index<maxVoices?voices_[index].level():0; }
   std::uint64_t steals()const noexcept { return steals_; }
   double preLimiterPeak()const noexcept { return preLimiterPeak_; }
+  void setPlan(const mod::Plan& plan)noexcept {plan_=plan;}
+  const mod::Plan& plan()const noexcept{return plan_;}
+  double modulationValue(unsigned i,const Values& base)const noexcept {return voices_[referenceVoice_].modulationValue(i,base);}
+  double modulationSource(unsigned i)const noexcept{return i<mod::sourceCount?voices_[referenceVoice_].sources()[i]:0;}
 private:
-  struct Held { std::uint64_t order{};unsigned velocity{};bool down{}; };
+  struct Held { std::uint64_t order{};unsigned velocity{};bool down{};double random{};unsigned releaseVelocity{64}; };
   struct Pending { unsigned note{},channel{},velocity{};bool valid{}; };
   struct Group {
     unsigned note{},channel{},fade{},rise{};bool active{},held{};
-    std::uint64_t started{},released{};Pending pending{};Expression frozen{};
+    std::uint64_t started{},released{};Pending pending{};Expression frozen{};double frozenBend{};
   };
   void monoSelect(const Values& values,bool retrigger,bool legato) noexcept;
   void start(unsigned group,unsigned note,unsigned velocity,unsigned channel,const Values& values,bool legato,bool fresh) noexcept;
@@ -59,5 +63,7 @@ private:
   double rate_{48000},dcPole_{},previousLeft_{},previousRight_{},blockedLeft_{},blockedRight_{},preLimiterPeak_{};
   unsigned fadeLength_{144},latestNote_{69},priority_{};
   std::uint64_t serial_{},steals_{};std::uint32_t seed_{1};
+  mod::Plan plan_{};std::array<mod::Lfo,2> globalLfo_{};
+  unsigned referenceVoice_{};std::uint32_t modRandom_{1};
 };
 }

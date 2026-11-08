@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "parameters": [
     {
       "id": "test.frequency",
@@ -20,7 +20,9 @@
       "tip": "Use 220 Hz to check the audio path before testing other pitches.",
       "group": "Diagnostics",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "master.volume",
@@ -40,7 +42,9 @@
       "description": "Sets the output level from silence to unity gain.",
       "tip": "Start quietly and raise your interface level gradually.",
       "group": "Output",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "global"
     },
     {
       "id": "test.enabled",
@@ -60,7 +64,9 @@
       },
       "description": "Switches the diagnostic sine into the output through a smoothed crossfade.",
       "tip": "Turn this off to hear the mono voice.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "osc1.range",
@@ -102,7 +108,9 @@
           "value": 4,
           "label": "2\u2032"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "osc1.shape",
@@ -130,7 +138,9 @@
         "Square",
         "Wide pulse",
         "Narrow pulse"
-      ]
+      ],
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc1.width",
@@ -150,7 +160,9 @@
       },
       "description": "Sweeps pulse duty around the shape detent; centre preserves its nominal width.",
       "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc2.range",
@@ -192,7 +204,9 @@
           "value": 4,
           "label": "2\u2032"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "osc2.shape",
@@ -220,7 +234,9 @@
         "Square",
         "Wide pulse",
         "Narrow pulse"
-      ]
+      ],
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc2.width",
@@ -240,7 +256,9 @@
       },
       "description": "Sweeps pulse duty around the shape detent; centre preserves its nominal width.",
       "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc2.tune",
@@ -260,7 +278,9 @@
       },
       "description": "Offsets this oscillator by up to seven semitones in either direction.",
       "tip": "Small fractional offsets add beating between oscillators.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc3.range",
@@ -306,7 +326,9 @@
           "value": 5,
           "label": "LO"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "osc3.shape",
@@ -334,7 +356,9 @@
         "Square",
         "Wide pulse",
         "Narrow pulse"
-      ]
+      ],
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc3.width",
@@ -354,7 +378,9 @@
       },
       "description": "Sweeps pulse duty around the shape detent; centre preserves its nominal width.",
       "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc3.tune",
@@ -374,7 +400,9 @@
       },
       "description": "Offsets this oscillator by up to seven semitones in either direction.",
       "tip": "Small fractional offsets add beating between oscillators.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc2.sync",
@@ -394,7 +422,9 @@
       },
       "description": "Resets oscillator two at the exact fractional wrap time of oscillator one.",
       "tip": "Raise OSC 2 frequency while holding a note for sync harmonics.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "osc1.fm",
@@ -414,7 +444,9 @@
       },
       "description": "Applies linear frequency modulation from oscillator three, including negative instantaneous frequency.",
       "tip": "An index above one crosses through zero frequency.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc3.keyboard",
@@ -434,7 +466,9 @@
       },
       "description": "Lets oscillator three follow played notes; off holds its pitch at the tuning reference.",
       "tip": "Turn it off for a fixed-pitch modulation source.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "osc3.lowrate",
@@ -455,7 +489,9 @@
       "description": "Sets oscillator three frequency when its range is LO.",
       "tip": "Choose LO in OSC 3 range before adjusting this rate.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "osc.reset",
@@ -475,7 +511,9 @@
       },
       "description": "Restarts oscillator phases on non-legato note-on.",
       "tip": "Leave off for free-running phase relationships.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "mixer.osc1",
@@ -495,7 +533,9 @@
       },
       "description": "Sets this source level from zero to ten before mixer saturation.",
       "tip": "Levels around four are restrained; higher settings add drive.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "mixer.osc1.enabled",
@@ -515,7 +555,9 @@
       },
       "description": "Enables this source in the saturating mixer.",
       "tip": "Its level is smoothed to keep switching quiet.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "mixer.osc2",
@@ -535,7 +577,9 @@
       },
       "description": "Sets this source level from zero to ten before mixer saturation.",
       "tip": "Levels around four are restrained; higher settings add drive.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "mixer.osc2.enabled",
@@ -555,7 +599,9 @@
       },
       "description": "Enables this source in the saturating mixer.",
       "tip": "Its level is smoothed to keep switching quiet.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "mixer.osc3",
@@ -575,7 +621,9 @@
       },
       "description": "Sets this source level from zero to ten before mixer saturation.",
       "tip": "Levels around four are restrained; higher settings add drive.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "mixer.osc3.enabled",
@@ -595,7 +643,9 @@
       },
       "description": "Enables this source in the saturating mixer.",
       "tip": "Its level is smoothed to keep switching quiet.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "mixer.noise",
@@ -615,7 +665,9 @@
       },
       "description": "Sets this source level from zero to ten before mixer saturation.",
       "tip": "Levels around four are restrained; higher settings add drive.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "mixer.noise.enabled",
@@ -635,7 +687,9 @@
       },
       "description": "Enables this source in the saturating mixer.",
       "tip": "Its level is smoothed to keep switching quiet.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "noise.color",
@@ -665,7 +719,9 @@
           "value": 1,
           "label": "Pink"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "filter.cutoff",
@@ -686,7 +742,9 @@
       "description": "Sets the four-pole ladder pole frequency on a logarithmic control.",
       "tip": "Use the contour amount to open it during each note.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter.emphasis",
@@ -706,7 +764,9 @@
       },
       "description": "Feeds the ladder output back into its input; self-oscillation begins near 8.5.",
       "tip": "Bass compensation restores weight as resonance rises.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter.contour",
@@ -726,7 +786,9 @@
       },
       "description": "Sets bipolar depth of the filter contour in octaves.",
       "tip": "Negative values close the filter during the attack.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter.keytrack",
@@ -764,7 +826,9 @@
           "value": 1,
           "label": "Full"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "filter.drive",
@@ -784,7 +848,9 @@
       },
       "description": "Raises input level into the nonlinear ladder stages.",
       "tip": "Higher settings add compression and harmonics.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter.basscomp",
@@ -804,7 +870,9 @@
       },
       "description": "Restores the ladder low-end gain lost to resonance; 0.5 is fifty percent compensation.",
       "tip": "Raise it for a heavier resonant bass.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter.mode",
@@ -842,7 +910,9 @@
           "value": 3,
           "label": "HP"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "filterenv.attack",
@@ -863,7 +933,9 @@
       "description": "Sets the RC-shaped rise to full contour level.",
       "tip": "Shapes cutoff through Filter contour amount.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filterenv.decay",
@@ -884,7 +956,9 @@
       "description": "Sets the exponential fall from the peak to sustain.",
       "tip": "Shapes cutoff through Filter contour amount.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filterenv.release",
@@ -905,7 +979,9 @@
       "description": "Sets the exponential fall to silence after note-off.",
       "tip": "Shapes cutoff through Filter contour amount.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filterenv.sustain",
@@ -925,7 +1001,9 @@
       },
       "description": "Sets the held contour level from zero to one.",
       "tip": "Set zero for a one-shot pluck.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filterenv.releasetie",
@@ -945,7 +1023,9 @@
       },
       "description": "Uses Decay time for Release while enabled.",
       "tip": "Useful for a simple pluck with matching decay and tail.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "filterenv.velocity",
@@ -965,7 +1045,9 @@
       },
       "description": "Scales contour depth with note velocity from zero to full sensitivity.",
       "tip": "Shapes cutoff through Filter contour amount.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "ampenv.attack",
@@ -986,7 +1068,9 @@
       "description": "Sets the RC-shaped rise to full contour level.",
       "tip": "Shapes the note loudness.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "ampenv.decay",
@@ -1007,7 +1091,9 @@
       "description": "Sets the exponential fall from the peak to sustain.",
       "tip": "Shapes the note loudness.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "ampenv.release",
@@ -1028,7 +1114,9 @@
       "description": "Sets the exponential fall to silence after note-off.",
       "tip": "Shapes the note loudness.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "ampenv.sustain",
@@ -1048,7 +1136,9 @@
       },
       "description": "Sets the held contour level from zero to one.",
       "tip": "Set zero for a one-shot pluck.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "ampenv.releasetie",
@@ -1068,7 +1158,9 @@
       },
       "description": "Uses Decay time for Release while enabled.",
       "tip": "Useful for a simple pluck with matching decay and tail.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "ampenv.velocity",
@@ -1088,7 +1180,9 @@
       },
       "description": "Scales contour depth with note velocity from zero to full sensitivity.",
       "tip": "Shapes the note loudness.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "voice.priority",
@@ -1122,13 +1216,15 @@
           "value": 2,
           "label": "High"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "voice.glide",
       "name": "Glide",
       "shortName": "GLIDE",
-      "group": "Voice",
+      "group": "Controllers",
       "min": 0,
       "max": 10,
       "skew": 0.25,
@@ -1142,7 +1238,9 @@
       },
       "description": "Sets the duration of the curved pitch transition to a new note.",
       "tip": "At zero the note changes immediately.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "voice.glidemode",
@@ -1172,7 +1270,9 @@
           "value": 1,
           "label": "Constant rate"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "voice.glidelegato",
@@ -1192,7 +1292,9 @@
       },
       "description": "Applies glide only when another note is already held.",
       "tip": "Use overlapping notes for connected lines.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "voice.retrigger",
@@ -1222,13 +1324,15 @@
           "value": 1,
           "label": "Legato"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "master.tune",
       "name": "Master tune",
       "shortName": "MASTERTU",
-      "group": "Voice",
+      "group": "Controllers",
       "min": -100,
       "max": 100,
       "skew": 1,
@@ -1242,7 +1346,9 @@
       },
       "description": "Offsets all oscillator pitches in cents.",
       "tip": "One hundred cents is one semitone.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "master.reference",
@@ -1263,7 +1369,9 @@
       "description": "Sets the reference frequency of note A4.",
       "tip": "The default reference is 440 Hz.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "master.drive",
@@ -1283,7 +1391,9 @@
       },
       "description": "Drives an oversampled output saturation stage before master volume.",
       "tip": "Use it to thicken the complete voice.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "global"
     },
     {
       "id": "master.limiter",
@@ -1303,7 +1413,9 @@
       },
       "description": "Enables the oversampled soft safety limiter and final -0.3 dBFS guard.",
       "tip": "Leave it enabled for normal listening.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "voice.curve",
@@ -1337,7 +1449,9 @@
           "value": 2,
           "label": "Snappy"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "voice.mode",
@@ -1375,7 +1489,9 @@
           "value": 3,
           "label": "Unison"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "voice.polyphony",
@@ -1461,7 +1577,9 @@
           "value": 16,
           "label": "16"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "unison.enabled",
@@ -1481,7 +1599,9 @@
       },
       "description": "Adds a unison stack to every Poly note. Unison mode always uses the stack.",
       "tip": "Adds a unison stack to every Poly note. Unison mode always uses the stack.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "unison.count",
@@ -1535,7 +1655,9 @@
           "value": 8,
           "label": "8"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "unison.detune",
@@ -1555,7 +1677,9 @@
       },
       "description": "Spreads stacked pitches around the played note with a curved distribution.",
       "tip": "Spreads stacked pitches around the played note with a curved distribution.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "voice.spread",
@@ -1575,7 +1699,9 @@
       },
       "description": "Spreads poly and unison voices across the stereo field.",
       "tip": "Spreads poly and unison voices across the stereo field.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "voice.dna",
@@ -1595,7 +1721,9 @@
       },
       "description": "Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.",
       "tip": "Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "dna.tuning",
@@ -1615,7 +1743,9 @@
       },
       "description": "Scales this part of the global DNA amount.",
       "tip": "Scales this part of the global DNA amount.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "dna.drift",
@@ -1635,7 +1765,9 @@
       },
       "description": "Scales this part of the global DNA amount.",
       "tip": "Scales this part of the global DNA amount.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "dna.filter",
@@ -1655,7 +1787,9 @@
       },
       "description": "Scales this part of the global DNA amount.",
       "tip": "Scales this part of the global DNA amount.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "dna.envelope",
@@ -1675,7 +1809,9 @@
       },
       "description": "Scales this part of the global DNA amount.",
       "tip": "Scales this part of the global DNA amount.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "dna.vca",
@@ -1695,7 +1831,9 @@
       },
       "description": "Scales this part of the global DNA amount.",
       "tip": "Scales this part of the global DNA amount.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "dna.asymmetry",
@@ -1715,7 +1853,9 @@
       },
       "description": "Adds a slight waveform asymmetry, scaled by DNA.",
       "tip": "Adds a slight waveform asymmetry, scaled by DNA.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "dna.curvature",
@@ -1735,7 +1875,9 @@
       },
       "description": "Adds capacitor-like saw droop, scaled by DNA.",
       "tip": "Adds capacitor-like saw droop, scaled by DNA.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "quality.mode",
@@ -1769,7 +1911,9 @@
           "value": 2,
           "label": "Ultra \u00b7 8x"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "mixer.fifth",
@@ -1789,7 +1933,9 @@
       },
       "description": "Sets the fifth mixer channel level before saturation.",
       "tip": "Sets the fifth mixer channel level before saturation.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "mixer.fifth.enabled",
@@ -1809,7 +1955,9 @@
       },
       "description": "Enables the fifth mixer channel.",
       "tip": "Enables the fifth mixer channel.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "input.source",
@@ -1839,7 +1987,9 @@
           "value": 1,
           "label": "External audio"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "filter2.cutoff",
@@ -1860,7 +2010,9 @@
       "description": "Sets the secondary filter frequency.",
       "tip": "Sets the secondary filter frequency.",
       "kind": "continuous",
-      "scale": "log"
+      "scale": "log",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter2.resonance",
@@ -1880,7 +2032,9 @@
       },
       "description": "Raises the secondary filter resonance.",
       "tip": "Raises the secondary filter resonance.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter2.keytrack",
@@ -1900,7 +2054,9 @@
       },
       "description": "Sets secondary filter keyboard tracking, anchored at A4.",
       "tip": "Sets secondary filter keyboard tracking, anchored at A4.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "filter2.mode",
@@ -1938,7 +2094,9 @@
           "value": 3,
           "label": "Notch"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "filter2.routing",
@@ -1972,7 +2130,9 @@
           "value": 2,
           "label": "Parallel"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.mpe",
@@ -1992,7 +2152,9 @@
       },
       "description": "Enables MPE zones. The lower zone defaults to fifteen member channels; the upper zone is optional.",
       "tip": "Uses channel 1 as the zone master and following channels for independent note expression.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.members",
@@ -2078,13 +2240,15 @@
           "value": 15,
           "label": "15"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.bendup",
       "name": "Pitch bend up",
       "shortName": "PITCHBEN",
-      "group": "MIDI",
+      "group": "Controllers",
       "min": 0,
       "max": 24,
       "default": 2,
@@ -2098,13 +2262,15 @@
       },
       "description": "Sets the global pitch-wheel range.",
       "tip": "Sets the global pitch-wheel range.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.benddown",
       "name": "Pitch bend down",
       "shortName": "PITCHBEN",
-      "group": "MIDI",
+      "group": "Controllers",
       "min": 0,
       "max": 24,
       "default": 2,
@@ -2118,7 +2284,9 @@
       },
       "description": "Sets the global pitch-wheel range.",
       "tip": "Sets the global pitch-wheel range.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.mpebend",
@@ -2138,7 +2306,9 @@
       },
       "description": "Sets the default per-member pitch range; MIDI RPN 0 can override it.",
       "tip": "Sets the default per-member pitch range; MIDI RPN 0 can override it.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.pressure",
@@ -2158,7 +2328,9 @@
       },
       "description": "Scales pressure-driven amplifier expression for each note.",
       "tip": "Scales pressure-driven amplifier expression for each note.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "midi.slide",
@@ -2178,7 +2350,9 @@
       },
       "description": "Sets per-note CC74 cutoff movement around its neutral centre.",
       "tip": "Sets per-note CC74 cutoff movement around its neutral centre.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": true,
+      "modScope": "voice"
     },
     {
       "id": "midi.velocitycurve",
@@ -2216,7 +2390,9 @@
           "value": 3,
           "label": "Fixed"
         }
-      ]
+      ],
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.fixedvelocity",
@@ -2236,7 +2412,9 @@
       },
       "description": "Sets the Fixed velocity curve value.",
       "tip": "Sets the Fixed velocity curve value.",
-      "kind": "continuous"
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "audition.loop",
@@ -2256,7 +2434,9 @@
       },
       "description": "Repeats the fixed C++ audition phrase; All notes off stops it.",
       "tip": "Repeats the fixed C++ audition phrase; All notes off stops it.",
-      "kind": "switch"
+      "kind": "switch",
+      "modulatable": false,
+      "modScope": "voice"
     },
     {
       "id": "midi.uppermembers",
@@ -2342,6 +2522,1711 @@
           "value": 15,
           "label": "15"
         }
+      ],
+      "modulatable": false,
+      "modScope": "voice"
+    },
+    {
+      "id": "osc1.pitch",
+      "name": "Oscillator 1 pitch",
+      "shortName": "OSC1 ST",
+      "group": "Oscillators",
+      "min": -48,
+      "max": 48,
+      "default": 0,
+      "unit": "st",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 st",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Oscillator 1 pitch.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 0.125,
+      "modScope": "voice"
+    },
+    {
+      "id": "osc2.pitch",
+      "name": "Oscillator 2 pitch",
+      "shortName": "OSC2 ST",
+      "group": "Oscillators",
+      "min": -48,
+      "max": 48,
+      "default": 0,
+      "unit": "st",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 st",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Oscillator 2 pitch.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 0.125,
+      "modScope": "voice"
+    },
+    {
+      "id": "osc3.pitch",
+      "name": "Oscillator 3 pitch",
+      "shortName": "OSC3 ST",
+      "group": "Oscillators",
+      "min": -48,
+      "max": 48,
+      "default": 0,
+      "unit": "st",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 st",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Oscillator 3 pitch.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 0.125,
+      "modScope": "voice"
+    },
+    {
+      "id": "amp.level",
+      "name": "Voice amplitude",
+      "shortName": "AMP",
+      "group": "Output",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Voice amplitude.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "voice.pan",
+      "name": "Voice pan",
+      "shortName": "PAN",
+      "group": "Voice",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Voice pan.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "lfo1.rate",
+      "name": "LFO 1 rate",
+      "shortName": "RATE",
+      "group": "LFO 1",
+      "min": 0.01,
+      "max": 50,
+      "default": 1,
+      "unit": "Hz",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 Hz",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 rate.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo",
+      "scale": "log"
+    },
+    {
+      "id": "lfo1.shape",
+      "name": "LFO 1 shape",
+      "shortName": "SHAPE",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 shape.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Sine"
+        },
+        {
+          "value": 1,
+          "label": "Triangle"
+        },
+        {
+          "value": 2,
+          "label": "Saw Up"
+        },
+        {
+          "value": 3,
+          "label": "Saw Down"
+        },
+        {
+          "value": 4,
+          "label": "Square"
+        },
+        {
+          "value": 5,
+          "label": "Sample and Hold"
+        },
+        {
+          "value": 6,
+          "label": "Smooth Random"
+        }
+      ]
+    },
+    {
+      "id": "lfo1.sync",
+      "name": "LFO 1 tempo sync",
+      "shortName": "SYNC",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "switch",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 tempo sync.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "lfo1.division",
+      "name": "LFO 1 division",
+      "shortName": "DIVISION",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 29,
+      "default": 15,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 division.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "8 bars"
+        },
+        {
+          "value": 1,
+          "label": "8 bars dotted"
+        },
+        {
+          "value": 2,
+          "label": "8 bars triplet"
+        },
+        {
+          "value": 3,
+          "label": "4 bars"
+        },
+        {
+          "value": 4,
+          "label": "4 bars dotted"
+        },
+        {
+          "value": 5,
+          "label": "4 bars triplet"
+        },
+        {
+          "value": 6,
+          "label": "2 bars"
+        },
+        {
+          "value": 7,
+          "label": "2 bars dotted"
+        },
+        {
+          "value": 8,
+          "label": "2 bars triplet"
+        },
+        {
+          "value": 9,
+          "label": "1 bar"
+        },
+        {
+          "value": 10,
+          "label": "1 bar dotted"
+        },
+        {
+          "value": 11,
+          "label": "1 bar triplet"
+        },
+        {
+          "value": 12,
+          "label": "1/2"
+        },
+        {
+          "value": 13,
+          "label": "1/2 dotted"
+        },
+        {
+          "value": 14,
+          "label": "1/2 triplet"
+        },
+        {
+          "value": 15,
+          "label": "1/4"
+        },
+        {
+          "value": 16,
+          "label": "1/4 dotted"
+        },
+        {
+          "value": 17,
+          "label": "1/4 triplet"
+        },
+        {
+          "value": 18,
+          "label": "1/8"
+        },
+        {
+          "value": 19,
+          "label": "1/8 dotted"
+        },
+        {
+          "value": 20,
+          "label": "1/8 triplet"
+        },
+        {
+          "value": 21,
+          "label": "1/16"
+        },
+        {
+          "value": 22,
+          "label": "1/16 dotted"
+        },
+        {
+          "value": 23,
+          "label": "1/16 triplet"
+        },
+        {
+          "value": 24,
+          "label": "1/32"
+        },
+        {
+          "value": 25,
+          "label": "1/32 dotted"
+        },
+        {
+          "value": 26,
+          "label": "1/32 triplet"
+        },
+        {
+          "value": 27,
+          "label": "1/64"
+        },
+        {
+          "value": 28,
+          "label": "1/64 dotted"
+        },
+        {
+          "value": 29,
+          "label": "1/64 triplet"
+        }
+      ]
+    },
+    {
+      "id": "lfo1.fade",
+      "name": "LFO 1 fade-in",
+      "shortName": "FADE",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "unit": "s",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 fade-in.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo"
+    },
+    {
+      "id": "lfo1.phase",
+      "name": "LFO 1 phase",
+      "shortName": "PHASE",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 phase.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo"
+    },
+    {
+      "id": "lfo1.bipolar",
+      "name": "LFO 1 bipolar",
+      "shortName": "BIPOLAR",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": "",
+      "kind": "switch",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 bipolar.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "lfo1.trigger",
+      "name": "LFO 1 trigger",
+      "shortName": "TRIGGER",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 2,
+      "default": 2,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 trigger.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Free"
+        },
+        {
+          "value": 1,
+          "label": "Key"
+        },
+        {
+          "value": 2,
+          "label": "Global"
+        }
+      ]
+    },
+    {
+      "id": "lfo1.depth",
+      "name": "LFO 1 depth",
+      "shortName": "DEPTH",
+      "group": "LFO 1",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 1 depth.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo"
+    },
+    {
+      "id": "lfo2.rate",
+      "name": "LFO 2 rate",
+      "shortName": "RATE",
+      "group": "LFO 2",
+      "min": 0.01,
+      "max": 50,
+      "default": 1,
+      "unit": "Hz",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 Hz",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 rate.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo",
+      "scale": "log"
+    },
+    {
+      "id": "lfo2.shape",
+      "name": "LFO 2 shape",
+      "shortName": "SHAPE",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 shape.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Sine"
+        },
+        {
+          "value": 1,
+          "label": "Triangle"
+        },
+        {
+          "value": 2,
+          "label": "Saw Up"
+        },
+        {
+          "value": 3,
+          "label": "Saw Down"
+        },
+        {
+          "value": 4,
+          "label": "Square"
+        },
+        {
+          "value": 5,
+          "label": "Sample and Hold"
+        },
+        {
+          "value": 6,
+          "label": "Smooth Random"
+        }
+      ]
+    },
+    {
+      "id": "lfo2.sync",
+      "name": "LFO 2 tempo sync",
+      "shortName": "SYNC",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "switch",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 tempo sync.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "lfo2.division",
+      "name": "LFO 2 division",
+      "shortName": "DIVISION",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 29,
+      "default": 15,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 division.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "8 bars"
+        },
+        {
+          "value": 1,
+          "label": "8 bars dotted"
+        },
+        {
+          "value": 2,
+          "label": "8 bars triplet"
+        },
+        {
+          "value": 3,
+          "label": "4 bars"
+        },
+        {
+          "value": 4,
+          "label": "4 bars dotted"
+        },
+        {
+          "value": 5,
+          "label": "4 bars triplet"
+        },
+        {
+          "value": 6,
+          "label": "2 bars"
+        },
+        {
+          "value": 7,
+          "label": "2 bars dotted"
+        },
+        {
+          "value": 8,
+          "label": "2 bars triplet"
+        },
+        {
+          "value": 9,
+          "label": "1 bar"
+        },
+        {
+          "value": 10,
+          "label": "1 bar dotted"
+        },
+        {
+          "value": 11,
+          "label": "1 bar triplet"
+        },
+        {
+          "value": 12,
+          "label": "1/2"
+        },
+        {
+          "value": 13,
+          "label": "1/2 dotted"
+        },
+        {
+          "value": 14,
+          "label": "1/2 triplet"
+        },
+        {
+          "value": 15,
+          "label": "1/4"
+        },
+        {
+          "value": 16,
+          "label": "1/4 dotted"
+        },
+        {
+          "value": 17,
+          "label": "1/4 triplet"
+        },
+        {
+          "value": 18,
+          "label": "1/8"
+        },
+        {
+          "value": 19,
+          "label": "1/8 dotted"
+        },
+        {
+          "value": 20,
+          "label": "1/8 triplet"
+        },
+        {
+          "value": 21,
+          "label": "1/16"
+        },
+        {
+          "value": 22,
+          "label": "1/16 dotted"
+        },
+        {
+          "value": 23,
+          "label": "1/16 triplet"
+        },
+        {
+          "value": 24,
+          "label": "1/32"
+        },
+        {
+          "value": 25,
+          "label": "1/32 dotted"
+        },
+        {
+          "value": 26,
+          "label": "1/32 triplet"
+        },
+        {
+          "value": 27,
+          "label": "1/64"
+        },
+        {
+          "value": 28,
+          "label": "1/64 dotted"
+        },
+        {
+          "value": 29,
+          "label": "1/64 triplet"
+        }
+      ]
+    },
+    {
+      "id": "lfo2.fade",
+      "name": "LFO 2 fade-in",
+      "shortName": "FADE",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "unit": "s",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 fade-in.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo"
+    },
+    {
+      "id": "lfo2.phase",
+      "name": "LFO 2 phase",
+      "shortName": "PHASE",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 phase.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo"
+    },
+    {
+      "id": "lfo2.bipolar",
+      "name": "LFO 2 bipolar",
+      "shortName": "BIPOLAR",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": "",
+      "kind": "switch",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 bipolar.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "lfo2.trigger",
+      "name": "LFO 2 trigger",
+      "shortName": "TRIGGER",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 2,
+      "default": 2,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 trigger.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Free"
+        },
+        {
+          "value": 1,
+          "label": "Key"
+        },
+        {
+          "value": 2,
+          "label": "Global"
+        }
+      ]
+    },
+    {
+      "id": "lfo2.depth",
+      "name": "LFO 2 depth",
+      "shortName": "DEPTH",
+      "group": "LFO 2",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "LFO 2 depth.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "lfo"
+    },
+    {
+      "id": "modenv.attack",
+      "name": "Mod envelope attack",
+      "shortName": "ATTACK",
+      "group": "Mod Envelope",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.01,
+      "unit": "s",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Mod envelope attack.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice",
+      "scale": "log"
+    },
+    {
+      "id": "modenv.decay",
+      "name": "Mod envelope decay",
+      "shortName": "DECAY",
+      "group": "Mod Envelope",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.2,
+      "unit": "s",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Mod envelope decay.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice",
+      "scale": "log"
+    },
+    {
+      "id": "modenv.sustain",
+      "name": "Mod envelope sustain",
+      "shortName": "SUSTAIN",
+      "group": "Mod Envelope",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Mod envelope sustain.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "modenv.release",
+      "name": "Mod envelope release",
+      "shortName": "RELEASE",
+      "group": "Mod Envelope",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.2,
+      "unit": "s",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Mod envelope release.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice",
+      "scale": "log"
+    },
+    {
+      "id": "modenv.loop",
+      "name": "Mod envelope loop",
+      "shortName": "LOOP",
+      "group": "Mod Envelope",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "switch",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Mod envelope loop.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "modenv.curve",
+      "name": "Mod envelope curve",
+      "shortName": "CURVE",
+      "group": "Mod Envelope",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Mod envelope curve.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Exponential"
+        },
+        {
+          "value": 1,
+          "label": "Linear"
+        },
+        {
+          "value": 2,
+          "label": "Snappy"
+        }
+      ]
+    },
+    {
+      "id": "controllers.mix",
+      "name": "Mod Mix",
+      "shortName": "MOD MIX",
+      "group": "Controllers",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Blends oscillator three into noise for classic wheel-controlled modulation.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "controllers.osc",
+      "name": "Oscillator modulation",
+      "shortName": "OSC MOD",
+      "group": "Controllers",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "switch",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Oscillator modulation.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "controllers.filter",
+      "name": "Filter modulation",
+      "shortName": "FILT MOD",
+      "group": "Controllers",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "switch",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Filter modulation.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "controllers.pitchdepth",
+      "name": "Classic pitch depth",
+      "shortName": "PITCH DP",
+      "group": "Controllers",
+      "min": 0,
+      "max": 12,
+      "default": 2,
+      "unit": "st",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 st",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Classic pitch depth.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "controllers.filterdepth",
+      "name": "Classic filter depth",
+      "shortName": "FILT DP",
+      "group": "Controllers",
+      "min": 0,
+      "max": 4,
+      "default": 2,
+      "unit": "oct",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 oct",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Classic filter depth.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": true,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "controllers.wheel",
+      "name": "Mod wheel",
+      "shortName": "WHEEL",
+      "group": "Controllers",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Mod wheel.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "macro1.value",
+      "name": "Macro 1",
+      "shortName": "MACRO 1",
+      "group": "Macros",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Macro 1.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "macro2.value",
+      "name": "Macro 2",
+      "shortName": "MACRO 2",
+      "group": "Macros",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Macro 2.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "macro3.value",
+      "name": "Macro 3",
+      "shortName": "MACRO 3",
+      "group": "Macros",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Macro 3.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "macro4.value",
+      "name": "Macro 4",
+      "shortName": "MACRO 4",
+      "group": "Macros",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Macro 4.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix1.amount",
+      "name": "Slot 1 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 1 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix2.amount",
+      "name": "Slot 2 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 2 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix3.amount",
+      "name": "Slot 3 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 3 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix4.amount",
+      "name": "Slot 4 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 4 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix5.amount",
+      "name": "Slot 5 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 5 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix6.amount",
+      "name": "Slot 6 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 6 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix7.amount",
+      "name": "Slot 7 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 7 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix8.amount",
+      "name": "Slot 8 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 8 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix9.amount",
+      "name": "Slot 9 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 9 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix10.amount",
+      "name": "Slot 10 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 10 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix11.amount",
+      "name": "Slot 11 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 11 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix12.amount",
+      "name": "Slot 12 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 12 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix13.amount",
+      "name": "Slot 13 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 13 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix14.amount",
+      "name": "Slot 14 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 14 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix15.amount",
+      "name": "Slot 15 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 15 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "matrix16.amount",
+      "name": "Slot 16 amount",
+      "shortName": "AMOUNT",
+      "group": "Matrix",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "unit": "",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Slot 16 amount.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "clock.tempo",
+      "name": "Tempo reference",
+      "shortName": "TEMPO",
+      "group": "Clock Reference",
+      "min": 20,
+      "max": 300,
+      "default": 120,
+      "unit": "BPM",
+      "kind": "continuous",
+      "skew": 1,
+      "displayFormat": "0.00 BPM",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Tempo reference.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "clock.numerator",
+      "name": "Meter numerator",
+      "shortName": "BEATS",
+      "group": "Clock Reference",
+      "min": 1,
+      "max": 16,
+      "default": 4,
+      "unit": "",
+      "kind": "integer",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Meter numerator.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice"
+    },
+    {
+      "id": "clock.denominator",
+      "name": "Meter denominator",
+      "shortName": "UNIT",
+      "group": "Clock Reference",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "unit": "",
+      "kind": "choice",
+      "skew": 1,
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Meter denominator.",
+      "tip": "Double-click to restore the default.",
+      "modulatable": false,
+      "modSpan": 1,
+      "modScope": "voice",
+      "options": [
+        {
+          "value": 0,
+          "label": "2"
+        },
+        {
+          "value": 1,
+          "label": "4"
+        },
+        {
+          "value": 2,
+          "label": "8"
+        },
+        {
+          "value": 3,
+          "label": "16"
+        }
       ]
     }
   ],
@@ -2359,6 +4244,219 @@
     "MIDI",
     "Input",
     "Output",
-    "Diagnostics"
-  ]
+    "Diagnostics",
+    "Controllers",
+    "LFO 1",
+    "LFO 2",
+    "Mod Envelope",
+    "Macros",
+    "Matrix",
+    "Clock Reference",
+    "Oscillators"
+  ],
+  "modulation": {
+    "slots": 16,
+    "macroCount": 4,
+    "macroTargets": 8,
+    "labelCodepoints": 16,
+    "labelBytes": 64,
+    "learnMappings": 64,
+    "stateBytes": 16384,
+    "defaultAssignmentAmount": 0.25,
+    "sources": [
+      {
+        "id": 0,
+        "key": "None",
+        "name": "None",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": 1,
+        "key": "Lfo1",
+        "name": "LFO 1",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "id": 2,
+        "key": "Lfo2",
+        "name": "LFO 2",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "id": 3,
+        "key": "Osc3",
+        "name": "OSC 3",
+        "min": -2,
+        "max": 2
+      },
+      {
+        "id": 4,
+        "key": "Noise",
+        "name": "Noise",
+        "min": -3,
+        "max": 3
+      },
+      {
+        "id": 5,
+        "key": "FilterEnv",
+        "name": "Filter Env",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 6,
+        "key": "AmpEnv",
+        "name": "Amp Env",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 7,
+        "key": "ModEnv",
+        "name": "Mod Env",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 8,
+        "key": "Velocity",
+        "name": "Velocity",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 9,
+        "key": "ReleaseVelocity",
+        "name": "Release Velocity",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 10,
+        "key": "Note",
+        "name": "Note",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 11,
+        "key": "Wheel",
+        "name": "Mod Wheel",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 12,
+        "key": "Bend",
+        "name": "Pitch Bend",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "id": 13,
+        "key": "Aftertouch",
+        "name": "Channel Aftertouch",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 14,
+        "key": "PolyPressure",
+        "name": "Poly Pressure",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 15,
+        "key": "MpePressure",
+        "name": "MPE Pressure",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 16,
+        "key": "MpeSlide",
+        "name": "MPE Slide",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "id": 17,
+        "key": "Macro1",
+        "name": "Macro 1",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 18,
+        "key": "Macro2",
+        "name": "Macro 2",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 19,
+        "key": "Macro3",
+        "name": "Macro 3",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 20,
+        "key": "Macro4",
+        "name": "Macro 4",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 21,
+        "key": "RandomNote",
+        "name": "Random per Note",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 22,
+        "key": "VoiceIndex",
+        "name": "Voice Index",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": 23,
+        "key": "UnisonSpread",
+        "name": "Unison Spread",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "id": 24,
+        "key": "Constant",
+        "name": "Constant",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "curves": [
+      "Linear",
+      "Exponential",
+      "Logarithmic",
+      "Stepped"
+    ],
+    "lfoDivisionQuarters": [
+      null,
+      null,
+      null,
+      null,
+      2,
+      1,
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+    ]
+  }
 }

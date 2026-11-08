@@ -52,7 +52,7 @@ public:
   private:
     double asymmetry{},curvature{};bool altered_{};
   };
-  void reset(double phase = 0) noexcept { phase_ = wrap(phase); raw_.fill(0); correction_.fill(0); cursor_ = 0; }
+  void reset(double phase = 0) noexcept { phase_ = wrap(phase); raw_.fill(0); correction_.fill(0); cursor_ = 0; dutyKnown_=false; }
   double phase() const noexcept { return phase_; }
   void skip(double increment) noexcept { phase_=wrap(phase_+increment); }
   void randomPhase(double phase) noexcept { reset(phase); }
@@ -60,6 +60,15 @@ public:
     if (increment > 0 && phase_+increment >= 1) return (1-phase_)/increment;
     if (increment < 0 && phase_+increment < 0) return -phase_/increment;
     return -1;
+  }
+  NATURA_INLINE double tickMoving(double increment,const Shape& shape,double sync=-1)noexcept {
+    // A moving duty boundary can cross a stationary phase between base frames.
+    // Correct that edge as well as crossings caused by phase advance.
+    if(dutyKnown_&&shape.pulse&&(phase_<previousDuty_)!=(phase_<shape.duty)){
+      const double direction=phase_<shape.duty?-1:1;
+      add(0,direction*(shape.altered()?shape.pulseStep:-2*shape.pulse),0);
+    }
+    previousDuty_=shape.duty;dutyKnown_=true;return tick(increment,shape,sync);
   }
   NATURA_INLINE double tick(double increment, const Shape& shape, double sync = -1) noexcept {
     increment = std::clamp(increment, -0.45, 0.45);
@@ -103,6 +112,7 @@ private:
     phase_ = wrap(phase_+delta);
   }
   double phase_{};
+  double previousDuty_{.5};bool dutyKnown_{};
   std::array<double, 8> raw_{}, correction_{};
   unsigned cursor_{};
 };

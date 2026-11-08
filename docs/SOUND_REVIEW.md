@@ -1,6 +1,6 @@
 # Human listening review
 
-## Milestone 2 · Awaiting producer listening
+## Milestone 2 · Continuation authorized; reference check open
 
 - Forest Choir: can you hear the chord notes clearly, with useful width and a smooth tail?
 - Orbit: does the unison feel wide and alive without losing its centre?
@@ -9,7 +9,7 @@
 - On your normal audio device, are stealing, quality changes, patch changes and All notes off free of clicks?
 - With your controller, do sustain and MPE release tails behave naturally?
 
-The owner authorized implementation with "ok continue". No Milestone 2 listening judgment has been supplied yet. Record each observation with browser, audio device, patch and settings; turn complaints into measurements and fixes.
+The owner authorized implementation with "ok continue". On 2026-11-08 the owner wrote "sounds good! continue", authorizing Milestone 3. No specific listening observations were supplied. Record each observation with browser, audio device, patch and settings; turn complaints into measurements and fixes.
 
 ## Milestone 1 · Continuation authorized; reference check open
 

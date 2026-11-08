@@ -12,13 +12,14 @@ bool Engine::prepare(double rate,unsigned factor) noexcept {
   values_[index(Param::quality_mode)]=targets_[index(Param::quality_mode)]=factor==2?0:factor==8?2:1;
   oldValues_=values_;channels_.fill({});expressions_.fill({});oldExpressions_=expressions_;keys_.fill(-1);
   lowerMembers_=upperMembers_=0;keyboardOctave_=3;keyboardVelocity_=100;expressionDirty_=topologyDirty_=zoneDirty_=priorityDirty_=true;hostFrameSet_=looping_=false;hostFrame_=0;
-  bank_.prepare(rate,factor);oldBank_.prepare(rate,factor);
+  bank_.prepare(rate,factor);oldBank_.prepare(rate,factor);pendingPlan_=mod::Plan{};planDirty_=false;stateRevision_=0;learn_=mod::MidiLearn{};queuedOverrides_.fill(false);
   for(auto& c:output_)c.fill(0);
   for(auto& c:input_)c.fill(0);
   return true;
 }
 bool Engine::setParameter(unsigned i,float value) noexcept {
   if(i>=parameters.size()||!std::isfinite(value))return false;
+  if(pendingPatch_!=~0u){queuedValues_[i]=std::clamp(static_cast<double>(value),static_cast<double>(parameters[i].minimum),static_cast<double>(parameters[i].maximum));queuedOverrides_[i]=true;return true;}
   if(i==index(Param::voice_mode)||i==index(Param::voice_polyphony)||i==index(Param::unison_enabled)||i==index(Param::unison_count)||i==index(Param::quality_mode))topologyDirty_=true;
   if(i==index(Param::midi_mpe)||i==index(Param::midi_members)||i==index(Param::midi_uppermembers)){zoneDirty_=true;if(i!=index(Param::midi_mpe))zoneLastUpper_=i==index(Param::midi_uppermembers);}
   if(i==index(Param::voice_priority))priorityDirty_=true;
@@ -81,6 +82,8 @@ void Engine::configureZones() noexcept {
 }
 void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
   auto& ch=channels_[c];const int zone=manager(c);
+  const unsigned revision=learn_.revision();if(!learn_.captured(c,cc)){++eventErrors_;return;}if(revision!=learn_.revision())++stateRevision_;
+  if(learn_.apply(c,cc,v,patch_+1,[&](unsigned p,double value){setParameter(p,static_cast<float>(value));}))return;
   // MPE member channels carry only per-note expressive controllers and RPN.
   if(zone>=0&&cc!=74&&cc!=101&&cc!=100&&cc!=6&&cc!=38)return;
   if(cc==101){ch.rpnMsb=v;}
@@ -95,7 +98,7 @@ void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
       setParameter(index(Param::midi_members),static_cast<float>(low));setParameter(index(Param::midi_uppermembers),static_cast<float>(high));setParameter(index(Param::midi_mpe),(low||high)?1.f:0.f);configureZones();
     }
   }
-  if(cc==1){ch.wheel=v;}
+  if(cc==1){ch.wheel=v;ch.wheelSeen=true;}
   if(cc==7){ch.volume=v;}
   if(cc==11){ch.expression=v;}
   if(cc==10){ch.pan=v;}
@@ -117,7 +120,7 @@ void Engine::dispatch(const Event& e) noexcept {
   if(e.kind==Kind::Note){if(e.two)bank_.noteOn(e.one,velocity(e.two),e.status,values_);else {if(expressionDirty_)updateExpressions();bank_.latchExpression(e.status,e.one,expressions_[e.status]);bank_.noteOff(e.one,e.status,values_);}return;}
   const unsigned c=e.status&15,type=e.status&0xf0;auto& ch=channels_[c];
   if(type==0x90&&e.two){bank_.noteOn(e.one,velocity(e.two),c,values_);return;}
-  if(type==0x80||type==0x90){if(expressionDirty_)updateExpressions();bank_.latchExpression(c,e.one,expressions_[c]);bank_.noteOff(e.one,c,values_);return;}
+  if(type==0x80||type==0x90){if(expressionDirty_)updateExpressions();bank_.latchExpression(c,e.one,expressions_[c]);bank_.noteOff(e.one,c,values_,type==0x80?e.two:0);return;}
   if(type==0xb0)controller(c,e.one,e.two);
   if(type==0xe0){ch.bend=e.one+(e.two<<7);expressionDirty_=true;}
   if(type==0xd0){ch.pressure=e.one;expressionDirty_=true;}
@@ -129,7 +132,9 @@ void Engine::updateExpressions() noexcept {
   const auto controls=[&](unsigned c,bool slide){const auto& ch=channels_[c];return Expression{bend(c,manager(c)>=0),ch.pressure/127.0,slide?(static_cast<double>(ch.slide)-64)/(ch.slide<64?64:63):0,(ch.volume/127.0)*(ch.expression/127.0),(static_cast<double>(ch.pan)-64)/64};};
   for(unsigned c=0;c<16;c++){
     const int z=manager(c);const bool master=(c==0&&lowerMembers_)||(c==15&&upperMembers_);
+    expressions_[c].bendUnit=(static_cast<double>(channels_[c].bend)-8192)/(channels_[c].bend<8192?8192:8191);expressions_[c].globalBendUnit=z>=0?(static_cast<double>(channels_[static_cast<unsigned>(z)].bend)-8192)/(channels_[static_cast<unsigned>(z)].bend<8192?8192:8191):0;
     expressions_[c].mpe=z>=0;expressions_[c].note=controls(c,z>=0||master);
+    const auto& wheel=channels_[z>=0?static_cast<unsigned>(z):c];expressions_[c].wheel=wheel.wheelSeen?wheel.wheel/127.0:values_[index(Param::controllers_wheel)];
     expressions_[c].global=z>=0?controls(static_cast<unsigned>(z),true):Expression{};
   }
   expressions_[16]=expressions_[17]=expressions_[0];expressionDirty_=false;
@@ -137,13 +142,42 @@ void Engine::updateExpressions() noexcept {
 void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,values_);crossfade_=crossfadeLength_;}
 bool Engine::loadBasicPatch(unsigned patch) noexcept {
   if(patch>=basicPatches.size())return false;
-  if(crossfade_){pendingPatch_=patch;return true;}
+  if(crossfade_){pendingPatch_=patch;pendingPlan_=basicPlan(patch);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;return true;}
+  applyPatch(patch,false);return true;
+}
+void Engine::applyPatch(unsigned patch,bool queued)noexcept {
   oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;patch_=patch;
-  const double quality=targets_[index(Param::quality_mode)];
-  for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=basicValue(patch,i);remaining_[i]=0;steps_[i]=0;}
-  // Quality is an engine setting, not a tonal preset property.
-  values_[index(Param::quality_mode)]=targets_[index(Param::quality_mode)]=quality;
-  bank_.remap(oldBank_,Topology::from(targets_),values_);changingCount_=0;expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;return true;
+  const std::array<unsigned,4> settings{index(Param::quality_mode),index(Param::clock_tempo),index(Param::clock_numerator),index(Param::clock_denominator)};
+  std::array<double,4> retained{};for(unsigned i=0;i<4;i++)retained[i]=targets_[settings[i]];
+  for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=queued&&queuedOverrides_[i]?queuedValues_[i]:basicValue(patch,i);remaining_[i]=0;steps_[i]=0;}
+  for(unsigned i=0;i<4;i++)if(!queued||!queuedOverrides_[settings[i]])values_[settings[i]]=targets_[settings[i]]=retained[i];
+  if(!queued)pendingPlan_=basicPlan(patch);
+  bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;
+  changingCount_=0;expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;
+}
+bool Engine::setRoute(unsigned slot,unsigned source,unsigned destination,unsigned via,unsigned curve)noexcept {if(!pendingPlan_.setRoute(slot,source,destination,via,curve))return false;if(!source)setParameter(index(Param::matrix1_amount)+slot,0);planDirty_=true;++stateRevision_;return true;}
+bool Engine::assignModulation(unsigned source,unsigned destination)noexcept {const int slot=pendingPlan_.assign(source,destination);if(slot<0)return false;setParameter(index(Param::matrix1_amount)+static_cast<unsigned>(slot),static_cast<float>(mod::assignmentAmount));planDirty_=true;++stateRevision_;return true;}
+bool Engine::setMacroTarget(unsigned macro,unsigned slot,unsigned destination,double low,double high)noexcept {
+  if(destination!=mod::noDestination&&(destination>=parameters.size()||!std::isfinite(low)||!std::isfinite(high)))return false;
+  const double anchor=destination<parameters.size()?mod::normalized(destination,target(destination)):0;
+  if(!pendingPlan_.setMacro(macro,slot,destination,destination<parameters.size()?mod::normalized(destination,low):0,destination<parameters.size()?mod::normalized(destination,high):1,anchor))return false;
+  planDirty_=true;++stateRevision_;return true;
+}
+bool Engine::assignMacro(unsigned macro,unsigned destination)noexcept {
+  if(macro>=mod::macroCount||destination>=parameters.size()||!parameters[destination].modulatable)return false;
+  for(unsigned i=0;i<mod::macroTargets;i++)if(pendingPlan_.macros[macro][i].destination==mod::noDestination){const double n=mod::normalized(destination,target(destination));return setMacroTarget(macro,i,destination,mod::physical(destination,n),mod::physical(destination,std::min(1.0,n+mod::assignmentAmount)));}return false;
+}
+bool Engine::setMacroLabel(unsigned macro,const char* text,unsigned bytes)noexcept {if(!pendingPlan_.label(macro,text,bytes))return false;planDirty_=true;++stateRevision_;return true;}
+bool Engine::learn(unsigned p,bool perPatch,bool omni,double low,double high)noexcept {if(!learn_.arm(p,perPatch?(pendingPatch_==~0u?patch_:pendingPatch_)+1:0,omni,low,high))return false;++stateRevision_;return true;}
+bool Engine::importMappings(std::string_view text)noexcept {if(!learnStaging_.read(text,static_cast<unsigned>(basicPatches.size())))return false;learn_=learnStaging_;++stateRevision_;return true;}
+double Engine::modulationRange(unsigned i,bool high)const noexcept {
+  if(i>=parameters.size())return 0;double lo=0,hi=0;
+  for(unsigned r=0;r<mod::slots;r++){const auto& route=pendingPlan_.routes[r];if(!route.source||route.destination!=i)continue;const auto a=mod::sourceBounds[route.source],b=route.via?mod::sourceBounds[route.via]:mod::Bounds{1,1};
+    const std::array<double,4> products{mod::curve(a.low,route.curve)*b.low,mod::curve(a.low,route.curve)*b.high,mod::curve(a.high,route.curve)*b.low,mod::curve(a.high,route.curve)*b.high};const double amount=target(index(Param::matrix1_amount)+r)*parameters[i].modSpan;
+    double slotLo=products[0]*amount,slotHi=slotLo;for(double x:products){slotLo=std::min(slotLo,x*amount);slotHi=std::max(slotHi,x*amount);}lo+=slotLo;hi+=slotHi;
+  }
+  for(const auto& macro:pendingPlan_.macros)for(const auto& t:macro)if(t.destination==i){lo+=std::min(t.low,t.high)-t.anchor;hi+=std::max(t.low,t.high)-t.anchor;}
+  return mod::physical(i,mod::normalized(i,target(i))+(high?hi:lo));
 }
 bool Engine::scheduleDemo() noexcept {
   const auto p=pendingPatch_<basicPatches.size()?pendingPatch_:patch_;
@@ -172,6 +206,7 @@ bool Engine::render(std::size_t frames) noexcept {
     tickParameters();configureZones();
     if(priorityDirty_){const auto priority=static_cast<unsigned>(std::round(targets_[index(Param::voice_priority)]));if(priority!=lastPriority_){lastPriority_=priority;bank_.priorityChanged(values_,targets_);}priorityDirty_=false;}
     if(!crossfade_&&topologyDirty_){const auto topology=Topology::from(targets_);if(!(bank_.topology()==topology))transition(topology);topologyDirty_=false;}
+    if(!crossfade_&&planDirty_&&pendingPatch_==~0u){oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;bank_.setPlan(pendingPlan_);crossfade_=crossfadeLength_;planDirty_=false;}
     if(looping_&&clock_>=nextDemo_){if(targets_[index(Param::audition_loop)]>0.5)scheduleDemo();else looping_=false;}
     while(eventCount_&&events_[0].frame<=clock_){dispatch(events_[0]);for(unsigned j=1;j<eventCount_;j++)events_[j-1]=events_[j];--eventCount_;}
     if(expressionDirty_)updateExpressions();
@@ -189,7 +224,7 @@ bool Engine::render(std::size_t frames) noexcept {
     const float left=output(audio.left),right=audio.left==audio.right?left:output(audio.right);
     output_[0][i]=left;output_[1][i]=right;peak_=std::max(peak_,std::max(std::abs(left),std::abs(right)));
     sum+=static_cast<double>(left)*left;sum+=static_cast<double>(right)*right;
-    ++clock_;if(!crossfade_&&pendingPatch_<basicPatches.size()){const auto next=pendingPatch_;pendingPatch_=~0u;loadBasicPatch(next);}
+    ++clock_;if(!crossfade_&&pendingPatch_<basicPatches.size()){const auto next=pendingPatch_;pendingPatch_=~0u;applyPatch(next,true);}
   }
   rms_=frames?static_cast<float>(std::sqrt(sum/(frames*2))):0;return true;
 }

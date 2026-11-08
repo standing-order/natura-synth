@@ -12,10 +12,19 @@ export interface BasicPatch {
   values: Float64Array;
 }
 export interface AuditionKey { note: number; label: string; }
+export interface ModulationState {
+  revision:number;
+  mappingRevision:number;
+  routes:{source:number;destination:number;via:number;curve:number}[];
+  macros:{label:string;targets:{destination:number;low:number;high:number}[]}[];
+  mappings:{slot:number;parameter:number;cc:number;channel:number;scope:number;low:number;high:number}[];
+  ranges:{low:number;high:number}[];
+  armed:boolean;
+}
 // This interface grows with implemented milestones. There are no fake note,
 // pattern, patch or selection methods before their C++ implementations exist.
 export interface EngineBridge {
-  benchmark(trials: number, progress: (completed: number, total: number) => void): Promise<BenchmarkReport>;
+  benchmark(trials: number, progress: (completed: number, total: number) => void,quick?:boolean): Promise<BenchmarkReport>;
   cancelBenchmark(): void;
   setPower(enabled: boolean): Promise<AudioStatus>;
   setParameter(id: ParameterId, value: number): void;
@@ -36,6 +45,18 @@ export interface EngineBridge {
   disconnectInput(): void;
   readTelemetry(into: Float64Array): boolean;
   dispose(): Promise<void>;
+  getModulationState():ModulationState|undefined;
+  setRoute(slot:number,source:number,destination:number,via:number,curve:number):void;
+  assignModulation(source:number,destination:number):void;
+  setMacroTarget(macro:number,slot:number,destination:number,low:number,high:number):void;
+  assignMacro(macro:number,destination:number):void;
+  setMacroLabel(macro:number,label:string):void;
+  learnMidi(parameter:number,perPatch:boolean,omni:boolean,low:number,high:number):void;
+  cancelLearn():void;
+  removeMapping(slot:number):void;
+  setMappingRange(slot:number,low:number,high:number):void;
+  exportMappings():Promise<string>;
+  importMappings(text:string):Promise<void>;
 }
 export interface BenchmarkPatch {
   patch: number;
