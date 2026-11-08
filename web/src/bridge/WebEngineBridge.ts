@@ -1,7 +1,8 @@
 import workletUrl from '../../../engine-wasm/processor.ts?worker&url';
+import benchmarkWorkerUrl from '../audio/benchmark.worker.ts?worker&url';
 import { parameters, type ParameterId } from '../generated/parameters';
 import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH } from '../audio/ring';
-import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey } from './EngineBridge';
+import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private node?: AudioWorkletNode;
@@ -18,7 +19,36 @@ export class WebEngineBridge implements EngineBridge {
   private values = new Map(parameters.map(p => [p.id, Number(p.default)]));
   private readonly shared = globalThis.crossOriginIsolated === true;
   private initialization?: Promise<void>;
+  private benchmarkWorker?: Worker;
+  private benchmarkSerial = 0;
+  private rejectBenchmark?: (cause: Error) => void;
   constructor(private readonly onError: (message: string) => void = () => {}) {}
+  benchmark(trials: number, progress: (completed: number, total: number) => void): Promise<BenchmarkReport> {
+    if (this.powered) return Promise.reject(new Error('Turn POWER off before measuring offline performance.'));
+    if (!Number.isInteger(trials) || trials < 1 || trials > 7) return Promise.reject(new Error('Choose 1–7 benchmark trials.'));
+    this.cancelBenchmark();
+    return new Promise((resolve, reject) => {
+      // An early-aborted module-worker request can poison a subsequent WebKit
+      // load under COEP. Keep each lifecycle request distinct, on this origin.
+      const workerUrl = new URL(benchmarkWorkerUrl, import.meta.url);
+      workerUrl.searchParams.set('run', String(++this.benchmarkSerial));
+      const worker = new Worker(workerUrl, { type: 'module', credentials: 'same-origin' });
+      this.benchmarkWorker = worker; this.rejectBenchmark = reject;
+      const finish = () => { worker.terminate(); this.benchmarkWorker = undefined; this.rejectBenchmark = undefined; };
+      worker.onmessage = ({ data }) => {
+        if (this.benchmarkWorker !== worker) return;
+        if (data.type === 'progress') progress(data.completed, data.total);
+        if (data.type === 'complete') { finish(); resolve(data.report); }
+        if (data.type === 'error') { finish(); reject(new Error(data.message)); }
+      };
+      worker.onerror = event => { event.preventDefault(); if (this.benchmarkWorker !== worker) return; finish(); reject(new Error('The offline benchmark stopped. Reload and try again.')); };
+      worker.postMessage({ trials });
+    });
+  }
+  cancelBenchmark(): void {
+    this.benchmarkWorker?.terminate(); this.benchmarkWorker = undefined;
+    this.rejectBenchmark?.(new Error('Benchmark cancelled.')); this.rejectBenchmark = undefined;
+  }
   private async initialize(): Promise<void> {
     const context = new AudioContext({ latencyHint: 'interactive' });
     this.context = context;
@@ -128,6 +158,7 @@ export class WebEngineBridge implements EngineBridge {
     into.set(this.latest); this.fresh = false; return true;
   }
   async dispose(): Promise<void> {
+    this.cancelBenchmark();
     this.node?.disconnect(); await this.context?.close();
     this.context = undefined; this.node = undefined; this.initialization = undefined; this.powered = false;
   }

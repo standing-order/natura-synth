@@ -119,5 +119,5 @@
       </details>
     {/each}
   </div>
-  <footer><p>{version} · Core voice preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m1/index.html">About this preview and listening renders</a><p>The sequencer, polyphony, MIDI devices and designed panel arrive in later milestones.</p></footer>
+  <footer><p>{version} · Core voice preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m1/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>The sequencer, polyphony, MIDI devices and designed panel arrive in later milestones.</p></footer>
 </main>

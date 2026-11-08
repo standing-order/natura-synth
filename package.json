@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:parity": "node tools/parity.mjs",
-    "licenses": "node tools/check-licenses.mjs"
+    "licenses": "node tools/check-licenses.mjs",
+    "benchmark:core": "node tools/benchmark-core.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",

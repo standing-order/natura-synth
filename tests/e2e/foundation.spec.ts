@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 test('POWER starts a WASM tone, controls work, and POWER suspends audio', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -71,4 +72,26 @@ test('Listening room exposes eight decodable six-second WAVs', async ({ page }) 
     const wav=await page.request.get('/renders/m1/'+patch.file);expect(wav.ok()).toBe(true);
     const bytes=await wav.body();expect(bytes.length).toBe(2304044);expect(bytes.toString('ascii',0,4)).toBe('RIFF');
   }
+});
+test('Offline benchmark cancels, recovers and reports eight sounds without opening audio', async ({ page }) => {
+  test.setTimeout(180000);
+  await page.addInitScript(()=>{Object.defineProperty(globalThis,'AudioContext',{value:class{constructor(){throw new Error('Offline benchmark must not open an audio device');}}});});
+  await page.goto('/benchmark.html');
+  await page.getByRole('combobox',{name:'Trials per sound',exact:true}).selectOption('1');
+  await page.getByRole('button',{name:'Run benchmark',exact:true}).click();
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await expect(page.getByRole('status')).toHaveText('Benchmark cancelled.');
+  await page.getByRole('button',{name:'Run benchmark',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('[role="status"]')?.textContent==='Benchmark complete'||document.querySelector('[role="alert"]'),undefined,{timeout:150000});
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('status')).toHaveText('Benchmark complete');
+  const report=JSON.parse((await page.locator('#benchmark-report').textContent())!);
+  expect(report.trials).toBe(1);expect(report.results).toHaveLength(8);
+  expect(report.engineSha256).toMatch(/^[a-f0-9]{64}$/);
+  await test.info().attach('offline-benchmark.json',{body:JSON.stringify(report,null,2),contentType:'application/json'});
+  for(const result of report.results){expect(result.wallSeconds).toHaveLength(1);expect(result.wallSeconds[0]).toBeGreaterThan(0);expect(result.peak).toBeGreaterThan(0.001);expect(result.memoryBytes).toBe(16777216);}
+  await expect(page.getByRole('button',{name:'Download report',exact:true})).toBeEnabled();
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download report',exact:true}).click()]);
+  const file=await download.path();expect(file).toBeTruthy();
+  expect(JSON.parse(await readFile(file!,'utf8'))).toEqual(report);
 });

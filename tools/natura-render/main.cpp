@@ -18,7 +18,7 @@ void u32(std::ofstream& s,std::uint32_t v){u16(s,v&65535);u16(s,v>>16);}
 }
 int main(int argc,char** argv){
   static_assert(std::endian::native==std::endian::little);
-  unsigned rate=48000,block=128,patch=0,factor=4,seed=1,note=48;double seconds=6;
+  unsigned rate=48000,block=128,patch=0,factor=4,seed=1,note=48;double seconds=6,warmup=0;
   std::string wav,raw;bool benchmark=false,diagnostic=false,demo=false;
   std::vector<std::pair<unsigned,float>> overrides;
   for(int i=1;i<argc;i++){
@@ -37,6 +37,7 @@ int main(int argc,char** argv){
       if(arg=="--sr")rate=std::stoul(value);
       else if(arg=="--block")block=std::stoul(value);
       else if(arg=="--seconds")seconds=std::stod(value);
+      else if(arg=="--warmup")warmup=std::stod(value);
       else if(arg=="--patch")patch=std::stoul(value);
       else if(arg=="--seed")seed=std::stoul(value);
       else if(arg=="--note")note=std::stoul(value);
@@ -53,7 +54,7 @@ int main(int argc,char** argv){
       }else{std::cerr<<"Unknown option: "<<arg<<'\n';return 1;}
     }catch(...){std::cerr<<"Invalid argument for "<<arg<<'\n';return 1;}
   }
-  if(!block || block>natura::Engine::maxBlock || !std::isfinite(seconds) || seconds<=0 || seconds>600 || note>127)return 1;
+  if(!block || block>natura::Engine::maxBlock || !std::isfinite(seconds) || seconds<=0 || seconds>600 || note>127 || !std::isfinite(warmup) || warmup<0 || warmup>60 || (warmup>0 && !benchmark))return 1;
   natura::Engine engine;if(!engine.prepare(rate,factor) || !engine.loadBasicPatch(patch))return 1;
   for(const auto& [id,value]:overrides)if(!engine.setParameter(id,value))return 1;
   if(diagnostic)engine.setParameter(natura::index(natura::Param::test_enabled),1);
@@ -64,6 +65,7 @@ int main(int argc,char** argv){
   }
   const auto frames=static_cast<std::uint32_t>(rate*seconds);
   std::vector<float> audio(frames);
+  for(auto remaining=static_cast<std::uint32_t>(rate*warmup);remaining;){const auto count=std::min(block,remaining);if(!engine.render(count))return 1;remaining-=count;}
   const auto start=std::chrono::steady_clock::now();
   const auto cpuStart=std::clock();
   for(std::uint32_t offset=0;offset<frames;){
@@ -78,6 +80,6 @@ int main(int argc,char** argv){
     u32(file,16);u16(file,3);u16(file,2);u32(file,rate);u32(file,rate*8);u16(file,8);u16(file,32);file.write("data",4);u32(file,frames*8);
     for(float sample:audio){const float pair[]{sample,sample};file.write(reinterpret_cast<const char*>(pair),8);}if(!file)return 1;
   }
-  if(benchmark)std::cout<<"{\"audioSeconds\":"<<seconds<<",\"renderSeconds\":"<<elapsed<<",\"cpuSeconds\":"<<cpuSeconds<<",\"oneCorePercent\":"<<cpuSeconds/seconds*100<<",\"oversampling\":"<<factor<<"}\n";
+  if(benchmark)std::cout<<"{\"audioSeconds\":"<<seconds<<",\"warmupSeconds\":"<<warmup<<",\"renderSeconds\":"<<elapsed<<",\"cpuSeconds\":"<<cpuSeconds<<",\"oneCorePercent\":"<<cpuSeconds/seconds*100<<",\"oversampling\":"<<factor<<"}\n";
   return 0;
 }

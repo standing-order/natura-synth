@@ -15,6 +15,8 @@ export interface AuditionKey { note: number; label: string; }
 // This interface grows with implemented milestones. There are no fake note,
 // pattern, patch or selection methods before their C++ implementations exist.
 export interface EngineBridge {
+  benchmark(trials: number, progress: (completed: number, total: number) => void): Promise<BenchmarkReport>;
+  cancelBenchmark(): void;
   setPower(enabled: boolean): Promise<AudioStatus>;
   setParameter(id: ParameterId, value: number): void;
   beginGesture(id: ParameterId): void;
@@ -28,4 +30,26 @@ export interface EngineBridge {
   panic(): void;
   readTelemetry(into: Float64Array): boolean;
   dispose(): Promise<void>;
+}
+export interface BenchmarkPatch {
+  patch: number;
+  name: string;
+  wallSeconds: number[];
+  medianWallAudioPercent: number;
+  memoryBytes: number;
+  peak: number;
+}
+export interface BenchmarkReport {
+  engineSha256: string;
+  appVersion: string;
+  date: string;
+  userAgent: string;
+  sampleRate: number;
+  oversampling: number;
+  block: number;
+  audioSeconds: number;
+  warmupSeconds: number;
+  trials: number;
+  methodology: string;
+  results: BenchmarkPatch[];
 }

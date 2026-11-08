@@ -33,6 +33,8 @@ jobs:
           pactl load-module module-null-sink sink_name=natura_ci rate=48000
           pactl set-default-sink natura_ci
       - run: npm run test:e2e
+        env:
+          TEST_STATIC: '1'
       - name: Native versus WASM parity
         run: |
           npm run dev > /tmp/natura-vite.log 2>&1 &
@@ -42,13 +44,14 @@ jobs:
           done
           npm run test:parity
       - name: Core voice CPU measurement
-        run: build/native/natura-render --benchmark --seconds 60
+        run: build/native/natura-render --benchmark --seconds 60 --warmup 10 | tee renders/m1/native-cpu.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: core-voice-results
           path: |
             renders/m1/parity.json
+            renders/m1/native-cpu.json
             build/native/Testing/Temporary/LastTest.log
             test-results/
             web/dist/

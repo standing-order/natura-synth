@@ -1,8 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
+const localURL = process.env.TEST_STATIC ? 'http://127.0.0.1:5174' : 'http://127.0.0.1:5173';
 export default defineConfig({
   testDir: './tests/e2e', timeout: 30000, fullyParallel: false,
-  use: { baseURL: process.env.PREVIEW_URL || 'http://127.0.0.1:5173', storageState: process.env.PREVIEW_STORAGE_STATE || undefined, trace: 'retain-on-failure' },
-  webServer: process.env.PREVIEW_URL ? undefined : { command: 'npm run dev', url: 'http://127.0.0.1:5173', reuseExistingServer: !process.env.CI },
+  use: { baseURL: process.env.PREVIEW_URL || localURL, storageState: process.env.PREVIEW_STORAGE_STATE || undefined, trace: 'retain-on-failure' },
+  webServer: process.env.PREVIEW_URL ? undefined : { command: process.env.TEST_STATIC ? 'npm exec vite preview -- --config web/vite.config.ts --port 5174' : 'npm run dev', url: localURL, reuseExistingServer: !process.env.CI },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
