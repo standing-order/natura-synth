@@ -34,8 +34,8 @@ export const modulation = {
       "id": 3,
       "key": "Osc3",
       "name": "OSC 3",
-      "min": -2,
-      "max": 2
+      "min": -3,
+      "max": 3
     },
     {
       "id": 4,

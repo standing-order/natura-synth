@@ -82,3 +82,5 @@
 - No dependency added. Designed panel artwork remains Milestone 6; Milestone 3 adds usable generated controls and routing interaction.
 
 - CC1 is channel-specific; MPE members use their manager wheel and ignore member CC1 unless explicitly learned. The on-screen wheel supplies the audition value until a channel receives CC1. Wheel depth is smoothed for five milliseconds. OSC3 self-pitch feedback is causal by one internal sample; oscillator 1/2 pitch, FM and cutoff use the current internal source sample. Per-preset MIDI bindings replace global bindings for the same control even when learned from a different CC.
+
+- Potential modulation spans use conservative OSC3 bounds that include analog asymmetry and include the unmodulated base value. UI edits are staged until their transport sequence is acknowledged; C++ remains authoritative on validation and routing. Invalid staged edits revert when acknowledged.

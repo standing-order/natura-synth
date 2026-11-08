@@ -41,3 +41,8 @@ A W S E D F T G Y H U J K play the chromatic notes C through the next C. Z/X mov
 Connect audio input requests microphone or line input only after a click. Browser echo cancellation, automatic gain and noise suppression are disabled in the request. Choose External as the fifth mixer source, enable Feedback / input on, raise its level and hold a note to open the VCA. Use headphones to avoid acoustic feedback. C++ sums the input to mono and runs it through each active voice. Feedback uses a bounded post-filter signal instead of the external source.
 
 Disconnect audio input and POWER off stop every acquired track. If connection fails, acquired tracks are stopped as well. Physical MIDI/MPE controllers, microphones and interfaces remain on the manual QA list; simulated-device tests establish the browser/engine connection and cleanup behavior.
+
+
+## Milestone 3 learn and modulation
+
+CC1 now drives the channel wheel; MPE members use their zone manager. The on-screen wheel is an audition fallback until a channel receives CC1. Classic Mod Mix and the matrix share the smoothed wheel. Open any control’s ••• menu to learn a CC and choose scope/channel capture. Edit Low/High percentages in the mapping row and Save range. Export/import `.naturamidi` backups to move mappings between preview origins. Invalid imports preserve current mappings. Per-preset bindings override a global binding for that control; learned CCs replace the default action. Full behavior and modulation rates are in MODULATION.md.

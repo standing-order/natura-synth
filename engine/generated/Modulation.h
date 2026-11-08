@@ -8,5 +8,5 @@ enum class Source : unsigned { None, Lfo1, Lfo2, Osc3, Noise, FilterEnv, AmpEnv,
 inline constexpr unsigned sourceCount=25,curveCount=4;
 inline constexpr std::array<double,10> divisionQuarters {0,0,0,0,2,1,0.5,0.25,0.125,0.0625};
 struct Bounds {double low,high;};
-inline constexpr std::array<Bounds,sourceCount> sourceBounds {{{0.0,0.0},{-1.0,1.0},{-1.0,1.0},{-2.0,2.0},{-3.0,3.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{1.0,1.0}}};
+inline constexpr std::array<Bounds,sourceCount> sourceBounds {{{0.0,0.0},{-1.0,1.0},{-1.0,1.0},{-3.0,3.0},{-3.0,3.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{1.0,1.0}}};
 }
