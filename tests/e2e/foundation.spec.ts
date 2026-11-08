@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test';
+test('POWER starts a WASM tone, controls work, and POWER suspends audio', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.getByTestId('isolation')).toHaveText('Active');
+  const power = page.getByRole('switch', { name: 'POWER' });
+  await expect(power).toHaveAttribute('aria-checked', 'false');
+  await expect(page.getByTestId('frames')).toHaveText('0');
+  await power.click();
+  await expect(power).toHaveAttribute('aria-checked', 'true');
+  await expect.poll(async () => Number((await page.getByTestId('peak').innerText()).replaceAll(',', ''))).toBeGreaterThan(0.1);
+  const volume = page.getByRole('slider', { name: 'Master volume' });
+  await volume.fill('0');
+  await expect.poll(async () => Number(await page.getByTestId('peak').innerText())).toBe(0);
+  await volume.fill('0.2');
+  await page.getByRole('slider', { name: 'Test frequency' }).fill('880');
+  await expect.poll(async () => Number(await page.getByTestId('peak').innerText())).toBeGreaterThan(0.1);
+  await power.click();
+  await expect(power).toHaveAttribute('aria-checked', 'false');
+  await page.waitForTimeout(150);
+  const frames = await page.getByTestId('frames').innerText();
+  await page.waitForTimeout(150);
+  await expect(page.getByTestId('frames')).toHaveText(frames);
+  await power.click();
+  await expect(power).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByTestId('frames')).not.toHaveText(frames);
+  await power.click();
+  expect(errors).toEqual([]);
+});
+test('MessagePort fallback plays and warns when isolation is unavailable', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(globalThis, 'crossOriginIsolated', { value: false }));
+  await page.goto('/');
+  await expect(page.getByRole('alert')).toContainText('MessagePort fallback');
+  await page.getByRole('switch', { name: 'POWER' }).click();
+  await expect.poll(async () => Number(await page.getByTestId('peak').innerText())).toBeGreaterThan(0.1);
+  await page.getByRole('switch', { name: 'POWER' }).click();
+});

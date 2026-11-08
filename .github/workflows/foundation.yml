@@ -1,0 +1,46 @@
+name: Foundation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run generate:check
+      - run: npm run licenses
+      - run: cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/native --parallel 4
+      - run: ctest --test-dir build/native --output-on-failure
+      - name: Build standalone SIMD WASM and web app
+        run: bash tools/build-preview.sh
+      - run: npm run check
+      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - name: Native versus WASM parity
+        run: |
+          npm run dev > /tmp/natura-vite.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:parity
+      - name: Diagnostic CPU measurement
+        run: build/native/natura-render --benchmark --seconds 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundation-results
+          path: |
+            renders/m0/parity.json
+            test-results/
+            web/dist/

@@ -1,0 +1,35 @@
+{
+  "name": "natura-synth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "generate": "node tools/gen-params/index.mjs && node tools/gen-tokens/index.mjs",
+    "generate:check": "npm run generate && git diff --exit-code -- engine/generated web/src/generated docs/PARAMETERS.md",
+    "dev": "vite --config web/vite.config.ts",
+    "build": "npm run generate && vite build --config web/vite.config.ts",
+    "check": "svelte-check --workspace web --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:parity": "node tools/parity.mjs",
+    "licenses": "node tools/check-licenses.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "5.3.0",
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "svelte": "5.57.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "@types/node": "24.10.0",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "7.3.7",
+    "vitest": "5.1.0"
+  }
+}

@@ -1,0 +1,32 @@
+/* Generated. Do not edit. */
+:root {
+  --color-panel: #121110;
+  --color-raised: #1C1A18;
+  --color-line: #3A3631;
+  --color-text: #EFE6CF;
+  --color-muted: #A8A090;
+  --color-active: #FF9F1C;
+  --color-mod: #8DB255;
+  --color-alert: #F25A3F;
+  --font-body: Barlow;
+  --font-mono: IBM Plex Mono;
+  --font-legend: Barlow Condensed;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-section: 48px;
+  --size-body: 14px;
+  --size-small: 12px;
+  --size-title: 32px;
+  --size-heading: 20px;
+  --size-control: 48px;
+  --size-content: 960px;
+  --size-scope: 160px;
+  --size-rule: 1px;
+  --size-focus: 2px;
+  --size-labelTrack: 0.06em;
+  --radius-button: 3px;
+  --radius-card: 6px;
+}

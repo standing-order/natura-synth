@@ -1,0 +1,33 @@
+// Single producer / single consumer. Publish payload before the write index.
+// Each direction has its own queue; neither endpoint writes the other's index.
+export const CAPACITY = 256;
+export function createRing(width: number): SharedArrayBuffer {
+  return new SharedArrayBuffer(16 + CAPACITY * width * Float64Array.BYTES_PER_ELEMENT);
+}
+export class Ring {
+  private readonly indices: Int32Array;
+  private readonly data: Float64Array;
+  constructor(buffer: SharedArrayBuffer, private readonly width: number) {
+    if (buffer.byteLength !== 16 + CAPACITY * width * 8) throw new Error('Invalid ring buffer');
+    this.indices = new Int32Array(buffer, 0, 4);
+    this.data = new Float64Array(buffer, 16);
+  }
+  write(values: ArrayLike<number>): boolean {
+    const head = Atomics.load(this.indices, 0);
+    const next = (head + 1) % CAPACITY;
+    if (next === Atomics.load(this.indices, 1)) return false;
+    for (let i = 0; i < this.width; i++) this.data[head * this.width + i] = values[i];
+    Atomics.store(this.indices, 0, next);
+    return true;
+  }
+  read(into: Float64Array): boolean {
+    const tail = Atomics.load(this.indices, 1);
+    if (tail === Atomics.load(this.indices, 0)) return false;
+    for (let i = 0; i < this.width; i++) into[i] = this.data[tail * this.width + i];
+    Atomics.store(this.indices, 1, (tail + 1) % CAPACITY);
+    return true;
+  }
+}
+export const COMMAND_WIDTH = 4;
+export const TELEMETRY_WIDTH = 36;
+export const Op = { Power: 1, Parameter: 2 } as const;
