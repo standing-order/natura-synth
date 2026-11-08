@@ -73,3 +73,11 @@ test('rapid matrix edits retain every field until the C++ acknowledgment',async(
   await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');await expect(page.getByRole('combobox',{name:'Slot 1 destination',exact:true})).toHaveValue(index('filter.cutoff'));await expect(page.getByRole('combobox',{name:'Slot 1 via',exact:true})).toHaveValue('11');await expect(page.getByRole('combobox',{name:'Slot 1 curve',exact:true})).toHaveValue('3');
   await page.getByRole('switch',{name:'POWER'}).click();
 });
+test('steady telemetry leaves static indicators unchanged and active graphics keep moving',async({page})=>{
+  await power(page);const control=page.getByRole('group',{name:'Cutoff control',exact:true});await page.waitForTimeout(500);
+  const mutations=await control.evaluate(node=>new Promise<number>(resolve=>{let count=0;const observer=new MutationObserver(records=>{count+=records.filter(r=>(r.target as Element).matches('.mod-range,.mod-live')).length;});observer.observe(node,{subtree:true,attributes:true,attributeFilter:['d','visibility']});setTimeout(()=>{observer.disconnect();resolve(count);},250);}));
+  expect(mutations).toBe(0);
+  await configure(page,'Cutoff');await page.getByRole('button',{name:'Add modulation',exact:true}).click();
+  const dot=control.locator('.mod-live');await expect(dot).toHaveAttribute('visibility','visible');await control.scrollIntoViewIfNeeded();const initial=await dot.getAttribute('cx');await expect.poll(()=>dot.getAttribute('cx')).not.toBe(initial);
+  const scope=page.getByRole('img',{name:'Live voice waveform',exact:true});await scope.scrollIntoViewIfNeeded();await expect(scope.locator('polyline')).toHaveAttribute('points',/[0-9]/);await page.getByRole('switch',{name:'POWER'}).click();
+});

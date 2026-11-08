@@ -8,9 +8,10 @@
   import ParameterControl from './ParameterControl.svelte';
   import ModulationPanel from './ModulationPanel.svelte';
   import {modulation} from '../generated/modulation';
-  let modState=$state<ModulationState>();
+  // Bridge snapshots are immutable; a deep proxy would break the identity check.
+  let modState=$state.raw<ModulationState>();
   let contextIndex=$state<number|null>(null),contextSource=$state(1),learnLow=$state(0),learnHigh=$state(100),learnPerPatch=$state(false),learnOmni=$state(true);
-  const modulationControls=new Map<number,{range:SVGPathElement;dot:SVGCircleElement}>();
+  const modulationControls=new Map<number,{range:SVGPathElement;dot:SVGCircleElement;low?:number;high?:number;active?:boolean;position?:number}>();
   function registerMod(node:HTMLElement,index:number){const range=node.querySelector<SVGPathElement>('.mod-range'),dot=node.querySelector<SVGCircleElement>('.mod-live');if(range&&dot)modulationControls.set(index,{range,dot});return {destroy(){modulationControls.delete(index);}};}
   function configure(index:number){contextIndex=index;void tick().then(()=>document.querySelector<HTMLElement>('.control-menu button')?.focus());}
   function change(index:number,value:number){safe(()=>{values[index]=value;bridge.setParameter(parameters[index].id,value);});}
@@ -57,7 +58,12 @@
     function paint(){
       if(bridge.readTelemetry(telemetry)){
         const currentState=bridge.getModulationState();if(currentState!==modState)modState=currentState;
-        if(modState)for(const [index,nodes] of modulationControls){const range=modState.ranges[index],active=range&&range.low!==range.high;nodes.range.setAttribute('d',active?'M'+position(index,range.low)+' 6H'+position(index,range.high):'');nodes.dot.setAttribute('visibility',active?'visible':'hidden');if(active)nodes.dot.setAttribute('cx',String(position(index,telemetry[LIVE_OFFSET+index])));}
+        if(modState)for(const [index,nodes] of modulationControls){
+          const range=modState.ranges[index],active=!!range&&range.low!==range.high;
+          if(nodes.low!==range?.low||nodes.high!==range?.high){nodes.low=range?.low;nodes.high=range?.high;nodes.range.setAttribute('d',active?'M'+position(index,range.low)+' 6H'+position(index,range.high):'');}
+          if(nodes.active!==active){nodes.active=active;nodes.dot.setAttribute('visibility',active?'visible':'hidden');}
+          if(active){const current=position(index,telemetry[LIVE_OFFSET+index]);if(nodes.position!==current){nodes.position=current;nodes.dot.setAttribute('cx',String(current));}}
+        }
         for(const meter of document.querySelectorAll<HTMLMeterElement>('meter[data-source]'))meter.value=telemetry[SOURCE_OFFSET+Number(meter.dataset.source)];
         frameText.textContent=Math.trunc(telemetry[0]).toLocaleString();peakText.textContent=telemetry[1].toFixed(4);
         if(selectedPatch!==telemetry[39])selectedPatch=telemetry[39];
