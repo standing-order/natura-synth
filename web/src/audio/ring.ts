@@ -29,5 +29,5 @@ export class Ring {
   }
 }
 export const COMMAND_WIDTH = 4;
-export const TELEMETRY_WIDTH = 36;
-export const Op = { Power: 1, Parameter: 2 } as const;
+export const TELEMETRY_WIDTH = 40;
+export const Op = { Power: 1, Parameter: 2, NoteOn: 3, NoteOff: 4, Panic: 5, Demo: 6, Patch: 7 } as const;

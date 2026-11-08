@@ -7,6 +7,8 @@ test('POWER starts a WASM tone, controls work, and POWER suspends audio', async 
   const power = page.getByRole('switch', { name: 'POWER' });
   await expect(power).toHaveAttribute('aria-checked', 'false');
   await expect(page.getByTestId('frames')).toHaveText('0');
+  await page.getByText('Diagnostics', { exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Diagnostic tone', exact: true }).check();
   await power.click();
   await expect(power).toHaveAttribute('aria-checked', 'true');
   await expect.poll(async () => Number((await page.getByTestId('peak').innerText()).replaceAll(',', ''))).toBeGreaterThan(0.1);
@@ -14,7 +16,7 @@ test('POWER starts a WASM tone, controls work, and POWER suspends audio', async 
   await volume.fill('0');
   await expect.poll(async () => Number(await page.getByTestId('peak').innerText())).toBe(0);
   await volume.fill('0.2');
-  await page.getByRole('slider', { name: 'Test frequency' }).fill('880');
+  await page.getByRole('slider', { name: 'Test frequency' }).fill('0.7');
   await expect.poll(async () => Number(await page.getByTestId('peak').innerText())).toBeGreaterThan(0.1);
   await power.click();
   await expect(power).toHaveAttribute('aria-checked', 'false');
@@ -32,7 +34,41 @@ test('MessagePort fallback plays and warns when isolation is unavailable', async
   await page.addInitScript(() => Object.defineProperty(globalThis, 'crossOriginIsolated', { value: false }));
   await page.goto('/');
   await expect(page.getByRole('alert')).toContainText('MessagePort fallback');
+  await page.getByText('Diagnostics', { exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Diagnostic tone', exact: true }).check();
   await page.getByRole('switch', { name: 'POWER' }).click();
   await expect.poll(async () => Number(await page.getByTestId('peak').innerText())).toBeGreaterThan(0.1);
   await page.getByRole('switch', { name: 'POWER' }).click();
+});
+test('C++ patch bank, held notes, demo phrase and panic work through EngineBridge', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('switch', { name: 'POWER' }).click();
+  const bank=page.getByRole('combobox',{name:'Basic patch'});
+  await expect(bank.locator('option')).toHaveCount(8);
+  await bank.selectOption('1');
+  const key=page.getByRole('button',{name:'Play C3',exact:true});
+  await key.focus();await page.keyboard.down('Space');
+  await expect.poll(async()=>Number(await page.getByTestId('voice-level').innerText())).toBeGreaterThan(0.1);
+  await expect(page.getByTestId('note')).toHaveText('48');
+  await expect.poll(async()=>Number(await page.getByTestId('peak').innerText())).toBeGreaterThan(0.01);
+  await page.keyboard.up('Space');
+  await expect.poll(async()=>Number(await page.getByTestId('voice-level').innerText())).toBe(0);
+  await bank.selectOption('5');
+  await page.getByRole('button',{name:'Play phrase',exact:true}).click();
+  await expect.poll(async()=>Number(await page.getByTestId('voice-level').innerText())).toBeGreaterThan(0.1);
+  await page.getByRole('button',{name:'All notes off',exact:true}).click();
+  await expect.poll(async()=>Number(await page.getByTestId('voice-level').innerText())).toBe(0);
+  await page.getByRole('switch',{name:'POWER'}).click();
+});
+test('Listening room exposes eight decodable six-second WAVs', async ({ page }) => {
+  await page.goto('/renders/m1/index.html');
+  await expect(page.getByRole('heading',{name:'Core voice listening room',exact:true})).toBeVisible();
+  const players=page.locator('audio');await expect(players).toHaveCount(8);
+  await expect.poll(()=>players.evaluateAll(nodes=>nodes.filter(node=>Number.isFinite(node.duration)&&node.duration===6&&node.readyState>=1).length)).toBe(8);
+  const response=await page.request.get('/renders/m1/metrics.json');expect(response.ok()).toBe(true);
+  const metadata=await response.json();expect(metadata.results).toHaveLength(8);
+  for(const patch of metadata.results){
+    const wav=await page.request.get('/renders/m1/'+patch.file);expect(wav.ok()).toBe(true);
+    const bytes=await wav.body();expect(bytes.length).toBe(2304044);expect(bytes.toString('ascii',0,4)).toBe('RIFF');
+  }
 });

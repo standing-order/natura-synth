@@ -29,4 +29,10 @@
   --size-labelTrack: 0.06em;
   --radius-button: 3px;
   --radius-card: 6px;
+  --layout-controls-min: 220px;
+  --layout-key-min: 42px;
+  --layout-keys-height: 72px;
+  --layout-slider-height: 28px;
+  --layout-wide: 1100px;
+  --layout-opacity-disabled: 0.5;
 }

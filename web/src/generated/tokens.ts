@@ -38,5 +38,13 @@ export const tokens = {
   "radius": {
     "button": "3px",
     "card": "6px"
+  },
+  "layout": {
+    "controls.min": "220px",
+    "key.min": "42px",
+    "keys.height": "72px",
+    "slider.height": "28px",
+    "wide": "1100px",
+    "opacity.disabled": "0.5"
   }
 } as const;

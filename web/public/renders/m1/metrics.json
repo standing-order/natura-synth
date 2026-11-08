@@ -1,0 +1,104 @@
+{
+  "sampleRate": 48000,
+  "format": "stereo float32 WAV",
+  "oversampling": 8,
+  "seed": 123,
+  "results": [
+    {
+      "index": 0,
+      "name": "First Light",
+      "description": "One open saw voice: the baseline core tone.",
+      "file": "first-light.wav",
+      "seconds": 6,
+      "peakDbFS": -14.39143228163552,
+      "rmsDbFS": -23.128518300173617,
+      "dc": -0.0000034522039198087895,
+      "sha256": "26478761cf263cb059fe9a26d444883544fd404f73dfc2ff048b811a5f9a872b",
+      "listen": "Listen for a steady, open saw tone and a clean release."
+    },
+    {
+      "index": 1,
+      "name": "Deep Current",
+      "description": "Two low oscillators, a driven ladder and a falling contour.",
+      "file": "deep-current.wav",
+      "seconds": 6,
+      "peakDbFS": -8.961088167071075,
+      "rmsDbFS": -18.681346692583624,
+      "dc": 0.00010208323729289702,
+      "sha256": "ba9aea5838be08389823cef597896ab3ba5e66cdd568c8e899d02c14380e2442",
+      "listen": "Does the bass keep its weight as the filter opens?"
+    },
+    {
+      "index": 2,
+      "name": "Copper Pulse",
+      "description": "A wide pulse pluck with a resonant filter bite.",
+      "file": "copper-pulse.wav",
+      "seconds": 6,
+      "peakDbFS": -9.13689176215962,
+      "rmsDbFS": -25.584710427121475,
+      "dc": -0.00001039756883585506,
+      "sha256": "4afebd6d5b0756ec9dc722b84a3c3ed202900b1db53d6097b9bc2172f9a29612",
+      "listen": "Listen for a hollow pulse body without brittle fizz."
+    },
+    {
+      "index": 3,
+      "name": "Contour Brass",
+      "description": "Two saws with a rounded attack and bright opening contour.",
+      "file": "contour-brass.wav",
+      "seconds": 6,
+      "peakDbFS": -13.3991716920775,
+      "rmsDbFS": -22.609914543045807,
+      "dc": -0.000003149500861548229,
+      "sha256": "80369aa1be317bfb2cd6e01af52565a47609c0bf008105f7f24855bf82cf03d0",
+      "listen": "Does the filter contour give the front of each note a brass-like bite?"
+    },
+    {
+      "index": 4,
+      "name": "Glass Triangle",
+      "description": "A clean triangle with a long, gentle tail.",
+      "file": "glass-triangle.wav",
+      "seconds": 6,
+      "peakDbFS": -17.252670746981593,
+      "rmsDbFS": -27.312761592931952,
+      "dc": -0.000004254357754817754,
+      "sha256": "5bf315bf71bf127cf6170471b0d8cad1d6713cf1a3f61dda62bf79144fed4dd9",
+      "listen": "Listen for a soft triangle body and a clean top end."
+    },
+    {
+      "index": 5,
+      "name": "Hard Sun",
+      "description": "A hard-synced lead with legato glide.",
+      "file": "hard-sun.wav",
+      "seconds": 6,
+      "peakDbFS": -12.475445608129437,
+      "rmsDbFS": -20.53120821697344,
+      "dc": 1.7742238480602298e-7,
+      "sha256": "f4cb686133a836b665a647d4ac75a5babff0b280dcc111732d4dd930c62d6663",
+      "listen": "Do the overlapping notes sweep through the hard-sync harmonics smoothly?"
+    },
+    {
+      "index": 6,
+      "name": "Zero Crossing",
+      "description": "Through-zero frequency modulation from oscillator three.",
+      "file": "zero-crossing.wav",
+      "seconds": 6,
+      "peakDbFS": -11.184023853064682,
+      "rmsDbFS": -19.483053835401616,
+      "dc": -0.000018962890941045456,
+      "sha256": "b6b1a8fc0742267b581d1cd0d2361b5751cc87ba2babf7b1774b987044d27cbb",
+      "listen": "Listen for the through-zero FM edge without crackles."
+    },
+    {
+      "index": 7,
+      "name": "Slow Tide",
+      "description": "A breathing mono texture with three oscillators.",
+      "file": "slow-tide.wav",
+      "seconds": 6,
+      "peakDbFS": -14.86261399728143,
+      "rmsDbFS": -24.280920891933533,
+      "dc": -4.092131981550758e-7,
+      "sha256": "e38acb78a10321df974cdb8698145c2922182304b179b9063657ce7113c0be00",
+      "listen": "Does the long held note bloom smoothly and fade naturally?"
+    }
+  ]
+}

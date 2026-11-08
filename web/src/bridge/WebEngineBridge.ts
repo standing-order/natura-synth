@@ -1,7 +1,7 @@
 import workletUrl from '../../../engine-wasm/processor.ts?worker&url';
 import { parameters, type ParameterId } from '../generated/parameters';
 import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH } from '../audio/ring';
-import type { EngineBridge, AudioStatus } from './EngineBridge';
+import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private node?: AudioWorkletNode;
@@ -12,6 +12,8 @@ export class WebEngineBridge implements EngineBridge {
   private fresh = false;
   private lastRequest = 0;
   private powered = false;
+  private patches: BasicPatch[] = [];
+  private keys: AuditionKey[] = [];
   private gestures = new Set<ParameterId>();
   private values = new Map(parameters.map(p => [p.id, Number(p.default)]));
   private readonly shared = globalThis.crossOriginIsolated === true;
@@ -46,7 +48,11 @@ export class WebEngineBridge implements EngineBridge {
         const timeout = setTimeout(() => reject(new Error('The audio engine did not start. Reload and try again.')), 10000);
         node.onprocessorerror = () => { clearTimeout(timeout); reject(new Error('The audio engine stopped. Turn POWER off and reload.')); this.onError('The audio engine stopped. Reload before playing.'); };
         node.port.onmessage = ({ data }) => {
-          if (data.type === 'ready') { clearTimeout(timeout); resolve(); }
+          if (data.type === 'ready') {
+            clearTimeout(timeout);
+            if (data.parameterCount !== parameters.length) { reject(new Error('The engine and controls have different versions. Reload the page.')); return; }
+            this.patches = data.patches; this.keys = data.keys; resolve();
+          }
           if (data.type === 'telemetry') { this.latest.set(data.values); this.fresh = true; }
         };
       });
@@ -96,6 +102,19 @@ export class WebEngineBridge implements EngineBridge {
   }
   beginGesture(id: ParameterId): void { this.gestures.add(id); }
   endGesture(id: ParameterId): void { this.gestures.delete(id); }
+  getPatches(): readonly BasicPatch[] { return this.patches; }
+  getAuditionKeys(): readonly AuditionKey[] { return this.keys; }
+  loadPatch(index: number): readonly number[] {
+    const patch = this.patches.find(p => p.index === index);
+    if (!patch || !this.powered) throw new Error('Turn POWER on before loading a basic patch.');
+    this.send(Op.Patch, index, 0);
+    for (let i = 0; i < parameters.length; i++) this.values.set(parameters[i].id, patch.values[i]);
+    return Array.from(patch.values);
+  }
+  noteOn(note: number, velocity = 100): void { if (this.powered) this.send(Op.NoteOn, note, velocity); }
+  noteOff(note: number): void { this.send(Op.NoteOff, note, 0); }
+  playDemo(): void { if (this.powered) this.send(Op.Demo, 0, 0); }
+  panic(): void { this.send(Op.Panic, 0, 0); }
   readTelemetry(into: Float64Array): boolean {
     if (this.telemetryRing) {
       let received = false;
