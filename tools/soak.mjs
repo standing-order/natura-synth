@@ -40,10 +40,11 @@ try{
   if(report.playbackStatsAvailable){
     report.underrunEvents=(lastStats.underrunEvents??lastStats.fallbackFramesEvents)-(firstStats?.underrunEvents??firstStats?.fallbackFramesEvents??0);
     report.underrunDuration=(lastStats.underrunDuration??lastStats.fallbackFramesDuration)-(firstStats?.underrunDuration??firstStats?.fallbackFramesDuration??0);
-    if(report.underrunEvents!==0||report.underrunDuration!==0)throw Error('Browser playback underruns: '+JSON.stringify(lastStats));
   }
-  if(report.clockDifferenceFrames!==0)throw Error('Host clock and rendered frames diverged');
   mkdirSync('renders/m3',{recursive:true});writeFileSync(process.env.SOAK_OUTPUT||'renders/m3/soak.json',JSON.stringify(report,null,2)+'\n');
+  // Preserve the complete observations even when the acceptance check fails.
+  if(report.playbackStatsAvailable&&(report.underrunEvents!==0||report.underrunDuration!==0))throw Error('Browser playback underruns: '+JSON.stringify(lastStats));
+  if(report.clockDifferenceFrames!==0)throw Error('Host clock and rendered frames diverged');
   await page.getByRole('button',{name:'All notes off',exact:true}).click();await page.getByRole('switch',{name:'POWER'}).click();
   console.log(JSON.stringify({type:'complete',seconds:report.seconds,renderedQuanta:report.renderedQuanta,missedQuanta:report.missedQuanta,clockDifferenceFrames:report.clockDifferenceFrames}));
 }finally{await browser.close();}

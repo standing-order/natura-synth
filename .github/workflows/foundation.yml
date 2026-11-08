@@ -46,14 +46,14 @@ jobs:
             sleep 1
           done
           npm run test:parity
-      - name: Ten-minute modulation-heavy eight-voice AudioWorklet soak
-        run: npm run test:soak
-        env:
-          PREVIEW_URL: http://127.0.0.1:5173
       - name: Modulation CPU measurement
         run: |
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m3/native-cpu.json
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 12 | tee renders/m3/native-poly-cpu.json
+      - name: Ten-minute modulation-heavy eight-voice AudioWorklet soak
+        run: npm run test:soak
+        env:
+          PREVIEW_URL: http://127.0.0.1:5173
       - uses: actions/upload-artifact@v4
         if: always()
         with:
