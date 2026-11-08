@@ -1,0 +1,54 @@
+{
+  "run": 42527601861,
+  "acceptance": false,
+  "results": [
+    {
+      "file": "probe-48k-heavy.json",
+      "patch": 12,
+      "requestedRate": 48000,
+      "seconds": 189.86666666666667,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "platform": "linux",
+      "renderedQuanta": 71200,
+      "missedQuanta": 0,
+      "clockDifferenceFrames": 0,
+      "eventErrors": 0,
+      "underrunEvents": 186,
+      "underrunDuration": 2.16225,
+      "engineSha256": "6002e05874d4a0fa75531c1073ae401434736eac49b9cc8728859e55d1232d95",
+      "sampleRate": 48000
+    },
+    {
+      "file": "probe-48k-light.json",
+      "patch": 0,
+      "requestedRate": 48000,
+      "seconds": 180.11733333333333,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "platform": "linux",
+      "renderedQuanta": 67544,
+      "missedQuanta": 0,
+      "clockDifferenceFrames": 0,
+      "eventErrors": 0,
+      "underrunEvents": 0,
+      "underrunDuration": 0,
+      "engineSha256": "6002e05874d4a0fa75531c1073ae401434736eac49b9cc8728859e55d1232d95",
+      "sampleRate": 48000
+    },
+    {
+      "file": "probe-default-heavy.json",
+      "patch": 12,
+      "requestedRate": 0,
+      "seconds": 189.89278911564625,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "platform": "linux",
+      "renderedQuanta": 65424,
+      "missedQuanta": 0,
+      "clockDifferenceFrames": 0,
+      "eventErrors": 0,
+      "underrunEvents": 287,
+      "underrunDuration": 3.331785,
+      "engineSha256": "6002e05874d4a0fa75531c1073ae401434736eac49b9cc8728859e55d1232d95",
+      "sampleRate": 44100
+    }
+  ]
+}

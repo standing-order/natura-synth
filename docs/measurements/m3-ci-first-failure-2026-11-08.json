@@ -1,0 +1,22 @@
+{
+  "revision": "63828f611e6a13de10d60de98e47aad22a1b89a2",
+  "run": 42519089369,
+  "job": 128848494051,
+  "nativeCasesPassed": 59,
+  "nativeTestSeconds": 484.9,
+  "soakAudioSeconds": 600.2503401360544,
+  "missedQuanta": 0,
+  "playbackStats": {
+    "underrunEvents": 16,
+    "underrunDuration": 0.185745,
+    "totalDuration": 599.541605,
+    "averageLatency": 0.04124,
+    "minimumLatency": 0,
+    "maximumLatency": 0.110535
+  },
+  "result": "failed; retained. No cause attributed without further evidence.",
+  "nativeAssertionsPassed": 109825636,
+  "ciEngineSha256": "429747b2d1532e631a96018a56f92cdbc08d3622cf277efa2d510fabae580dc2",
+  "hostedEngineSha256": "429747b2d1532e631a96018a56f92cdbc08d3622cf277efa2d510fabae580dc2",
+  "ciEngineMatchesHosted": true
+}
