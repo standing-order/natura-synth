@@ -1,0 +1,1182 @@
+{
+  "date": "2026-11-08T17:56:33.664Z",
+  "revision": "55dfce6121ac154ca1a8e8f2e95648ca10c3dfb8",
+  "engineSha256": "6d7e479b1c1e7fbdc16993371d5477e5052427632829ee0499b9981a4558428e",
+  "hardware": "Apple M3",
+  "platform": "darwin",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "seconds": 600.3413333333333,
+  "contextSeconds": 600.3386666666667,
+  "wallSeconds": 600.357,
+  "renderedFrames": 28816384,
+  "renderedQuanta": 225128,
+  "missedQuanta": 0,
+  "clockDifferenceFrames": 0,
+  "eventErrors": 0,
+  "errors": [],
+  "methodology": "Headless browser, muted output; eight-voice C++ looping audition, High 4x. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.",
+  "samples": [
+    {
+      "contextSeconds": 0.09866666666666667,
+      "sampleRate": 48000,
+      "frames": 4096,
+      "quanta": 32,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 4480,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 0.002665,
+        "averageLatency": 0,
+        "minimumLatency": 0,
+        "maximumLatency": 0
+      }
+    },
+    {
+      "contextSeconds": 10.101333333333333,
+      "sampleRate": 48000,
+      "frames": 484352,
+      "quanta": 3784,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 484736,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 9.957510000000001,
+        "averageLatency": 0.040284999999999994,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040345
+      }
+    },
+    {
+      "contextSeconds": 20.109333333333332,
+      "sampleRate": 48000,
+      "frames": 964608,
+      "quanta": 7536,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 964992,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 19.981669999999998,
+        "averageLatency": 0.040305,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040345
+      }
+    },
+    {
+      "contextSeconds": 30.112,
+      "sampleRate": 48000,
+      "frames": 1444864,
+      "quanta": 11288,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 1445248,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 30.005830000000003,
+        "averageLatency": 0.040315,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040345
+      }
+    },
+    {
+      "contextSeconds": 40.117333333333335,
+      "sampleRate": 48000,
+      "frames": 1925120,
+      "quanta": 15040,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 1925504,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 40.02999,
+        "averageLatency": 0.040315,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040345
+      }
+    },
+    {
+      "contextSeconds": 50.12266666666667,
+      "sampleRate": 48000,
+      "frames": 2405376,
+      "quanta": 18792,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 2405760,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 50.05415,
+        "averageLatency": 0.04032,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 60.128,
+      "sampleRate": 48000,
+      "frames": 2885632,
+      "quanta": 22544,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 2886016,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 60.078309999999995,
+        "averageLatency": 0.04032,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 70.13333333333334,
+      "sampleRate": 48000,
+      "frames": 3365888,
+      "quanta": 26296,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 3366272,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 70.10247,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 80.13866666666667,
+      "sampleRate": 48000,
+      "frames": 3846144,
+      "quanta": 30048,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 3846528,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 79.12421499999999,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 90.144,
+      "sampleRate": 48000,
+      "frames": 4326400,
+      "quanta": 33800,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 4326784,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 89.14837,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 100.14933333333333,
+      "sampleRate": 48000,
+      "frames": 4806656,
+      "quanta": 37552,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 4807040,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 99.17253500000001,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 110.15466666666667,
+      "sampleRate": 48000,
+      "frames": 5286912,
+      "quanta": 41304,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 5287296,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 109.196695,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 120.16,
+      "sampleRate": 48000,
+      "frames": 5767168,
+      "quanta": 45056,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 5767552,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 119.220855,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 130.16533333333334,
+      "sampleRate": 48000,
+      "frames": 6247424,
+      "quanta": 48808,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 6247808,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 129.245015,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 140.17066666666668,
+      "sampleRate": 48000,
+      "frames": 6727680,
+      "quanta": 52560,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 6728064,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 139.269175,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 150.18133333333333,
+      "sampleRate": 48000,
+      "frames": 7207936,
+      "quanta": 56312,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 7208320,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 149.29333499999998,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 160.18133333333333,
+      "sampleRate": 48000,
+      "frames": 7688192,
+      "quanta": 60064,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 7688576,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 159.317495,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 170.18666666666667,
+      "sampleRate": 48000,
+      "frames": 8168448,
+      "quanta": 63816,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 8168832,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 169.341655,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 180.192,
+      "sampleRate": 48000,
+      "frames": 8648704,
+      "quanta": 67568,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 8649088,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 179.365815,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 190.19733333333335,
+      "sampleRate": 48000,
+      "frames": 9128960,
+      "quanta": 71320,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 9129344,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 189.389975,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 200.20266666666666,
+      "sampleRate": 48000,
+      "frames": 9609216,
+      "quanta": 75072,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 9609600,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 199.41413500000002,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 210.20533333333333,
+      "sampleRate": 48000,
+      "frames": 10088448,
+      "quanta": 78816,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 10088832,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 209.43829,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 220.208,
+      "sampleRate": 48000,
+      "frames": 10568704,
+      "quanta": 82568,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 10569088,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 219.46245499999998,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 230.216,
+      "sampleRate": 48000,
+      "frames": 11048960,
+      "quanta": 86320,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 11049344,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 229.486615,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 240.224,
+      "sampleRate": 48000,
+      "frames": 11530240,
+      "quanta": 90080,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 11530624,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 239.510775,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 250.22933333333333,
+      "sampleRate": 48000,
+      "frames": 12010496,
+      "quanta": 93832,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 12010880,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 249.534935,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 260.24,
+      "sampleRate": 48000,
+      "frames": 12490752,
+      "quanta": 97584,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 12491136,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 259.559095,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 270.24533333333335,
+      "sampleRate": 48000,
+      "frames": 12971008,
+      "quanta": 101336,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 12971392,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 269.583255,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 280.25333333333333,
+      "sampleRate": 48000,
+      "frames": 13451264,
+      "quanta": 105088,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 13451648,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 279.60740999999996,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 290.256,
+      "sampleRate": 48000,
+      "frames": 13931520,
+      "quanta": 108840,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 13931904,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 289.631575,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 300.264,
+      "sampleRate": 48000,
+      "frames": 14411776,
+      "quanta": 112592,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 14412160,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 299.655735,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 310.272,
+      "sampleRate": 48000,
+      "frames": 14892032,
+      "quanta": 116344,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 14892416,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 309.67989,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 320.27733333333333,
+      "sampleRate": 48000,
+      "frames": 15372288,
+      "quanta": 120096,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 15372672,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 319.70405,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 330.2853333333333,
+      "sampleRate": 48000,
+      "frames": 15852544,
+      "quanta": 123848,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 15852928,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 329.72821000000005,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    {
+      "contextSeconds": 340.29333333333335,
+      "sampleRate": 48000,
+      "frames": 16332800,
+      "quanta": 127600,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 16333184,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 339.752375,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 350.2986666666667,
+      "sampleRate": 48000,
+      "frames": 16813056,
+      "quanta": 131352,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 16813440,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 349.77653499999997,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 360.304,
+      "sampleRate": 48000,
+      "frames": 17293312,
+      "quanta": 135104,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 17293696,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 359.800695,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 370.3093333333333,
+      "sampleRate": 48000,
+      "frames": 17773568,
+      "quanta": 138856,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 17773952,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 369.82485499999996,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 380.31466666666665,
+      "sampleRate": 48000,
+      "frames": 18253824,
+      "quanta": 142608,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 18254208,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 379.849015,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 390.32,
+      "sampleRate": 48000,
+      "frames": 18734080,
+      "quanta": 146360,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 18734464,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 389.873175,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 400.32533333333333,
+      "sampleRate": 48000,
+      "frames": 19214336,
+      "quanta": 150112,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 19214720,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 399.897335,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 410.3306666666667,
+      "sampleRate": 48000,
+      "frames": 19694592,
+      "quanta": 153864,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 19694976,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 409.921495,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 420.336,
+      "sampleRate": 48000,
+      "frames": 20174848,
+      "quanta": 157616,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 20175232,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 419.94565500000004,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 430.34133333333335,
+      "sampleRate": 48000,
+      "frames": 20655104,
+      "quanta": 161368,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 20655488,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 429.969815,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 440.3466666666667,
+      "sampleRate": 48000,
+      "frames": 21135360,
+      "quanta": 165120,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 21135744,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 439.993975,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 450.352,
+      "sampleRate": 48000,
+      "frames": 21615616,
+      "quanta": 168872,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 21616000,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 450.01813500000003,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 460.3573333333333,
+      "sampleRate": 48000,
+      "frames": 22095872,
+      "quanta": 172624,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 22096256,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 460.04229499999997,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 470.36266666666666,
+      "sampleRate": 48000,
+      "frames": 22576128,
+      "quanta": 176376,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 22576512,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 470.066455,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 480.368,
+      "sampleRate": 48000,
+      "frames": 23056384,
+      "quanta": 180128,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 23056768,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 480.090615,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 490.37333333333333,
+      "sampleRate": 48000,
+      "frames": 23536640,
+      "quanta": 183880,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 23537024,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 490.114775,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 500.3786666666667,
+      "sampleRate": 48000,
+      "frames": 24016896,
+      "quanta": 187632,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 24017280,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 500.138935,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 510.384,
+      "sampleRate": 48000,
+      "frames": 24497152,
+      "quanta": 191384,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 24497536,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 510.16309,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 520.392,
+      "sampleRate": 48000,
+      "frames": 24977408,
+      "quanta": 195136,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 24977792,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 520.187255,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 530.3946666666667,
+      "sampleRate": 48000,
+      "frames": 25457664,
+      "quanta": 198888,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 25458048,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 530.21141,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 540.4,
+      "sampleRate": 48000,
+      "frames": 25937920,
+      "quanta": 202640,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 25938304,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 540.2355699999999,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 550.4053333333334,
+      "sampleRate": 48000,
+      "frames": 26418176,
+      "quanta": 206392,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 26418560,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 550.259735,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 560.4106666666667,
+      "sampleRate": 48000,
+      "frames": 26898432,
+      "quanta": 210144,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 26898816,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 559.281475,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 570.416,
+      "sampleRate": 48000,
+      "frames": 27378688,
+      "quanta": 213896,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 27379072,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 569.305635,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 580.4293333333334,
+      "sampleRate": 48000,
+      "frames": 27859968,
+      "quanta": 217656,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 27860352,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 579.3298000000001,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 590.4373333333333,
+      "sampleRate": 48000,
+      "frames": 28340224,
+      "quanta": 221408,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 28340608,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 589.3539599999999,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    },
+    {
+      "contextSeconds": 600.4373333333333,
+      "sampleRate": 48000,
+      "frames": 28820480,
+      "quanta": 225160,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 512,
+      "hostFrame": 28820864,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 599.378115,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040354999999999995
+      }
+    }
+  ],
+  "playbackStatsAvailable": true,
+  "underrunEvents": 0,
+  "underrunDuration": 0
+}

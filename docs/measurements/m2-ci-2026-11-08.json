@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-08",
+  "revision": "55dfce6121ac154ca1a8e8f2e95648ca10c3dfb8",
+  "workflowRun": 42506211953,
+  "workflowUrl": "https://github.com/standing-order/natura-synth/actions/runs/42506211953",
+  "result": "success",
+  "nativeCases": 39,
+  "vitestTests": 5,
+  "browserChecks": 30,
+  "stereoParityCases": 144,
+  "bitIdenticalCases": 144,
+  "soak": {
+    "sampleRate": 44100,
+    "audioSeconds": 600.3983673469388,
+    "renderedQuanta": 206856,
+    "missedQuanta": 0,
+    "clockDifferenceFrames": 0
+  },
+  "nativeCpu": {
+    "sampleRate": 48000,
+    "oversampling": 4,
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "monoOneCorePercent": 3.87469,
+    "eightVoiceOneCorePercent": 26.9991
+  },
+  "methodology": "Extracted from the successful GitHub Actions job log. Linux runner CPU figures are informational; this runner is not the Apple M1 reference. The browser watchdog uses a muted/null output backend. Physical-device validation and the full effects/sequencer soak remain open."
+}

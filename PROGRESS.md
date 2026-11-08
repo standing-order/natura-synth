@@ -1,17 +1,49 @@
 # Natura Synth progress
 
-## Milestone 2 · Polyphony, analog and input · In progress
+## Milestone 2 · Polyphony, analog and input · Ready for listening; reference hardware open
 
-Owner wrote "ok continue" after the Milestone 1 preview and link check on 2026-11-08. Milestone 1 technical exit checks and review are delivered; the owner explicitly kept the Apple M1 reference-hardware check open. That check remains a release requirement and is carried in the QA matrix, without claiming a pass. Work is now limited to Milestone 2 on codex/m2-polyphony-input.
+Owner authorized continuation on 2026-11-08 and explicitly kept Apple M1 reference testing open. Phase 1 only, on [codex/m2-polyphony-input](https://github.com/standing-order/natura-synth/tree/codex/m2-polyphony-input). Implementation SHA: 55dfce6121ac154ca1a8e8f2e95648ca10c3dfb8. Subsequent report changes are documentation only.
 
-1. Build a preallocated 32-voice bank with Mono, Legato, Poly and Unison allocation, quiet stealing and stereo mixing.
-2. Implement seeded DNA, stable feedback/external routing, Filter 2 and Eco/High/Ultra changes.
-3. Add C++ MIDI/MPE parsing, sustain and keyboard mapping; connect browser device I/O through EngineBridge.
-4. Measure stability, clicks, determinism, native/WASM parity and CPU; run a ten-minute real-time voice fixture soak.
-5. Generate listening examples, deploy a protected preview, update this report and stop for review.
+- [Open the playable synth](https://natura-synth-7sf4m76kb-campus-chaos.vercel.app/) — Vercel sign-in required.
+- [Four new listening renders](https://natura-synth-7sf4m76kb-campus-chaos.vercel.app/renders/m2/index.html) — stereo WAV players and downloads.
+- [Silent engine speed check](https://natura-synth-7sf4m76kb-campus-chaos.vercel.app/benchmark.html).
+- [Implementation CI](https://github.com/standing-order/natura-synth/actions/runs/42506211953) — passed: 39 native cases, 5 Vitest tests, 30 Linux browser checks, 144 bit-identical stereo parity cases and the ten-minute soak.
 
-The editable sequencer, modulation matrix and effects remain later milestones. Physical Apple M1/Windows/MIDI/audio-device validation stays explicitly open.
+### Built
 
+Mono, Legato, Poly and Unison share a preallocated 32-voice playable bank. Released voices are stolen oldest first; held voices are ranked by envelope and VCA gain, including velocity. A stolen slot fades for 3 ms before reuse. Poly unison is capped by the total voice budget. Topology, quality and patch changes crossfade through a prepared 10 ms snapshot.
+
+Added seeded voice genes and drift, waveform asymmetry/curvature, stereo spread, bounded feedback, browser audio input, a four-mode state-variable Filter 2 with Off/Series/Parallel routing, and Eco/High/Ultra quality. C++ owns MIDI parsing and timestamp conversion, lower/upper MPE zones, RPN bend ranges, sustain, pressure/slide, velocity curves, default CCs, program changes and computer-keyboard mapping. EngineBridge transports device input. Real device permissions occur only on explicit Connect actions; streams stop on disconnect, POWER off or connection failure.
+
+The generated schema exposes 91 implemented parameters and preserves the first 57 shipped IDs, ranges, defaults and positions. Twelve original C++ basic patches are available, including Forest Choir, Orbit, Understory and Cross Current. These remain engineering patches rather than the later factory library. No runtime dependency was added.
+
+### Validation and measurements
+
+- Native: 39 cases, 53,912,685 assertions, all passing locally. Includes zero allocation, note timing, priority, stealing, sustain, MPE, keyboard release, all rates/qualities and sixty seconds of randomized eight-voice feedback/external input at each sample rate. Worst randomized peak with the limiter deliberately disabled: 4.47637; worst absolute mean DC: 0.00010387. The separate extreme-input matrix stays at or below the enabled limiter's 0.966051 ceiling.
+- DSP: worst tested M2 transition residual -64.5448 dBFS against the -50 dBFS limit; worst maximum-DNA alias spur -99.7659 dB; tested input-resampling passband error below 0.000335 dB.
+- Native/WASM: all 144 stereo comparisons are bit-identical across twelve patches, four rates and three qualities. Engine: 132,649 bytes, SHA-256 6d7e479b1c1e7fbdc16993371d5477e5052427632829ee0499b9981a4558428e; fixed 16 MiB memory.
+- Web: 5 Vitest tests pass, types have zero errors/warnings, generated files and all 119 dependency licences check cleanly. All 50 built-preview browser checks pass in Chromium, installed Chrome, extracted Edge, Firefox and WebKit. All 50 hosted checks pass against the exact protected preview, including the startup race, permission boundaries, cleanup, benchmark cancellation/retry and downloads.
+- M3 real-time soak: 600.341333 seconds, 225,128 render quanta, zero missed quanta, zero host-clock divergence, zero event errors and zero browser-reported playback underruns. Muted headless Chrome, eight-voice C++ looping fixture, High 4x. Report: docs/measurements/m2-m3-soak-2026-11-08.json.
+- M3 performance: three trials per patch, seed 123, 48 kHz, High 4x, ten audio seconds of warm-up and sixty measured seconds. First Light: native 2.11605%, browser elapsed/audio 2.29379%. Forest Choir, eight voices: 13.7159% / 14.1966%. Cross Current, eight voices with Filter 2: 16.1433% / 16.4789%. The browser figure is an offline proxy, not AudioWorklet CPU. Full data: docs/measurements/m2-m3-2026-11-08.json. A matched-control comparison to the Milestone 1 implementation on this M3 measures a 9.678% increase, within the ten-percent regression allowance; see m2-mono-regression-2026-11-08.json. The earlier full benchmark is retained separately. Linux CI also records 3.87469% for one voice and 26.9991% for eight voices on its different runner; those are informational rather than M1 acceptance figures. CI soak: 600.398367 seconds at 44.1 kHz, 206,856 quanta, zero missed quanta and zero clock divergence. Summary: docs/measurements/m2-ci-2026-11-08.json.
+
+The protected preview returns authenticated 200 responses with COOP same-origin and COEP require-corp; anonymous access redirects to Vercel sign-in. Hosted engine bytes and all four WAV hashes match local output. No Vercel feedback script is injected. Desktop, 390 px and 720 px layouts have no horizontal overflow. The owner's desktop Chrome could not be opened because the Mac was locked; no physical-device claim is inferred from headless tests.
+
+### Known issues and Deferred
+
+- Apple M1 one-voice and full-system CPU acceptance stays open at the owner's request. M3 results do not substitute for it.
+- Windows, the Intel i5 Eco check, physical MIDI/MPE controllers, microphones/interfaces and listening on the owner's device remain unverified.
+- The full-effects/sequencer soak and performance target remain release gates for Milestones 4/5. The current soak uses the fixed C++ audition fixture.
+- Mod-wheel routing and MIDI learn are Milestone 3; clock/transport is Milestone 4; the designed panel and full library are later milestones. No Phase 2 work has started.
+
+### Listening checklist
+
+1. Forest Choir: can you hear every chord note clearly, with useful stereo width and a smooth tail?
+2. Orbit: does the unison feel wide and alive while keeping its centre?
+3. Understory: does feedback add growl while the bass stays solid through legato notes?
+4. Cross Current: do the independent bends and timbre movements stay clear through Filter 2?
+5. On your normal device, are stealing, quality/patch changes and All notes off quiet? With your controller, do sustain and MPE tails feel natural?
+
+Render index: web/public/renders/m2/INDEX.md. Listening feedback belongs in docs/SOUND_REVIEW.md. Stop after this report and wait for the owner's "continue" before Milestone 3.
 
 ## Milestone 1 · Core voice · Ready for listening; reference performance open
 
