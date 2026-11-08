@@ -1,0 +1,60 @@
+#include "Engine.h"
+#include <catch2/catch_test_macros.hpp>
+#include <catch2/catch_approx.hpp>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <new>
+#include <vector>
+namespace { bool trackAllocation = false; std::size_t allocations = 0; }
+void* operator new(std::size_t size) {
+  if (trackAllocation) ++allocations;
+  if (void* p = std::malloc(size ? size : 1)) return p;
+  std::abort();
+}
+void* operator new[](std::size_t size) { return ::operator new(size); }
+void operator delete(void* p) noexcept { std::free(p); }
+void operator delete[](void* p) noexcept { std::free(p); }
+std::vector<float> render(unsigned rate, unsigned block, unsigned frames) {
+  natura::Engine engine; CHECK(engine.prepare(rate)); engine.setPower(true);
+  std::vector<float> result(frames);
+  for (unsigned i = 0; i < frames;) { const auto n = std::min(block, frames - i); CHECK(engine.render(n)); std::copy_n(engine.left(), n, result.data() + i); i += n; }
+  return result;
+}
+TEST_CASE("Power defaults to silence and ramps cleanly") {
+  natura::Engine engine; REQUIRE(engine.prepare(48000));
+  REQUIRE(engine.render(128)); REQUIRE(engine.peak() == 0);
+  engine.setPower(true); REQUIRE(engine.render(4096));
+  REQUIRE(engine.peak() == Catch::Approx(natura::parameters[1].initial).margin(0.0001));
+  for (unsigned i = 1; i < 4096; i++) REQUIRE(std::abs(engine.left()[i] - engine.left()[i - 1]) < 0.006);
+  engine.setPower(false); REQUIRE(engine.render(4096));
+  for (unsigned i = 480; i < 4096; i++) REQUIRE(engine.left()[i] == 0);
+}
+TEST_CASE("Deterministic samples are independent of block size and rate is valid") {
+  for (unsigned rate : {44100u, 48000u, 96000u, 192000u}) {
+    const auto baseline = render(rate, 128, rate);
+    for (unsigned block : {1u, 17u, 64u, 512u, 4096u}) REQUIRE(render(rate, block, rate) == baseline);
+    unsigned crossings = 0;
+    for (unsigned i = rate / 10; i < rate; i++) if (baseline[i - 1] < 0 && baseline[i] >= 0) ++crossings;
+    REQUIRE(crossings >= 197); REQUIRE(crossings <= 199);
+    for (auto sample : baseline) REQUIRE(std::isfinite(sample));
+  }
+}
+TEST_CASE("No allocation in parameter, power or render operations") {
+  natura::Engine engine; REQUIRE(engine.prepare(192000));
+  trackAllocation = true;
+  engine.setPower(true);
+  bool accepted = engine.setParameter(0, 880);
+  for (int i = 0; i < 1024; i++) accepted &= engine.render(128);
+  trackAllocation = false;
+  REQUIRE(accepted); REQUIRE(allocations == 0);
+}
+TEST_CASE("Invalid inputs cannot contaminate the output") {
+  natura::Engine engine;
+  REQUIRE_FALSE(engine.prepare(0)); REQUIRE_FALSE(engine.prepare(INFINITY));
+  REQUIRE(engine.prepare(48000));
+  REQUIRE_FALSE(engine.setParameter(99, 1)); REQUIRE_FALSE(engine.setParameter(0, NAN));
+  REQUIRE_FALSE(engine.render(4097)); REQUIRE(engine.render(0)); REQUIRE(engine.rms() == 0);
+  REQUIRE(engine.setParameter(1, 999)); engine.setPower(true); REQUIRE(engine.render(4096));
+  REQUIRE(engine.peak() <= 1);
+}

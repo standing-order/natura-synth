@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "test.frequency", "name": "Test frequency", "shortName": "TEST HZ",
+      "min": 20, "max": 2000, "skew": 0.35, "default": 220,
+      "unit": "Hz", "displayFormat": "0 Hz", "automatable": false,
+      "smoothingMs": 10, "mutation": { "enabled": false },
+      "description": "Sets the foundation diagnostic sine tone frequency.",
+      "tip": "Use 220 Hz to check the audio path before testing other pitches."
+    },
+    {
+      "id": "master.volume", "name": "Master volume", "shortName": "VOLUME",
+      "min": 0, "max": 1, "skew": 1, "default": 0.2,
+      "unit": "", "displayFormat": "0.00", "automatable": true,
+      "smoothingMs": 10, "mutation": { "enabled": false },
+      "description": "Sets the output level from silence to unity gain.",
+      "tip": "Start quietly and raise your interface level gradually."
+    }
+  ]
+}
