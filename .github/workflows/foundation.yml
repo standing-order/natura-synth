@@ -32,7 +32,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y pulseaudio
+          mkdir -p ~/.config/pulse
+          printf 'default-sample-rate = 48000\nalternate-sample-rate = 48000\n' > ~/.config/pulse/daemon.conf
           pulseaudio --start --exit-idle-time=-1
+          pactl info
           pactl load-module module-null-sink sink_name=natura_ci rate=48000
           pactl set-default-sink natura_ci
       - run: npm run test:e2e

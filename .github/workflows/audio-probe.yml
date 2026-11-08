@@ -10,7 +10,9 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      SOAK_PROFILE: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +26,10 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get update
           sudo apt-get install -y pulseaudio
+          mkdir -p ~/.config/pulse
+          printf 'default-sample-rate = 48000\nalternate-sample-rate = 48000\n' > ~/.config/pulse/daemon.conf
           pulseaudio --start --exit-idle-time=-1
+          pactl info
           pactl load-module module-null-sink sink_name=natura_ci rate=48000
           pactl set-default-sink natura_ci
           npm exec vite preview -- --config web/vite.config.ts --port 5174 > /tmp/natura-probe.log 2>&1 &
@@ -40,6 +45,15 @@ jobs:
           SOAK_SAMPLE_RATE: '48000'
           SOAK_SECONDS: '180'
           SOAK_OUTPUT: renders/m3/probe-48k-heavy.json
+      - name: Heavy fixture with 1024-frame host output buffer
+        continue-on-error: true
+        run: npm run test:soak
+        env:
+          PREVIEW_URL: http://127.0.0.1:5174
+          SOAK_SAMPLE_RATE: '48000'
+          SOAK_OUTPUT_BUFFER_FRAMES: '1024'
+          SOAK_SECONDS: '180'
+          SOAK_OUTPUT: renders/m3/probe-48k-buffer1024-heavy.json
       - name: Light fixture at requested 48 kHz
         continue-on-error: true
         run: npm run test:soak
