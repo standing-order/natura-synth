@@ -17,7 +17,10 @@ Environment: macOS, Apple M3, AppleClang 15, Release build, Emscripten 4.0.23, n
 | Default tone maximum adjacent-sample change | 0.0057594 linear at 48 kHz |
 | 60 seconds native diagnostic audio | 0.0127978 seconds wall time; 0.02133% of one core estimated by elapsed/audio time |
 | WASM memory | 16 MiB, growth disabled |
+| Linux CI diagnostic render (2026-11-08) | 60 audio seconds in 0.0155175 seconds; 0.0258625% estimated core load |
 
 Measurements exclude the first 100 ms of the two-second render for steady-state peak/RMS/DC. Parity compares native 17-frame blocks with browser WASM 128-frame blocks (and a final partial block when necessary). The native render writes the same samples to both channels.
 
 Foundation CPU figures measure the diagnostic engine only; they do not establish the full synth targets in SPEC.md section 2.7. Browser real-time CPU, the full-synth 10-minute soak and hardware audio quality await later milestones and human testing.
+
+The Linux CI run at commit 95474ed also produced bit-identical native/WASM output at all four rates. The final authenticated preview passed ten browser checks, including the shared and fallback transports in Chrome, Edge, Firefox, Chromium and WebKit.

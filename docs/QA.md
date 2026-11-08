@@ -2,6 +2,8 @@
 
 Automated browser checks cover POWER defaults, nonzero WASM output, parameter changes, mute, suspend/resume, cross-origin isolation, and MessagePort fallback. Native/WASM parity runs in headless Chromium.
 
+Final hosted build: 10/10 tests pass on 2026-11-08, with no page errors. Linux CI: 6/6 browser tests pass with PulseAudio. The listening WAV and index return 200; anonymous requests redirect to Vercel authentication. Hardware listening remains pending.
+
 ## Manual browser and device matrix
 
 | Surface | Status |
