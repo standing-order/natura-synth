@@ -79,7 +79,7 @@ TEST_CASE("M3 MIDI learn ranges scope precedence persistence and invalid imports
 }
 TEST_CASE("M3 expression sources preserve release velocity and random per note", "[modulation]"){
   Engine e;e.prepare(48000);e.setRoute(0,src(mod::Source::ReleaseVelocity),index(Param::filter_cutoff),0,0);e.setRoute(1,src(mod::Source::RandomNote),index(Param::voice_pan),0,0);e.midi(0x90,60,100);advance(e,1024);const double random=e.modulationSource(src(mod::Source::RandomNote));REQUIRE(random>=0);REQUIRE(random<1);
-  e.midi(0x80,60,96);advance(e,128);REQUIRE(e.modulationSource(src(mod::Source::ReleaseVelocity))==Catch::Approx(96/127.0));REQUIRE(e.modulationSource(src(mod::Source::RandomNote))==random);
+  e.midi(0xb0,64,127);e.midi(0x80,60,96);advance(e,128);REQUIRE(e.voiceLevel()>0);REQUIRE(e.modulationSource(src(mod::Source::ReleaseVelocity))==Catch::Approx(96/127.0));REQUIRE(e.modulationSource(src(mod::Source::RandomNote))==random);
 }
 TEST_CASE("M3 audio-rate routing is block independent at every supported rate", "[modulation]"){
   for(unsigned rate:{44100u,48000u,96000u,192000u}){const auto reference=fixture(128,rate);for(unsigned block:{1u,17u,4096u})REQUIRE(fixture(block,rate)==reference);}

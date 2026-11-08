@@ -65,7 +65,12 @@ void VoiceBank::release(unsigned note,unsigned channel,const Values& p) noexcept
     if(g.active&&g.note==note&&g.channel==channel){for(unsigned u=0;u<topology_.stack;u++)voices_[i*topology_.stack+u].noteOff(held_[channel][note].releaseVelocity);g.held=false;g.released=++serial_;}
   }
 }
-void VoiceBank::noteOff(unsigned note,unsigned channel,const Values& p,unsigned releaseVelocity) noexcept {if(note>=128||channel>=channels)return;held_[channel][note].releaseVelocity=releaseVelocity;held_[channel][note].down=false;if(!pedals_[channel])release(note,channel,p);}
+void VoiceBank::noteOff(unsigned note,unsigned channel,const Values& p,unsigned releaseVelocity) noexcept {
+  if(note>=128||channel>=channels)return;
+  held_[channel][note].releaseVelocity=releaseVelocity;held_[channel][note].down=false;
+  for(unsigned g=0;g<topology_.capacity;g++)if(groups_[g].active&&groups_[g].channel==channel&&groups_[g].note==note)for(unsigned u=0;u<topology_.stack;u++)voices_[g*topology_.stack+u].setReleaseVelocity(releaseVelocity);
+  if(!pedals_[channel])release(note,channel,p);
+}
 void VoiceBank::pedal(unsigned channel,bool down,const Values& p) noexcept {if(channel>=channels)return;pedals_[channel]=down;if(!down)for(unsigned n=0;n<128;n++)if(held_[channel][n].velocity&&!held_[channel][n].down)release(n,channel,p);}
 void VoiceBank::channelOff(unsigned channel,const Values& p) noexcept {if(channel>=channels)return;pedals_[channel]=false;for(unsigned n=0;n<128;n++)if(held_[channel][n].velocity){held_[channel][n].down=false;release(n,channel,p);}}
 void VoiceBank::channelPanic(unsigned channel) noexcept {
