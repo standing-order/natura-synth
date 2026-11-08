@@ -22,7 +22,11 @@ test('source drop context menu curves via and live modulation travel through C++
   await expect(page.getByRole('group',{name:'OSC 1 pulse width control',exact:true}).locator('.mod-live')).toHaveAttribute('visibility','visible');
   await page.getByRole('button',{name:'Clear slot 1',exact:true}).click();await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('0');
   await expect(page.getByRole('slider',{name:'Slot 1 amount',exact:true})).toHaveValue('0.5');
-  await page.getByRole('switch',{name:'POWER'}).click();expect(errors).toEqual([]);
+  await page.getByRole('switch',{name:'POWER'}).click();
+  await page.setViewportSize({width:390,height:1000});
+  const controlWidth=await page.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--size-control')));
+  for(const field of ['source','destination','via','curve'])expect(await page.getByRole('combobox',{name:'Slot 1 '+field,exact:true}).evaluate(n=>n.getBoundingClientRect().width)).toBeGreaterThanOrEqual(controlWidth);
+  expect(errors).toEqual([]);
 });
 test('four macros retain UTF-8 labels and useful target ranges',async({page})=>{
   await power(page);await configure(page,'Cutoff');await page.getByRole('button',{name:'Assign to Macro 1',exact:true}).click();

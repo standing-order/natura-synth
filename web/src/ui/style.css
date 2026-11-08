@@ -93,6 +93,8 @@ input[type="text"], input[type="number"], .macro-knob input { background: var(--
   .macro-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .matrix-row { grid-template-columns: var(--space-xl) repeat(2,minmax(0,1fr)); }
   .matrix-row .parameter { grid-column: 2 / 4; }
+  .matrix-row > label:nth-child(5) { grid-column: 2; }
+  .matrix-row > label:nth-child(6) { grid-column: 3; }
   .matrix-row > button { grid-column: 2 / 4; }
 }
 
