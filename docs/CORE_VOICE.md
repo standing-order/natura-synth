@@ -43,3 +43,11 @@ On this Apple M3, the final 60-second High benchmark used 1.14472 CPU seconds (1
 Apple M1 reference CPU, physical audio-device listening and Windows remain unverified. M3 measurements do not establish the M1 performance requirement. The full polyphonic ten-minute soak is Milestone 2; this milestone's 60-second modulation test is a DSP stability test, not a hardware underrun test.
 
 Run the native suite for detailed measurement output. Parity writes renders/m1/parity.json. Generate the reproducible eight-WAV set and HTML listening page with node tools/generate-core-renders.mjs; published metrics contain SHA-256 hashes.
+
+## Reproducible performance follow-up
+
+The owner confirmed that no M1 is available and asked to keep that check open. The silent /benchmark.html page now runs the fixed C++ bank through EngineBridge in a worker. Reports include the engine hash, version, browser, optional hardware label, raw trial times and medians. Cancel terminates the worker; Download report saves the displayed JSON. It never opens an audio device.
+
+An installed-Chrome run on this Apple M3 used three trials per patch, 10 audio seconds of warm-up and 60 measured audio seconds at 48 kHz High. Native process-CPU medians range from 1.976% to 2.063% across the eight patches. Browser worker elapsed/audio medians range from 2.048% to 2.165%. These broader warmed measurements use a different method from the single-case historical figure above; they do not establish an engine speed change or the M1 target. Raw evidence: [M3 benchmark report](measurements/m1-m3-2026-11-08.json).
+
+Profile-driven candidate optimizations failed to show a reliable gain in alternating comparisons and were removed. The DSP source, 43,359-byte WASM engine and all eight listening renders remain identical. M1 reference performance, physical-device behavior and Windows stay unverified.

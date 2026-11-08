@@ -38,3 +38,17 @@ node tools/generate-core-renders.mjs
 The CLI renders C++ basic patches, scheduled demo phrases or held notes. --param accepts a generated ID and physical value, for example --param filter.cutoff=800. --diagnostic selects the old test tone. --raw writes mono float32 parity data; --out writes stereo float32 WAV. It does not yet parse preset/project files or MIDI. Keep renders/ local; the generated listening set is published under web/public/renders/m1/index.html.
 
 The optional coefficient-design script requires NumPy 2.5.4 and SciPy 1.18.1 in a separate development environment; neither is a runtime or CI dependency.
+
+## Repeatable core benchmark
+
+With the native/WASM builds ready and npm run dev running:
+
+```sh
+BENCHMARK_CHROME=1 node tools/benchmark-core.mjs
+```
+
+This runs the same silent worker used by /benchmark.html, then measures native CPU separately. Default: eight patches, three trials, ten audio seconds of warm-up and sixty measured seconds per trial, 48 kHz High, 128-frame blocks. BENCHMARK_TRIALS accepts 1, 3 or 5. BENCHMARK_OUTPUT selects a JSON output path (default renders/m1/benchmark.json). BENCHMARK_CHROME=1 uses installed Chrome; otherwise the installed Playwright Chromium is used. PREVIEW_URL and PREVIEW_STORAGE_STATE support authenticated preview testing.
+
+Keep the benchmark tab visible and avoid competing audio/CPU jobs while measuring. Timings from functional browser tests under parallel load must not be treated as acceptance measurements. The browser report includes its exact engine hash and raw trial times. Hardware must be verified separately; this does not establish the Apple M1 or physical-device requirements. The native CLI --warmup 10 option is valid with --benchmark and excludes warm-up from its measured duration.
+
+For final browser verification, run TEST_STATIC=1 npm run test:e2e after npm run build. CI uses the built preview at port 5174; this prevents development reloads from interrupting a long worker measurement. The final local five-browser suite passes 25/25 checks.

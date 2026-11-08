@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## 2026-11-08 · Milestone 1 performance follow-up
+
+- The owner requested continuation and confirmed that no Apple M1 is available. Keep the M1 reference requirement open; do not substitute M3 or runner results or start another milestone.
+- Add a silent benchmark page through EngineBridge and a dedicated worker. It uses C++ patch/key metadata, 128-frame blocks, High 4x at 48 kHz, ten audio seconds of warm-up and sixty measured audio seconds per trial. Three trials are the default. Reports include every time, the median, engine SHA-256, app version, browser and optional tester-supplied hardware. No audio device opens.
+- The CLI uses the same worker/page path, then measures native process CPU time separately with matching warm-up. Browser elapsed/audio time remains a proxy, not AudioWorklet CPU or an underrun test. Cancellation terminates the worker and permits a fresh run.
+- WebKit rejected a restarted module worker under COEP after an early cancellation. An incrementing run query gives each same-origin worker lifecycle a distinct request; explicit same-origin credentials and all isolation headers remain in place. Vite bundles the worker via ?worker&url so the request URL can vary safely. The browser regression test covers this exact path.
+- Tested control hoisting, prepared ladder controls, a parameter-change cache, compiler LTO and integer SIMD guards. Alternating original/candidate trials did not establish a reliable browser speed improvement. None of these DSP/compiler experiments is retained; the shipped engine and eight listening WAVs stay byte-identical.
+
 ## 2026-11-08 · Milestone 1
 
 - Owner approved the Foundation listening check and requested "continue". Work remains limited to Milestone 1 on codex/m1-core-voice.

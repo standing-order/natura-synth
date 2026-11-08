@@ -23,3 +23,9 @@ The exact protected preview in PROGRESS.md passes 20/20 hosted checks with no pa
 For this milestone, begin at a low interface level. Flip POWER, choose a basic patch and use Play phrase or hold an on-screen note. Check patch changes, glide and note releases for clicks; use All notes off. Check the eight listening-room examples in your everyday browser. Record feedback in SOUND_REVIEW.md.
 
 Milestone 0 had 10/10 hosted and 6/6 Linux CI browser checks. The owner approved its diagnostic sound on 2026-11-08.
+
+## Offline benchmark checks
+
+The follow-up browser test cancels an in-flight worker, starts another run, validates eight non-silent fixed-memory results and checks the downloaded JSON against the displayed report. AudioContext construction is made to throw during this test, proving the offline page does not open an audio device. Performance values from parallel functional tests are not acceptance results. Final hosted counts are recorded in PROGRESS.md.
+
+For final browser verification, run TEST_STATIC=1 npm run test:e2e after npm run build. CI uses the built preview at port 5174; this prevents development reloads from interrupting a long worker measurement. The final local five-browser suite passes 25/25 checks.

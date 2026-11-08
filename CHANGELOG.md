@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.0] performance follow-up · 2026-11-08
+
+- Silent eight-patch worker benchmark, cancellation/retry and downloadable reports with exact engine hashes.
+- Reusable browser/native benchmark tool with matching warm-up and raw trial times.
+- Engine audio is unchanged. The owner kept M1 reference performance open because no M1 is available.
+
 ## [0.1.0] · 2026-11-08 · Embryo Core voice preview
 
 - Three quartic BLEP/BLAMP oscillators, morphing waves, hard sync and through-zero FM.

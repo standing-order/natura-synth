@@ -10,6 +10,10 @@ Owner approved Foundation and wrote "continue" on 2026-11-08. Branch: [codex/m1-
 
 Implemented three morphing band-limited oscillators, sync and through-zero FM, saturating mixer, four-mode implicit nonlinear ladder with bass compensation, two ADSRs with three curves, VCA/output, mono priorities, sample-offset notes, glide and 10 ms patch changes. The generated UI exposes 57 parameters through EngineBridge and eight original C++ basic patches.
 
+### Performance follow-up · Local verification passed
+
+The owner wrote "continue" and answered "No—keep the M1 check open" on 2026-11-08. Added a silent worker benchmark through EngineBridge, cancellation/retry, downloadable reports with engine hash, and a matching native warm-up option. Candidate DSP/compiler optimizations did not establish a reliable gain and were removed. The engine binary and listening audio remain unchanged. The installed-Chrome, three-trial M3 report records native medians of 1.976–2.063% and browser worker elapsed/audio medians of 2.048–2.165% across the eight patches. The engine SHA-256 remains 518977a7b4bd6cc355134614494afd0053fde61ef22d2c4de423e2899c4234ea. Raw measurements: docs/measurements/m1-m3-2026-11-08.json. All 25 built-preview browser checks pass, including the WebKit cancellation/restart regression and exact downloaded report contents. Types have zero errors/warnings, generation/licenses/build pass, and all 64 parity pairs remain bit-identical. New CI/preview verification will be recorded after deployment.
+
 ### Measured local results
 
 - Native: 23/23 cases, 2,374,576 assertions. CTest 100% pass. Three Vitest tests pass. Types: zero errors/warnings. Production build and permissive-license inventory pass.
