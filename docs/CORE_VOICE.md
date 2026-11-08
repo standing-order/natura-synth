@@ -18,7 +18,7 @@ Milestone 1, Embryo 0.1.0. Tests run at 48 kHz High (4x) unless stated. All DSP,
 | Default bass compensation, 50 Hz, Emphasis 0 to 8 | Worst loss 1.887 dB across cutoffs 200/500/1600 Hz | No more than 3 dB |
 | ADSR timing, Analog / Linear / Snappy, four rates | Within 5% | Within 5% |
 | Note/release, patch change, cutoff step sweep, 8 kHz high-pass peak | -75.03 / -64.58 / -75.03 dBFS | Below -50 dBFS |
-| Random audio-rate ladder modulation, 60 seconds at each supported rate | Finite, pre-limiter peak 3.2 (+10.1 dBFS), maximum DC 0.0000108 | Below +12 dBFS and DC below -40 dBFS |
+| Random audio-rate ladder modulation, 60 seconds at each supported rate | Finite, pre-limiter peak 3.2 (+10.1 dBFS), maximum DC 0.00001476 | Below +12 dBFS and DC below -40 dBFS |
 | Native/WASM parity | 64/64 bit-identical, maximum sample difference 0 | Null below -90 dB |
 
 Alias tests use 65,536-point Blackman–Harris FFTs. Coherent bins produce 999.756, 4001.22 and 8003.17 Hz; they avoid harmonic/alias collisions from commensurate exact frequencies. Harmonic main lobes are excluded. All six waveform detents pass. Ultra comparisons below the approximately -145 dB numerical floor are not used as evidence of further improvement.

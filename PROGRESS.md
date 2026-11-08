@@ -1,8 +1,12 @@
 # Natura Synth progress
 
-## Milestone 1 · Core voice · Deployment verification in progress
+## Milestone 1 · Core voice · Ready for listening; reference performance open
 
-Owner approved Foundation and wrote "continue" on 2026-11-08. Branch: codex/m1-core-voice. Phase 1 only.
+Owner approved Foundation and wrote "continue" on 2026-11-08. Branch: [codex/m1-core-voice](https://github.com/standing-order/natura-synth/tree/codex/m1-core-voice). Phase 1 only.
+
+- [Open the playable core voice](https://natura-synth-eh1pnt39z-campus-chaos.vercel.app/) — Vercel sign-in required.
+- [Listen to the eight renders](https://natura-synth-eh1pnt39z-campus-chaos.vercel.app/renders/m1/index.html) — in-browser players and WAV downloads.
+- [Core voice CI — passed](https://github.com/standing-order/natura-synth/actions/runs/42456008474). Implementation/preview SHA: 0f8801794f5a6c140ff13e577584e9b551e50460. Later report changes are documentation only.
 
 Implemented three morphing band-limited oscillators, sync and through-zero FM, saturating mixer, four-mode implicit nonlinear ladder with bass compensation, two ADSRs with three curves, VCA/output, mono priorities, sample-offset notes, glide and 10 ms patch changes. The generated UI exposes 57 parameters through EngineBridge and eight original C++ basic patches.
 
@@ -15,11 +19,19 @@ Implemented three morphing band-limited oscillators, sync and through-zero FM, s
 - Pitch worst 0.0028 cent; self-oscillation octave checkpoints worst 0.681 cent; all ladder modes within 0.05260 dB of the small-signal reference.
 - Default bass compensation: worst 50 Hz loss 1.887 dB. All three envelope curves within 5% timing at four rates.
 - Note/release, patch and cutoff-step click residual peaks: -75.03/-64.58/-75.03 dBFS through an 8 kHz high-pass, below -50 dBFS.
-- Random audio-rate ladder modulation: 60 seconds each at 44.1/48/96/192 kHz, no NaN/Inf, maximum pre-limiter peak 3.2 (+10.1 dBFS), maximum DC 0.0000108. No rendering allocations; sample offsets and block independence pass.
+- Random audio-rate ladder modulation: 60 seconds each at 44.1/48/96/192 kHz, no NaN/Inf, maximum pre-limiter peak 3.2 (+10.1 dBFS), maximum DC 0.00001476. No rendering allocations; sample offsets and block independence pass.
 - Apple M3 native CPU: 60 audio seconds / 1.14472 CPU seconds = 1.90787% of one core. Chromium WASM: 1.20391 wall seconds = 2.00652% wall/audio proxy; fixed 16 MiB. This does not verify the Apple M1 hard target.
 - Eight six-second, 48 kHz Ultra stereo WAVs exist in renders/m1 and web/public/renders/m1, with an HTML listening page, INDEX.md and SHA-256 metrics. No normalization or effects.
 
-See docs/CORE_VOICE.md for methods and limits. CI, hosted verification and the exact preview URL will be recorded after deployment.
+### Hosted and CI verification
+
+- GitHub Linux CI is green: 23 native cases, 3 Vitest tests, 12 browser checks, types/build, generated metadata, license check and 64 bit-identical native/WASM pairs.
+- Exact protected preview above: 20/20 checks pass across Chromium, installed Chrome, extracted Edge 157, Firefox 159 and WebKit. All eight six-second WAVs decode. Their SHA-256 hashes match the published metrics; hosted WASM is byte-identical to the locally tested build (43,359 bytes).
+- Authenticated page/assets return 200; anonymous page requests redirect with 302 to Vercel sign-in. COOP is same-origin; COEP is require-corp; crossOriginIsolated is true. No feedback toolbar is injected. This is a preview, with no production target.
+- Linux runner CPU: 60 seconds rendered in 1.9865 CPU seconds, 3.31083% of one core. This is a different host, not the M1 reference target.
+- Local evidence: renders/m1-native-tests.txt, renders/m1/parity.json, renders/m1-native-cpu.json, renders/m1-wasm-cpu.json and hosted screenshots. CI artifacts include the CTest log, parity JSON, browser results and web build.
+
+See docs/CORE_VOICE.md for methods and limits.
 
 ### Open verification and human review
 

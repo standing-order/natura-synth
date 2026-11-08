@@ -6,7 +6,7 @@
 
 Browser checks cover POWER, mute, resume, diagnostic controls, SharedArrayBuffer isolation, MessagePort fallback, C++ patch catalog, held notes, demo phrase, panic, and eight decodable six-second WAVs. Desktop and 390 px mobile screens were inspected; the page has no horizontal overflow at 390 px. The audition keyboard scrolls horizontally within its own region.
 
-Hosted validation and CI links are recorded in PROGRESS.md after deployment. Automated WebKit does not establish Safari hardware behavior. Apple M1 reference performance and Windows testing remain open; never infer these from this M3 host.
+The exact protected preview in PROGRESS.md passes 20/20 hosted checks with no page errors. All eight WAV hashes and the WASM bytes match local output. Linux CI is green: 23 native cases, 3 Vitest tests, 12 browser checks and 64 bit-identical parity pairs. Automated WebKit does not establish Safari hardware behavior. Apple M1 reference performance and Windows testing remain open; never infer these from this M3 host.
 
 ## Manual browser and device matrix
 
