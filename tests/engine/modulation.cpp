@@ -153,3 +153,8 @@ TEST_CASE("M3 audio sources update destinations within a base-rate frame", "[mod
 TEST_CASE("M3 Constant offsets include the base value in the visual range", "[modulation]"){
   Engine e;e.prepare(48000);e.setRoute(0,src(mod::Source::Constant),index(Param::filter_cutoff),0,0);e.setParameter(index(Param::matrix1_amount),.1f);REQUIRE(e.modulationRange(index(Param::filter_cutoff),false)==e.target(index(Param::filter_cutoff)));REQUIRE(e.modulationRange(index(Param::filter_cutoff),true)>e.target(index(Param::filter_cutoff)));
 }
+TEST_CASE("M3 oscillator pitch modulation also tunes oscillator three in LO mode", "[modulation]"){
+  auto p=defaults();p[index(Param::voice_dna)]=0;p[index(Param::osc3_range)]=5;p[index(Param::osc3_lowrate)]=10;
+  MonoVoice voice;voice.prepare(48000);voice.noteOn(48,100,false,p);voice.beginFrame(p);REQUIRE(voice.oscillatorFrequency(2)==10);
+  p[index(Param::osc3_pitch)]=12;voice.beginFrame(p);REQUIRE(voice.oscillatorFrequency(2)==Catch::Approx(20).epsilon(1e-12));
+}

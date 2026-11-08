@@ -36,6 +36,7 @@ public:
   double level() const noexcept { return amp_.value(); }
   double pitch() const noexcept { return pitch_; }
   double frequency() const noexcept { return frequencies_[0]*driftMultiplier_; }
+  double oscillatorFrequency(unsigned i)const noexcept{return i<frequencies_.size()?frequencies_[i]*driftMultiplier_:0;}
   unsigned note() const noexcept { return note_; }
   double pan() const noexcept { return expression_.pan; }
 private:

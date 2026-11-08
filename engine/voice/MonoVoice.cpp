@@ -102,7 +102,7 @@ void MonoVoice::beginFrame(const Values& p) noexcept {
       const double note=i==2?69+(played-69)*get(p,Param::osc3_keyboard):played;
       frequencies_[i]=get(p,Param::master_reference)*dsp::exp2((note-69+master+tunings[i]+genes_.tuning[i]*dna*get(p,Param::dna_tuning)*0.06)/12+std::min(ranges[i],4.0)-2);
     }
-    if(ranges[2]>4)frequencies_[2]=frequencies_[2]*(5-ranges[2])+get(p,Param::osc3_lowrate)*(ranges[2]-4);
+    if(ranges[2]>4){const double pitch=get(p,Param::osc3_pitch),low=get(p,Param::osc3_lowrate)*(pitch==0?1:dsp::exp2(pitch/12));frequencies_[2]=frequencies_[2]*(5-ranges[2])+low*(ranges[2]-4);}
   }
   const std::array<Param,3> shapes{Param::osc1_shape,Param::osc2_shape,Param::osc3_shape},widths{Param::osc1_width,Param::osc2_width,Param::osc3_width};
   const double asymmetry=dna*get(p,Param::dna_asymmetry)*0.05*(1+genes_.asymmetry*0.1),curvature=dna*get(p,Param::dna_curvature)*0.25;
