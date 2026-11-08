@@ -13,10 +13,17 @@
   let patches = $state<readonly BasicPatch[]>([]);
   let keys = $state<readonly AuditionKey[]>([]);
   let selectedPatch = $state(0);
+  let midiInputs = $state<readonly {id:string;name:string}[]>([]), midiId = $state(''), midiStatus = $state('MIDI disconnected');
+  let inputStatus = $state('Audio input disconnected'), inputConnected = $state(false), devicePending = $state(false);
   const isolated = globalThis.crossOriginIsolated === true;
-  const bridge = new WebEngineBridge(message=>{error=message;powered=false;});
+  const bridge = new WebEngineBridge(message=>{error=message;});
   let frameText: HTMLElement, peakText: HTMLElement, noteText: HTMLElement, levelText: HTMLElement;
   let scope: SVGPolylineElement;
+  let activeText: HTMLElement, stealsText: HTMLElement, keyboardText: HTMLElement, gapsText: HTMLElement;
+  const voiceLeds = new Map<number,HTMLElement>();
+  function registerLed(node: HTMLElement,index: number) { voiceLeds.set(index,node); return {destroy(){voiceLeds.delete(index);}}; }
+  async function connectMidi(){devicePending=true;try{midiInputs=await bridge.connectMidi();midiId=midiInputs[0].id;midiStatus='MIDI connected';error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
+  async function connectInput(){devicePending=true;try{inputStatus=await bridge.connectInput();inputConnected=true;error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   const keyButtons = new Map<number,HTMLButtonElement>();
   function registerKey(node: HTMLButtonElement, note: number) { keyButtons.set(note,node);return {destroy(){keyButtons.delete(note);}}; }
   function safe(action:()=>void) { try { action();error=''; } catch(cause){error=cause instanceof Error?cause.message:String(cause);} }
@@ -25,7 +32,8 @@
     try{
       const audio=await bridge.setPower(!powered);powered=audio.powered;
       patches=bridge.getPatches();keys=bridge.getAuditionKeys();
-      status=powered?'Ready. Hold a note or play the engine demo phrase.':'Audio is off';
+      status=powered?'Ready. Hold keys A–K, use MIDI, or play the engine phrase.':'Audio is off';
+      if(!powered){midiInputs=[];midiId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}
       details=audio.sampleRate.toLocaleString()+' Hz · '+audio.latencyMs.toFixed(1)+' ms reported output latency';
     }catch(cause){error=cause instanceof Error?cause.message:'Audio could not start. Reload and try again.';}
     finally{pending=false;}
@@ -39,6 +47,10 @@
       if(bridge.readTelemetry(telemetry)){
         frameText.textContent=Math.trunc(telemetry[0]).toLocaleString();peakText.textContent=telemetry[1].toFixed(4);
         noteText.textContent=String(telemetry[36]);levelText.textContent=telemetry[37].toFixed(4);
+        activeText.textContent=String(telemetry[40]);stealsText.textContent=String(telemetry[41]);
+        keyboardText.textContent='C'+telemetry[42]+' · velocity '+telemetry[43];gapsText.textContent=String(telemetry[44]);
+        for(const [index,node] of voiceLeds)node.setAttribute('data-active',String(telemetry[48+index]>0.001));
+        for(let i=0;i<parameters.length;i++)if(values[i]!==telemetry[80+i])values[i]=telemetry[80+i];
         for(const [note,node] of keyButtons)node.setAttribute('data-playing',String(note===telemetry[36] && telemetry[37]>0.001));
         if(telemetry[38]>lastErrorCount){error='A note queue overflowed. Press All notes off and try again.';lastErrorCount=telemetry[38];}
         let points='';for(let i=0;i<32;i++)points+=(i*10)+','+(80-telemetry[4+i]*70)+' ';
@@ -48,19 +60,26 @@
     }
     const silence=()=>bridge.panic();
     const visibility=()=>{if(document.hidden)silence();};
+    const keyDown=(event:KeyboardEvent)=>{
+      const target=event.target as HTMLElement;
+      if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||target.isContentEditable||target.closest('textarea,select,input:not([type="range"]):not([type="checkbox"])'))return;
+      if(bridge.keyboard(event.code,true))event.preventDefault();
+    };
+    const keyUp=(event:KeyboardEvent)=>{if(bridge.keyboard(event.code,false))event.preventDefault();};
+    window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
     window.addEventListener('blur',silence);document.addEventListener('visibilitychange',visibility);
     raf=requestAnimationFrame(paint);
-    return ()=>{cancelAnimationFrame(raf);window.removeEventListener('blur',silence);document.removeEventListener('visibilitychange',visibility);void bridge.dispose();};
+    return ()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',silence);document.removeEventListener('visibilitychange',visibility);void bridge.dispose();};
   });
 </script>
 
 <main>
   <header>
     <div><p class="eyebrow">DJ NATURAL SELECTION</p><h1>NATURA</h1><p>Survival of the Fattest.</p></div>
-    <span class="badge">EMBRYO · MILESTONE 1</span>
+    <span class="badge">EMBRYO · MILESTONE 2</span>
   </header>
   <section aria-labelledby="voice-title">
-    <p class="eyebrow">CORE MONO VOICE</p><h2 id="voice-title">Three oscillators. One living voice.</h2>
+    <p class="eyebrow">POLYPHONY · ANALOG · INPUT</p><h2 id="voice-title">Three oscillators. A family of voices.</h2>
     <p>Start quietly. Flip POWER, choose a sound, then hold a note below.</p>
     <div class="power-row">
       <button class:active={powered} role="switch" aria-checked={powered} aria-label="POWER" disabled={pending} onclick={togglePower}>
@@ -91,6 +110,19 @@
       {/each}
     </div>
   </section>
+  <section aria-label="Performance inputs">
+    <h2>Play your way</h2>
+    <p>Computer keys A W S E D F T G Y H U J K play an octave. Z / X move octaves; C / V change velocity. Hold several notes in Poly mode.</p>
+    <div class="patch-row">
+      <button disabled={!powered||devicePending} onclick={connectMidi}>Connect MIDI</button>
+      {#if midiInputs.length}<label>MIDI input<select aria-label="MIDI input" bind:value={midiId} onchange={()=>safe(()=>bridge.selectMidi(midiId))}>{#each midiInputs as input}<option value={input.id}>{input.name}</option>{/each}</select></label><button onclick={()=>{bridge.disconnectMidi();midiInputs=[];midiStatus='MIDI disconnected';}}>Disconnect MIDI</button>{/if}
+      <button disabled={!powered||devicePending||inputConnected} onclick={connectInput}>Connect audio input</button>
+      {#if inputConnected}<button onclick={()=>{bridge.disconnectInput();inputConnected=false;inputStatus='Audio input disconnected';}}>Disconnect audio input</button>{/if}
+    </div>
+    <p data-testid="midi-status">{midiStatus}</p><p data-testid="input-status">{inputStatus}</p>
+    <small>For audio input, select External on the fifth mixer channel, enable it, raise its level and hold a note to open the VCA. Use headphones to avoid microphone feedback.</small>
+    <div class="voice-leds" aria-label="32 voice activity indicators">{#each Array.from({length:32},(_,i)=>i) as index}<span use:registerLed={index} data-active="false" aria-hidden="true"></span>{/each}</div>
+  </section>
   <section class="diagnostics" aria-label="Audio diagnostics">
     <div><p class="eyebrow">LIVE ENGINE OUTPUT</p><svg class="scope" viewBox="0 0 310 160" role="img" aria-label="Live voice waveform"><path d="M0 80h310" /><polyline bind:this={scope} points="" /></svg></div>
     <dl>
@@ -99,13 +131,17 @@
       <div><dt>Rendered frames</dt><dd bind:this={frameText} data-testid="frames">0</dd></div>
       <div><dt>Output peak</dt><dd bind:this={peakText} data-testid="peak">0.0000</dd></div>
       <div><dt>Current note</dt><dd bind:this={noteText} data-testid="note">69</dd></div>
+      <div><dt>Active voices</dt><dd bind:this={activeText} data-testid="active-voices">0</dd></div>
+      <div><dt>Voice steals</dt><dd bind:this={stealsText} data-testid="steals">0</dd></div>
+      <div><dt>Computer keyboard</dt><dd bind:this={keyboardText} data-testid="keyboard">C3 · velocity 100</dd></div>
+      <div><dt>Observed quantum gaps</dt><dd bind:this={gapsText} data-testid="quantum-gaps">0</dd></div>
       <div><dt>Voice envelope</dt><dd bind:this={levelText} data-testid="voice-level">0.0000</dd></div>
     </dl>
   </section>
   {#if !isolated}<p class="warning" role="alert">Cross-origin isolation is unavailable. MessagePort fallback is active; control timing may vary. Open the preview directly or use a host with COOP and COEP headers.</p>{/if}
   <div class="control-groups">
     {#each groups as group}
-      <details open={group!=='Diagnostics' && group!=='Voice'}>
+      <details open={group!=='Diagnostics' && group!=='DNA' && group!=='MIDI'}>
         <summary>{group}</summary>
         <div class="controls">
           {#each parameters as parameter,index}
@@ -119,5 +155,5 @@
       </details>
     {/each}
   </div>
-  <footer><p>{version} · Core voice preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m1/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>The sequencer, polyphony, MIDI devices and designed panel arrive in later milestones.</p></footer>
+  <footer><p>{version} · Polyphony and input preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m2/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>The sequencer, effects, modulation matrix and designed panel arrive in later milestones.</p></footer>
 </main>

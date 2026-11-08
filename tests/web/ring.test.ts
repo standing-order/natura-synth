@@ -11,5 +11,6 @@ describe('SPSC ring', () => {
       for (let i = 0; i < CAPACITY - 1; i++) { expect(consumer.read(output)).toBe(true); expect([...output]).toEqual([i, -i, i + 0.25, loop]); }
     }
   });
+  it('delivers panic even when the command queue is full', () => { const buffer=createRing(4),producer=new Ring(buffer,4),consumer=new Ring(buffer,4); for(let i=0;i<CAPACITY-1;i++)expect(producer.write([1,2,3,4])).toBe(true); producer.requestPanic(); expect(consumer.takePanic()).toBe(true);expect(consumer.takePanic()).toBe(false); });
   it('rejects malformed buffers', () => { expect(() => new Ring(new SharedArrayBuffer(16), 4)).toThrow(); });
 });

@@ -1,3 +1,4 @@
+import { parameters } from '../generated/parameters';
 // Single producer / single consumer. Publish payload before the write index.
 // Each direction has its own queue; neither endpoint writes the other's index.
 export const CAPACITY = 256;
@@ -12,6 +13,8 @@ export class Ring {
     this.indices = new Int32Array(buffer, 0, 4);
     this.data = new Float64Array(buffer, 16);
   }
+  requestPanic(): void { Atomics.store(this.indices, 2, 1); }
+  takePanic(): boolean { return Atomics.exchange(this.indices, 2, 0) !== 0; }
   write(values: ArrayLike<number>): boolean {
     const head = Atomics.load(this.indices, 0);
     const next = (head + 1) % CAPACITY;
@@ -28,6 +31,6 @@ export class Ring {
     return true;
   }
 }
-export const COMMAND_WIDTH = 4;
-export const TELEMETRY_WIDTH = 40;
-export const Op = { Power: 1, Parameter: 2, NoteOn: 3, NoteOff: 4, Panic: 5, Demo: 6, Patch: 7 } as const;
+export const COMMAND_WIDTH = 10;
+export const TELEMETRY_WIDTH = 80 + parameters.length;
+export const Op = { Power: 1, Parameter: 2, NoteOn: 3, NoteOff: 4, Panic: 5, Demo: 6, Patch: 7, Midi: 8, Keyboard: 9 } as const;

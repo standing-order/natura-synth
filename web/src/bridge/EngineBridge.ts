@@ -28,6 +28,12 @@ export interface EngineBridge {
   noteOff(note: number): void;
   playDemo(): void;
   panic(): void;
+  keyboard(code: string, down: boolean): boolean;
+  connectMidi(): Promise<readonly {id: string; name: string}[]>;
+  selectMidi(id: string): void;
+  disconnectMidi(): void;
+  connectInput(): Promise<string>;
+  disconnectInput(): void;
   readTelemetry(into: Float64Array): boolean;
   dispose(): Promise<void>;
 }

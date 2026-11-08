@@ -16,8 +16,8 @@ export function measureCore(module: WebAssembly.Module, trials: number, progress
     for (let trial = 0; trial < trials; trial++) {
       if (!e.natura_init_quality(48000, 4) || !e.natura_load_patch(patch)) throw new Error('Benchmark setup failed.');
       e.natura_set_seed(123); e.natura_set_power(1);
-      // The C++ audition catalog supplies the held note.
-      if (!e.natura_note_on(e.natura_audition_note(0), 100, 0)) throw new Error('Benchmark note was rejected.');
+      // C++ supplies one held note or an eight-note polyphonic fixture.
+      if (!e.natura_hold_fixture()) throw new Error('Benchmark note was rejected.');
       for (let frame = 0; frame < 480000; frame += 128) e.natura_render(128);
       const start = performance.now();
       for (let frame = 0; frame < 2880000; frame += 128) e.natura_render(128);

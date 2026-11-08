@@ -15,6 +15,13 @@ export class WebEngineBridge implements EngineBridge {
   private powered = false;
   private patches: BasicPatch[] = [];
   private keys: AuditionKey[] = [];
+  private keyboardCodes: string[] = [];
+  private midiAccess?: MIDIAccess;
+  private midiInput?: MIDIInput;
+  private stream?: MediaStream;
+  private source?: MediaStreamAudioSourceNode;
+  private sequence = 0;
+  private readonly pending = new Float64Array(parameters.length);
   private gestures = new Set<ParameterId>();
   private values = new Map(parameters.map(p => [p.id, Number(p.default)]));
   private readonly shared = globalThis.crossOriginIsolated === true;
@@ -70,7 +77,7 @@ export class WebEngineBridge implements EngineBridge {
         this.telemetryRing = new Ring(telemetry, TELEMETRY_WIDTH);
       }
       const node = new AudioWorkletNode(context, 'natura-engine', {
-        numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
+        numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
         processorOptions: { module, commands, telemetry },
       });
       this.node = node;
@@ -81,7 +88,7 @@ export class WebEngineBridge implements EngineBridge {
           if (data.type === 'ready') {
             clearTimeout(timeout);
             if (data.parameterCount !== parameters.length) { reject(new Error('The engine and controls have different versions. Reload the page.')); return; }
-            this.patches = data.patches; this.keys = data.keys; resolve();
+            this.patches = data.patches; this.keys = data.keys; this.keyboardCodes = data.keyboardCodes; resolve();
           }
           if (data.type === 'telemetry') { this.latest.set(data.values); this.fresh = true; }
         };
@@ -105,7 +112,7 @@ export class WebEngineBridge implements EngineBridge {
       await this.context!.resume();
       this.send(Op.Power, 0, 1);
     } else if (this.context && this.powered) {
-      this.send(Op.Power, 0, 0);
+      this.disconnectInput(); this.disconnectMidi(); this.send(Op.Power, 0, 0);
       // Lifecycle wait only; the gain ramp itself runs sample by sample in C++.
       await new Promise(resolve => setTimeout(resolve, 40));
       await this.context.suspend();
@@ -117,18 +124,21 @@ export class WebEngineBridge implements EngineBridge {
       transport: this.shared ? 'SharedArrayBuffer' : 'MessagePort',
     };
   }
-  private send(op: number, index: number, value: number): void {
-    if (!this.node) return;
-    this.command[0] = op; this.command[1] = index; this.command[2] = value; this.command[3] = 0;
+  private send(op: number, index: number, value: number, two = 0, stamp = 0, perf = 0, context = 0): number {
+    if (!this.node) return 0;
+    this.command.fill(0);
+    this.command[0] = op; this.command[1] = index; this.command[2] = value; this.command[3] = two;
+    this.command[4] = stamp; this.command[5] = perf; this.command[6] = context; this.command[7] = ++this.sequence;
     if (this.commandRing) {
-      if (!this.commandRing.write(this.command)) throw new Error('Control queue is full. Wait a moment and try again.');
+      if (!this.commandRing.write(this.command)) { this.commandRing.requestPanic(); throw new Error('Control queue was full. Notes were stopped; wait a moment and try again.'); }
     } else this.node.port.postMessage({ type: 'command', values: this.command });
+    return this.sequence;
   }
   setParameter(id: ParameterId, value: number): void {
     const index = parameters.findIndex(p => p.id === id);
     if (index < 0 || !Number.isFinite(value)) throw new Error('Invalid parameter');
     // The engine validates and clamps. The UI never computes musical data.
-    this.values.set(id, value); this.send(Op.Parameter, index, value);
+    this.values.set(id, value); this.pending[index] = this.send(Op.Parameter, index, value);
   }
   beginGesture(id: ParameterId): void { this.gestures.add(id); }
   endGesture(id: ParameterId): void { this.gestures.delete(id); }
@@ -137,28 +147,87 @@ export class WebEngineBridge implements EngineBridge {
   loadPatch(index: number): readonly number[] {
     const patch = this.patches.find(p => p.index === index);
     if (!patch || !this.powered) throw new Error('Turn POWER on before loading a basic patch.');
-    this.send(Op.Patch, index, 0);
-    for (let i = 0; i < parameters.length; i++) this.values.set(parameters[i].id, patch.values[i]);
-    return Array.from(patch.values);
+    const quality = this.values.get('quality.mode')!;
+    const sequence = this.send(Op.Patch, index, 0);
+    for (let i = 0; i < parameters.length; i++) { this.values.set(parameters[i].id, parameters[i].id === 'quality.mode' ? quality : patch.values[i]); this.pending[i] = sequence; }
+    return parameters.map(p => this.values.get(p.id)!);
   }
   noteOn(note: number, velocity = 100): void { if (this.powered) this.send(Op.NoteOn, note, velocity); }
   noteOff(note: number): void { this.send(Op.NoteOff, note, 0); }
   playDemo(): void { if (this.powered) this.send(Op.Demo, 0, 0); }
   panic(): void { this.send(Op.Panic, 0, 0); }
+  keyboard(code: string, down: boolean): boolean {
+    const index = this.keyboardCodes.indexOf(code);
+    if (!this.powered || index < 0) return false;
+    this.send(Op.Keyboard, index, Number(down)); return true;
+  }
+  async connectMidi(): Promise<readonly {id: string; name: string}[]> {
+    if (!this.powered) throw new Error('Turn POWER on before connecting MIDI.');
+    if (!navigator.requestMIDIAccess) throw new Error('Web MIDI is unavailable in this browser. Use Chrome, Edge or Firefox.');
+    this.midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+    if (!this.powered) { this.midiAccess = undefined; throw new Error('POWER was turned off before MIDI connected.'); }
+    this.midiAccess.onstatechange = () => {
+      if (this.midiInput?.state === 'disconnected') { this.panic(); this.onError('The MIDI input disconnected. Reconnect it to continue.'); }
+    };
+    const inputs = Array.from(this.midiAccess.inputs.values()).map(input => ({ id: input.id, name: input.name || 'MIDI input' }));
+    if (!inputs.length) throw new Error('No MIDI input found. Connect a controller and try again.');
+    this.selectMidi(inputs[0].id); return inputs;
+  }
+  selectMidi(id: string): void {
+    if (this.midiInput) { this.midiInput.onmidimessage = null; void this.midiInput.close(); this.panic(); }
+    const input = this.midiAccess?.inputs.get(id);
+    if (!input) throw new Error('That MIDI input is no longer available.');
+    this.midiInput = input;
+    input.onmidimessage = event => {
+      if (!this.powered || !event.data?.length) return;
+      const timestamp = this.context!.getOutputTimestamp();
+      try { this.send(Op.Midi, event.data[0], event.data[1] || 0, event.data[2] || 0, event.timeStamp, timestamp.performanceTime || performance.now(), timestamp.contextTime || this.context!.currentTime); }
+      catch (cause) { this.onError(cause instanceof Error ? cause.message : 'MIDI input failed.'); }
+    };
+    void input.open().catch(() => { this.panic(); this.onError('The MIDI input could not be opened. Reconnect it and try again.'); });
+  }
+  disconnectMidi(): void {
+    if (this.midiInput) { this.midiInput.onmidimessage = null; void this.midiInput.close(); }
+    if (this.midiAccess) this.midiAccess.onstatechange = null;
+    this.midiInput = undefined; this.midiAccess = undefined; this.panic();
+  }
+  async connectInput(): Promise<string> {
+    if (!this.powered || !this.node || !this.context) throw new Error('Turn POWER on before connecting audio input.');
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Audio input is unavailable in this browser.');
+    this.disconnectInput();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+    if (!this.powered || !this.context || !this.node) { stream.getTracks().forEach(track => track.stop()); throw new Error('POWER was turned off before the input connected.'); }
+    this.stream = stream;
+    try { this.source = this.context.createMediaStreamSource(stream); this.source.connect(this.node); }
+    catch (cause) { this.disconnectInput(); throw cause; }
+    for (const track of stream.getAudioTracks()) track.onended = () => { this.disconnectInput(); this.onError('The audio input disconnected.'); };
+    return stream.getAudioTracks()[0]?.label || 'Audio input connected';
+  }
+  disconnectInput(): void {
+    this.source?.disconnect(); this.source = undefined;
+    this.stream?.getTracks().forEach(track => { track.onended = null; track.stop(); }); this.stream = undefined;
+  }
+  private acceptTelemetry(into: Float64Array): void {
+    for (let i = 0; i < parameters.length; i++) {
+      if (this.pending[i] > into[47]) into[80 + i] = this.values.get(parameters[i].id)!;
+      else this.values.set(parameters[i].id, into[80 + i]);
+    }
+  }
   readTelemetry(into: Float64Array): boolean {
     if (this.telemetryRing) {
       let received = false;
       while (this.telemetryRing.read(into)) received = true;
+      if (received) this.acceptTelemetry(into);
       return received;
     }
     if (this.node && this.powered && performance.now() - this.lastRequest > 50) {
       this.lastRequest = performance.now(); this.node.port.postMessage({ type: 'read' });
     }
     if (!this.fresh) return false;
-    into.set(this.latest); this.fresh = false; return true;
+    into.set(this.latest); this.acceptTelemetry(into); this.fresh = false; return true;
   }
   async dispose(): Promise<void> {
-    this.cancelBenchmark();
+    this.cancelBenchmark(); this.disconnectInput(); this.disconnectMidi();
     this.node?.disconnect(); await this.context?.close();
     this.context = undefined; this.node = undefined; this.initialization = undefined; this.powered = false;
   }

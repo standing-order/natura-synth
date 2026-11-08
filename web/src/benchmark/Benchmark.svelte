@@ -21,10 +21,10 @@
 </script>
 <main>
   <p class="eyebrow">NATURA · ENGINEERING CHECK</p><h1>Engine speed check</h1>
-  <p><a href="/">Playable synth</a> · <a href="/renders/m1/index.html">Listening room</a></p>
+  <p><a href="/">Playable synth</a> · <a href="/renders/m2/index.html">Listening room</a></p>
   <section>
     <h2>Measure this computer</h2>
-    <p>This silent test runs all eight C++ basic patches at 48 kHz, High 4x, in fixed 128-frame blocks. Each trial warms up for 10 audio seconds, then measures 60 audio seconds. The work runs in a worker so this page stays responsive.</p>
+    <p>This silent test runs all twelve C++ basic patches at 48 kHz, High 4x, in fixed 128-frame blocks. Poly patches hold an eight-note C++ chord. Each trial warms up for 10 audio seconds, then measures 60 audio seconds. The work runs in a worker so this page stays responsive.</p>
     <p>Close other synth tabs and pause heavy tasks before running. Keep this tab visible. The report lists every trial and the median elapsed/audio percentage.</p>
     <div class="controls benchmark-controls">
       <label>Computer model (optional)<input aria-label="Computer model" type="text" bind:value={machine} placeholder="Enter the actual processor and model" /></label>

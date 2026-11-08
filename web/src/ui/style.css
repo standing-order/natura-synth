@@ -61,3 +61,7 @@ details .controls { margin-top: var(--space-lg); grid-template-columns: repeat(a
 .switch-art circle { fill: var(--color-muted); }
 .switch-label input:checked + svg circle { fill: var(--color-active); }
 .switch-label:focus-within { outline: var(--size-focus) solid var(--color-active); }
+
+.voice-leds { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+.voice-leds span { width: var(--space-sm); height: var(--space-sm); border-radius: var(--radius-button); background: var(--color-line); }
+.voice-leds span[data-active="true"] { background: var(--color-active); }
