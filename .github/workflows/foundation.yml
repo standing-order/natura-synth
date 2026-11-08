@@ -25,6 +25,13 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Provide a real audio backend for headless Firefox
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=natura_ci rate=48000
+          pactl set-default-sink natura_ci
       - run: npm run test:e2e
       - name: Native versus WASM parity
         run: |

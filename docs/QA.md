@@ -6,9 +6,9 @@ Automated browser checks cover POWER defaults, nonzero WASM output, parameter ch
 
 | Surface | Status |
 | --- | --- |
-| Chrome on macOS, actual audio device | Awaiting human listening |
-| Edge on macOS | Awaiting installed browser check |
-| Firefox on macOS, actual audio device | Awaiting human listening |
+| Google Chrome on macOS | Both automated audio-path tests pass; physical-device listening pending |
+| Microsoft Edge 157.0.4341.42 on macOS | Both tests pass using an officially signed browser extracted inside .tools/; no system install |
+| Firefox on macOS | Both tests pass in Playwright Firefox 159; physical-device listening pending |
 | Chrome / Edge / Firefox on Windows | Not tested on this host |
 | Safari on macOS | Best effort; automated WebKit is not Safari hardware verification |
 | USB MIDI, MPE, clock loopback, interface, Bluetooth, offline PWA | Later milestones |

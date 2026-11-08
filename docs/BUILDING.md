@@ -24,6 +24,8 @@ npm run test:e2e
 
 Run npm run dev in one terminal; run npm run test:parity in another. The parity harness renders 44.1, 48, 96 and 192 kHz in headless Chromium and compares against native output rendered with 17-frame blocks. Keep renders/ local; the published listening files are copied to web/public/renders/.
 
+On headless Linux, start PulseAudio with a null sink before browser tests. Firefox needs an output backend for its real AudioContext. The workflow records the setup commands. This is test infrastructure, not a simulated engine or a shipped dependency.
+
 After dependency changes, run node tools/check-licenses.mjs --write and review both generated license files before committing. CI runs npm run licenses without writing.
 
 The native CLI supports diagnostic tone renders:

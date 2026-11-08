@@ -21,6 +21,12 @@ export class WebEngineBridge implements EngineBridge {
     const context = new AudioContext({ latencyHint: 'interactive' });
     this.context = context;
     try {
+      // Resume during the user gesture, before network/WASM awaits. A suspended
+      // context may defer processor construction on some browser backends.
+      await new Promise<void>((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('The audio device did not start. Check your output device and try again.')), 10000);
+        context.resume().then(() => { clearTimeout(timeout); resolve(); }, cause => { clearTimeout(timeout); reject(cause); });
+      });
       const response = await fetch('/engine/natura-wasm.wasm');
       if (!response.ok) throw new Error('The audio engine could not be downloaded. Reload and try again.');
       const module = await WebAssembly.compile(await response.arrayBuffer());
