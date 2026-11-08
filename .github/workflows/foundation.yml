@@ -40,12 +40,12 @@ jobs:
           TEST_STATIC: '1'
       - name: Native versus WASM parity
         run: |
-          npm run dev > /tmp/natura-vite.log 2>&1 &
+          npm exec vite preview -- --config web/vite.config.ts --port 5174 > /tmp/natura-vite.log 2>&1 &
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then break; fi
+            if curl --fail --silent http://127.0.0.1:5174/ > /dev/null; then break; fi
             sleep 1
           done
-          npm run test:parity
+          PREVIEW_URL=http://127.0.0.1:5174 npm run test:parity
       - name: Modulation CPU measurement
         run: |
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m3/native-cpu.json
@@ -53,7 +53,7 @@ jobs:
       - name: Ten-minute modulation-heavy eight-voice AudioWorklet soak
         run: npm run test:soak
         env:
-          PREVIEW_URL: http://127.0.0.1:5173
+          PREVIEW_URL: http://127.0.0.1:5174
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,5 +1,5 @@
 import { instantiate, type WasmEngine } from './abi';
-import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH, LIVE_OFFSET, SOURCE_OFFSET, STATE_OFFSET } from '../web/src/audio/ring';
+import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH, STATE_OFFSET } from '../web/src/audio/ring';
 import { modulation } from '../web/src/generated/modulation';
 import type { BasicPatch, AuditionKey, ModulationState } from '../web/src/bridge/EngineBridge';
 declare const sampleRate: number;
@@ -17,6 +17,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
   private readonly right: Float32Array;
   private readonly command = new Float64Array(COMMAND_WIDTH);
   private readonly snapshot = new Float64Array(TELEMETRY_WIDTH);
+  private readonly engineTelemetry:Float64Array;
   private readonly commands?: Ring;
   private readonly telemetry?: Ring;
   private readonly inputLeft: Float32Array;
@@ -38,6 +39,8 @@ class NaturaProcessor extends AudioWorkletProcessor {
     super();
     const setup = options.processorOptions;
     this.engine = instantiate(setup.module, sampleRate);
+    if(this.engine.natura_telemetry_count()!==TELEMETRY_WIDTH)throw new Error('Telemetry layout mismatch');
+    this.engineTelemetry=new Float64Array(this.engine.memory.buffer,this.engine.natura_telemetry(),TELEMETRY_WIDTH);
     this.stateBuffer=new Uint8Array(this.engine.memory.buffer,this.engine.natura_state_buffer(),this.engine.natura_state_capacity());
     this.left = new Float32Array(this.engine.memory.buffer, this.engine.natura_left(), 128);
     this.right = new Float32Array(this.engine.memory.buffer, this.engine.natura_right(), 128);
@@ -138,34 +141,18 @@ class NaturaProcessor extends AudioWorkletProcessor {
     outputs[0][0].set(this.left);
     outputs[0][1].set(this.right);
     this.frames += 128; this.quanta++;
-    this.snapshot[0] = this.frames;
-    this.snapshot[1] = this.engine.natura_peak();
-    this.snapshot[2] = this.engine.natura_rms();
-    this.snapshot[3] = this.quanta;
-    for (let i = 0; i < 32; i++) this.snapshot[4 + i] = this.left[i * 4];
-    this.snapshot[36] = this.engine.natura_note();
-    this.snapshot[37] = this.engine.natura_voice_level();
-    this.snapshot[38] = this.engine.natura_event_errors();
-    this.snapshot[39] = this.engine.natura_current_patch();
-    this.snapshot[40] = this.engine.natura_active_voices();
-    this.snapshot[41] = this.engine.natura_steals();
-    this.snapshot[42] = this.engine.natura_keyboard_octave();
-    this.snapshot[43] = this.engine.natura_keyboard_velocity();
-    this.snapshot[44] = this.gaps;
-    this.snapshot[45] = currentFrame + 128 - this.frames;
-    this.snapshot[46] = currentFrame;
-    this.snapshot[47] = this.ack;
-    if ((this.quanta & 7) === 0) {
-      for (let i = 0; i < 32; i++) this.snapshot[48 + i] = this.engine.natura_voice_led(i);
-      for (let i = 0; i < this.engine.natura_parameter_count(); i++) this.snapshot[80 + i] = this.engine.natura_parameter_target(i);
-      for(let i=0;i<this.engine.natura_parameter_count();i++)this.snapshot[LIVE_OFFSET+i]=this.engine.natura_mod_value(8,i,0);
-      for(let i=0;i<modulation.sources.length;i++)this.snapshot[SOURCE_OFFSET+i]=this.engine.natura_mod_value(11,i,0);
-      this.snapshot[STATE_OFFSET]=this.engine.natura_mod_value(12,0,0);
-      this.snapshot[STATE_OFFSET+1]=this.engine.natura_mod_value(13,0,0);
-      this.snapshot[STATE_OFFSET+2]=this.engine.natura_mod_value(14,0,0);
-      this.snapshot[STATE_OFFSET+3]=this.controlErrors;
-      this.telemetry?.write(this.snapshot);
+    const publish=(this.quanta&7)===0;
+    if(publish){
+      // Typed memory copies avoid boxing hundreds of f64 return values across
+      // the WASM/JS boundary on the audio thread.
+      this.engine.natura_update_telemetry();this.snapshot.set(this.engineTelemetry);
+      this.snapshot[47]=this.ack;
     }
+    this.snapshot[0]=this.frames;this.snapshot[3]=this.quanta;
+    this.snapshot[44]=this.gaps;this.snapshot[45]=currentFrame+128-this.frames;
+    this.snapshot[46]=currentFrame;
+    this.snapshot[STATE_OFFSET+3]=this.controlErrors;
+    if(publish)this.telemetry?.write(this.snapshot);
     return true;
   }
 }

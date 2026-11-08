@@ -1,6 +1,10 @@
 #include "Engine.h"
 #include "patch/BasicPatches.h"
-namespace { natura::Engine engine;std::array<char,natura::mod::stateBytes> state; }
+namespace {
+natura::Engine engine;std::array<char,natura::mod::stateBytes> state;
+constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
+std::array<double,stateOffset+4> telemetry{};
+}
 extern "C" {
 int natura_init(double rate) { return engine.prepare(rate); }
 int natura_init_quality(double rate,unsigned factor) { return engine.prepare(rate,factor); }
@@ -76,4 +80,15 @@ unsigned natura_state_capacity(){return state.size();}
 int natura_macro_label_set(unsigned m,unsigned bytes){return bytes<=state.size()&&engine.setMacroLabel(m,state.data(),bytes);}
 unsigned natura_mappings_export(){return engine.exportMappings(state.data(),state.size());}
 int natura_mappings_import(unsigned bytes){return bytes<=state.size()&&engine.importMappings({state.data(),bytes});}
+const double* natura_telemetry(){return telemetry.data();}
+unsigned natura_telemetry_count(){return telemetry.size();}
+void natura_update_telemetry(){
+  telemetry[1]=engine.peak();telemetry[2]=engine.rms();
+  for(unsigned i=0;i<32;i++){telemetry[4+i]=engine.left()[i*4];telemetry[48+i]=engine.voiceLevel(i);}
+  telemetry[36]=engine.note();telemetry[37]=engine.voiceLevel();telemetry[38]=engine.eventErrors();telemetry[39]=engine.patch();
+  telemetry[40]=engine.activeVoices();telemetry[41]=static_cast<double>(engine.steals());telemetry[42]=engine.keyboardOctave();telemetry[43]=engine.keyboardVelocity();
+  for(unsigned i=0;i<natura::parameters.size();i++){telemetry[80+i]=engine.target(i);telemetry[liveOffset+i]=engine.modulationValue(i);}
+  for(unsigned i=0;i<natura::mod::sourceCount;i++)telemetry[sourceOffset+i]=engine.modulationSource(i);
+  telemetry[stateOffset]=engine.stateRevision();telemetry[stateOffset+1]=engine.midiLearn().revision();telemetry[stateOffset+2]=engine.midiLearn().armed();
+}
 }

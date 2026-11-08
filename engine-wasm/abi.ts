@@ -51,6 +51,9 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_macro_label_set: (macro:number,bytes:number)=>number;
   natura_mappings_export: ()=>number;
   natura_mappings_import: (bytes:number)=>number;
+  natura_telemetry:()=>number;
+  natura_telemetry_count:()=>number;
+  natura_update_telemetry:()=>void;
 }
 export function instantiate(module: WebAssembly.Module, rate: number): WasmEngine {
   const instance = new WebAssembly.Instance(module, {
