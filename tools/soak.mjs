@@ -16,7 +16,7 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5174');
   const engineSha256=createHash('sha256').update(await(await page.request.get(new URL('/engine/natura-wasm.wasm',page.url()).href)).body()).digest('hex');
-  await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption('8');
+  await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption('12');
   await page.getByText('Diagnostics',{exact:true}).click();
   await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('[data-testid="active-voices"]')?.textContent==='8');
@@ -43,7 +43,7 @@ try{
     if(report.underrunEvents!==0||report.underrunDuration!==0)throw Error('Browser playback underruns: '+JSON.stringify(lastStats));
   }
   if(report.clockDifferenceFrames!==0)throw Error('Host clock and rendered frames diverged');
-  mkdirSync('renders/m2',{recursive:true});writeFileSync(process.env.SOAK_OUTPUT||'renders/m2/soak.json',JSON.stringify(report,null,2)+'\n');
+  mkdirSync('renders/m3',{recursive:true});writeFileSync(process.env.SOAK_OUTPUT||'renders/m3/soak.json',JSON.stringify(report,null,2)+'\n');
   await page.getByRole('button',{name:'All notes off',exact:true}).click();await page.getByRole('switch',{name:'POWER'}).click();
   console.log(JSON.stringify({type:'complete',seconds:report.seconds,renderedQuanta:report.renderedQuanta,missedQuanta:report.missedQuanta,clockDifferenceFrames:report.clockDifferenceFrames}));
 }finally{await browser.close();}

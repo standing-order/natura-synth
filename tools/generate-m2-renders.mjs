@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 // Orchestration and measurements only. Patch data, notes, timing and audio are C++.
 const executable = 'build/native/natura-render';
-const catalog = JSON.parse(execFileSync(executable, ['--catalog'], { encoding: 'utf8' })).filter(p=>p.index>=8);
+const catalog = JSON.parse(execFileSync(executable, ['--catalog'], { encoding: 'utf8' })).filter(p=>p.index>=8&&p.index<12);
 const local = 'renders/m2', published = 'web/public/renders/m2';
 for (const directory of [local, published]) mkdirSync(directory, { recursive: true });
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');

@@ -1,0 +1,80 @@
+{
+  "sampleRate": 48000,
+  "format": "stereo float32 WAV",
+  "oversampling": 8,
+  "seed": 123,
+  "results": [
+    {
+      "index": 12,
+      "name": "Canopy Motion",
+      "description": "Eight voices breathe through a shared triangle LFO and slow stereo sway.",
+      "file": "canopy-motion.wav",
+      "seconds": 6,
+      "peakDbFS": -9.616351244657881,
+      "rmsDbFS": -25.910278445507583,
+      "dc": -7.272968742335394e-7,
+      "sha256": "9789456b8884624e0b6d0d76def425999d6a69389741b6afffa9971889e32524",
+      "listen": "Listen for a gentle shared filter breath across the chord and slow stereo movement."
+    },
+    {
+      "index": 13,
+      "name": "Pollen Pulse",
+      "description": "Moving pulse width meets a looping modulation contour.",
+      "file": "pollen-pulse.wav",
+      "seconds": 6,
+      "peakDbFS": -14.180497427756434,
+      "rmsDbFS": -23.277979083023325,
+      "dc": 0.000021339977330835036,
+      "sha256": "7e14bde6ae584133264abd4599cc4d4a4ad982d8698fc438fc8c9d56dcb40837",
+      "listen": "Listen for hollow pulse motion and a regular looping contour without harsh clicks."
+    },
+    {
+      "index": 14,
+      "name": "Tidal Steps",
+      "description": "Dotted sample-and-hold steps with smooth random pitch and wheel depth.",
+      "file": "tidal-steps.wav",
+      "seconds": 6,
+      "peakDbFS": -11.558668284386657,
+      "rmsDbFS": -22.332083794711565,
+      "dc": -0.000005764293522106252,
+      "sha256": "1051a8f6101e1abfedfea40a8ced6c6d592cfec887707b49cf88d50336e08c8e",
+      "listen": "Listen for dotted filter steps, smooth pitch drift and useful wheel depth."
+    },
+    {
+      "index": 15,
+      "name": "Glass Orbit",
+      "description": "A four-voice triangle cloud with key-triggered modulation and fade-in.",
+      "file": "glass-orbit.wav",
+      "seconds": 6,
+      "peakDbFS": -10.709452656819868,
+      "rmsDbFS": -22.472907608265317,
+      "dc": -0.000003587565080475206,
+      "sha256": "6647d1dcd590234ae8bf7e2bac0171a8209c410bf2e823412ad5a3642ebd709a",
+      "listen": "Listen for key-restarted movement that fades into a clear, wide triangle cloud."
+    },
+    {
+      "index": 16,
+      "name": "Copper Circuit",
+      "description": "Classic oscillator-three wheel vibrato and filter movement with a feedback growl.",
+      "file": "copper-circuit.wav",
+      "seconds": 6,
+      "peakDbFS": -9.911541291945042,
+      "rmsDbFS": -18.45270231068102,
+      "dc": 0.00007557380254540154,
+      "sha256": "08d632c2e7cd90ec7a8ca2f646f131cfc0866a2c50418c329d58ec292826b1bc",
+      "listen": "Listen for classic wheel vibrato and filter motion without losing the bass centre."
+    },
+    {
+      "index": 17,
+      "name": "Wild Current",
+      "description": "Audio-rate oscillator and noise routes stir the ladder and FM, followed by Filter 2.",
+      "file": "wild-current.wav",
+      "seconds": 6,
+      "peakDbFS": -14.92716591415781,
+      "rmsDbFS": -22.871873652410557,
+      "dc": -0.000006567711377784945,
+      "sha256": "c37b89f0b0a47b51935bf9f466b5a80c3a08a8beaf6ab8d4c751cd5898530f0f",
+      "listen": "Listen for a bright, textured audio-rate edge and a controlled second-filter contour."
+    }
+  ]
+}

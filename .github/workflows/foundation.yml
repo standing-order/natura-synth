@@ -1,4 +1,4 @@
-name: Polyphony and input
+name: Modulation
 on:
   push:
   pull_request:
@@ -46,23 +46,23 @@ jobs:
             sleep 1
           done
           npm run test:parity
-      - name: Ten-minute eight-voice AudioWorklet soak
+      - name: Ten-minute modulation-heavy eight-voice AudioWorklet soak
         run: npm run test:soak
         env:
           PREVIEW_URL: http://127.0.0.1:5173
-      - name: Polyphony and input CPU measurement
+      - name: Modulation CPU measurement
         run: |
-          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m2/native-cpu.json
-          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 8 | tee renders/m2/native-poly-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m3/native-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 12 | tee renders/m3/native-poly-cpu.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: polyphony-input-results
+          name: modulation-results
           path: |
-            renders/m2/parity.json
-            renders/m2/native-cpu.json
-            renders/m2/native-poly-cpu.json
-            renders/m2/soak.json
+            renders/m3/parity.json
+            renders/m3/native-cpu.json
+            renders/m3/native-poly-cpu.json
+            renders/m3/soak.json
             build/native/Testing/Temporary/LastTest.log
             test-results/
             web/dist/
