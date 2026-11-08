@@ -43,5 +43,6 @@
 </main>
 <style>
   .benchmark-controls{margin-top:var(--space-xl)}input{font:inherit;background:var(--color-panel);color:var(--color-text);border:var(--size-rule) solid var(--color-muted);padding:var(--space-sm);border-radius:var(--radius-button)}
+  input::placeholder{color:var(--color-muted);opacity:1}
   .benchmark-table{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:var(--space-md);border-bottom:var(--size-rule) solid var(--color-line)}pre{overflow:auto;font:var(--size-small)/1.6 var(--font-mono);color:var(--color-muted)}
 </style>
