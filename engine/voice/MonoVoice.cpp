@@ -48,7 +48,7 @@ void MonoVoice::modulate(const Values& p,const mod::Plan& plan,const std::array<
     else if(performance.wheel!=wheelTarget_){wheelTarget_=performance.wheel;wheelFrames_=std::max(1u,static_cast<unsigned>(rate_*.005));wheelStep_=(wheelTarget_-wheel_)/wheelFrames_;}
     if(wheelFrames_){wheel_+=wheelStep_;if(!--wheelFrames_)wheel_=wheelTarget_;}
   }
-  if(!modulating_)return;
+  if(!modulating_){mod_.idle(p,global);return;}
   auto& s=mod_.sources;
   s[static_cast<unsigned>(mod::Source::Osc3)]=oscillatorSource_;
   s[static_cast<unsigned>(mod::Source::FilterEnv)]=contour_.value();s[static_cast<unsigned>(mod::Source::AmpEnv)]=amp_.value();

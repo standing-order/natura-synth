@@ -14,6 +14,7 @@ public:
   void seed(std::uint32_t seed) noexcept {random_=seed?seed:1;from_=randomValue();to_=randomValue();next_=randomValue();phase_=0;}
   void reset() noexcept {phase_=0;}
   void advance(double increment) noexcept {
+    increment_=increment;
     phase_+=increment;
     while(phase_>=1){phase_-=1;from_=to_;to_=next_;next_=randomValue();}
   }
@@ -31,8 +32,9 @@ public:
     return (s.bipolar?v:(v+1)*0.5)*s.depth;
   }
   double phase()const noexcept{return phase_;}
+  double increment()const noexcept{return increment_;}
 private:
   double randomValue() noexcept {random_^=random_<<13;random_^=random_>>17;random_^=random_<<5;return random_/2147483648.0-1;}
-  std::uint32_t random_{1};double phase_{},from_{},to_{},next_{};
+  std::uint32_t random_{1};double phase_{},from_{},to_{},next_{},increment_{};
 };
 }

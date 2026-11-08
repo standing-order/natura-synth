@@ -158,3 +158,8 @@ TEST_CASE("M3 oscillator pitch modulation also tunes oscillator three in LO mode
   MonoVoice voice;voice.prepare(48000);voice.noteOn(48,100,false,p);voice.beginFrame(p);REQUIRE(voice.oscillatorFrequency(2)==10);
   p[index(Param::osc3_pitch)]=12;voice.beginFrame(p);REQUIRE(voice.oscillatorFrequency(2)==Catch::Approx(20).epsilon(1e-12));
 }
+TEST_CASE("M3 free LFO and Mod Env continue while no destination is assigned", "[modulation]"){
+  auto p=defaults();p[index(Param::lfo1_trigger)]=0;mod::VoiceMod voice;voice.prepare(48000,0);voice.noteOn(p,true);std::array<mod::Lfo,2> global{};
+  for(unsigned n=0;n<12000;n++){global[0].advance(1.0/48000);global[1].advance(1.0/48000);voice.idle(p,global);}
+  mod::Plan plan;plan.setRoute(0,src(mod::Source::Lfo1),index(Param::filter_cutoff),0,0);voice.frame(p,plan,global);REQUIRE(voice.sources[src(mod::Source::Lfo1)]>0.999999);REQUIRE(voice.sources[src(mod::Source::ModEnv)]==Catch::Approx(.5).margin(.001));
+}

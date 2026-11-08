@@ -18,8 +18,14 @@ public:
   void noteOn(const ParameterValues& p,bool retrigger)noexcept {configure(p);env_.noteOn(retrigger);age_=0;for(unsigned i=0;i<2;i++){lfoSettings_[i]=settings(p,i);if(lfoSettings_[i].trigger==1)lfo_[i].reset();}}
   void noteOff()noexcept {env_.noteOff();}
   void panic()noexcept {env_.panic();}
+  void idle(const ParameterValues& p,const std::array<Lfo,2>& global)noexcept {
+    if((control_++&15)==0)configure(p);
+    env_.tick();++age_;initialized_=false;
+    for(unsigned i=0;i<2;i++)lfo_[i].advance(global[i].increment());
+  }
   void frame(const ParameterValues& p,const Plan& plan,const std::array<Lfo,2>& global)noexcept {
     if((control_&15)==0)configure(initialized_?effective:p);
+    if(!initialized_)for(unsigned i=0;i<2;i++)lfoSettings_[i]=settings(p,i);
     effective=p;initialized_=true;
     sources[static_cast<unsigned>(Source::ModEnv)]=env_.tick();
     for(unsigned i=0;i<2;i++){
