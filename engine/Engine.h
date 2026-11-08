@@ -1,50 +1,81 @@
 #pragma once
-#include "voice/MonoVoice.h"
+#include "voice/VoiceBank.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
 namespace natura {
+inline constexpr std::array<const char*,17> keyboardCodes {"KeyA","KeyW","KeyS","KeyE","KeyD","KeyF","KeyT","KeyG","KeyY","KeyH","KeyU","KeyJ","KeyK","KeyZ","KeyX","KeyC","KeyV"};
 class Engine {
 public:
-  static constexpr std::size_t maxBlock = 4096;
+  static constexpr std::size_t maxBlock=4096;
   bool prepare(double sampleRate,unsigned oversampling=4) noexcept;
   bool setParameter(unsigned index,float value) noexcept;
-  double parameter(unsigned index) const noexcept { return index<parameters.size()?values_[index]:0; }
+  double parameter(unsigned i)const noexcept {return i<parameters.size()?values_[i]:0;}
+  double target(unsigned i)const noexcept {return i<parameters.size()?targets_[i]:0;}
   void setPower(bool enabled) noexcept;
   void setSeed(std::uint32_t seed) noexcept;
-  bool noteOn(unsigned note,unsigned velocity,unsigned offset=0) noexcept;
-  bool noteOff(unsigned note,unsigned offset=0) noexcept;
+  bool noteOn(unsigned note,unsigned velocity,unsigned offset=0,unsigned channel=16) noexcept;
+  bool noteOff(unsigned note,unsigned offset=0,unsigned channel=16) noexcept;
+  bool midi(unsigned status,unsigned one,unsigned two,unsigned offset=0) noexcept;
+  bool midiTimestamp(unsigned status,unsigned one,unsigned two,double stampMs,double performanceMs,double contextSeconds) noexcept;
+  void setHostFrame(double frame) noexcept {hostFrame_=frame-static_cast<double>(clock_);hostFrameSet_=true;}
+  bool keyboard(unsigned key,bool down) noexcept;
+  int keyboardOctave()const noexcept {return keyboardOctave_;}
+  unsigned keyboardVelocity()const noexcept {return keyboardVelocity_;}
   void allNotesOff() noexcept;
   bool loadBasicPatch(unsigned patch) noexcept;
+  bool holdFixture() noexcept;
   bool playDemo() noexcept;
   bool render(std::size_t frames) noexcept;
-  const float* left() const noexcept { return output_[0].data(); }
-  const float* right() const noexcept { return output_[1].data(); }
-  float peak() const noexcept { return peak_; }
-  float rms() const noexcept { return rms_; }
-  unsigned note() const noexcept { return voice_.note(); }
-  float voiceLevel() const noexcept { return static_cast<float>(voice_.level()); }
-  double pitch() const noexcept { return voice_.pitch(); }
-  unsigned patch() const noexcept { return patch_; }
-  unsigned eventErrors() const noexcept { return eventErrors_; }
+  const float* left()const noexcept {return output_[0].data();}
+  const float* right()const noexcept {return output_[1].data();}
+  float* inputLeft()noexcept {return input_[0].data();}
+  float* inputRight()noexcept {return input_[1].data();}
+  float peak()const noexcept {return peak_;}
+  float rms()const noexcept {return rms_;}
+  unsigned note()const noexcept {return bank_.note();}
+  float voiceLevel()const noexcept {return static_cast<float>(bank_.level());}
+  double pitch()const noexcept {return bank_.pitch();}
+  double voiceFrequency(unsigned i)const noexcept { return bank_.voiceFrequency(i); }
+  unsigned activeVoices()const noexcept {return bank_.activeVoices();}
+  float voiceLevel(unsigned i)const noexcept {return static_cast<float>(bank_.voiceLevel(i));}
+  std::uint64_t steals()const noexcept {return bank_.steals();}
+  double preLimiterPeak()const noexcept {return bank_.preLimiterPeak();}
+  unsigned patch()const noexcept {return patch_;}
+  unsigned eventErrors()const noexcept {return eventErrors_;}
+  double expressionBend(unsigned channel)const noexcept {return channel<expressions_.size()?expressions_[channel].note.bend+expressions_[channel].global.bend:0;}
 private:
-  struct Event { std::uint64_t frame;unsigned note,velocity;bool on; };
-  bool enqueue(unsigned note,unsigned velocity,unsigned offset,bool on) noexcept;
+  enum class Kind {Note,Midi};
+  struct Event {std::uint64_t frame;Kind kind;unsigned status,one,two;};
+  struct Channel {
+    unsigned bend{8192},pressure{},slide{64},volume{127},expression{127},pan{64},wheel{};
+    unsigned rpnMsb{127},rpnLsb{127},dataMsb{},dataLsb{};double bendRange{-1};
+    bool pedal{};
+  };
+  bool enqueue(Event event) noexcept;
   void dispatch(const Event& event) noexcept;
-  void selectNote(bool retrigger,bool legato) noexcept;
+  void controller(unsigned channel,unsigned cc,unsigned value) noexcept;
+  void configureZones() noexcept;
+  int manager(unsigned channel)const noexcept;
+  void updateExpressions() noexcept;
+  unsigned velocity(unsigned value)const noexcept;
   void tickParameters() noexcept;
+  void transition(const Topology& topology) noexcept;
+  bool scheduleDemo() noexcept;
   Values values_{},targets_{},steps_{},oldValues_{};
   std::array<std::uint32_t,parameters.size()> remaining_{};
   std::array<unsigned,parameters.size()> changing_{};
   unsigned changingCount_{};
-  MonoVoice voice_{},oldVoice_{};
-  std::array<unsigned,128> velocity_{};
-  std::array<std::uint64_t,128> order_{};
+  VoiceBank bank_{},oldBank_{};
+  std::array<Channel,16> channels_{};
+  std::array<Performance,VoiceBank::channels> expressions_{},oldExpressions_{};
   std::array<Event,256> events_{};
-  unsigned eventCount_{},eventErrors_{},held_{},lastPriority_{},patch_{};
-  unsigned pendingPatch_{8};
-  std::uint64_t serial_{},clock_{};
-  std::array<std::array<float,maxBlock>,2> output_{};
+  std::array<int,13> keys_{};
+  unsigned eventCount_{},eventErrors_{},lastPriority_{},patch_{},pendingPatch_{~0u};
+  unsigned lowerMembers_{},upperMembers_{},keyboardVelocity_{100};int keyboardOctave_{3};
+  bool expressionDirty_{true},hostFrameSet_{},looping_{},topologyDirty_{true},zoneLastUpper_{},zoneDirty_{true},priorityDirty_{true};
+  std::uint64_t clock_{},nextDemo_{};double hostFrame_{};
+  std::array<std::array<float,maxBlock>,2> output_{},input_{};
   double sampleRate_{48000},phase_{},power_{},powerStep_{},powerTarget_{};
   unsigned powerFrames_{},crossfade_{},crossfadeLength_{480};
   float peak_{},rms_{};

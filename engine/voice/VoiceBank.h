@@ -1,0 +1,62 @@
+#pragma once
+#include "MonoVoice.h"
+#include "../dsp/Halfband.h"
+namespace natura {
+struct Topology {
+  unsigned mode{},capacity{1},stack{1},factor{4};
+  bool operator==(const Topology&)const=default;
+  static Topology from(const Values& values) noexcept;
+};
+struct Stereo { double left{},right{}; };
+class VoiceBank {
+public:
+  static constexpr unsigned maxVoices=32,channels=18;
+  void prepare(double rate,unsigned factor) noexcept;
+  void setSeed(std::uint32_t seed) noexcept;
+  void remap(const VoiceBank& source,const Topology& topology,const Values& values) noexcept;
+  void noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& values) noexcept;
+  void noteOff(unsigned note,unsigned channel,const Values& values) noexcept;
+  void pedal(unsigned channel,bool down,const Values& values) noexcept;
+  void allNotesOff(bool panic=true) noexcept;
+  void channelOff(unsigned channel,const Values& values) noexcept;
+  void latchExpression(unsigned channel,unsigned note,const Performance& p) noexcept;
+  void polyPressure(unsigned channel,unsigned note,double value) noexcept { if(channel<channels&&note<128)pressure_[channel][note]=value; }
+  void priorityChanged(const Values& values) noexcept;
+  Stereo frame(const Values& values,const std::array<Performance,channels>& expressions,double external) noexcept;
+  const Topology& topology()const noexcept { return topology_; }
+  unsigned note()const noexcept { return topology_.mode==2?latestNote_:groups_[0].note; }
+  double level()const noexcept;
+  double pitch()const noexcept { return voices_[0].pitch(); }
+  unsigned activeVoices()const noexcept;
+  double voiceFrequency(unsigned index)const noexcept { return index<maxVoices?voices_[index].frequency():0; }
+  void channelPanic(unsigned channel) noexcept;
+  double voiceLevel(unsigned index)const noexcept { return index<maxVoices?voices_[index].level():0; }
+  std::uint64_t steals()const noexcept { return steals_; }
+  double preLimiterPeak()const noexcept { return preLimiterPeak_; }
+private:
+  struct Held { std::uint64_t order{};unsigned velocity{};bool down{}; };
+  struct Pending { unsigned note{},channel{},velocity{};bool valid{}; };
+  struct Group {
+    unsigned note{},channel{},fade{},rise{};bool active{},held{};
+    std::uint64_t started{},released{};Pending pending{};Expression frozen{};
+  };
+  void monoSelect(const Values& values,bool retrigger,bool legato) noexcept;
+  void start(unsigned group,unsigned note,unsigned velocity,unsigned channel,const Values& values,bool legato,bool fresh) noexcept;
+  void release(unsigned note,unsigned channel,const Values& values) noexcept;
+  double groupLoudness(unsigned group)const noexcept;
+  double groupLevel(unsigned group)const noexcept;
+  std::array<MonoVoice,maxVoices> voices_{};
+  std::array<Group,16> groups_{};
+  std::array<std::array<Held,128>,channels> held_{};
+  std::array<bool,channels> pedals_{};
+  std::array<std::array<double,128>,channels> pressure_{};
+  std::array<double,maxVoices> leftGain_{},rightGain_{};
+  std::array<bool,maxVoices> renderVoice_{};
+  dsp::Interpolator input_{};bool inputRunning_{};double normalization_{1};
+  dsp::Decimator leftDecimator_{},rightDecimator_{};
+  Topology topology_{};
+  double rate_{48000},dcPole_{},previousLeft_{},previousRight_{},blockedLeft_{},blockedRight_{},preLimiterPeak_{};
+  unsigned fadeLength_{144},latestNote_{69};
+  std::uint64_t serial_{},steals_{};std::uint32_t seed_{1};
+};
+}

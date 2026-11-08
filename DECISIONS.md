@@ -1,5 +1,22 @@
 # Engineering decisions
 
+## 2026-11-08 · Milestone 2 plan
+
+- The owner requested continuation after the core preview and explicitly kept Apple M1 reference testing open. Proceed with Milestone 2 implementation; hardware acceptance is not inferred from M3 or CI results.
+- Preallocate a 32-voice playable bank plus its fixed transition snapshot. A steal fades the old note for 3 ms before reusing its slot, then fades the new attack in for 3 ms; pending notes therefore have at most 3 ms of additional allocation latency. There are no extra steal-tail oscillators. Quality/topology and preset changes use the prepared 10 ms bank crossfade. Polyphony controls logical notes (1–16); an enabled unison stack uses 1–8 voices per note, with the logical capacity capped by the total voice budget. Mono/Legato keep held-note priorities; Unison uses mono priority unless combined with Poly.
+- Move linear decimation and the master stages to the summed stereo bank. Every oscillator, mixer, ladder, secondary filter and VCA remains oversampled. Use one mono output path when both stereo sums are identical.
+- DNA genes are stable by voice index and global seed. Drift has an independent seeded random walk. Waveform asymmetry and optional saw droop include their edge/corner corrections.
+- Eco, High and Ultra share a 2x, 4x or 8x internal rate across the nonlinear bank. High is the default 4x mixer path; Eco is the explicit lower-rate quality tradeoff. One shared rate avoids adding resampling latency inside the one-sample feedback loop.
+- Filter 2 is an original trapezoidal state-variable implementation. Off/Series/Parallel and pole-mode changes interpolate through the existing smoothing interval. Feedback uses one internal-sample delay with a bounded nonlinearity. External input is copied by the host and downmixed/processed in C++.
+- Musical MIDI parsing, channel expression, MPE lower/upper-zone handling, sustain, note mapping, octave/velocity changes and timestamp conversion belong in C++. The browser requests MIDI or microphone permission only from explicit Connect actions. No SysEx is requested.
+- A fixed C++ looping audition fixture exercises eight voices for the Milestone 2 soak. The editable sequencer and FX are not yet available; their full-system soak remains a later release gate. Report observed audio-clock gaps separately from unverified physical hardware underruns.
+- MPE combines manager/member pitch additively, pressure by a bounded sum and slide by a bounded bipolar sum. RPN 6 configures either or both zones without overlaps; RPN 0 updates manager or all member bend ranges. Member bend, pressure and slide freeze at Note Off while manager expression stays live during release. Non-MPE poly pressure remains note-specific. Source references: [official MPE v1.1 specification](https://midi.org/mpe-midi-polyphonic-expression), [Web MIDI](https://www.w3.org/TR/webmidi/) and [Web Audio timestamps](https://webaudio.github.io/web-audio-api/#dom-audiocontext-getoutputtimestamp).
+- Browser code copies input samples and raw MIDI bytes/timestamps. Only C++ downmixes, maps notes/CCs and schedules events. Initial expression is applied before a silent voice opens; live changes smooth over 5 ms. Microphone access requests processing-free audio and is stopped on disconnect or POWER off.
+- The generated schema retains the first 57 IDs/ranges/defaults and appends 34 implemented controls (schema version 3). A snapshot test checks the shipped M1 contract. Engine quality is a setting and survives basic-patch loads; native offline WAVs default to Ultra.
+- Host telemetry carries command acknowledgements and generated parameter targets, preventing older observations from reverting UI edits. Voice indicators, scope and meters paint imperatively. A WebKit test fixture replaces navigator.mediaDevices with a stable plain object; overriding a method on its native wrapper did not intercept the call.
+- Cache discrete topology decisions when their controls change and skip the external resampler when its mixer path is fully disabled. Analog edge coefficients are prepared when the waveform changes. No new runtime dependency was added.
+
+
 ## 2026-11-08 · Milestone 1 performance follow-up
 
 - The owner requested continuation and confirmed that no Apple M1 is available. Keep the M1 reference requirement open; do not substitute M3 or runner results or start another milestone.

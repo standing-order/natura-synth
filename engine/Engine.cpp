@@ -3,117 +3,191 @@
 #include <algorithm>
 #include <cmath>
 namespace natura {
-bool Engine::prepare(double rate,unsigned oversampling) noexcept {
-  if(!std::isfinite(rate) || rate<44100 || rate>192000 || (oversampling!=4 && oversampling!=8))return false;
-  sampleRate_=rate;clock_=serial_=0;eventCount_=eventErrors_=held_=changingCount_=0;
-  patch_=lastPriority_=0;pendingPatch_=8;crossfade_=0;phase_=power_=powerStep_=powerTarget_=0;powerFrames_=0;
-  crossfadeLength_=static_cast<unsigned>(rate*0.01);peak_=rms_=0;
+namespace {constexpr unsigned internal=16;}
+bool Engine::prepare(double rate,unsigned factor) noexcept {
+  if(!std::isfinite(rate)||rate<44100||rate>192000||(factor!=2&&factor!=4&&factor!=8))return false;
+  sampleRate_=rate;clock_=0;eventCount_=eventErrors_=changingCount_=0;patch_=lastPriority_=0;pendingPatch_=~0u;
+  crossfade_=0;phase_=power_=powerStep_=powerTarget_=0;powerFrames_=0;crossfadeLength_=static_cast<unsigned>(rate*0.01);peak_=rms_=0;
   for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=parameters[i].initial;remaining_[i]=0;steps_[i]=0;}
-  oldValues_=values_;velocity_.fill(0);order_.fill(0);
-  voice_.prepare(rate,oversampling);oldVoice_.prepare(rate,oversampling);
-  for(auto& channel:output_)channel.fill(0);
+  values_[index(Param::quality_mode)]=targets_[index(Param::quality_mode)]=factor==2?0:factor==8?2:1;
+  oldValues_=values_;channels_.fill({});expressions_.fill({});oldExpressions_=expressions_;keys_.fill(-1);
+  lowerMembers_=upperMembers_=0;keyboardOctave_=3;keyboardVelocity_=100;expressionDirty_=topologyDirty_=zoneDirty_=priorityDirty_=true;hostFrameSet_=looping_=false;hostFrame_=0;
+  bank_.prepare(rate,factor);oldBank_.prepare(rate,factor);
+  for(auto& c:output_)c.fill(0);
+  for(auto& c:input_)c.fill(0);
   return true;
 }
 bool Engine::setParameter(unsigned i,float value) noexcept {
-  if(i>=parameters.size() || !std::isfinite(value))return false;
-  const auto& p=parameters[i];targets_[i]=std::clamp(value,p.minimum,p.maximum);
-  if(!clock_ && !powerFrames_ && power_==0){values_[i]=targets_[i];return true;}
+  if(i>=parameters.size()||!std::isfinite(value))return false;
+  if(i==index(Param::voice_mode)||i==index(Param::voice_polyphony)||i==index(Param::unison_enabled)||i==index(Param::unison_count)||i==index(Param::quality_mode))topologyDirty_=true;
+  if(i==index(Param::midi_mpe)||i==index(Param::midi_members)||i==index(Param::midi_uppermembers)){zoneDirty_=true;if(i!=index(Param::midi_mpe))zoneLastUpper_=i==index(Param::midi_uppermembers);}
+  if(i==index(Param::voice_priority))priorityDirty_=true;
+  const auto& p=parameters[i];targets_[i]=std::clamp(value,p.minimum,p.maximum);expressionDirty_=true;
+  if(!clock_&&!powerFrames_&&power_==0){values_[i]=targets_[i];return true;}
   if(!remaining_[i])changing_[changingCount_++]=i;
-  remaining_[i]=std::max(1u,static_cast<unsigned>(sampleRate_*p.smoothingMs*0.001));
-  steps_[i]=(targets_[i]-values_[i])/remaining_[i];
-  return true;
+  remaining_[i]=std::max(1u,static_cast<unsigned>(sampleRate_*p.smoothingMs*0.001));steps_[i]=(targets_[i]-values_[i])/remaining_[i];return true;
 }
 void Engine::tickParameters() noexcept {
-  for(unsigned j=0;j<changingCount_;){
-    const unsigned i=changing_[j];values_[i]+=steps_[i];
-    if(!--remaining_[i]){values_[i]=targets_[i];changing_[j]=changing_[--changingCount_];}
-    else ++j;
+  for(unsigned j=0;j<changingCount_;){const unsigned i=changing_[j];values_[i]+=steps_[i];if(i>=index(Param::midi_mpe))expressionDirty_=true;
+    if(!--remaining_[i]){values_[i]=targets_[i];changing_[j]=changing_[--changingCount_];}else ++j;}
+}
+void Engine::setPower(bool enabled) noexcept {powerTarget_=enabled?1:0;powerFrames_=crossfadeLength_;powerStep_=(powerTarget_-power_)/powerFrames_;if(!enabled)allNotesOff();}
+void Engine::setSeed(std::uint32_t seed) noexcept {bank_.setSeed(seed);oldBank_.setSeed(seed);}
+bool Engine::enqueue(Event event) noexcept {
+  if(eventCount_==events_.size()){++eventErrors_;return false;}unsigned at=eventCount_;
+  while(at&&events_[at-1].frame>event.frame){events_[at]=events_[at-1];--at;}events_[at]=event;++eventCount_;return true;
+}
+bool Engine::noteOn(unsigned note,unsigned v,unsigned offset,unsigned channel) noexcept {if(note>=128||v>127||channel>=VoiceBank::channels){++eventErrors_;return false;}return enqueue({clock_+offset,Kind::Note,channel,note,v});}
+bool Engine::noteOff(unsigned note,unsigned offset,unsigned channel) noexcept {return noteOn(note,0,offset,channel);}
+bool Engine::midi(unsigned status,unsigned a,unsigned b,unsigned offset) noexcept {
+  if(status<0x80||status>0xef||a>127||b>127){if(status>=0xf8&&status<=0xff)return true;++eventErrors_;return false;}
+  return enqueue({clock_+offset,Kind::Midi,status,a,b});
+}
+bool Engine::midiTimestamp(unsigned status,unsigned a,unsigned b,double stamp,double perf,double context) noexcept {
+  if(!std::isfinite(stamp)||!std::isfinite(perf)||!std::isfinite(context)){++eventErrors_;return false;}
+  const double at=(context+(stamp-perf)*0.001)*sampleRate_-hostFrame_;
+  const auto offset=static_cast<unsigned>(std::clamp(std::round(at-static_cast<double>(clock_)),0.0,sampleRate_*2));
+  return midi(status,a,b,offset);
+}
+bool Engine::keyboard(unsigned key,bool down) noexcept {
+  if(key>=keyboardCodes.size())return false;
+  if(key>=keys_.size()){
+    if(down){if(key==13)keyboardOctave_=std::max(0,keyboardOctave_-1);if(key==14)keyboardOctave_=std::min(8,keyboardOctave_+1);if(key==15)keyboardVelocity_=std::max(16u,keyboardVelocity_-std::min(16u,keyboardVelocity_));if(key==16)keyboardVelocity_=std::min(127u,keyboardVelocity_+16);}
+    return true;
   }
+  if(down&&keys_[key]<0){const auto note=static_cast<unsigned>((keyboardOctave_+1)*12)+key;keys_[key]=static_cast<int>(note);return noteOn(note,keyboardVelocity_);}
+  if(!down&&keys_[key]>=0){const auto note=static_cast<unsigned>(keys_[key]);keys_[key]=-1;return noteOff(note);}
+  return true;
 }
-void Engine::setPower(bool enabled) noexcept {
-  powerTarget_=enabled?1:0;powerFrames_=crossfadeLength_;powerStep_=(powerTarget_-power_)/powerFrames_;
-  if(!enabled)allNotesOff();
+void Engine::allNotesOff() noexcept {eventCount_=0;looping_=false;keys_.fill(-1);bank_.allNotesOff();oldBank_.allNotesOff();for(auto& c:channels_)c.pedal=false;}
+unsigned Engine::velocity(unsigned value)const noexcept {
+  const auto mode=static_cast<unsigned>(std::round(values_[index(Param::midi_velocitycurve)]));const double v=value/127.0;
+  return static_cast<unsigned>(std::clamp(std::round(mode==0?std::sqrt(v)*127:mode==2?v*v*127:mode==3?values_[index(Param::midi_fixedvelocity)]:value),1.0,127.0));
 }
-void Engine::setSeed(std::uint32_t seed) noexcept { voice_.setSeed(seed); }
-bool Engine::enqueue(unsigned note,unsigned velocity,unsigned offset,bool on) noexcept {
-  if(note>=velocity_.size() || velocity>127 || eventCount_==events_.size()){++eventErrors_;return false;}
-  Event event{clock_+offset,note,velocity,on};unsigned at=eventCount_;
-  while(at && events_[at-1].frame>event.frame){events_[at]=events_[at-1];--at;}
-  events_[at]=event;++eventCount_;return true;
+int Engine::manager(unsigned c)const noexcept {
+  if(lowerMembers_&&c>=1&&c<=lowerMembers_)return 0;
+  if(upperMembers_&&c<15&&c>=15-upperMembers_)return 15;
+  return -1;
 }
-bool Engine::noteOn(unsigned note,unsigned velocity,unsigned offset) noexcept { return enqueue(note,velocity,offset,velocity!=0); }
-bool Engine::noteOff(unsigned note,unsigned offset) noexcept { return enqueue(note,0,offset,false); }
-void Engine::allNotesOff() noexcept { velocity_.fill(0);held_=eventCount_=0;voice_.panic();oldVoice_.panic(); }
-void Engine::dispatch(const Event& event) noexcept {
-  const bool legato=held_>0;
-  if(event.on){if(!velocity_[event.note])++held_;velocity_[event.note]=event.velocity;order_[event.note]=++serial_;}
-  else {if(velocity_[event.note])--held_;velocity_[event.note]=0;}
-  selectNote(event.on && event.note==voice_.note(),legato);
+void Engine::configureZones() noexcept {
+  if(!zoneDirty_)return;
+  zoneDirty_=false;
+  unsigned low=targets_[index(Param::midi_mpe)]>0.5?static_cast<unsigned>(std::round(targets_[index(Param::midi_members)])):0;
+  unsigned high=targets_[index(Param::midi_mpe)]>0.5?static_cast<unsigned>(std::round(targets_[index(Param::midi_uppermembers)])):0;
+  if(low&&high&&low+high>14){if(zoneLastUpper_)low=high>=15?0:14-high;else high=low>=15?0:14-low;}
+  if(targets_[index(Param::midi_mpe)]>0.5){targets_[index(Param::midi_members)]=low;targets_[index(Param::midi_uppermembers)]=high;}
+  if(low==lowerMembers_&&high==upperMembers_)return;
+  bank_.allNotesOff();oldBank_.allNotesOff();channels_.fill({});lowerMembers_=low;upperMembers_=high;expressionDirty_=true;
 }
-void Engine::selectNote(bool retrigger,bool legato) noexcept {
-  if(!held_){voice_.noteOff();return;}
-  unsigned chosen=0;bool found=false;
-  const unsigned priority=static_cast<unsigned>(std::round(values_[index(Param::voice_priority)]));
-  for(unsigned note=0;note<velocity_.size();note++)if(velocity_[note]){
-    if(!found || (priority==0 && order_[note]>order_[chosen]) || (priority==1 && note<chosen) || (priority==2 && note>chosen)){chosen=note;found=true;}
+void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
+  auto& ch=channels_[c];const int zone=manager(c);
+  // MPE member channels carry only per-note expressive controllers and RPN.
+  if(zone>=0&&cc!=74&&cc!=101&&cc!=100&&cc!=6&&cc!=38)return;
+  if(cc==101){ch.rpnMsb=v;}
+  if(cc==100){ch.rpnLsb=v;}
+  if(cc==6||cc==38){
+    if(cc==6)ch.dataMsb=v;else ch.dataLsb=v;
+    if(ch.rpnMsb==0&&ch.rpnLsb==0){const double range=std::min(96.0,ch.dataMsb+ch.dataLsb*0.01);if(zone>=0){for(unsigned member=0;member<16;member++)if(manager(member)==zone)channels_[member].bendRange=range;}else ch.bendRange=range;}
+    if(cc==6&&ch.rpnMsb==0&&ch.rpnLsb==6&&(c==0||c==15)){
+      unsigned low=lowerMembers_,high=upperMembers_;const unsigned count=std::min(15u,v);
+      if(c==0){low=count;if(low>=15)high=0;else if(high&&low+high>14)high=14-low;}
+      else{high=count;if(high>=15)low=0;else if(low&&low+high>14)low=14-high;}
+      setParameter(index(Param::midi_members),static_cast<float>(low));setParameter(index(Param::midi_uppermembers),static_cast<float>(high));setParameter(index(Param::midi_mpe),(low||high)?1.f:0.f);configureZones();
+    }
   }
-  if(chosen!=voice_.note() || voice_.level()==0 || retrigger)
-    voice_.noteOn(chosen,velocity_[chosen],legato,values_);
+  if(cc==1){ch.wheel=v;}
+  if(cc==7){ch.volume=v;}
+  if(cc==11){ch.expression=v;}
+  if(cc==10){ch.pan=v;}
+  if(cc==74){ch.slide=v;}
+  if(cc==64){ch.pedal=v>=64;bank_.pedal(c,ch.pedal,values_);if((c==0&&lowerMembers_)||(c==15&&upperMembers_))for(unsigned member=0;member<16;member++)if(manager(member)==static_cast<int>(c))bank_.pedal(member,ch.pedal||channels_[member].pedal,values_);if(c==0)bank_.pedal(internal,ch.pedal,values_);}
+  if(cc==120||cc==123||cc==121){
+    for(unsigned target=0;target<VoiceBank::channels;target++)if(target==c||(target<16&&manager(target)==static_cast<int>(c))||(target>=16&&c==0)){
+      if(cc==120){bank_.channelPanic(target);oldBank_.channelPanic(target);}
+      if(cc==123)bank_.channelOff(target,values_);
+      if(cc==121){if(target<16)channels_[target]={};bank_.pedal(target,false,values_);}
+    }
+  }
+  Param mapped=Param::test_frequency;bool map=true;
+  if(cc==71)mapped=Param::filter_emphasis;else if(cc==74&&zone<0&&!((c==0&&lowerMembers_)||(c==15&&upperMembers_)))mapped=Param::filter_cutoff;else if(cc==73)mapped=Param::ampenv_attack;else if(cc==72)mapped=Param::ampenv_release;else if(cc==5)mapped=Param::voice_glide;else map=false;
+  if(map){const auto& p=definition(mapped);const double u=v/127.0;const double value=p.logarithmic?p.minimum*std::pow(p.maximum/p.minimum,u):p.minimum+(p.maximum-p.minimum)*std::pow(u,1/p.skew);setParameter(index(mapped),static_cast<float>(value));}
+  expressionDirty_=true;
 }
+void Engine::dispatch(const Event& e) noexcept {
+  if(e.kind==Kind::Note){if(e.two)bank_.noteOn(e.one,velocity(e.two),e.status,values_);else {if(expressionDirty_)updateExpressions();bank_.latchExpression(e.status,e.one,expressions_[e.status]);bank_.noteOff(e.one,e.status,values_);}return;}
+  const unsigned c=e.status&15,type=e.status&0xf0;auto& ch=channels_[c];
+  if(type==0x90&&e.two){bank_.noteOn(e.one,velocity(e.two),c,values_);return;}
+  if(type==0x80||type==0x90){if(expressionDirty_)updateExpressions();bank_.latchExpression(c,e.one,expressions_[c]);bank_.noteOff(e.one,c,values_);return;}
+  if(type==0xb0)controller(c,e.one,e.two);
+  if(type==0xe0){ch.bend=e.one+(e.two<<7);expressionDirty_=true;}
+  if(type==0xd0){ch.pressure=e.one;expressionDirty_=true;}
+  if(type==0xa0&&manager(c)<0)bank_.polyPressure(c,e.one,e.two/127.0);
+  if(type==0xc0&&manager(c)<0)loadBasicPatch(e.one);
+}
+void Engine::updateExpressions() noexcept {
+  const auto bend=[&](unsigned c,bool member){const auto& ch=channels_[c];const double v=(static_cast<double>(ch.bend)-8192)/(ch.bend<8192?8192:8191);const double range=ch.bendRange>=0?ch.bendRange:member?values_[index(Param::midi_mpebend)]:values_[index(v<0?Param::midi_benddown:Param::midi_bendup)];return v*range;};
+  const auto controls=[&](unsigned c,bool slide){const auto& ch=channels_[c];return Expression{bend(c,manager(c)>=0),ch.pressure/127.0,slide?(static_cast<double>(ch.slide)-64)/(ch.slide<64?64:63):0,(ch.volume/127.0)*(ch.expression/127.0),(static_cast<double>(ch.pan)-64)/64};};
+  for(unsigned c=0;c<16;c++){
+    const int z=manager(c);const bool master=(c==0&&lowerMembers_)||(c==15&&upperMembers_);
+    expressions_[c].mpe=z>=0;expressions_[c].note=controls(c,z>=0||master);
+    expressions_[c].global=z>=0?controls(static_cast<unsigned>(z),true):Expression{};
+  }
+  expressions_[16]=expressions_[17]=expressions_[0];expressionDirty_=false;
+}
+void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,values_);crossfade_=crossfadeLength_;}
 bool Engine::loadBasicPatch(unsigned patch) noexcept {
   if(patch>=basicPatches.size())return false;
   if(crossfade_){pendingPatch_=patch;return true;}
-  oldVoice_=voice_;oldValues_=values_;crossfade_=crossfadeLength_;patch_=patch;
+  oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;patch_=patch;
+  const double quality=targets_[index(Param::quality_mode)];
   for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=basicValue(patch,i);remaining_[i]=0;steps_[i]=0;}
-  changingCount_=0;return true;
+  // Quality is an engine setting, not a tonal preset property.
+  values_[index(Param::quality_mode)]=targets_[index(Param::quality_mode)]=quality;
+  bank_.remap(oldBank_,Topology::from(targets_),values_);changingCount_=0;expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;return true;
 }
-bool Engine::playDemo() noexcept {
-  allNotesOff();
-  const auto demoPatch=pendingPatch_<basicPatches.size()?pendingPatch_:patch_;
-  if(demoPatch==7)return noteOn(48,100,0) && noteOff(48,static_cast<unsigned>(sampleRate_*3));
-  // A fixed test fixture, not the later editable transport or sequencer.
-  constexpr std::array<unsigned,8> notes {48,48,55,51,48,60,55,48};
-  constexpr std::array<unsigned,8> legatoNotes {48,55,51,48,60,55,48,43};
-  for(unsigned i=0;i<notes.size();i++){
-    const auto on=static_cast<unsigned>(sampleRate_*i*0.5);
-    const auto off=on+static_cast<unsigned>(sampleRate_*(demoPatch==5?0.55:0.4));
-    const auto note=demoPatch==5?legatoNotes[i]:notes[i];
-    if(!noteOn(note,i%4==0?112:96,on) || !noteOff(note,off))return false;
+bool Engine::scheduleDemo() noexcept {
+  const auto p=pendingPatch_<basicPatches.size()?pendingPatch_:patch_;
+  if(p==11){
+    constexpr std::array<unsigned,4> chord{48,51,55,58};
+    for(unsigned i=0;i<chord.size();i++){
+      const unsigned c=i+1;
+      if(!midi(0x90+c,chord[i],100)||!midi(0xd0+c,40+i*20,0,static_cast<unsigned>(sampleRate_*0.5))||!midi(0xb0+c,74,48+i*16,static_cast<unsigned>(sampleRate_))||!midi(0xe0+c,0,66+i,static_cast<unsigned>(sampleRate_*1.5))||!midi(0x80+c,chord[i],0,static_cast<unsigned>(sampleRate_*3.2)))return false;
+    }
   }
-  return true;
+  else if(Topology::from(targets_).mode==2){constexpr std::array<unsigned,8> chord{48,55,60,63,67,70,74,79};for(unsigned n:chord)if(!noteOn(n,100)||!noteOff(n,static_cast<unsigned>(sampleRate_*3.2)))return false;}
+  else if(p==7){if(!noteOn(48,100)||!noteOff(48,static_cast<unsigned>(sampleRate_*3)))return false;}
+  else{constexpr std::array<unsigned,8> notes{48,48,55,51,48,60,55,48},legato{48,55,51,48,60,55,48,43};for(unsigned i=0;i<notes.size();i++){const auto on=static_cast<unsigned>(sampleRate_*i*0.5),off=on+static_cast<unsigned>(sampleRate_*(p==5?0.55:0.4));const auto n=p==5?legato[i]:notes[i];if(!noteOn(n,i%4==0?112:96,on)||!noteOff(n,off))return false;}}
+  nextDemo_=clock_+static_cast<std::uint64_t>(sampleRate_*4);return true;
 }
+bool Engine::holdFixture() noexcept {
+  allNotesOff();
+  if(Topology::from(targets_).mode==2){for(unsigned n:{48u,55u,60u,63u,67u,70u,74u,79u})if(!noteOn(n,100))return false;return true;}
+  return noteOn(48,100);
+}
+bool Engine::playDemo() noexcept {allNotesOff();looping_=targets_[index(Param::audition_loop)]>0.5;return scheduleDemo();}
 bool Engine::render(std::size_t frames) noexcept {
   if(frames>maxBlock)return false;
   peak_=0;double sum=0;
   for(unsigned i=0;i<frames;i++){
-    tickParameters();
-    while(eventCount_ && events_[0].frame<=clock_){
-      dispatch(events_[0]);for(unsigned j=1;j<eventCount_;j++)events_[j-1]=events_[j];--eventCount_;
-    }
-    const unsigned priority=static_cast<unsigned>(std::round(values_[index(Param::voice_priority)]));
-    if(priority!=lastPriority_){lastPriority_=priority;selectNote(false,held_>0);}
+    tickParameters();configureZones();
+    if(!crossfade_&&topologyDirty_){const auto topology=Topology::from(targets_);if(!(bank_.topology()==topology))transition(topology);topologyDirty_=false;}
+    if(looping_&&clock_>=nextDemo_){if(targets_[index(Param::audition_loop)]>0.5)scheduleDemo();else looping_=false;}
+    while(eventCount_&&events_[0].frame<=clock_){dispatch(events_[0]);for(unsigned j=1;j<eventCount_;j++)events_[j-1]=events_[j];--eventCount_;}
+    if(priorityDirty_){const auto priority=static_cast<unsigned>(std::round(targets_[index(Param::voice_priority)]));if(priority!=lastPriority_){lastPriority_=priority;bank_.priorityChanged(targets_);}priorityDirty_=false;}
+    if(expressionDirty_)updateExpressions();
     if(powerFrames_){power_+=powerStep_;if(!--powerFrames_)power_=powerTarget_;}
-    const double blend=values_[index(Param::test_enabled)];
-    const double oldBlend=oldValues_[index(Param::test_enabled)];
-    const double tone=(blend>0 || (crossfade_ && oldBlend>0))?dsp::sine(phase_):0;
-    double audio=(blend<1?voice_.tick(values_)*(1-blend):0)+tone*values_[index(Param::master_volume)]*blend;
-    if(crossfade_){
-      const double previous=(oldBlend<1?oldVoice_.tick(oldValues_)*(1-oldBlend):0)+tone*oldValues_[index(Param::master_volume)]*oldBlend;
-      const double fade=static_cast<double>(crossfade_--)/crossfadeLength_;
-      audio=audio*(1-fade)+previous*fade;
-    }
-    if(blend>0 || (crossfade_ && oldBlend>0)){
-      phase_+=(blend>0?values_[index(Param::test_frequency)]:oldValues_[index(Param::test_frequency)])/sampleRate_;
-      if(phase_>=1)phase_-=1;
-    }
-    audio*=power_;
-    const double limiter=values_[index(Param::master_limiter)];
-    if(limiter>0){const double limited=std::clamp(audio,-0.9660508789898133,0.9660508789898133);audio=limiter==1?limited:audio+(limited-audio)*limiter;}
-    const float sample=std::isfinite(audio)?static_cast<float>(audio):0;
-    output_[0][i]=output_[1][i]=sample;peak_=std::max(peak_,std::abs(sample));sum+=static_cast<double>(sample)*sample;
-    ++clock_;
-    if(!crossfade_ && pendingPatch_<basicPatches.size()){const auto next=pendingPatch_;pendingPatch_=8;loadBasicPatch(next);}
+    const auto clean=[](float x){return std::isfinite(x)?std::clamp(static_cast<double>(x),-16.0,16.0):0;};
+    const double external=(clean(input_[0][i])+clean(input_[1][i]))*0.5;
+    const double blend=values_[index(Param::test_enabled)],oldBlend=oldValues_[index(Param::test_enabled)];
+    const double tone=(blend>0||(crossfade_&&oldBlend>0))?dsp::sine(phase_):0;
+    Stereo audio=blend<1?bank_.frame(values_,expressions_,external):Stereo{};
+    audio.left=audio.left*(1-blend)+tone*values_[index(Param::master_volume)]*blend;audio.right=audio.right*(1-blend)+tone*values_[index(Param::master_volume)]*blend;
+    if(crossfade_){auto previous=oldBlend<1?oldBank_.frame(oldValues_,oldExpressions_,external):Stereo{};previous.left=previous.left*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;previous.right=previous.right*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;const double fade=static_cast<double>(crossfade_--)/crossfadeLength_;audio.left=audio.left*(1-fade)+previous.left*fade;audio.right=audio.right*(1-fade)+previous.right*fade;}
+    if(blend>0||(crossfade_&&oldBlend>0)){phase_+=(blend>0?values_[index(Param::test_frequency)]:oldValues_[index(Param::test_frequency)])/sampleRate_;if(phase_>=1)phase_-=1;}
+    const double samples[2]{audio.left*power_,audio.right*power_};
+    for(unsigned c=0;c<2;c++){double value=samples[c];const double limiter=values_[index(Param::master_limiter)];if(limiter>0){const double safe=std::clamp(value,-0.9660508789898133,0.9660508789898133);value+=limiter*(safe-value);}const float sample=std::isfinite(value)?static_cast<float>(value):0;output_[c][i]=sample;peak_=std::max(peak_,std::abs(sample));sum+=static_cast<double>(sample)*sample;}
+    ++clock_;if(!crossfade_&&pendingPatch_<basicPatches.size()){const auto next=pendingPatch_;pendingPatch_=~0u;loadBasicPatch(next);}
   }
-  rms_=frames?static_cast<float>(std::sqrt(sum/frames)):0;return true;
+  rms_=frames?static_cast<float>(std::sqrt(sum/(frames*2))):0;return true;
 }
 }

@@ -1,6 +1,6 @@
 {
   "name": "natura-synth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,7 +16,8 @@
     "test:e2e": "playwright test",
     "test:parity": "node tools/parity.mjs",
     "licenses": "node tools/check-licenses.mjs",
-    "benchmark:core": "node tools/benchmark-core.mjs"
+    "benchmark:core": "node tools/benchmark-core.mjs",
+    "test:soak": "node tools/soak.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",

@@ -22,6 +22,10 @@ public:
     lastOdd_=0;
   }
   double pair(double first, double second) noexcept {
+    const auto value=branches(first,second);
+    const double result=0.5*(value[0]+lastOdd_);lastOdd_=value[1];return result;
+  }
+  std::array<double,2> branches(double first,double second) noexcept {
 #if defined(__clang__) || defined(__GNUC__)
     Pair value{first,second};
     const Pair tiny{1e-25,1e-25};
@@ -34,14 +38,13 @@ public:
       state_[i]=std::bit_cast<Pair>(std::bit_cast<Bits>(next)&std::bit_cast<Bits>(valid));
       value=output;
     }
-    const double result=0.5*(value[0]+lastOdd_);lastOdd_=value[1];return result;
+    return {value[0],value[1]};
 #else
     for (unsigned i = 0; i < 6; i++) {
       const double y = even[i]*first+a_[i]; a_[i] = flush(first-even[i]*y); first = y;
       const double z = odd[i]*second+b_[i]; b_[i] = flush(second-odd[i]*z); second = z;
     }
-    const double result = 0.5*(first+lastOdd_); lastOdd_ = second;
-    return result;
+    return {first,second};
 #endif
   }
 private:
@@ -66,6 +69,22 @@ public:
       count /= 2; ++stage;
     }
     return values[0];
+  }
+private:
+  std::array<Halfband,3> stages_{};
+};
+class Interpolator {
+public:
+  void reset() noexcept { for(auto& stage:stages_)stage.reset(); }
+  std::array<double,8> tick(double input,unsigned factor) noexcept {
+    std::array<double,8> values{};values[0]=input;
+    unsigned count=1,stage=0;
+    while(count<factor){
+      std::array<double,8> next{};
+      for(unsigned i=0;i<count;i++){const auto pair=stages_[stage].branches(values[i],values[i]);next[i*2]=pair[0];next[i*2+1]=pair[1];}
+      values=next;count*=2;++stage;
+    }
+    return values;
   }
 private:
   std::array<Halfband,3> stages_{};

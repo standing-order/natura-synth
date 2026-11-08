@@ -1,5 +1,18 @@
 # Natura Synth progress
 
+## Milestone 2 · Polyphony, analog and input · In progress
+
+Owner wrote "ok continue" after the Milestone 1 preview and link check on 2026-11-08. Milestone 1 technical exit checks and review are delivered; the owner explicitly kept the Apple M1 reference-hardware check open. That check remains a release requirement and is carried in the QA matrix, without claiming a pass. Work is now limited to Milestone 2 on codex/m2-polyphony-input.
+
+1. Build a preallocated 32-voice bank with Mono, Legato, Poly and Unison allocation, quiet stealing and stereo mixing.
+2. Implement seeded DNA, stable feedback/external routing, Filter 2 and Eco/High/Ultra changes.
+3. Add C++ MIDI/MPE parsing, sustain and keyboard mapping; connect browser device I/O through EngineBridge.
+4. Measure stability, clicks, determinism, native/WASM parity and CPU; run a ten-minute real-time voice fixture soak.
+5. Generate listening examples, deploy a protected preview, update this report and stop for review.
+
+The editable sequencer, modulation matrix and effects remain later milestones. Physical Apple M1/Windows/MIDI/audio-device validation stays explicitly open.
+
+
 ## Milestone 1 · Core voice · Ready for listening; reference performance open
 
 Owner approved Foundation and wrote "continue" on 2026-11-08. Branch: [codex/m1-core-voice](https://github.com/standing-order/natura-synth/tree/codex/m1-core-voice). Phase 1 only.
@@ -40,7 +53,7 @@ See docs/CORE_VOICE.md for methods and limits.
 
 ### Open verification and human review
 
-Apple M1/current Chrome reference performance and Windows/physical-device tests remain unverified. The M3 browser measurement is close to 2%; performance sign-off remains open. M1 is not marked done while this hard requirement is unverified. The owner authorized continuation; no specific listening comments were supplied. See docs/SOUND_REVIEW.md. Stop here for review before any Milestone 2 work.
+Apple M1/current Chrome reference performance and Windows/physical-device tests remain unverified. The M3 browser measurement is close to 2%; performance sign-off remains open. M1 is not marked done while this hard requirement is unverified. The owner authorized continuation; no specific listening comments were supplied. See docs/SOUND_REVIEW.md. The owner has since requested continuation into Milestone 2; keep the reference-device requirement open.
 
 ### Deferred by milestone order
 

@@ -20,6 +20,16 @@ class Oscillator {
 public:
   struct Shape {
     double triangle{}, saw{}, pulse{}, duty{0.5};
+    double asymmetry{},curvature{};
+    double wrapStep{},wrapSlope{},cornerSlope{},pulseStep{},pulseSlope{};
+    void analog(double asym,double curve) noexcept {
+      asymmetry=asym;curvature=curve;
+      wrapStep=value(0)-value(1);wrapSlope=slope(0)-slope(1);
+      cornerSlope=-8*triangle*(1+2*asymmetry*raw(0.5,0.5<duty));
+      const double left=raw(duty,true),right=raw(duty,false);
+      pulseStep=(right+asymmetry*right*right)-(left+asymmetry*left*left);
+      pulseSlope=2*asymmetry*(right-left)*derivative(duty);
+    }
     static Shape from(double morph, double width, double minimum=0, double maximum=1) noexcept {
       Shape s;
       if (morph <= 2) { s.triangle = morph <= 1 ? 1-morph*0.5 : (2-morph)*0.5; s.saw = 1-s.triangle; }
@@ -30,11 +40,21 @@ public:
       s.duty = normalized<=0.5 ? minimum+(nominal-minimum)*normalized*2 : nominal+(maximum-nominal)*(normalized-0.5)*2;
       return s;
     }
-    double value(double p) const noexcept { return triangle*(1-4*std::abs(p-0.5)) + saw*(2*p-1) + pulse*((p < duty ? 1.0 : -1.0) - (2*duty-1)); }
-    double slope(double p) const noexcept { return triangle*(p < 0.5 ? 4 : -4) + 2*saw; }
+    bool altered() const noexcept { return asymmetry!=0 || curvature!=0; }
+    double raw(double p,bool high) const noexcept {
+      return triangle*(1-4*std::abs(p-0.5))+saw*(2*p-1)+pulse*((high?1.0:-1.0)-(2*duty-1))+saw*curvature*(p*p-p);
+    }
+    double value(double p) const noexcept {
+      if(!altered())return triangle*(1-4*std::abs(p-0.5))+saw*(2*p-1)+pulse*((p<duty?1.0:-1.0)-(2*duty-1));
+      const double v=raw(p,p<duty);return v+asymmetry*v*v;
+    }
+    double derivative(double p) const noexcept { return triangle*(p<0.5?4:-4)+saw*(2+curvature*(2*p-1)); }
+    double slope(double p) const noexcept { return altered()?derivative(p)*(1+2*asymmetry*raw(p,p<duty)):triangle*(p<0.5?4:-4)+2*saw; }
   };
   void reset(double phase = 0) noexcept { phase_ = wrap(phase); raw_.fill(0); correction_.fill(0); cursor_ = 0; }
   double phase() const noexcept { return phase_; }
+  void skip(double increment) noexcept { phase_=wrap(phase_+increment); }
+  void randomPhase(double phase) noexcept { reset(phase); }
   double wrapFraction(double increment) const noexcept {
     if (increment > 0 && phase_+increment >= 1) return (1-phase_)/increment;
     if (increment < 0 && phase_+increment < 0) return -phase_/increment;
@@ -70,9 +90,15 @@ private:
       if (distance < 1e-14) distance = 1;
       if (distance <= std::abs(delta)+1e-14) add(start+duration*distance/std::abs(delta), step*direction, slope*std::abs(increment));
     };
-    crossing(0, -2*s.saw+2*s.pulse, 8*s.triangle);
-    if (s.triangle) crossing(0.5, 0, -8*s.triangle);
-    if (s.pulse) crossing(s.duty, -2*s.pulse, 0);
+    if(!s.altered()){
+      crossing(0,-2*s.saw+2*s.pulse,8*s.triangle);
+      if(s.triangle)crossing(0.5,0,-8*s.triangle);
+      if(s.pulse)crossing(s.duty,-2*s.pulse,0);
+    }else{
+      crossing(0,s.wrapStep,s.wrapSlope);
+      if(s.triangle)crossing(0.5,0,s.cornerSlope);
+      if(s.pulse)crossing(s.duty,s.pulseStep,s.pulseSlope);
+    }
     phase_ = wrap(phase_+delta);
   }
   double phase_{};

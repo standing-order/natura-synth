@@ -61,3 +61,37 @@ Generated from params/parameters.json. Only implemented controls are exposed. Gr
 | master.drive | Master drive | 0 to 10  | 0 | Drives an oversampled output saturation stage before master volume. Use it to thicken the complete voice. |
 | master.limiter | Safety limiter | 0 to 1  | 1 | Enables the oversampled soft safety limiter and final -0.3 dBFS guard. Leave it enabled for normal listening. |
 | voice.curve | Contour curve | 0 to 2  | 0 | Chooses the shape of both ADSR contours without changing their displayed duration. Analog is rounded; Linear uses straight ramps; Snappy has a sharper front and faster early decay. |
+| voice.mode | Voice mode | 0 to 3  | 0 | Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack. Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack. |
+| voice.polyphony | Polyphony | 1 to 16 notes | 8 | Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices. Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices. |
+| unison.enabled | Poly unison | 0 to 1  | 0 | Adds a unison stack to every Poly note. Unison mode always uses the stack. Adds a unison stack to every Poly note. Unison mode always uses the stack. |
+| unison.count | Unison voices | 1 to 8 voices | 4 | Chooses the number of oscillating voices per stacked note. Chooses the number of oscillating voices per stacked note. |
+| unison.detune | Unison detune | 0 to 50 cents | 12 | Spreads stacked pitches around the played note with a curved distribution. Spreads stacked pitches around the played note with a curved distribution. |
+| voice.spread | Stereo spread | 0 to 1  | 0.5 | Spreads poly and unison voices across the stereo field. Spreads poly and unison voices across the stereo field. |
+| voice.dna | DNA | 0 to 1  | 0.35 | Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences. Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences. |
+| dna.tuning | Tuning mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
+| dna.drift | Slow drift | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
+| dna.filter | Filter mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
+| dna.envelope | Contour mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
+| dna.vca | VCA mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
+| dna.asymmetry | Wave asymmetry | 0 to 1  | 0.5 | Adds a slight waveform asymmetry, scaled by DNA. Adds a slight waveform asymmetry, scaled by DNA. |
+| dna.curvature | Saw curvature | 0 to 1  | 0 | Adds capacitor-like saw droop, scaled by DNA. Adds capacitor-like saw droop, scaled by DNA. |
+| quality.mode | Quality | 0 to 2  | 1 | Chooses whole-voice oversampling; a 10 ms transition preserves held notes. Chooses whole-voice oversampling; a 10 ms transition preserves held notes. |
+| mixer.fifth | Feedback / input level | 0 to 10  | 0 | Sets the fifth mixer channel level before saturation. Sets the fifth mixer channel level before saturation. |
+| mixer.fifth.enabled | Feedback / input on | 0 to 1  | 0 | Enables the fifth mixer channel. Enables the fifth mixer channel. |
+| input.source | Fifth channel source | 0 to 1  | 0 | Selects a bounded post-filter feedback tap or connected external audio. Selects a bounded post-filter feedback tap or connected external audio. |
+| filter2.cutoff | Filter 2 cutoff | 20 to 20000 Hz | 1800 | Sets the secondary filter frequency. Sets the secondary filter frequency. |
+| filter2.resonance | Filter 2 resonance | 0 to 10  | 0 | Raises the secondary filter resonance. Raises the secondary filter resonance. |
+| filter2.keytrack | Filter 2 key track | 0 to 1  | 0 | Sets secondary filter keyboard tracking, anchored at A4. Sets secondary filter keyboard tracking, anchored at A4. |
+| filter2.mode | Filter 2 mode | 0 to 3  | 0 | Chooses the secondary state-variable filter response. Chooses the secondary state-variable filter response. |
+| filter2.routing | Filter 2 routing | 0 to 2  | 0 | Places Filter 2 after the ladder or blends its parallel path equally with the ladder. Places Filter 2 after the ladder or blends its parallel path equally with the ladder. |
+| midi.mpe | MPE mode | 0 to 1  | 0 | Enables MPE zones. The lower zone defaults to fifteen member channels; the upper zone is optional. Uses channel 1 as the zone master and following channels for independent note expression. |
+| midi.members | MPE member channels | 0 to 15  | 15 | Sets the lower-zone member channel count. Sets the lower-zone member channel count. |
+| midi.bendup | Pitch bend up | 0 to 24 st | 2 | Sets the global pitch-wheel range. Sets the global pitch-wheel range. |
+| midi.benddown | Pitch bend down | 0 to 24 st | 2 | Sets the global pitch-wheel range. Sets the global pitch-wheel range. |
+| midi.mpebend | MPE note bend | 0 to 96 st | 48 | Sets the default per-member pitch range; MIDI RPN 0 can override it. Sets the default per-member pitch range; MIDI RPN 0 can override it. |
+| midi.pressure | Pressure response | 0 to 1  | 0.5 | Scales pressure-driven amplifier expression for each note. Scales pressure-driven amplifier expression for each note. |
+| midi.slide | MPE slide depth | 0 to 4 oct | 2 | Sets per-note CC74 cutoff movement around its neutral centre. Sets per-note CC74 cutoff movement around its neutral centre. |
+| midi.velocitycurve | Velocity curve | 0 to 3  | 1 | Shapes incoming MIDI velocity in the engine. Shapes incoming MIDI velocity in the engine. |
+| midi.fixedvelocity | Fixed velocity | 1 to 127  | 100 | Sets the Fixed velocity curve value. Sets the Fixed velocity curve value. |
+| audition.loop | Loop demo phrase | 0 to 1  | 0 | Repeats the fixed C++ audition phrase; All notes off stops it. Repeats the fixed C++ audition phrase; All notes off stops it. |
+| midi.uppermembers | Upper MPE members | 0 to 15  | 0 | Number of upper-zone MPE member channels below manager channel 16. Zero disables the upper zone. The lower zone defaults to fifteen members. Zones never overlap. |
