@@ -1,8 +1,63 @@
 # Parameter reference
 
-Generated from params/parameters.json. Diagnostic controls are introduced only as implemented.
+Generated from params/parameters.json. Only implemented controls are exposed. Group order follows the signal flow; shipped IDs remain stable.
 
 | ID | Name | Range | Default | Description and tip |
 | --- | --- | --- | --- | --- |
 | test.frequency | Test frequency | 20 to 2000 Hz | 220 | Sets the foundation diagnostic sine tone frequency. Use 220 Hz to check the audio path before testing other pitches. |
 | master.volume | Master volume | 0 to 1  | 0.2 | Sets the output level from silence to unity gain. Start quietly and raise your interface level gradually. |
+| test.enabled | Diagnostic tone | 0 to 1  | 0 | Switches the diagnostic sine into the output through a smoothed crossfade. Turn this off to hear the mono voice. |
+| osc1.range | OSC 1 range | 0 to 4  | 2 | Selects oscillator footage; each step changes one octave. 8′ follows the played note without an octave shift. |
+| osc1.shape | OSC 1 shape | 0 to 5  | 2 | Morphs between six waveform detents. At pulse-width centre, the last three detents are 50%, 30% and 10% duty. |
+| osc1.width | OSC 1 pulse width | 0.05 to 0.95  | 0.5 | Sweeps pulse duty around the shape detent; centre preserves its nominal width. Both ends reach 5% and 95% duty in every pulse shape. |
+| osc2.range | OSC 2 range | 0 to 4  | 2 | Selects oscillator footage; each step changes one octave. 8′ follows the played note without an octave shift. |
+| osc2.shape | OSC 2 shape | 0 to 5  | 2 | Morphs between six waveform detents. At pulse-width centre, the last three detents are 50%, 30% and 10% duty. |
+| osc2.width | OSC 2 pulse width | 0.05 to 0.95  | 0.5 | Sweeps pulse duty around the shape detent; centre preserves its nominal width. Both ends reach 5% and 95% duty in every pulse shape. |
+| osc2.tune | OSC 2 frequency | -7 to 7 st | 0 | Offsets this oscillator by up to seven semitones in either direction. Small fractional offsets add beating between oscillators. |
+| osc3.range | OSC 3 range | 0 to 5  | 2 | Selects oscillator footage; each step changes one octave. LO uses the separate low-rate control. |
+| osc3.shape | OSC 3 shape | 0 to 5  | 0 | Morphs between six waveform detents. At pulse-width centre, the last three detents are 50%, 30% and 10% duty. |
+| osc3.width | OSC 3 pulse width | 0.05 to 0.95  | 0.5 | Sweeps pulse duty around the shape detent; centre preserves its nominal width. Both ends reach 5% and 95% duty in every pulse shape. |
+| osc3.tune | OSC 3 frequency | -7 to 7 st | 0 | Offsets this oscillator by up to seven semitones in either direction. Small fractional offsets add beating between oscillators. |
+| osc2.sync | OSC 2 hard sync | 0 to 1  | 0 | Resets oscillator two at the exact fractional wrap time of oscillator one. Raise OSC 2 frequency while holding a note for sync harmonics. |
+| osc1.fm | OSC 1 through-zero FM | 0 to 4 index | 0 | Applies linear frequency modulation from oscillator three, including negative instantaneous frequency. An index above one crosses through zero frequency. |
+| osc3.keyboard | OSC 3 keyboard | 0 to 1  | 1 | Lets oscillator three follow played notes; off holds its pitch at the tuning reference. Turn it off for a fixed-pitch modulation source. |
+| osc3.lowrate | OSC 3 low rate | 0.1 to 30 Hz | 3 | Sets oscillator three frequency when its range is LO. Choose LO in OSC 3 range before adjusting this rate. |
+| osc.reset | Reset oscillator phase | 0 to 1  | 0 | Restarts oscillator phases on non-legato note-on. Leave off for free-running phase relationships. |
+| mixer.osc1 | Mixer OSC 1 | 0 to 10  | 4 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
+| mixer.osc1.enabled | OSC 1 on | 0 to 1  | 1 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
+| mixer.osc2 | Mixer OSC 2 | 0 to 10  | 0 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
+| mixer.osc2.enabled | OSC 2 on | 0 to 1  | 1 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
+| mixer.osc3 | Mixer OSC 3 | 0 to 10  | 0 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
+| mixer.osc3.enabled | OSC 3 on | 0 to 1  | 1 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
+| mixer.noise | Mixer Noise | 0 to 10  | 0 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
+| mixer.noise.enabled | Noise on | 0 to 1  | 0 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
+| noise.color | Noise color | 0 to 1  | 0 | Chooses broadband white noise or a darker three-band pink-noise approximation. Enable the Noise mixer channel to hear it. |
+| filter.cutoff | Cutoff | 20 to 20000 Hz | 1600 | Sets the four-pole ladder pole frequency on a logarithmic control. Use the contour amount to open it during each note. |
+| filter.emphasis | Emphasis | 0 to 10  | 1 | Feeds the ladder output back into its input; self-oscillation begins near 8.5. Bass compensation restores weight as resonance rises. |
+| filter.contour | Filter contour amount | -8 to 8 oct | 2 | Sets bipolar depth of the filter contour in octaves. Negative values close the filter during the attack. |
+| filter.keytrack | Filter key track | 0 to 1  | 0 | Moves filter pitch with played notes, anchored at A4. Full tracking with Cutoff at the A4 reference follows the keyboard. |
+| filter.drive | Filter drive | 0 to 10  | 0 | Raises input level into the nonlinear ladder stages. Higher settings add compression and harmonics. |
+| filter.basscomp | Bass compensation | 0 to 1  | 0.5 | Restores the ladder low-end gain lost to resonance; 0.5 is fifty percent compensation. Raise it for a heavier resonant bass. |
+| filter.mode | Ladder mode | 0 to 3  | 0 | Selects four-pole lowpass, two-pole lowpass, bandpass or highpass pole mixing. LP24 is the classic core sound. |
+| filterenv.attack | Filter contour Attack | 0.0005 to 10 s | 0.01 | Sets the RC-shaped rise to full contour level. Shapes cutoff through Filter contour amount. |
+| filterenv.decay | Filter contour Decay | 0.001 to 20 s | 0.25 | Sets the exponential fall from the peak to sustain. Shapes cutoff through Filter contour amount. |
+| filterenv.release | Filter contour Release | 0.001 to 20 s | 0.25 | Sets the exponential fall to silence after note-off. Shapes cutoff through Filter contour amount. |
+| filterenv.sustain | Filter contour Sustain | 0 to 1  | 0.3 | Sets the held contour level from zero to one. Set zero for a one-shot pluck. |
+| filterenv.releasetie | Filter contour R = D | 0 to 1  | 0 | Uses Decay time for Release while enabled. Useful for a simple pluck with matching decay and tail. |
+| filterenv.velocity | Filter contour Velocity | 0 to 1  | 0 | Scales contour depth with note velocity from zero to full sensitivity. Shapes cutoff through Filter contour amount. |
+| ampenv.attack | Loudness contour Attack | 0.0005 to 10 s | 0.01 | Sets the RC-shaped rise to full contour level. Shapes the note loudness. |
+| ampenv.decay | Loudness contour Decay | 0.001 to 20 s | 0.25 | Sets the exponential fall from the peak to sustain. Shapes the note loudness. |
+| ampenv.release | Loudness contour Release | 0.001 to 20 s | 0.25 | Sets the exponential fall to silence after note-off. Shapes the note loudness. |
+| ampenv.sustain | Loudness contour Sustain | 0 to 1  | 0.8 | Sets the held contour level from zero to one. Set zero for a one-shot pluck. |
+| ampenv.releasetie | Loudness contour R = D | 0 to 1  | 0 | Uses Decay time for Release while enabled. Useful for a simple pluck with matching decay and tail. |
+| ampenv.velocity | Loudness contour Velocity | 0 to 1  | 0.6 | Scales contour depth with note velocity from zero to full sensitivity. Shapes the note loudness. |
+| voice.priority | Note priority | 0 to 2  | 0 | Chooses the most recent, lowest or highest held note in the mono voice. Vintage gives the lowest note priority. |
+| voice.glide | Glide | 0 to 10 s | 0 | Sets the duration of the curved pitch transition to a new note. At zero the note changes immediately. |
+| voice.glidemode | Glide mode | 0 to 1  | 0 | Chooses fixed glide duration or duration proportional to pitch distance. Constant rate uses the Glide time per octave. |
+| voice.glidelegato | Legato-only glide | 0 to 1  | 0 | Applies glide only when another note is already held. Use overlapping notes for connected lines. |
+| voice.retrigger | Contour trigger | 0 to 1  | 0 | Chooses retriggering on each selected note or connected legato contours. Legato keeps the envelope open while notes overlap. |
+| master.tune | Master tune | -100 to 100 cents | 0 | Offsets all oscillator pitches in cents. One hundred cents is one semitone. |
+| master.reference | A4 reference | 415 to 466 Hz | 440 | Sets the reference frequency of note A4. The default reference is 440 Hz. |
+| master.drive | Master drive | 0 to 10  | 0 | Drives an oversampled output saturation stage before master volume. Use it to thicken the complete voice. |
+| master.limiter | Safety limiter | 0 to 1  | 1 | Enables the oversampled soft safety limiter and final -0.3 dBFS guard. Leave it enabled for normal listening. |
+| voice.curve | Contour curve | 0 to 2  | 0 | Chooses the shape of both ADSR contours without changing their displayed duration. Analog is rounded; Linear uses straight ramps; Snappy has a sharper front and faster early decay. |

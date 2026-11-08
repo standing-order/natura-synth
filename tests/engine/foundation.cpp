@@ -16,13 +16,14 @@ void* operator new[](std::size_t size) { return ::operator new(size); }
 void operator delete(void* p) noexcept { std::free(p); }
 void operator delete[](void* p) noexcept { std::free(p); }
 std::vector<float> render(unsigned rate, unsigned block, unsigned frames) {
-  natura::Engine engine; CHECK(engine.prepare(rate)); engine.setPower(true);
+  natura::Engine engine; CHECK(engine.prepare(rate)); engine.setParameter(natura::index(natura::Param::test_enabled),1); engine.setPower(true);
   std::vector<float> result(frames);
   for (unsigned i = 0; i < frames;) { const auto n = std::min(block, frames - i); CHECK(engine.render(n)); std::copy_n(engine.left(), n, result.data() + i); i += n; }
   return result;
 }
 TEST_CASE("Power defaults to silence and ramps cleanly") {
   natura::Engine engine; REQUIRE(engine.prepare(48000));
+  REQUIRE(engine.setParameter(natura::index(natura::Param::test_enabled),1));
   REQUIRE(engine.render(128)); REQUIRE(engine.peak() == 0);
   engine.setPower(true); REQUIRE(engine.render(4096));
   REQUIRE(engine.peak() == Catch::Approx(natura::parameters[1].initial).margin(0.0001));
@@ -45,7 +46,9 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   trackAllocation = true;
   engine.setPower(true);
   bool accepted = engine.setParameter(0, 880);
-  for (int i = 0; i < 1024; i++) accepted &= engine.render(128);
+  accepted &= engine.noteOn(48,100);
+  accepted &= engine.loadBasicPatch(3);
+  for (int i = 0; i < 1024; i++) { accepted &= engine.render(128); if(i==512)accepted &= engine.noteOff(48); }
   trackAllocation = false;
   REQUIRE(accepted); REQUIRE(allocations == 0);
 }

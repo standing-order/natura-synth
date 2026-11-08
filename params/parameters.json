@@ -1,21 +1,1355 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "parameters": [
     {
-      "id": "test.frequency", "name": "Test frequency", "shortName": "TEST HZ",
-      "min": 20, "max": 2000, "skew": 0.35, "default": 220,
-      "unit": "Hz", "displayFormat": "0 Hz", "automatable": false,
-      "smoothingMs": 10, "mutation": { "enabled": false },
+      "id": "test.frequency",
+      "name": "Test frequency",
+      "shortName": "TEST HZ",
+      "min": 20,
+      "max": 2000,
+      "skew": 0.35,
+      "default": 220,
+      "unit": "Hz",
+      "displayFormat": "0 Hz",
+      "automatable": false,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
       "description": "Sets the foundation diagnostic sine tone frequency.",
-      "tip": "Use 220 Hz to check the audio path before testing other pitches."
+      "tip": "Use 220 Hz to check the audio path before testing other pitches.",
+      "group": "Diagnostics",
+      "kind": "continuous",
+      "scale": "log"
     },
     {
-      "id": "master.volume", "name": "Master volume", "shortName": "VOLUME",
-      "min": 0, "max": 1, "skew": 1, "default": 0.2,
-      "unit": "", "displayFormat": "0.00", "automatable": true,
-      "smoothingMs": 10, "mutation": { "enabled": false },
+      "id": "master.volume",
+      "name": "Master volume",
+      "shortName": "VOLUME",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0.2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": false
+      },
       "description": "Sets the output level from silence to unity gain.",
-      "tip": "Start quietly and raise your interface level gradually."
+      "tip": "Start quietly and raise your interface level gradually.",
+      "group": "Output",
+      "kind": "continuous"
+    },
+    {
+      "id": "test.enabled",
+      "name": "Diagnostic tone",
+      "shortName": "DIAGNOST",
+      "group": "Diagnostics",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Switches the diagnostic sine into the output through a smoothed crossfade.",
+      "tip": "Turn this off to hear the mono voice.",
+      "kind": "switch"
+    },
+    {
+      "id": "osc1.range",
+      "name": "OSC 1 range",
+      "shortName": "RANGE",
+      "group": "Oscillator 1",
+      "min": 0,
+      "max": 4,
+      "skew": 1,
+      "default": 2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Selects oscillator footage; each step changes one octave.",
+      "tip": "8′ follows the played note without an octave shift.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "32′"
+        },
+        {
+          "value": 1,
+          "label": "16′"
+        },
+        {
+          "value": 2,
+          "label": "8′"
+        },
+        {
+          "value": 3,
+          "label": "4′"
+        },
+        {
+          "value": 4,
+          "label": "2′"
+        }
+      ]
+    },
+    {
+      "id": "osc1.shape",
+      "name": "OSC 1 shape",
+      "shortName": "SHAPE",
+      "group": "Oscillator 1",
+      "min": 0,
+      "max": 5,
+      "skew": 1,
+      "default": 2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Morphs between six waveform detents.",
+      "tip": "At pulse-width centre, the last three detents are 50%, 30% and 10% duty.",
+      "kind": "continuous",
+      "marks": [
+        "Triangle",
+        "Tri-Saw",
+        "Saw",
+        "Square",
+        "Wide pulse",
+        "Narrow pulse"
+      ]
+    },
+    {
+      "id": "osc1.width",
+      "name": "OSC 1 pulse width",
+      "shortName": "WIDTH",
+      "group": "Oscillator 1",
+      "min": 0.05,
+      "max": 0.95,
+      "skew": 1,
+      "default": 0.5,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sweeps pulse duty around the shape detent; centre preserves its nominal width.",
+      "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
+      "kind": "continuous"
+    },
+    {
+      "id": "osc2.range",
+      "name": "OSC 2 range",
+      "shortName": "RANGE",
+      "group": "Oscillator 2",
+      "min": 0,
+      "max": 4,
+      "skew": 1,
+      "default": 2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Selects oscillator footage; each step changes one octave.",
+      "tip": "8′ follows the played note without an octave shift.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "32′"
+        },
+        {
+          "value": 1,
+          "label": "16′"
+        },
+        {
+          "value": 2,
+          "label": "8′"
+        },
+        {
+          "value": 3,
+          "label": "4′"
+        },
+        {
+          "value": 4,
+          "label": "2′"
+        }
+      ]
+    },
+    {
+      "id": "osc2.shape",
+      "name": "OSC 2 shape",
+      "shortName": "SHAPE",
+      "group": "Oscillator 2",
+      "min": 0,
+      "max": 5,
+      "skew": 1,
+      "default": 2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Morphs between six waveform detents.",
+      "tip": "At pulse-width centre, the last three detents are 50%, 30% and 10% duty.",
+      "kind": "continuous",
+      "marks": [
+        "Triangle",
+        "Tri-Saw",
+        "Saw",
+        "Square",
+        "Wide pulse",
+        "Narrow pulse"
+      ]
+    },
+    {
+      "id": "osc2.width",
+      "name": "OSC 2 pulse width",
+      "shortName": "WIDTH",
+      "group": "Oscillator 2",
+      "min": 0.05,
+      "max": 0.95,
+      "skew": 1,
+      "default": 0.5,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sweeps pulse duty around the shape detent; centre preserves its nominal width.",
+      "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
+      "kind": "continuous"
+    },
+    {
+      "id": "osc2.tune",
+      "name": "OSC 2 frequency",
+      "shortName": "TUNE",
+      "group": "Oscillator 2",
+      "min": -7,
+      "max": 7,
+      "skew": 1,
+      "default": 0,
+      "unit": "st",
+      "displayFormat": "0.00 st",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Offsets this oscillator by up to seven semitones in either direction.",
+      "tip": "Small fractional offsets add beating between oscillators.",
+      "kind": "continuous"
+    },
+    {
+      "id": "osc3.range",
+      "name": "OSC 3 range",
+      "shortName": "RANGE",
+      "group": "Oscillator 3",
+      "min": 0,
+      "max": 5,
+      "skew": 1,
+      "default": 2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Selects oscillator footage; each step changes one octave.",
+      "tip": "LO uses the separate low-rate control.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "32′"
+        },
+        {
+          "value": 1,
+          "label": "16′"
+        },
+        {
+          "value": 2,
+          "label": "8′"
+        },
+        {
+          "value": 3,
+          "label": "4′"
+        },
+        {
+          "value": 4,
+          "label": "2′"
+        },
+        {
+          "value": 5,
+          "label": "LO"
+        }
+      ]
+    },
+    {
+      "id": "osc3.shape",
+      "name": "OSC 3 shape",
+      "shortName": "SHAPE",
+      "group": "Oscillator 3",
+      "min": 0,
+      "max": 5,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Morphs between six waveform detents.",
+      "tip": "At pulse-width centre, the last three detents are 50%, 30% and 10% duty.",
+      "kind": "continuous",
+      "marks": [
+        "Triangle",
+        "Tri-Saw",
+        "Saw",
+        "Square",
+        "Wide pulse",
+        "Narrow pulse"
+      ]
+    },
+    {
+      "id": "osc3.width",
+      "name": "OSC 3 pulse width",
+      "shortName": "WIDTH",
+      "group": "Oscillator 3",
+      "min": 0.05,
+      "max": 0.95,
+      "skew": 1,
+      "default": 0.5,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sweeps pulse duty around the shape detent; centre preserves its nominal width.",
+      "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
+      "kind": "continuous"
+    },
+    {
+      "id": "osc3.tune",
+      "name": "OSC 3 frequency",
+      "shortName": "TUNE",
+      "group": "Oscillator 3",
+      "min": -7,
+      "max": 7,
+      "skew": 1,
+      "default": 0,
+      "unit": "st",
+      "displayFormat": "0.00 st",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Offsets this oscillator by up to seven semitones in either direction.",
+      "tip": "Small fractional offsets add beating between oscillators.",
+      "kind": "continuous"
+    },
+    {
+      "id": "osc2.sync",
+      "name": "OSC 2 hard sync",
+      "shortName": "SYNC",
+      "group": "Oscillator 2",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Resets oscillator two at the exact fractional wrap time of oscillator one.",
+      "tip": "Raise OSC 2 frequency while holding a note for sync harmonics.",
+      "kind": "switch"
+    },
+    {
+      "id": "osc1.fm",
+      "name": "OSC 1 through-zero FM",
+      "shortName": "FM",
+      "group": "Oscillator 1",
+      "min": 0,
+      "max": 4,
+      "skew": 1,
+      "default": 0,
+      "unit": "index",
+      "displayFormat": "0.00 index",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Applies linear frequency modulation from oscillator three, including negative instantaneous frequency.",
+      "tip": "An index above one crosses through zero frequency.",
+      "kind": "continuous"
+    },
+    {
+      "id": "osc3.keyboard",
+      "name": "OSC 3 keyboard",
+      "shortName": "KEYBOARD",
+      "group": "Oscillator 3",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Lets oscillator three follow played notes; off holds its pitch at the tuning reference.",
+      "tip": "Turn it off for a fixed-pitch modulation source.",
+      "kind": "switch"
+    },
+    {
+      "id": "osc3.lowrate",
+      "name": "OSC 3 low rate",
+      "shortName": "LOWRATE",
+      "group": "Oscillator 3",
+      "min": 0.1,
+      "max": 30,
+      "skew": 0.35,
+      "default": 3,
+      "unit": "Hz",
+      "displayFormat": "0.00 Hz",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets oscillator three frequency when its range is LO.",
+      "tip": "Choose LO in OSC 3 range before adjusting this rate.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "osc.reset",
+      "name": "Reset oscillator phase",
+      "shortName": "RESETOSC",
+      "group": "Voice",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Restarts oscillator phases on non-legato note-on.",
+      "tip": "Leave off for free-running phase relationships.",
+      "kind": "switch"
+    },
+    {
+      "id": "mixer.osc1",
+      "name": "Mixer OSC 1",
+      "shortName": "OSC1",
+      "group": "Mixer",
+      "min": 0,
+      "max": 10,
+      "skew": 1,
+      "default": 4,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets this source level from zero to ten before mixer saturation.",
+      "tip": "Levels around four are restrained; higher settings add drive.",
+      "kind": "continuous"
+    },
+    {
+      "id": "mixer.osc1.enabled",
+      "name": "OSC 1 on",
+      "shortName": "OSC1 ON",
+      "group": "Mixer",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Enables this source in the saturating mixer.",
+      "tip": "Its level is smoothed to keep switching quiet.",
+      "kind": "switch"
+    },
+    {
+      "id": "mixer.osc2",
+      "name": "Mixer OSC 2",
+      "shortName": "OSC2",
+      "group": "Mixer",
+      "min": 0,
+      "max": 10,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets this source level from zero to ten before mixer saturation.",
+      "tip": "Levels around four are restrained; higher settings add drive.",
+      "kind": "continuous"
+    },
+    {
+      "id": "mixer.osc2.enabled",
+      "name": "OSC 2 on",
+      "shortName": "OSC2 ON",
+      "group": "Mixer",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Enables this source in the saturating mixer.",
+      "tip": "Its level is smoothed to keep switching quiet.",
+      "kind": "switch"
+    },
+    {
+      "id": "mixer.osc3",
+      "name": "Mixer OSC 3",
+      "shortName": "OSC3",
+      "group": "Mixer",
+      "min": 0,
+      "max": 10,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets this source level from zero to ten before mixer saturation.",
+      "tip": "Levels around four are restrained; higher settings add drive.",
+      "kind": "continuous"
+    },
+    {
+      "id": "mixer.osc3.enabled",
+      "name": "OSC 3 on",
+      "shortName": "OSC3 ON",
+      "group": "Mixer",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Enables this source in the saturating mixer.",
+      "tip": "Its level is smoothed to keep switching quiet.",
+      "kind": "switch"
+    },
+    {
+      "id": "mixer.noise",
+      "name": "Mixer Noise",
+      "shortName": "NOISE",
+      "group": "Mixer",
+      "min": 0,
+      "max": 10,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets this source level from zero to ten before mixer saturation.",
+      "tip": "Levels around four are restrained; higher settings add drive.",
+      "kind": "continuous"
+    },
+    {
+      "id": "mixer.noise.enabled",
+      "name": "Noise on",
+      "shortName": "NOISE ON",
+      "group": "Mixer",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Enables this source in the saturating mixer.",
+      "tip": "Its level is smoothed to keep switching quiet.",
+      "kind": "switch"
+    },
+    {
+      "id": "noise.color",
+      "name": "Noise color",
+      "shortName": "NOISECOL",
+      "group": "Mixer",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Chooses broadband white noise or a darker three-band pink-noise approximation.",
+      "tip": "Enable the Noise mixer channel to hear it.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "White"
+        },
+        {
+          "value": 1,
+          "label": "Pink"
+        }
+      ]
+    },
+    {
+      "id": "filter.cutoff",
+      "name": "Cutoff",
+      "shortName": "CUTOFF",
+      "group": "Ladder filter",
+      "min": 20,
+      "max": 20000,
+      "skew": 0.25,
+      "default": 1600,
+      "unit": "Hz",
+      "displayFormat": "0.00 Hz",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the four-pole ladder pole frequency on a logarithmic control.",
+      "tip": "Use the contour amount to open it during each note.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "filter.emphasis",
+      "name": "Emphasis",
+      "shortName": "EMPHASIS",
+      "group": "Ladder filter",
+      "min": 0,
+      "max": 10,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Feeds the ladder output back into its input; self-oscillation begins near 8.5.",
+      "tip": "Bass compensation restores weight as resonance rises.",
+      "kind": "continuous"
+    },
+    {
+      "id": "filter.contour",
+      "name": "Filter contour amount",
+      "shortName": "FILTERCO",
+      "group": "Ladder filter",
+      "min": -8,
+      "max": 8,
+      "skew": 1,
+      "default": 2,
+      "unit": "oct",
+      "displayFormat": "0.00 oct",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets bipolar depth of the filter contour in octaves.",
+      "tip": "Negative values close the filter during the attack.",
+      "kind": "continuous"
+    },
+    {
+      "id": "filter.keytrack",
+      "name": "Filter key track",
+      "shortName": "FILTERKE",
+      "group": "Ladder filter",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Moves filter pitch with played notes, anchored at A4.",
+      "tip": "Full tracking with Cutoff at the A4 reference follows the keyboard.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Off"
+        },
+        {
+          "value": 0.3333333333333333,
+          "label": "1/3"
+        },
+        {
+          "value": 0.6666666666666666,
+          "label": "2/3"
+        },
+        {
+          "value": 1,
+          "label": "Full"
+        }
+      ]
+    },
+    {
+      "id": "filter.drive",
+      "name": "Filter drive",
+      "shortName": "FILTERDR",
+      "group": "Ladder filter",
+      "min": 0,
+      "max": 10,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Raises input level into the nonlinear ladder stages.",
+      "tip": "Higher settings add compression and harmonics.",
+      "kind": "continuous"
+    },
+    {
+      "id": "filter.basscomp",
+      "name": "Bass compensation",
+      "shortName": "BASSCOMP",
+      "group": "Ladder filter",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0.5,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Restores the ladder low-end gain lost to resonance; 0.5 is fifty percent compensation.",
+      "tip": "Raise it for a heavier resonant bass.",
+      "kind": "continuous"
+    },
+    {
+      "id": "filter.mode",
+      "name": "Ladder mode",
+      "shortName": "LADDERMO",
+      "group": "Ladder filter",
+      "min": 0,
+      "max": 3,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Selects four-pole lowpass, two-pole lowpass, bandpass or highpass pole mixing.",
+      "tip": "LP24 is the classic core sound.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "LP24"
+        },
+        {
+          "value": 1,
+          "label": "LP12"
+        },
+        {
+          "value": 2,
+          "label": "BP"
+        },
+        {
+          "value": 3,
+          "label": "HP"
+        }
+      ]
+    },
+    {
+      "id": "filterenv.attack",
+      "name": "Filter contour Attack",
+      "shortName": "ATTACK",
+      "group": "Filter contour",
+      "min": 0.0005,
+      "max": 10,
+      "skew": 0.2,
+      "default": 0.01,
+      "unit": "s",
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the RC-shaped rise to full contour level.",
+      "tip": "Shapes cutoff through Filter contour amount.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "filterenv.decay",
+      "name": "Filter contour Decay",
+      "shortName": "DECAY",
+      "group": "Filter contour",
+      "min": 0.001,
+      "max": 20,
+      "skew": 0.2,
+      "default": 0.25,
+      "unit": "s",
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the exponential fall from the peak to sustain.",
+      "tip": "Shapes cutoff through Filter contour amount.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "filterenv.release",
+      "name": "Filter contour Release",
+      "shortName": "RELEASE",
+      "group": "Filter contour",
+      "min": 0.001,
+      "max": 20,
+      "skew": 0.2,
+      "default": 0.25,
+      "unit": "s",
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the exponential fall to silence after note-off.",
+      "tip": "Shapes cutoff through Filter contour amount.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "filterenv.sustain",
+      "name": "Filter contour Sustain",
+      "shortName": "SUSTAIN",
+      "group": "Filter contour",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0.3,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the held contour level from zero to one.",
+      "tip": "Set zero for a one-shot pluck.",
+      "kind": "continuous"
+    },
+    {
+      "id": "filterenv.releasetie",
+      "name": "Filter contour R = D",
+      "shortName": "RELEASET",
+      "group": "Filter contour",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Uses Decay time for Release while enabled.",
+      "tip": "Useful for a simple pluck with matching decay and tail.",
+      "kind": "switch"
+    },
+    {
+      "id": "filterenv.velocity",
+      "name": "Filter contour Velocity",
+      "shortName": "VELOCITY",
+      "group": "Filter contour",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Scales contour depth with note velocity from zero to full sensitivity.",
+      "tip": "Shapes cutoff through Filter contour amount.",
+      "kind": "continuous"
+    },
+    {
+      "id": "ampenv.attack",
+      "name": "Loudness contour Attack",
+      "shortName": "ATTACK",
+      "group": "Loudness contour",
+      "min": 0.0005,
+      "max": 10,
+      "skew": 0.2,
+      "default": 0.01,
+      "unit": "s",
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the RC-shaped rise to full contour level.",
+      "tip": "Shapes the note loudness.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "ampenv.decay",
+      "name": "Loudness contour Decay",
+      "shortName": "DECAY",
+      "group": "Loudness contour",
+      "min": 0.001,
+      "max": 20,
+      "skew": 0.2,
+      "default": 0.25,
+      "unit": "s",
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the exponential fall from the peak to sustain.",
+      "tip": "Shapes the note loudness.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "ampenv.release",
+      "name": "Loudness contour Release",
+      "shortName": "RELEASE",
+      "group": "Loudness contour",
+      "min": 0.001,
+      "max": 20,
+      "skew": 0.2,
+      "default": 0.25,
+      "unit": "s",
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the exponential fall to silence after note-off.",
+      "tip": "Shapes the note loudness.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "ampenv.sustain",
+      "name": "Loudness contour Sustain",
+      "shortName": "SUSTAIN",
+      "group": "Loudness contour",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0.8,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the held contour level from zero to one.",
+      "tip": "Set zero for a one-shot pluck.",
+      "kind": "continuous"
+    },
+    {
+      "id": "ampenv.releasetie",
+      "name": "Loudness contour R = D",
+      "shortName": "RELEASET",
+      "group": "Loudness contour",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Uses Decay time for Release while enabled.",
+      "tip": "Useful for a simple pluck with matching decay and tail.",
+      "kind": "switch"
+    },
+    {
+      "id": "ampenv.velocity",
+      "name": "Loudness contour Velocity",
+      "shortName": "VELOCITY",
+      "group": "Loudness contour",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0.6,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Scales contour depth with note velocity from zero to full sensitivity.",
+      "tip": "Shapes the note loudness.",
+      "kind": "continuous"
+    },
+    {
+      "id": "voice.priority",
+      "name": "Note priority",
+      "shortName": "NOTEPRIO",
+      "group": "Voice",
+      "min": 0,
+      "max": 2,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Chooses the most recent, lowest or highest held note in the mono voice.",
+      "tip": "Vintage gives the lowest note priority.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Last"
+        },
+        {
+          "value": 1,
+          "label": "Vintage (Low)"
+        },
+        {
+          "value": 2,
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "id": "voice.glide",
+      "name": "Glide",
+      "shortName": "GLIDE",
+      "group": "Voice",
+      "min": 0,
+      "max": 10,
+      "skew": 0.25,
+      "default": 0,
+      "unit": "s",
+      "displayFormat": "0.00 s",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the duration of the curved pitch transition to a new note.",
+      "tip": "At zero the note changes immediately.",
+      "kind": "continuous"
+    },
+    {
+      "id": "voice.glidemode",
+      "name": "Glide mode",
+      "shortName": "GLIDEMOD",
+      "group": "Voice",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Chooses fixed glide duration or duration proportional to pitch distance.",
+      "tip": "Constant rate uses the Glide time per octave.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Constant time"
+        },
+        {
+          "value": 1,
+          "label": "Constant rate"
+        }
+      ]
+    },
+    {
+      "id": "voice.glidelegato",
+      "name": "Legato-only glide",
+      "shortName": "LEGATOON",
+      "group": "Voice",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Applies glide only when another note is already held.",
+      "tip": "Use overlapping notes for connected lines.",
+      "kind": "switch"
+    },
+    {
+      "id": "voice.retrigger",
+      "name": "Contour trigger",
+      "shortName": "CONTOURT",
+      "group": "Voice",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Chooses retriggering on each selected note or connected legato contours.",
+      "tip": "Legato keeps the envelope open while notes overlap.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Multi"
+        },
+        {
+          "value": 1,
+          "label": "Legato"
+        }
+      ]
+    },
+    {
+      "id": "master.tune",
+      "name": "Master tune",
+      "shortName": "MASTERTU",
+      "group": "Voice",
+      "min": -100,
+      "max": 100,
+      "skew": 1,
+      "default": 0,
+      "unit": "cents",
+      "displayFormat": "0.00 cents",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Offsets all oscillator pitches in cents.",
+      "tip": "One hundred cents is one semitone.",
+      "kind": "continuous"
+    },
+    {
+      "id": "master.reference",
+      "name": "A4 reference",
+      "shortName": "A4REFERE",
+      "group": "Voice",
+      "min": 415,
+      "max": 466,
+      "skew": 1,
+      "default": 440,
+      "unit": "Hz",
+      "displayFormat": "0.00 Hz",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Sets the reference frequency of note A4.",
+      "tip": "The default reference is 440 Hz.",
+      "kind": "continuous",
+      "scale": "log"
+    },
+    {
+      "id": "master.drive",
+      "name": "Master drive",
+      "shortName": "MASTERDR",
+      "group": "Output",
+      "min": 0,
+      "max": 10,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 10,
+      "mutation": {
+        "enabled": true
+      },
+      "description": "Drives an oversampled output saturation stage before master volume.",
+      "tip": "Use it to thicken the complete voice.",
+      "kind": "continuous"
+    },
+    {
+      "id": "master.limiter",
+      "name": "Safety limiter",
+      "shortName": "SAFETYLI",
+      "group": "Output",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Enables the oversampled soft safety limiter and final -0.3 dBFS guard.",
+      "tip": "Leave it enabled for normal listening.",
+      "kind": "switch"
+    },
+    {
+      "id": "voice.curve",
+      "name": "Contour curve",
+      "shortName": "CURVE",
+      "group": "Voice",
+      "min": 0,
+      "max": 2,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "choice",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Chooses the shape of both ADSR contours without changing their displayed duration.",
+      "tip": "Analog is rounded; Linear uses straight ramps; Snappy has a sharper front and faster early decay.",
+      "kind": "choice",
+      "options": [
+        {
+          "value": 0,
+          "label": "Analog"
+        },
+        {
+          "value": 1,
+          "label": "Linear"
+        },
+        {
+          "value": 2,
+          "label": "Snappy"
+        }
+      ]
     }
+  ],
+  "groupOrder": [
+    "Oscillator 1",
+    "Oscillator 2",
+    "Oscillator 3",
+    "Mixer",
+    "Ladder filter",
+    "Filter contour",
+    "Loudness contour",
+    "Voice",
+    "Output",
+    "Diagnostics"
   ]
 }

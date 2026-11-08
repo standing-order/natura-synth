@@ -1,33 +1,32 @@
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-mkdirSync('renders/m0', { recursive: true });
-const results = [];
-try {
-  const page = await browser.newPage();
-  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:5173');
-  for (const rate of [44100, 48000, 96000, 192000]) {
-    const path = 'renders/m0/native-' + rate + '.f32';
-    execFileSync('build/native/natura-render', ['--raw', path, '--sr', String(rate), '--seconds', '1', '--block', '17']);
-    const binary = readFileSync(path);
-    const native = new Float32Array(binary.buffer, binary.byteOffset, binary.byteLength / 4);
-    const wasm = await page.evaluate(async rate => {
-      const bytes = await (await fetch('/engine/natura-wasm.wasm')).arrayBuffer();
-      const instance = (await WebAssembly.instantiate(bytes, { env: { abort() { throw Error('abort'); } }, wasi_snapshot_preview1: { proc_exit() { throw Error('exit'); } } })).instance;
-      const e = instance.exports;
-      e._initialize?.(); e.natura_init(rate); e.natura_set_power(1);
-      const out = new Float32Array(rate);
-      const buffer = new Float32Array(e.memory.buffer, e.natura_left(), 4096);
-      for (let i = 0; i < rate;) { const n = Math.min(128, rate - i); e.natura_render(n); out.set(buffer.subarray(0, n), i); i += n; }
+const browser=await chromium.launch();
+mkdirSync('renders/m1',{recursive:true});
+const results=[];
+try{
+  const page=await browser.newPage();
+  await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5173');
+  for(const factor of [4,8]) for(let patch=0;patch<8;patch++) for(const rate of [44100,48000,96000,192000]){
+    const path='renders/m1/native-'+factor+'-'+patch+'-'+rate+'.f32';
+    execFileSync('build/native/natura-render',['--raw',path,'--sr',String(rate),'--seconds','1.5','--block','17','--patch',String(patch),'--quality',factor===4?'high':'ultra','--seed','123','--demo']);
+    const binary=readFileSync(path);const native=new Float32Array(binary.buffer,binary.byteOffset,binary.length/4);
+    const wasm=await page.evaluate(async({rate,factor,patch})=>{
+      const bytes=await(await fetch('/engine/natura-wasm.wasm')).arrayBuffer();
+      const e=(await WebAssembly.instantiate(bytes,{})).instance.exports;
+      e._initialize?.();e.natura_init_quality(rate,factor);e.natura_load_patch(patch);e.natura_set_seed(123);e.natura_set_power(1);e.natura_play_demo();
+      const frames=rate*1.5,out=new Float32Array(frames);
+      const buffer=new Float32Array(e.memory.buffer,e.natura_left(),4096);
+      for(let offset=0;offset<frames;){const n=Math.min(128,frames-offset);e.natura_render(n);out.set(buffer.subarray(0,n),offset);offset+=n;}
       return Array.from(out);
-    }, rate);
-    let maxDifference = 0, squared = 0;
-    for (let i = 0; i < native.length; i++) { const delta = native[i] - wasm[i]; maxDifference = Math.max(maxDifference, Math.abs(delta)); squared += delta * delta; }
-    const nullDb = maxDifference ? 20 * Math.log10(Math.sqrt(squared / native.length)) : null;
-    results.push({ rate, frames: native.length, maxDifference, nullDb, bitIdentical: maxDifference === 0 });
-    if (nullDb !== null && nullDb >= -90) throw Error('Native/WASM parity failed at ' + rate);
+    },{rate,factor,patch});
+    let difference=0,squared=0,peak=0;
+    for(let i=0;i<native.length;i++){const delta=native[i]-wasm[i];difference=Math.max(difference,Math.abs(delta));squared+=delta*delta;peak=Math.max(peak,Math.abs(native[i]));}
+    const nullDb=difference?20*Math.log10(Math.sqrt(squared/native.length)):null;
+    results.push({rate,factor,patch,frames:native.length,maxDifference:difference,nullDb,peak,bitIdentical:difference===0});
+    if(!(peak>0.001))throw Error('Parity fixture is silent: '+patch);
+    if(nullDb!==null && nullDb>=-90)throw Error('Native/WASM parity failed: '+JSON.stringify(results.at(-1)));
   }
-} finally { await browser.close(); }
-writeFileSync('renders/m0/parity.json', JSON.stringify(results, null, 2) + '\n');
-console.log(JSON.stringify(results, null, 2));
+}finally{await browser.close();}
+writeFileSync('renders/m1/parity.json',JSON.stringify(results,null,2)+'\n');
+console.log(JSON.stringify({cases:results.length,bitIdentical:results.filter(r=>r.bitIdentical).length,worstNullDb:Math.max(...results.map(r=>r.nullDb??-Infinity)),maxDifference:Math.max(...results.map(r=>r.maxDifference))}));

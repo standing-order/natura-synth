@@ -4,9 +4,66 @@
 #include <string_view>
 namespace natura {
 struct Parameter { std::string_view id; float minimum, maximum, initial, smoothingMs; };
-inline constexpr std::array<Parameter, 2> parameters {{
+inline constexpr std::array<Parameter, 57> parameters {{
   {"test.frequency", 20.0f, 2000.0f, 220.0f, 10.0f},
-  {"master.volume", 0.0f, 1.0f, 0.2f, 10.0f}
+  {"master.volume", 0.0f, 1.0f, 0.2f, 10.0f},
+  {"test.enabled", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"osc1.range", 0.0f, 4.0f, 2.0f, 5.0f},
+  {"osc1.shape", 0.0f, 5.0f, 2.0f, 10.0f},
+  {"osc1.width", 0.05f, 0.95f, 0.5f, 10.0f},
+  {"osc2.range", 0.0f, 4.0f, 2.0f, 5.0f},
+  {"osc2.shape", 0.0f, 5.0f, 2.0f, 10.0f},
+  {"osc2.width", 0.05f, 0.95f, 0.5f, 10.0f},
+  {"osc2.tune", -7.0f, 7.0f, 0.0f, 10.0f},
+  {"osc3.range", 0.0f, 5.0f, 2.0f, 5.0f},
+  {"osc3.shape", 0.0f, 5.0f, 0.0f, 10.0f},
+  {"osc3.width", 0.05f, 0.95f, 0.5f, 10.0f},
+  {"osc3.tune", -7.0f, 7.0f, 0.0f, 10.0f},
+  {"osc2.sync", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"osc1.fm", 0.0f, 4.0f, 0.0f, 10.0f},
+  {"osc3.keyboard", 0.0f, 1.0f, 1.0f, 5.0f},
+  {"osc3.lowrate", 0.1f, 30.0f, 3.0f, 10.0f},
+  {"osc.reset", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"mixer.osc1", 0.0f, 10.0f, 4.0f, 10.0f},
+  {"mixer.osc1.enabled", 0.0f, 1.0f, 1.0f, 5.0f},
+  {"mixer.osc2", 0.0f, 10.0f, 0.0f, 10.0f},
+  {"mixer.osc2.enabled", 0.0f, 1.0f, 1.0f, 5.0f},
+  {"mixer.osc3", 0.0f, 10.0f, 0.0f, 10.0f},
+  {"mixer.osc3.enabled", 0.0f, 1.0f, 1.0f, 5.0f},
+  {"mixer.noise", 0.0f, 10.0f, 0.0f, 10.0f},
+  {"mixer.noise.enabled", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"noise.color", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"filter.cutoff", 20.0f, 20000.0f, 1600.0f, 5.0f},
+  {"filter.emphasis", 0.0f, 10.0f, 1.0f, 10.0f},
+  {"filter.contour", -8.0f, 8.0f, 2.0f, 10.0f},
+  {"filter.keytrack", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"filter.drive", 0.0f, 10.0f, 0.0f, 10.0f},
+  {"filter.basscomp", 0.0f, 1.0f, 0.5f, 10.0f},
+  {"filter.mode", 0.0f, 3.0f, 0.0f, 5.0f},
+  {"filterenv.attack", 0.0005f, 10.0f, 0.01f, 10.0f},
+  {"filterenv.decay", 0.001f, 20.0f, 0.25f, 10.0f},
+  {"filterenv.release", 0.001f, 20.0f, 0.25f, 10.0f},
+  {"filterenv.sustain", 0.0f, 1.0f, 0.3f, 10.0f},
+  {"filterenv.releasetie", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"filterenv.velocity", 0.0f, 1.0f, 0.0f, 10.0f},
+  {"ampenv.attack", 0.0005f, 10.0f, 0.01f, 10.0f},
+  {"ampenv.decay", 0.001f, 20.0f, 0.25f, 10.0f},
+  {"ampenv.release", 0.001f, 20.0f, 0.25f, 10.0f},
+  {"ampenv.sustain", 0.0f, 1.0f, 0.8f, 10.0f},
+  {"ampenv.releasetie", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"ampenv.velocity", 0.0f, 1.0f, 0.6f, 10.0f},
+  {"voice.priority", 0.0f, 2.0f, 0.0f, 5.0f},
+  {"voice.glide", 0.0f, 10.0f, 0.0f, 10.0f},
+  {"voice.glidemode", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"voice.glidelegato", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"voice.retrigger", 0.0f, 1.0f, 0.0f, 5.0f},
+  {"master.tune", -100.0f, 100.0f, 0.0f, 10.0f},
+  {"master.reference", 415.0f, 466.0f, 440.0f, 10.0f},
+  {"master.drive", 0.0f, 10.0f, 0.0f, 10.0f},
+  {"master.limiter", 0.0f, 1.0f, 1.0f, 5.0f},
+  {"voice.curve", 0.0f, 2.0f, 0.0f, 5.0f}
 }};
-enum class Param : unsigned { test_frequency, master_volume };
+enum class Param : unsigned { test_frequency, master_volume, test_enabled, osc1_range, osc1_shape, osc1_width, osc2_range, osc2_shape, osc2_width, osc2_tune, osc3_range, osc3_shape, osc3_width, osc3_tune, osc2_sync, osc1_fm, osc3_keyboard, osc3_lowrate, osc_reset, mixer_osc1, mixer_osc1_enabled, mixer_osc2, mixer_osc2_enabled, mixer_osc3, mixer_osc3_enabled, mixer_noise, mixer_noise_enabled, noise_color, filter_cutoff, filter_emphasis, filter_contour, filter_keytrack, filter_drive, filter_basscomp, filter_mode, filterenv_attack, filterenv_decay, filterenv_release, filterenv_sustain, filterenv_releasetie, filterenv_velocity, ampenv_attack, ampenv_decay, ampenv_release, ampenv_sustain, ampenv_releasetie, ampenv_velocity, voice_priority, voice_glide, voice_glidemode, voice_glidelegato, voice_retrigger, master_tune, master_reference, master_drive, master_limiter, voice_curve };
+inline constexpr unsigned index(Param p) { return static_cast<unsigned>(p); }
+inline constexpr const Parameter& definition(Param p) { return parameters[index(p)]; }
 }
