@@ -7,15 +7,21 @@
 namespace natura::mod {
 inline constexpr unsigned noDestination=static_cast<unsigned>(parameters.size());
 using Sources=std::array<double,sourceCount>;
+// Parameter ranges are immutable; calculate their logarithmic spans at startup.
+inline const auto logarithmicSpans=[]()noexcept {
+  std::array<double,parameters.size()> spans{};
+  for(unsigned i=0;i<parameters.size();i++)if(parameters[i].logarithmic)spans[i]=dsp::log2(static_cast<double>(parameters[i].maximum)/parameters[i].minimum);
+  return spans;
+}();
 inline double normalized(unsigned i,double value)noexcept {
   const auto& p=parameters[i];const double minimum=p.minimum,maximum=p.maximum;value=std::clamp(value,minimum,maximum);
-  return p.logarithmic?dsp::log2(value/minimum)/dsp::log2(maximum/minimum):(value-minimum)/(maximum-minimum);
+  return p.logarithmic?dsp::log2(value/minimum)/logarithmicSpans[i]:(value-minimum)/(maximum-minimum);
 }
 inline double physical(unsigned i,double value)noexcept {
   const auto& p=parameters[i];const double minimum=p.minimum,maximum=p.maximum;value=std::clamp(value,0.0,1.0);
   if(value==0)return minimum;
   if(value==1)return maximum;
-  return p.logarithmic?minimum*dsp::exp2(value*dsp::log2(maximum/minimum)):minimum+(maximum-minimum)*value;
+  return p.logarithmic?minimum*dsp::exp2(value*logarithmicSpans[i]):minimum+(maximum-minimum)*value;
 }
 inline double curve(double x,unsigned shape)noexcept {
   if(shape==1)return x*std::abs(x);

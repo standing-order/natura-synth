@@ -23,7 +23,7 @@ public:
   void latchExpression(unsigned channel,unsigned note,const Performance& p) noexcept;
   void polyPressure(unsigned channel,unsigned note,double value) noexcept { if(channel<channels&&note<128)pressure_[channel][note]=value; }
   void priorityChanged(const Values& values,const Values& targets) noexcept;
-  Stereo frame(const Values& values,const std::array<Performance,channels>& expressions,double external) noexcept;
+  Stereo frame(const Values& values,const std::array<Performance,channels>& expressions,double external,std::uint64_t epoch=0) noexcept;
   const Topology& topology()const noexcept { return topology_; }
   unsigned note()const noexcept { return topology_.mode==2?latestNote_:groups_[0].note; }
   double level()const noexcept;
@@ -34,7 +34,7 @@ public:
   double voiceLevel(unsigned index)const noexcept { return index<maxVoices?voices_[index].level():0; }
   std::uint64_t steals()const noexcept { return steals_; }
   double preLimiterPeak()const noexcept { return preLimiterPeak_; }
-  void setPlan(const mod::Plan& plan)noexcept {plan_=plan;}
+  void setPlan(const mod::Plan& plan)noexcept {plan_=plan;for(auto& voice:voices_)voice.invalidateModulation();}
   const mod::Plan& plan()const noexcept{return plan_;}
   double modulationValue(unsigned i,const Values& base)const noexcept {return voices_[referenceVoice_].modulationValue(i,base);}
   double modulationSource(unsigned i)const noexcept{return i<mod::sourceCount?voices_[referenceVoice_].sources()[i]:0;}

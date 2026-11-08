@@ -6,7 +6,7 @@ namespace natura {
 namespace {constexpr unsigned internal=16;}
 bool Engine::prepare(double rate,unsigned factor) noexcept {
   if(!std::isfinite(rate)||rate<44100||rate>192000||(factor!=2&&factor!=4&&factor!=8))return false;
-  sampleRate_=rate;clock_=0;eventCount_=eventErrors_=changingCount_=0;patch_=lastPriority_=0;pendingPatch_=~0u;
+  sampleRate_=rate;clock_=0;valueEpoch_=oldValueEpoch_=1;eventCount_=eventErrors_=changingCount_=0;patch_=lastPriority_=0;pendingPatch_=~0u;
   crossfade_=0;phase_=power_=powerStep_=powerTarget_=0;powerFrames_=0;crossfadeLength_=static_cast<unsigned>(rate*0.01);peak_=rms_=0;
   for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=parameters[i].initial;remaining_[i]=0;steps_[i]=0;}
   values_[index(Param::quality_mode)]=targets_[index(Param::quality_mode)]=factor==2?0:factor==8?2:1;
@@ -24,11 +24,12 @@ bool Engine::setParameter(unsigned i,float value) noexcept {
   if(i==index(Param::midi_mpe)||i==index(Param::midi_members)||i==index(Param::midi_uppermembers)){zoneDirty_=true;if(i!=index(Param::midi_mpe))zoneLastUpper_=i==index(Param::midi_uppermembers);}
   if(i==index(Param::voice_priority))priorityDirty_=true;
   const auto& p=parameters[i];targets_[i]=std::clamp(value,p.minimum,p.maximum);expressionDirty_=true;
-  if(!clock_&&!powerFrames_&&power_==0){values_[i]=targets_[i];return true;}
+  if(!clock_&&!powerFrames_&&power_==0){values_[i]=targets_[i];++valueEpoch_;return true;}
   if(!remaining_[i])changing_[changingCount_++]=i;
   remaining_[i]=std::max(1u,static_cast<unsigned>(sampleRate_*p.smoothingMs*0.001));steps_[i]=(targets_[i]-values_[i])/remaining_[i];return true;
 }
 void Engine::tickParameters() noexcept {
+  if(changingCount_)++valueEpoch_;
   for(unsigned j=0;j<changingCount_;){const unsigned i=changing_[j];values_[i]+=steps_[i];if(i>=index(Param::midi_mpe))expressionDirty_=true;
     if(!--remaining_[i]){values_[i]=targets_[i];changing_[j]=changing_[--changingCount_];}else ++j;}
 }
@@ -139,18 +140,19 @@ void Engine::updateExpressions() noexcept {
   }
   expressions_[16]=expressions_[17]=expressions_[0];expressionDirty_=false;
 }
-void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,values_);crossfade_=crossfadeLength_;}
+void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,values_);crossfade_=crossfadeLength_;}
 bool Engine::loadBasicPatch(unsigned patch) noexcept {
   if(patch>=basicPatches.size())return false;
   if(crossfade_){pendingPatch_=patch;pendingPlan_=basicPlan(patch);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;return true;}
   applyPatch(patch,false);return true;
 }
 void Engine::applyPatch(unsigned patch,bool queued)noexcept {
-  oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;patch_=patch;
+  oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;patch_=patch;
   const std::array<unsigned,4> settings{index(Param::quality_mode),index(Param::clock_tempo),index(Param::clock_numerator),index(Param::clock_denominator)};
   std::array<double,4> retained{};for(unsigned i=0;i<4;i++)retained[i]=targets_[settings[i]];
   for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=queued&&queuedOverrides_[i]?queuedValues_[i]:basicValue(patch,i);remaining_[i]=0;steps_[i]=0;}
   for(unsigned i=0;i<4;i++)if(!queued||!queuedOverrides_[settings[i]])values_[settings[i]]=targets_[settings[i]]=retained[i];
+  ++valueEpoch_;
   if(!queued)pendingPlan_=basicPlan(patch);
   bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;
   changingCount_=0;expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;
@@ -211,7 +213,7 @@ bool Engine::render(std::size_t frames) noexcept {
     tickParameters();configureZones();
     if(priorityDirty_){const auto priority=static_cast<unsigned>(std::round(targets_[index(Param::voice_priority)]));if(priority!=lastPriority_){lastPriority_=priority;bank_.priorityChanged(values_,targets_);}priorityDirty_=false;}
     if(!crossfade_&&topologyDirty_){const auto topology=Topology::from(targets_);if(!(bank_.topology()==topology))transition(topology);topologyDirty_=false;}
-    if(!crossfade_&&planDirty_&&pendingPatch_==~0u){oldBank_=bank_;oldValues_=values_;oldExpressions_=expressions_;bank_.setPlan(pendingPlan_);crossfade_=crossfadeLength_;planDirty_=false;}
+    if(!crossfade_&&planDirty_&&pendingPatch_==~0u){oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.setPlan(pendingPlan_);crossfade_=crossfadeLength_;planDirty_=false;}
     if(looping_&&clock_>=nextDemo_){if(targets_[index(Param::audition_loop)]>0.5)scheduleDemo();else looping_=false;}
     while(eventCount_&&events_[0].frame<=clock_){dispatch(events_[0]);for(unsigned j=1;j<eventCount_;j++)events_[j-1]=events_[j];--eventCount_;}
     if(expressionDirty_)updateExpressions();
@@ -220,9 +222,9 @@ bool Engine::render(std::size_t frames) noexcept {
     const double external=(clean(input_[0][i])+clean(input_[1][i]))*0.5;
     const double blend=values_[index(Param::test_enabled)],oldBlend=oldValues_[index(Param::test_enabled)];
     const double tone=(blend>0||(crossfade_&&oldBlend>0))?dsp::sine(phase_):0;
-    Stereo audio=blend<1?bank_.frame(values_,expressions_,external):Stereo{};
+    Stereo audio=blend<1?bank_.frame(values_,expressions_,external,valueEpoch_):Stereo{};
     audio.left=audio.left*(1-blend)+tone*values_[index(Param::master_volume)]*blend;audio.right=audio.right*(1-blend)+tone*values_[index(Param::master_volume)]*blend;
-    if(crossfade_){auto previous=oldBlend<1?oldBank_.frame(oldValues_,oldExpressions_,external):Stereo{};previous.left=previous.left*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;previous.right=previous.right*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;const double fade=static_cast<double>(crossfade_--)/crossfadeLength_;audio.left=audio.left*(1-fade)+previous.left*fade;audio.right=audio.right*(1-fade)+previous.right*fade;}
+    if(crossfade_){auto previous=oldBlend<1?oldBank_.frame(oldValues_,oldExpressions_,external,oldValueEpoch_):Stereo{};previous.left=previous.left*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;previous.right=previous.right*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;const double fade=static_cast<double>(crossfade_--)/crossfadeLength_;audio.left=audio.left*(1-fade)+previous.left*fade;audio.right=audio.right*(1-fade)+previous.right*fade;}
     if(blend>0||(crossfade_&&oldBlend>0)){phase_+=(blend>0?values_[index(Param::test_frequency)]:oldValues_[index(Param::test_frequency)])/sampleRate_;if(phase_>=1)phase_-=1;}
     const double limiter=values_[index(Param::master_limiter)];
     const auto output=[&](double value){value*=power_;if(limiter>0){const double safe=std::clamp(value,-0.9660508789898133,0.9660508789898133);value+=limiter*(safe-value);}return std::isfinite(value)?static_cast<float>(value):0.f;};

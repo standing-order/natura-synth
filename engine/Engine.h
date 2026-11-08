@@ -82,6 +82,7 @@ private:
   bool scheduleDemo() noexcept;
   void applyPatch(unsigned patch,bool queued)noexcept;
   Values values_{},targets_{},steps_{},oldValues_{};
+  std::uint64_t valueEpoch_{1},oldValueEpoch_{1};
   std::array<std::uint32_t,parameters.size()> remaining_{};
   std::array<unsigned,parameters.size()> changing_{};
   unsigned changingCount_{};

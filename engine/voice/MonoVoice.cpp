@@ -41,7 +41,7 @@ void MonoVoice::noteOn(unsigned note,unsigned velocity,bool legato,const Values&
   amp_.noteOn(retrigger);contour_.noteOn(retrigger);mod_.noteOn(p,retrigger);
   mod_.sources[static_cast<unsigned>(mod::Source::ReleaseVelocity)]=0;
 }
-void MonoVoice::modulate(const Values& p,const mod::Plan& plan,const std::array<mod::Lfo,2>& global,const Performance& performance,double polyPressure,double randomNote,double spread) noexcept {
+void MonoVoice::modulate(const Values& p,const mod::Plan& plan,const std::array<mod::Lfo,2>& global,const Performance& performance,double polyPressure,double randomNote,double spread,std::uint64_t epoch) noexcept {
   modulating_=plan.active;
   if(plan.active||get(p,Param::controllers_osc)>0||get(p,Param::controllers_filter)>0){
     if(amp_.value()==0){wheel_=wheelTarget_=performance.wheel;wheelFrames_=0;}
@@ -60,7 +60,7 @@ void MonoVoice::modulate(const Values& p,const mod::Plan& plan,const std::array<
   s[static_cast<unsigned>(mod::Source::MpePressure)]=performance.mpe?performance.note.pressure:0;
   s[static_cast<unsigned>(mod::Source::MpeSlide)]=performance.mpe?performance.note.slide:0;
   s[static_cast<unsigned>(mod::Source::RandomNote)]=randomNote;s[static_cast<unsigned>(mod::Source::VoiceIndex)]=index_/31.0;s[static_cast<unsigned>(mod::Source::UnisonSpread)]=spread;
-  mod_.frame(p,plan,global);
+  mod_.frame(p,plan,global,epoch);
 }
 void MonoVoice::setExpression(const Expression& target) noexcept {
   if(amp_.value()==0){expression_=expressionTarget_=target;expressionFrames_=0;return;}

@@ -26,6 +26,30 @@ TEST_CASE("M3 musical normalization is accurate and native deterministic", "[mod
   }
   INFO("maximum normalized round-trip error="<<worst);REQUIRE(worst<1e-10);
 }
+TEST_CASE("M3 modulation caching preserves every value through automation and route changes", "[modulation]"){
+  for(unsigned rate:{44100u,48000u,96000u,192000u}){
+    auto p=defaults();p[index(Param::matrix1_amount)]=.3;p[index(Param::matrix2_amount)]=.07;
+    mod::Plan plan;REQUIRE(plan.setRoute(0,src(mod::Source::Lfo1),index(Param::filter_cutoff),0,0));
+    REQUIRE(plan.setRoute(1,src(mod::Source::Osc3),index(Param::osc1_pitch),0,0));
+    REQUIRE(plan.setMacro(0,0,index(Param::filter_drive),.1,.8,.1));
+    mod::VoiceMod cached,reference;cached.prepare(rate,0);reference.prepare(rate,0);
+    cached.noteOn(p,true);reference.noteOn(p,true);std::array<mod::Lfo,2> global{};std::uint64_t epoch=1;
+    for(unsigned n=0;n<8192;n++){
+      if(n>=1024&&n<2048){p[index(Param::filter_cutoff)]=100+10*(n-1024);p[index(Param::macro1_value)]=(n-1024)/1024.0;++epoch;}
+      if(n==2500){REQUIRE(plan.setRoute(0,src(mod::Source::Lfo2),index(Param::voice_pan),0,2));cached.invalidate();}
+      if(n==4000){REQUIRE(plan.setRoute(1,0,mod::noDestination,0,0));cached.invalidate();}
+      if(n==5000){p=defaults();++epoch;cached.noteOn(p,true);reference.noteOn(p,true);}
+      if(n>=6000&&n<6100){cached.idle(p,global);reference.idle(p,global);continue;}
+      cached.frame(p,plan,global,epoch);reference.frame(p,plan,global);
+      REQUIRE(cached.effective==reference.effective);REQUIRE(cached.sources==reference.sources);
+      if(plan.audio)for(unsigned sub=0;sub<4;sub++){
+        const double sample=std::sin((n*4+sub)*.17);cached.audio(p,plan,sample,0);reference.audio(p,plan,sample,0);
+        REQUIRE(cached.effective==reference.effective);
+      }
+      for(unsigned i=0;i<2;i++)global[i].advance(mod::lfoFrequency(mod::settings(p,i),p)/rate);
+    }
+  }
+}
 TEST_CASE("M3 LFO rates include all meter-aware dotted and triplet divisions", "[modulation]"){
   for(unsigned meter:{3u,4u,7u})for(unsigned denominator:{4u,8u})for(unsigned division=0;division<30;division++){
     mod::LfoSettings s;s.sync=true;s.division=division;

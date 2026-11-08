@@ -26,7 +26,8 @@ public:
   void randomizePhase() noexcept;
   void clearEnvelopes() noexcept { amp_.prepare(rate_);contour_.prepare(rate_); }
   void beginFrame(const Values& values) noexcept;
-  void modulate(const Values& values,const mod::Plan& plan,const std::array<mod::Lfo,2>& global,const Performance& performance,double polyPressure,double randomNote,double spread) noexcept;
+  void modulate(const Values& values,const mod::Plan& plan,const std::array<mod::Lfo,2>& global,const Performance& performance,double polyPressure,double randomNote,double spread,std::uint64_t epoch=0) noexcept;
+  void invalidateModulation()noexcept {mod_.invalidate();}
   const Values& effective(const Values& base)const noexcept {return modulating_?mod_.effective:base;}
   const mod::Sources& sources()const noexcept{return mod_.sources;}
   double modulationValue(unsigned i,const Values& base)const noexcept{return i<parameters.size()?effective(base)[i]:0;}

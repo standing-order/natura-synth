@@ -119,7 +119,7 @@ void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Val
   }
   if(topology.factor!=source.topology_.factor){leftDecimator_.reset();rightDecimator_.reset();input_.reset();}
 }
-Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& expressions,double external) noexcept {
+Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& expressions,double external,std::uint64_t epoch) noexcept {
   const unsigned stack=topology_.stack;const double spread=get(p,Param::voice_spread);
   const double normalization=normalization_;
   for(unsigned g=0;g<topology_.capacity;g++){
@@ -139,8 +139,8 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
       }
       if(pressure_[group.channel][group.note]>=0)expression.pressure=pressure_[group.channel][group.note];
       voice.setExpression(expression);
-      if(plan_.active){auto modulationPerformance=performance;if(performance.mpe&&!held_[group.channel][group.note].down){modulationPerformance.note=group.frozen;modulationPerformance.bendUnit=group.frozenBend;}voice.modulate(p,plan_,globalLfo_,modulationPerformance,pressure_[group.channel][group.note],held_[group.channel][group.note].random,stack>1?position:0);}
-      else voice.modulate(p,plan_,globalLfo_,performance,0,0,0);
+      if(plan_.active){auto modulationPerformance=performance;if(performance.mpe&&!held_[group.channel][group.note].down){modulationPerformance.note=group.frozen;modulationPerformance.bendUnit=group.frozenBend;}voice.modulate(p,plan_,globalLfo_,modulationPerformance,pressure_[group.channel][group.note],held_[group.channel][group.note].random,stack>1?position:0,epoch);}
+      else voice.modulate(p,plan_,globalLfo_,performance,0,0,0,epoch);
       const auto& effective=voice.effective(p);
       if(!group.active){voice.idleFrame(effective);continue;}
       voice.beginFrame(effective);const double pan=std::clamp(position*spread+voice.pan()+effective[index(Param::voice_pan)],-1.0,1.0);
