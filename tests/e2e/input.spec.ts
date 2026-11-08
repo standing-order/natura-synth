@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { parameters } from '../../web/src/generated/parameters';
 const number = async (page: import('@playwright/test').Page, id: string) => Number((await page.getByTestId(id).innerText()).replaceAll(',', ''));
 test('Computer chords, octave changes, quality changes and blur release all voices', async ({ page }) => {
   await page.goto('/');await page.getByRole('switch',{name:'POWER'}).click();
@@ -74,4 +75,26 @@ test('Milestone two listening room delivers four current stereo renders', async 
   const wav=await page.request.get('/renders/m2/'+metadata.results[0].file),bytes=await wav.body();expect(bytes.length).toBe(2304044);
   let different=false;for(let at=44;at<bytes.length;at+=8)if(bytes.readFloatLE(at)!==bytes.readFloatLE(at+4)){different=true;break;}
   expect(different).toBe(true);
+});
+
+test('Pre-POWER edits survive telemetry arriving before the engine is ready', async ({ page }) => {
+  await page.addInitScript(({defaults})=>{
+    const NativeNode=AudioWorkletNode;
+    Object.assign(window,{AudioWorkletNode:class extends NativeNode{
+      constructor(context:BaseAudioContext,name:string,options:AudioWorkletNodeOptions){
+        super(context,name,options);
+        const telemetry=options.processorOptions.telemetry as SharedArrayBuffer;
+        const data=new Float64Array(telemetry,16,80+defaults.length);
+        for(let i=0;i<defaults.length;i++)data[80+i]=defaults[i];
+        Atomics.store(new Int32Array(telemetry,0,4),0,1);
+        const port=this.port;
+        port.addEventListener('message',event=>{if(event.data.type==='ready'){event.stopImmediatePropagation();setTimeout(()=>port.onmessage?.call(port,event),250);}});
+      }
+    }});
+  },{defaults:parameters.map(p=>Number(p.default))});
+  await page.goto('/');await page.getByText('Diagnostics',{exact:true}).click();
+  const diagnostic=page.getByRole('checkbox',{name:'Diagnostic tone',exact:true});await diagnostic.check();
+  await page.getByRole('switch',{name:'POWER'}).click();await expect(page.getByRole('switch',{name:'POWER'})).toHaveAttribute('aria-checked','true');
+  await expect(diagnostic).toBeChecked();await expect.poll(()=>number(page,'peak')).toBeGreaterThan(.1);
+  await page.getByRole('switch',{name:'POWER'}).click();
 });

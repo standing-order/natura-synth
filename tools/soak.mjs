@@ -15,7 +15,7 @@ try{
   });
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5174');
-  const engineSha256=createHash('sha256').update(await(await page.request.get('/engine/natura-wasm.wasm')).body()).digest('hex');
+  const engineSha256=createHash('sha256').update(await(await page.request.get(new URL('/engine/natura-wasm.wasm',page.url()).href)).body()).digest('hex');
   await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption('8');
   await page.getByText('Diagnostics',{exact:true}).click();
   await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();

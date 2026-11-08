@@ -11,6 +11,7 @@ struct Stereo { double left{},right{}; };
 class VoiceBank {
 public:
   static constexpr unsigned maxVoices=32,channels=18;
+  static constexpr unsigned maxPolyphony=static_cast<unsigned>(definition(Param::voice_polyphony).maximum);
   void prepare(double rate,unsigned factor) noexcept;
   void setSeed(std::uint32_t seed) noexcept;
   void remap(const VoiceBank& source,const Topology& topology,const Values& values) noexcept;
@@ -46,7 +47,7 @@ private:
   double groupLoudness(unsigned group)const noexcept;
   double groupLevel(unsigned group)const noexcept;
   std::array<MonoVoice,maxVoices> voices_{};
-  std::array<Group,16> groups_{};
+  std::array<Group,maxPolyphony> groups_{};
   std::array<std::array<Held,128>,channels> held_{};
   std::array<bool,channels> pedals_{};
   std::array<std::array<double,128>,channels> pressure_{};

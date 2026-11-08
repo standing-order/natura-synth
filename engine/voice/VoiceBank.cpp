@@ -4,9 +4,9 @@ namespace { double get(const Values& p,Param id)noexcept{return p[index(id)];} }
 Topology Topology::from(const Values& p) noexcept {
   Topology t;t.mode=static_cast<unsigned>(std::round(get(p,Param::voice_mode)));
   t.stack=(t.mode==3||(t.mode==2&&get(p,Param::unison_enabled)>0.5))?static_cast<unsigned>(std::round(get(p,Param::unison_count))):1;
-  t.stack=std::clamp(t.stack,1u,8u);
+  t.stack=std::clamp(t.stack,static_cast<unsigned>(definition(Param::unison_count).minimum),static_cast<unsigned>(definition(Param::unison_count).maximum));
   t.capacity=t.mode==2?std::min(static_cast<unsigned>(std::round(get(p,Param::voice_polyphony))),VoiceBank::maxVoices/t.stack):1;
-  t.capacity=std::clamp(t.capacity,1u,16u);
+  t.capacity=std::clamp(t.capacity,static_cast<unsigned>(definition(Param::voice_polyphony).minimum),VoiceBank::maxPolyphony);
   const auto quality=static_cast<unsigned>(std::round(get(p,Param::quality_mode)));t.factor=quality==0?2:quality==2?8:4;return t;
 }
 void VoiceBank::prepare(double rate,unsigned factor) noexcept {
@@ -87,7 +87,7 @@ void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Val
     for(unsigned i=0;i<topology.capacity*topology.stack;i++)voices_[i].setQuality(topology.factor);
   }else{
     groups_.fill({});
-    struct Candidate{unsigned note{},channel{},velocity{};std::uint64_t order{};};std::array<Candidate,16> candidates{};unsigned count=0;
+    struct Candidate{unsigned note{},channel{},velocity{};std::uint64_t order{};};std::array<Candidate,maxPolyphony> candidates{};unsigned count=0;
     if(topology.mode==2){
       for(unsigned c=0;c<channels;c++)for(unsigned n=0;n<128;n++)if(held_[c][n].velocity){
         Candidate value{n,c,held_[c][n].velocity,held_[c][n].order};unsigned at=std::min(count,topology.capacity-1);

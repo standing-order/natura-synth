@@ -21,7 +21,8 @@ export class WebEngineBridge implements EngineBridge {
   private stream?: MediaStream;
   private source?: MediaStreamAudioSourceNode;
   private sequence = 0;
-  private readonly pending = new Float64Array(parameters.length);
+  // Startup telemetry cannot acknowledge controls that have not been sent yet.
+  private readonly pending = new Float64Array(parameters.length).fill(Infinity);
   private gestures = new Set<ParameterId>();
   private values = new Map(parameters.map(p => [p.id, Number(p.default)]));
   private readonly shared = globalThis.crossOriginIsolated === true;
@@ -138,7 +139,7 @@ export class WebEngineBridge implements EngineBridge {
     const index = parameters.findIndex(p => p.id === id);
     if (index < 0 || !Number.isFinite(value)) throw new Error('Invalid parameter');
     // The engine validates and clamps. The UI never computes musical data.
-    this.values.set(id, value); this.pending[index] = this.send(Op.Parameter, index, value);
+    this.values.set(id, value); this.pending[index] = this.send(Op.Parameter, index, value) || Infinity;
   }
   beginGesture(id: ParameterId): void { this.gestures.add(id); }
   endGesture(id: ParameterId): void { this.gestures.delete(id); }
