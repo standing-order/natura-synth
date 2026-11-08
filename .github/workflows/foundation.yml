@@ -8,6 +8,19 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - run: cmake --build build/native --parallel 4
+      - run: ctest --test-dir build/native --output-on-failure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modulation-native-results
+          path: build/native/Testing/Temporary/LastTest.log
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -20,9 +33,8 @@ jobs:
       - run: npm ci
       - run: npm run generate:check
       - run: npm run licenses
-      - run: cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
       - run: cmake --build build/native --parallel 4
-      - run: ctest --test-dir build/native --output-on-failure
       - name: Build standalone SIMD WASM and web app
         run: bash tools/build-preview.sh
       - run: npm run check
@@ -53,11 +65,12 @@ jobs:
         run: |
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m3/native-cpu.json
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 12 | tee renders/m3/native-poly-cpu.json
-      - name: Ten-minute modulation-heavy eight-voice AudioWorklet soak
+      - name: Ten-minute eight-voice soak with 1024-frame virtual output and 128-frame worklet
         run: npm run test:soak
         env:
           PREVIEW_URL: http://127.0.0.1:5174
           SOAK_SAMPLE_RATE: '48000'
+          SOAK_OUTPUT_BUFFER_FRAMES: '1024'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -67,6 +80,5 @@ jobs:
             renders/m3/native-cpu.json
             renders/m3/native-poly-cpu.json
             renders/m3/soak.json
-            build/native/Testing/Temporary/LastTest.log
             test-results/
             web/dist/
