@@ -401,7 +401,9 @@ export class WebEngineBridge implements EngineBridge {
     }
   }
   readTelemetry(into: Float64Array): boolean {
-    this.observeDeviceClock();this.drainMidiOutput();
+    // Device correlation is needed for an active output, not UI meters.
+    // Avoid unnecessary host graph-lock queries while only audio is playing.
+    if(this.midiOutput)this.observeDeviceClock();this.drainMidiOutput();
     if (this.telemetryRing) {
       let received = false;
       while (this.telemetryRing.read(into)) received = true;

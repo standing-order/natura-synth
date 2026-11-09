@@ -62,13 +62,14 @@ test('stale positive device anchors use one calibrated fallback epoch',async({pa
 for(const fallback of [false,true])test(`MIDI delivery continues while UI painting is paused (${fallback?'MessagePort':'shared ring'})`,async({page})=>{
   await page.addInitScript(({fallback})=>{
     if(fallback)Object.defineProperty(window,'crossOriginIsolated',{value:false});
-    const NativeContext=AudioContext;Object.assign(window,{AudioContext:class extends NativeContext{constructor(options?:AudioContextOptions){super(options);(window as any).__independentContext=this;}}});
+    const NativeContext=AudioContext;Object.assign(window,{AudioContext:class extends NativeContext{constructor(options?:AudioContextOptions){super(options);(window as any).__independentContext=this;}getOutputTimestamp(){(window as any).__independentTimestampReads++;return super.getOutputTimestamp();}}});
     const nativeFrame=requestAnimationFrame.bind(window);
     window.requestAnimationFrame=callback=>nativeFrame(function wait(time){if((window as any).__pauseMidiPaint)nativeFrame(wait);else callback(time);});
     const sent:any[]=[];const output={id:'independent-clock',name:'Independent clock sink',state:'connected',open:async()=>{},close:async()=>{},send:(bytes:Iterable<number>,timestamp:number)=>sent.push({bytes:Array.from(bytes),timestamp,received:performance.now()})};
-    Object.assign(window,{__independentMidi:sent,__pauseMidiPaint:false});Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map(),outputs:new Map([['independent-clock',output]]),onstatechange:null})});
+    Object.assign(window,{__independentMidi:sent,__pauseMidiPaint:false,__independentTimestampReads:0});Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map(),outputs:new Map([['independent-clock',output]]),onstatechange:null})});
   },{fallback});
-  await power(page);await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();await page.getByRole('combobox',{name:'MIDI clock output',exact:true}).selectOption('independent-clock');await page.getByRole('combobox',{name:'Send MIDI clock',exact:true}).selectOption('1');
+  await power(page);const quietReads=await page.evaluate(()=>(window as any).__independentTimestampReads);await page.waitForTimeout(120);expect(await page.evaluate(()=>(window as any).__independentTimestampReads)).toBe(quietReads);
+  await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();await page.getByRole('combobox',{name:'MIDI clock output',exact:true}).selectOption('independent-clock');await page.getByRole('combobox',{name:'Send MIDI clock',exact:true}).selectOption('1');
   await page.getByRole('button',{name:'Play',exact:true}).evaluate(button=>{(window as any).__pauseMidiPaint=true;(button as HTMLButtonElement).click();});
   await expect.poll(()=>page.evaluate(()=>(window as any).__independentMidi.filter((e:any)=>e.bytes[0]===0xf8).length)).toBeGreaterThan(48);
   const result=await page.evaluate(()=>{const sent=(window as any).__independentMidi,clocks=sent.filter((e:any)=>e.bytes[0]===0xf8),context=(window as any).__independentContext;return {paused:(window as any).__pauseMidiPaint,deviceLatencyMs:1000*((context.baseLatency||0)+(context.outputLatency||0)),start:sent.filter((e:any)=>e.bytes[0]===0xfa).length,leads:clocks.map((e:any)=>e.timestamp-e.received),intervals:clocks.slice(1).map((e:any,i:number)=>e.timestamp-clocks[i].timestamp)};});
