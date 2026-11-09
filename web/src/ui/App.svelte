@@ -1,219 +1,174 @@
 <script lang="ts">
-  import { onMount,tick } from 'svelte';
-  import { WebEngineBridge } from '../bridge/WebEngineBridge';
-  import type { BasicPatch, AuditionKey, ModulationState,SequenceState } from '../bridge/EngineBridge';
-  import { parameters, parameterGroups as groups } from '../generated/parameters';
-  import { version } from '../generated/version';
-  import { TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,TIMING_OFFSET } from '../audio/ring';
+  import {onMount,tick} from 'svelte';
+  import {WebEngineBridge} from '../bridge/WebEngineBridge';
+  import type {BasicPatch,AuditionKey,ModulationState,SequenceState} from '../bridge/EngineBridge';
+  import {parameters,type ParameterId} from '../generated/parameters';
+  import {tokens} from '../generated/tokens';
+  import {version} from '../generated/version';
+  import {modulation} from '../generated/modulation';
+  import {TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,TIMING_OFFSET,NOTE_OFFSET} from '../audio/ring';
+  import {knobArc,knobPoint} from './geometry';
+  import ControlBank from './ControlBank.svelte';
   import ParameterControl from './ParameterControl.svelte';
   import ModulationPanel from './ModulationPanel.svelte';
-  import SequencerPanel from './SequencerPanel.svelte';
   import EffectsPanel from './EffectsPanel.svelte';
-  import {modulation} from '../generated/modulation';
-  // Bridge snapshots are immutable; a deep proxy would break the identity check.
-  let modState=$state.raw<ModulationState>();
-  let sequenceState=$state.raw<SequenceState>();let sequencePanel:{paint(data:Float64Array):void}|undefined;let transportRunning=false;
-  let midiOutputs=$state<readonly {id:string;name:string}[]>([]),midiOutputId=$state('');
-  let contextIndex=$state<number|null>(null),contextSource=$state(1),learnLow=$state(0),learnHigh=$state(100),learnPerPatch=$state(false),learnOmni=$state(true);
-  const clockSourceIndex=parameters.findIndex(p=>p.id==='clock.source');
-  const modulationControls=new Map<number,{range:SVGPathElement;dot:SVGCircleElement;low?:number;high?:number;active?:boolean;position?:number}>();
-  function registerMod(node:HTMLElement,index:number){const range=node.querySelector<SVGPathElement>('.mod-range'),dot=node.querySelector<SVGCircleElement>('.mod-live');if(range&&dot)modulationControls.set(index,{range,dot});return {destroy(){modulationControls.delete(index);}};}
+  import SequencerPanel from './SequencerPanel.svelte';
+  import CompactSequencer from './CompactSequencer.svelte';
+  import KeyboardStrip from './KeyboardStrip.svelte';
+  import './panel.css';
+  const bridge=new WebEngineBridge(message=>error=message);
+  let modState=$state.raw<ModulationState>(),sequenceState=$state.raw<SequenceState>();
+  let values=$state.raw<number[]>(parameters.map(p=>Number(p.default)));
+  let powered=$state(false),pending=$state(false),error=$state(''),status=$state('Flip POWER to start the instrument.'),details=$state('No audio device opened');
+  let patches=$state<readonly BasicPatch[]>([]),keys=$state<readonly AuditionKey[]>([]),selectedPatch=$state(0),octave=$state(3);
+  const tabs=['MOD','LFO','SEQ','ARP','VOICE','FX','TUNE','BROWSER'] as const;
+  let topModal=$state('');
+  let activeTab=$state<typeof tabs[number]>('SEQ'),theme=$state('classic'),zoom=$state('fit'),scale=$state(1),phone=$state(false),reduceMotion=$state(false),systemMotion=$state(false),welcomeDismissed=false;
+  let contextIndex=$state<number|null>(null),contextSource=$state(1),learnLow=$state(0),learnHigh=$state(100),learnPerPatch=$state(false),learnOmni=$state(true),copiedValue=$state<number|null>(null),lcdIndex=$state<number|null>(null);
+  let midiInputs=$state<readonly {id:string;name:string}[]>([]),midiOutputs=$state<readonly {id:string;name:string}[]>([]),midiId=$state(''),midiOutputId=$state(''),midiStatus=$state('MIDI disconnected'),inputStatus=$state('Audio input disconnected'),inputConnected=$state(false),devicePending=$state(false);
+  let settingsDialog:HTMLDialogElement,welcomeDialog:HTMLDialogElement,aboutDialog:HTMLDialogElement,helpDialog:HTMLDialogElement,editorDialog:HTMLDialogElement;
+  let scope:SVGPolylineElement,pilot:HTMLElement,outputMeter:HTMLElement,clipLed:HTMLElement,positionText:HTMLOutputElement;
+  let frameText:HTMLElement,peakText:HTMLElement,noteText:HTMLElement,levelText:HTMLElement,activeText:HTMLElement,stealsText:HTMLElement,keyboardText:HTMLElement,gapsText:HTMLElement;
+  let compact=$state<{paint(data:Float64Array):void}>(),sequencePanel=$state<{paint(data:Float64Array):void;selectStep(index:number):void}>(),keyboardStrip=$state<{reset():void}>();
+  const isolated=globalThis.crossOriginIsolated===true,clockSourceIndex=parameters.findIndex(p=>p.id==='clock.source');
+  const index=(id:string)=>parameters.findIndex(p=>p.id===id);
+  let macroLabels=$derived(Object.fromEntries((modState?.macros??[]).map((macro,i)=>['macro'+(i+1)+'.value',macro.label])));
+  const modControls=new Map<HTMLElement,{index:number;range:SVGPathElement;dot:SVGCircleElement;knob:boolean;low?:number;high?:number;active?:boolean;position?:number}>(),sourceMeters=new Map<HTMLMeterElement,number>(),keyButtons=new Map<number,HTMLButtonElement>(),voiceLeds=new Map<number,HTMLElement>(),patternPads=new Map<number,HTMLElement>();
+  function registerMod(node:HTMLElement,index:number){const range=node.querySelector<SVGPathElement>('.mod-range'),dot=node.querySelector<SVGCircleElement>('.mod-live');if(range&&dot)modControls.set(node,{index,range,dot,knob:!!node.querySelector('[data-mod-kind="knob"]')});return{destroy:()=>modControls.delete(node)};}
+  function registerSource(node:HTMLMeterElement,source:number){sourceMeters.set(node,source);return{destroy:()=>sourceMeters.delete(node)};}
+  function registerKey(node:HTMLButtonElement,note:number){keyButtons.set(note,node);return{destroy(){if(node.dataset.uiHeld==='true')safe(()=>bridge.noteOff(note));keyButtons.delete(note);}};}
+  function registerLed(node:HTMLElement,index:number){voiceLeds.set(index,node);return{destroy:()=>voiceLeds.delete(index)};}
+  function registerPad(node:HTMLElement,index:number){patternPads.set(index,node);return{destroy:()=>patternPads.delete(index)};}
+  function safe(action:()=>void){try{action();error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}}
+  function change(index:number,value:number){safe(()=>{const next=values.slice();next[index]=value;values=next;bridge.setParameter(parameters[index].id,value);});}
+  const begin=(index:number)=>{lcdIndex=index;bridge.beginGesture(parameters[index].id);};
+  const end=(index:number)=>{bridge.endGesture(parameters[index].id);if(lcdIndex===index)lcdIndex=null;};
   function configure(index:number){contextIndex=index;void tick().then(()=>document.querySelector<HTMLElement>('.control-menu button')?.focus());}
-  function change(index:number,value:number){safe(()=>{values[index]=value;bridge.setParameter(parameters[index].id,value);});}
-  function position(index:number,value:number){const p=parameters[index];value=Math.max(p.min,Math.min(p.max,value));return 6+100*('scale' in p&&p.scale==='log'?Math.log(value/p.min)/Math.log(p.max/p.min):((value-p.min)/(p.max-p.min))**p.skew);}
-  async function exportMidi(){try{const text=await bridge.exportMappings();const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='natura-midi.naturamidi';link.click();URL.revokeObjectURL(url);}catch(cause){error=String(cause);}}
-  async function importMidi(event:Event){const input=event.currentTarget as HTMLInputElement;const file=input.files?.[0];if(!file)return;try{await bridge.importMappings(await file.text());error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{input.value='';}}
-  let values = $state<number[]>(parameters.map(p=>Number(p.default)));
-  let powered = $state(false), pending = $state(false), error = $state('');
-  let status = $state('Flip POWER, choose a basic patch, then hold a note.');
-  let details = $state('No audio device opened');
-  let patches = $state<readonly BasicPatch[]>([]);
-  let keys = $state<readonly AuditionKey[]>([]);
-  let selectedPatch = $state(0);
-  let midiInputs = $state<readonly {id:string;name:string}[]>([]), midiId = $state(''), midiStatus = $state('MIDI disconnected');
-  let inputStatus = $state('Audio input disconnected'), inputConnected = $state(false), devicePending = $state(false);
-  const isolated = globalThis.crossOriginIsolated === true;
-  const bridge = new WebEngineBridge(message=>{error=message;});
-  let frameText: HTMLElement, peakText: HTMLElement, noteText: HTMLElement, levelText: HTMLElement;
-  let scope: SVGPolylineElement;
-  let activeText: HTMLElement, stealsText: HTMLElement, keyboardText: HTMLElement, gapsText: HTMLElement;
-  const voiceLeds = new Map<number,HTMLElement>();
-  function registerLed(node: HTMLElement,index: number) { voiceLeds.set(index,node); return {destroy(){voiceLeds.delete(index);}}; }
+  const assign=(index:number,source:number)=>safe(()=>bridge.assignModulation(source,index));
+  function normalized(index:number,value:number){const p=parameters[index];value=Math.max(p.min,Math.min(p.max,value));return 'scale' in p&&p.scale==='log'?Math.log(value/p.min)/Math.log(p.max/p.min):((value-p.min)/(p.max-p.min))**p.skew;}
+  const format=(index:number)=>{const p=parameters[index];return p.name.toUpperCase()+' '+values[index].toLocaleString(undefined,{maximumFractionDigits:2})+(p.unit?' '+p.unit:'');};
+  function panic(){safe(()=>{bridge.panic();keyboardStrip?.reset();});}
+  async function togglePower(){pending=true;error='';try{if(powered)keyboardStrip?.reset();const audio=await bridge.setPower(!powered);powered=audio.powered;patches=bridge.getPatches();keys=bridge.getKeyboardBank(octave);status=powered?'Ready. Play the keys or press Play.':'Audio is off';details=audio.sampleRate.toLocaleString()+' Hz · '+audio.latencyMs.toFixed(1)+' ms reported output latency';if(!powered){midiInputs=[];midiOutputs=[];midiId='';midiOutputId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{pending=false;}}
+  function loadPatch(at:number){safe(()=>{values=Array.from(bridge.loadPatch(at));selectedPatch=at;});}
   async function connectMidi(){devicePending=true;try{midiInputs=await bridge.connectMidi();midiId=midiInputs[0]?.id??'';midiOutputs=bridge.getMidiOutputs();midiStatus='MIDI connected';error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   async function connectInput(){devicePending=true;try{inputStatus=await bridge.connectInput();inputConnected=true;error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
-  const keyButtons = new Map<number,HTMLButtonElement>();
-  function registerKey(node: HTMLButtonElement, note: number) { keyButtons.set(note,node);return {destroy(){keyButtons.delete(note);}}; }
-  function safe(action:()=>void) { try { action();error=''; } catch(cause){error=cause instanceof Error?cause.message:String(cause);} }
-  async function togglePower(){
-    pending=true;error='';
-    try{
-      const audio=await bridge.setPower(!powered);powered=audio.powered;
-      patches=bridge.getPatches();keys=bridge.getAuditionKeys();
-      status=powered?'Ready. Hold keys A–K, use MIDI, or play the engine phrase.':'Audio is off';
-      if(!powered){midiInputs=[];midiId='';midiOutputs=[];midiOutputId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}
-      details=audio.sampleRate.toLocaleString()+' Hz · '+audio.latencyMs.toFixed(1)+' ms reported output latency';
-    }catch(cause){error=cause instanceof Error?cause.message:'Audio could not start. Reload and try again.';}
-    finally{pending=false;}
-  }
-  function loadPatch(index:number){safe(()=>{values=Array.from(bridge.loadPatch(index));selectedPatch=index;});}
-  function press(note:number){safe(()=>bridge.noteOn(note));}
-  function release(note:number){safe(()=>bridge.noteOff(note));}
+  async function exportMidi(){try{const text=await bridge.exportMappings(),url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='natura-midi.naturamidi';link.click();URL.revokeObjectURL(url);}catch(cause){error=String(cause);}}
+  async function importMidi(event:Event){const input=event.currentTarget as HTMLInputElement,file=input.files?.[0];if(!file)return;try{await bridge.importMappings(await file.text());error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{input.value='';}}
+  function fit(){const l=tokens.layout;phone=window.innerWidth<parseFloat(l.phone);scale=zoom==='fit'?Math.max(Number(l['zoom-min']),Math.min(Number(l['zoom-max']),window.innerWidth/parseFloat(l['panel-width']),window.innerHeight/parseFloat(l['panel-height']))):Number(zoom);}
+  function preferences(){try{localStorage.setItem('natura.ui.v1',JSON.stringify({theme,zoom,reduceMotion,welcomeDismissed}));}catch{/* Audio and editing work without preference storage. */}}
+  function applyPreferences(){if(reduceMotion||systemMotion)scope?.setAttribute('points','');document.documentElement.dataset.theme=theme;document.documentElement.dataset.reduceMotion=String(reduceMotion||systemMotion);preferences();fit();}
+  function dismissWelcome(){welcomeDismissed=true;preferences();welcomeDialog.close();}
+  async function firstAction(action:'browse'|'demo'|'midi'){if(settingsDialog.open)settingsDialog.close();dismissWelcome();if(action==='browse'){activeTab='BROWSER';return;}if(!powered)await togglePower();if(powered){if(action==='demo')safe(()=>bridge.playDemo());else await connectMidi();}}
+  async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{error='Fullscreen is unavailable here. Use the zoom control instead.';}}
+  function trapFocus(event:KeyboardEvent){if(event.key!=='Tab')return;const dialog=event.currentTarget as HTMLDialogElement,items=Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])')).filter(node=>node.getClientRects().length>0&&getComputedStyle(node).visibility!=='hidden'),first=items[0],last=items.at(-1);if(!first)return;if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last?.focus();}else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus();}}
+  function syncDialogs(){topModal=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog:modal')).at(-1)?.id??'';}
+  function show(dialog:HTMLDialogElement){dialog.showModal();syncDialogs();}
+  function openEditor(selected:number){sequencePanel?.selectStep(selected);show(editorDialog);}
+  function tabKey(event:KeyboardEvent,at:number){let next=at;if(event.key==='ArrowRight')next=(at+1)%tabs.length;else if(event.key==='ArrowLeft')next=(at+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activeTab=tabs[next];void tick().then(()=>document.getElementById('tab-'+tabs[next])?.focus());}
+  const write=(node:HTMLElement|undefined,text:string)=>{if(node&&node.textContent!==text)node.textContent=text;};
   onMount(()=>{
-    const telemetry=new Float64Array(TELEMETRY_WIDTH);let raf=0,lastErrorCount=0;
-    function paint(){
-      if(bridge.readTelemetry(telemetry)){
-        const nextSequenceState=bridge.getSequenceState();if(nextSequenceState!==sequenceState)sequenceState=nextSequenceState;sequencePanel?.paint(telemetry);transportRunning=telemetry[TIMING_OFFSET]===1;
-        const currentState=bridge.getModulationState();if(currentState!==modState)modState=currentState;
-        if(modState)for(const [index,nodes] of modulationControls){
-          const range=modState.ranges[index],active=!!range&&range.low!==range.high;
-          if(nodes.low!==range?.low||nodes.high!==range?.high){nodes.low=range?.low;nodes.high=range?.high;const path=active?'M'+position(index,range.low)+' 6H'+position(index,range.high):'';if(nodes.range.getAttribute('d')!==path)nodes.range.setAttribute('d',path);}
-          if(nodes.active!==active){nodes.active=active;const visibility=active?'visible':'hidden';if(nodes.dot.getAttribute('visibility')!==visibility)nodes.dot.setAttribute('visibility',visibility);}
-          if(active){const current=position(index,telemetry[LIVE_OFFSET+index]);if(nodes.position!==current){nodes.position=current;nodes.dot.setAttribute('cx',String(current));}}
+    try{const saved=JSON.parse(localStorage.getItem('natura.ui.v1')??'null');if(saved){if(['classic','night','highContrast'].includes(saved.theme))theme=saved.theme;if(saved.zoom==='fit'||[.75,1,1.25,1.5,1.75,2].includes(Number(saved.zoom)))zoom=String(saved.zoom);reduceMotion=saved.reduceMotion===true;welcomeDismissed=saved.welcomeDismissed===true;}}catch{/* Invalid UI preferences fall back to Classic/Fit. */}
+    const media=matchMedia('(prefers-reduced-motion: reduce)'),motion=()=>{systemMotion=media.matches;applyPreferences();};motion();media.addEventListener('change',motion);window.addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);
+    if(!welcomeDismissed&&!phone)show(welcomeDialog);
+    const data=new Float64Array(TELEMETRY_WIDTH);let raf=0,lastErrorCount=0,lastText=0,running=false;
+    function paint(now:number){
+      if(bridge.readTelemetry(data)){
+        const nextSequence=bridge.getSequenceState();if(nextSequence!==sequenceState)sequenceState=nextSequence;const nextMod=bridge.getModulationState();if(nextMod!==modState)modState=nextMod;
+        compact?.paint(data);if(editorDialog.open)sequencePanel?.paint(data);running=data[TIMING_OFFSET]===1;
+        if(modState)for(const nodes of modControls.values()){
+          const range=modState.ranges[nodes.index],active=!!range&&range.low!==range.high;
+          if(nodes.low!==range?.low||nodes.high!==range?.high){nodes.low=range?.low;nodes.high=range?.high;const low=range?normalized(nodes.index,range.low):0,high=range?normalized(nodes.index,range.high):0,path=active?(nodes.knob?knobArc(low,high):'M'+(6+low*100)+' 6H'+(6+high*100)):'';nodes.range.setAttribute('d',path);}
+          if(nodes.active!==active){nodes.active=active;nodes.dot.setAttribute('visibility',active?'visible':'hidden');}
+          if(active){const at=normalized(nodes.index,data[LIVE_OFFSET+nodes.index]);if(nodes.position!==at){nodes.position=at;const point=nodes.knob?knobPoint(at):{x:6+at*100,y:6};nodes.dot.setAttribute('cx',String(point.x));nodes.dot.setAttribute('cy',String(point.y));}}
         }
-        for(const meter of document.querySelectorAll<HTMLMeterElement>('meter[data-source]'))meter.value=telemetry[SOURCE_OFFSET+Number(meter.dataset.source)];
-        frameText.textContent=Math.trunc(telemetry[0]).toLocaleString();peakText.textContent=telemetry[1].toFixed(4);
-        if(selectedPatch!==telemetry[39])selectedPatch=telemetry[39];
-        noteText.textContent=String(telemetry[36]);levelText.textContent=telemetry[37].toFixed(4);
-        activeText.textContent=String(telemetry[40]);stealsText.textContent=String(telemetry[41]);
-        keyboardText.textContent='C'+telemetry[42]+' · velocity '+telemetry[43];gapsText.textContent=String(telemetry[44]);
-        for(const [index,node] of voiceLeds)node.setAttribute('data-active',String(telemetry[48+index]>0.001));
-        for(let i=0;i<parameters.length;i++)if(values[i]!==telemetry[80+i])values[i]=telemetry[80+i];
-        for(const [note,node] of keyButtons)node.setAttribute('data-playing',String(note===telemetry[36] && telemetry[37]>0.001));
-        if(telemetry[38]>lastErrorCount){error='A note queue overflowed. Press All notes off and try again.';lastErrorCount=telemetry[38];}
-        let points='';for(let i=0;i<32;i++)points+=(i*10)+','+(80-telemetry[4+i]*70)+' ';
-        scope.setAttribute('points',points);
+        for(const [meter,source] of sourceMeters)meter.value=data[SOURCE_OFFSET+source];
+        for(const [at,node] of voiceLeds){const active=String(data[48+at]>.001);if(node.dataset.active!==active)node.dataset.active=active;}
+        for(const [note,node] of keyButtons){const active=String(!!((data[NOTE_OFFSET+(note>>>5)]>>>(note&31))&1));if(node.dataset.playing!==active){node.dataset.playing=active;node.setAttribute('aria-pressed',active);}}
+        for(const [at,node] of patternPads){const state=at===data[TIMING_OFFSET+3]?'queued':at===data[TIMING_OFFSET+2]?'current':sequenceState?.filled[at]?'filled':'empty';if(node.dataset.status!==state)node.dataset.status=state;}
+        let nextValues:number[]|undefined;for(let i=0;i<parameters.length;i++)if(values[i]!==data[80+i]){nextValues??=values.slice();nextValues[i]=data[80+i];}if(nextValues)values=nextValues;
+        if(selectedPatch!==data[39])selectedPatch=data[39];if(octave!==data[42]){octave=data[42];keys=bridge.getKeyboardBank(octave);}
+        if(!(reduceMotion||systemMotion)){let points='';for(let i=0;i<32;i++)points+=(i*10)+','+(80-data[4+i]*70).toFixed(2)+' ';scope.setAttribute('points',points);pilot.style.setProperty('--pilot-level',String(Math.min(1,.4+data[1])));}
+        const peak=Math.min(1,data[1]);outputMeter.style.transform='scaleX('+peak+')';const level=peak>.891?'clip':peak>.501?'hot':'normal';if(outputMeter.dataset.level!==level)outputMeter.dataset.level=level;const clipping=String(peak>.891);if(clipLed.dataset.active!==clipping){clipLed.dataset.active=clipping;clipLed.setAttribute('aria-label',peak>.891?'Clip detected':'No clip');}
+        if(now-lastText>100){lastText=now;write(frameText,Math.trunc(data[0]).toLocaleString());write(peakText,data[1].toFixed(4));write(noteText,String(data[36]));write(levelText,data[37].toFixed(4));write(activeText,String(data[40]));write(stealsText,String(data[41]));write(keyboardText,'C'+data[42]+' · velocity '+data[43]);write(gapsText,String(data[44]));write(positionText,(data[TIMING_OFFSET+10]?'Count-in':running?'Playing':'Stopped')+' · '+data[TIMING_OFFSET+8].toFixed(1)+' BPM · quarter '+data[TIMING_OFFSET+1].toFixed(2)+' · '+(data[TIMING_OFFSET+2]+1)+':'+(data[TIMING_OFFSET+4]+1));}
+        if(data[38]>lastErrorCount){error='A note queue overflowed. Press All notes off and try again.';lastErrorCount=data[38];}
       }
       raf=requestAnimationFrame(paint);
     }
-    const silence=()=>bridge.panic();
-    const visibility=()=>{if(document.hidden)silence();};
-    const keyDown=(event:KeyboardEvent)=>{
-      if(event.code==='Escape'&&contextIndex!==null){contextIndex=null;return;}
-      const target=event.target as HTMLElement;
-      if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||target.isContentEditable||target.closest('textarea,select,input:not([type="range"]):not([type="checkbox"])'))return;
-      if(event.code==='Space'&&powered&&!target.closest('button,input,select,textarea')){event.preventDefault();safe(()=>bridge.transport(event.shiftKey?'restart':transportRunning?'stop':'play'));return;}
-      if(bridge.keyboard(event.code,true))event.preventDefault();
-    };
+    const keyDown=(event:KeyboardEvent)=>{const target=event.target as HTMLElement;if(event.code==='Escape'&&contextIndex!==null){contextIndex=null;return;}if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||target.isContentEditable||target.closest('textarea,select,input:not([type="range"]):not([type="checkbox"])'))return;if(event.key==='?'){event.preventDefault();show(helpDialog);return;}if(welcomeDialog.open||aboutDialog.open||helpDialog.open)return;if(event.code==='Space'&&powered&&!target.closest('button,input')){event.preventDefault();safe(()=>bridge.transport(event.shiftKey?'restart':running?'stop':'play'));return;}if(bridge.keyboard(event.code,true))event.preventDefault();};
     const keyUp=(event:KeyboardEvent)=>{if(bridge.keyboard(event.code,false))event.preventDefault();};
-    window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
-    window.addEventListener('blur',silence);document.addEventListener('visibilitychange',visibility);
-    raf=requestAnimationFrame(paint);
-    return ()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',silence);document.removeEventListener('visibilitychange',visibility);void bridge.dispose();};
+    const visibility=()=>{if(document.hidden)panic();};window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',panic);document.addEventListener('visibilitychange',visibility);raf=requestAnimationFrame(paint);
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',panic);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('resize',fit);document.removeEventListener('fullscreenchange',fit);media.removeEventListener('change',motion);void bridge.dispose();};
   });
 </script>
 
-<main>
-  <header>
-    <div><p class="eyebrow">DJ NATURAL SELECTION</p><h1>NATURA</h1><p>Survival of the Fattest.</p></div>
-    <span class="badge">EMBRYO · MILESTONE 5</span>
-  </header>
-  <section aria-labelledby="voice-title">
-    <p class="eyebrow">SEVEN EFFECTS · LIVING TAILS</p><h2 id="voice-title">Give the sound its habitat.</h2>
-    <p>Start quietly. Flip POWER, choose a sound, then hold a note below.</p>
-    <div class="power-row">
-      <button class:active={powered} role="switch" aria-checked={powered} aria-label="POWER" disabled={pending} onclick={togglePower}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0" /></svg>
-        POWER <span>{pending?(powered?'STOPPING':'STARTING'):powered?'ON':'OFF'}</span>
-      </button>
-      <div><p role="status">{status}</p><small>{details}</small></div>
-    </div>
-    {#if error}<p class="error" role="alert">{error}</p>{/if}
-    <div class="patch-row">
-      <label><span>Basic patch</span><select aria-label="Basic patch" value={selectedPatch} disabled={!powered} onchange={(e)=>loadPatch(Number(e.currentTarget.value))}>
-        {#if patches.length===0}<option value={0}>Flip POWER to load the sounds</option>{/if}
-        {#each patches as patch}<option value={patch.index}>{patch.name}</option>{/each}
-      </select></label>
-      <button disabled={!powered} onclick={()=>safe(()=>bridge.playDemo())}>Play phrase</button>
-      <button disabled={!powered} onclick={()=>safe(()=>bridge.panic())}>All notes off</button>
-    </div>
-    <p class="patch-description">{patches.find(p=>p.index===selectedPatch)?.description ?? 'The basic patch bank becomes available when POWER is on.'}</p>
-    <div class="audition-keys" aria-label="Audition keyboard">
-      {#each keys as key}
-        <button class="audition-key" class:accidental={key.label.includes('#')} disabled={!powered}
-          aria-label={'Play '+key.label} use:registerKey={key.note}
-          onpointerdown={(e)=>{e.currentTarget.setPointerCapture(e.pointerId);press(key.note);}}
-          onpointerup={()=>release(key.note)} onpointercancel={()=>release(key.note)} onlostpointercapture={()=>release(key.note)}
-          onkeydown={(e)=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();press(key.note);}}}
-          onkeyup={(e)=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();release(key.note);}}}
-          onblur={()=>release(key.note)}>{key.label}</button>
-      {/each}
-    </div>
-  </section>
-  <EffectsPanel {bridge} rackState={modState} {powered} {values} {change} {safe} {configure} {registerMod} />
-  <SequencerPanel {bridge} patternState={sequenceState} {powered} {safe} bind:this={sequencePanel} />
-  <ModulationPanel {bridge} state={modState} {powered} {values} {change} {safe} {configure} macrosOnly />
-  <section aria-label="Performance inputs">
-    <h2>Play your way</h2>
-    <p>Computer keys A W S E D F T G Y H U J K play an octave. Z / X move octaves; C / V change velocity. Hold several notes in Poly mode.</p>
-    <div class="patch-row">
-      <button disabled={!powered||devicePending} onclick={connectMidi}>Connect MIDI</button>
-      {#if midiOutputs.length}<label>MIDI clock output<select aria-label="MIDI clock output" bind:value={midiOutputId} onchange={()=>safe(()=>bridge.selectMidiOutput(midiOutputId))}><option value="">None</option>{#each midiOutputs as output}<option value={output.id}>{output.name}</option>{/each}</select></label>{/if}
-      {#if midiInputs.length}<label>MIDI input<select aria-label="MIDI input" bind:value={midiId} onchange={()=>safe(()=>bridge.selectMidi(midiId))}>{#each midiInputs as input}<option value={input.id}>{input.name}</option>{/each}</select></label><button onclick={()=>{bridge.disconnectMidi();midiInputs=[];midiStatus='MIDI disconnected';}}>Disconnect MIDI</button>{/if}
-      <button disabled={!powered||devicePending||inputConnected} onclick={connectInput}>Connect audio input</button>
-      {#if inputConnected}<button onclick={()=>{bridge.disconnectInput();inputConnected=false;inputStatus='Audio input disconnected';}}>Disconnect audio input</button>{/if}
-    </div>
-    <p data-testid="midi-status">{midiStatus}</p><p data-testid="input-status">{inputStatus}</p>
-    <small>For audio input, select External on the fifth mixer channel, enable it, raise its level and hold a note to open the VCA. Use headphones to avoid microphone feedback.</small>
-    <div class="voice-leds" aria-label="32 voice activity indicators">{#each Array.from({length:32},(_,i)=>i) as index}<span use:registerLed={index} data-active="false" aria-hidden="true"></span>{/each}</div>
-  </section>
-  <section class="diagnostics" aria-label="Audio diagnostics">
-    <div><p class="eyebrow">LIVE ENGINE OUTPUT</p><svg class="scope" viewBox="0 0 310 160" role="img" aria-label="Live voice waveform"><path d="M0 80h310" /><polyline bind:this={scope} points="" /></svg></div>
-    <dl>
-      <div><dt>Cross-origin isolation</dt><dd data-testid="isolation">{isolated?'Active':'Unavailable'}</dd></div>
-      <div><dt>Control transport</dt><dd>{isolated?'SharedArrayBuffer':'MessagePort fallback'}</dd></div>
-      <div><dt>Rendered frames</dt><dd bind:this={frameText} data-testid="frames">0</dd></div>
-      <div><dt>Output peak</dt><dd bind:this={peakText} data-testid="peak">0.0000</dd></div>
-      <div><dt>Current note</dt><dd bind:this={noteText} data-testid="note">69</dd></div>
-      <div><dt>Active voices</dt><dd bind:this={activeText} data-testid="active-voices">0</dd></div>
-      <div><dt>Voice steals</dt><dd bind:this={stealsText} data-testid="steals">0</dd></div>
-      <div><dt>Computer keyboard</dt><dd bind:this={keyboardText} data-testid="keyboard">C3 · velocity 100</dd></div>
-      <div><dt>Observed quantum gaps</dt><dd bind:this={gapsText} data-testid="quantum-gaps">0</dd></div>
-      <div><dt>Voice envelope</dt><dd bind:this={levelText} data-testid="voice-level">0.0000</dd></div>
-    </dl>
-  </section>
-  {#if !isolated}<p class="warning" role="alert">Cross-origin isolation is unavailable. MessagePort fallback is active; control timing may vary. Open the preview directly or use a host with COOP and COEP headers.</p>{/if}
-  <ModulationPanel {bridge} state={modState} {powered} {values} {change} {safe} {configure} />
-  <section aria-labelledby="midi-learn-title"><h2 id="midi-learn-title">MIDI learn</h2>
-    <p>Open any control’s ••• menu, choose MIDI Learn, then move a controller. Mappings are saved in this browser. Export a backup to carry them to another preview.</p>
-    {#if modState?.armed}<p role="status">MIDI Learn: waiting for a control change…</p><button onclick={()=>safe(()=>bridge.cancelLearn())}>Cancel MIDI learn</button>{/if}
-    <div class="patch-row"><button disabled={!powered} onclick={exportMidi}>Export MIDI mappings</button><label>Import MIDI mappings<input aria-label="Import MIDI mappings" type="file" accept=".naturamidi,.txt" disabled={!powered} onchange={importMidi} /></label></div>
-    {#each modState?.mappings??[] as mapping}
-      <form class="mapping-row" onsubmit={(event)=>{event.preventDefault();const form=new FormData(event.currentTarget);safe(()=>bridge.setMappingRange(mapping.slot,Number(form.get('low'))/100,Number(form.get('high'))/100));}}>
-        <span>{parameters[mapping.parameter].name} · CC {mapping.cc} · {mapping.channel===16?'all channels':'channel '+(mapping.channel+1)} · {mapping.scope?'patch '+mapping.scope:'global'}</span>
-        <label>Low %<input name="low" aria-label={'Mapping '+mapping.slot+' low'} type="number" min="0" max="100" value={mapping.low*100} /></label>
-        <label>High %<input name="high" aria-label={'Mapping '+mapping.slot+' high'} type="number" min="0" max="100" value={mapping.high*100} /></label>
-        <button type="submit" disabled={!powered}>Save range</button><button type="button" aria-label={'Remove mapping '+mapping.slot} disabled={!powered} onclick={()=>safe(()=>bridge.removeMapping(mapping.slot))}>Remove</button>
-      </form>
-    {/each}
-  </section>
-  {#if contextIndex!==null}
-    {@const parameter=parameters[contextIndex]}
-    <dialog open class="control-menu" aria-labelledby="control-menu-title" aria-modal="false">
-      <div class="patch-row"><h2 id="control-menu-title">{parameter.name}</h2><button aria-label="Close control menu" onclick={()=>contextIndex=null}>Close</button></div>
-      {#if parameter.modulatable}<label>Modulate with…<select aria-label="Modulate with" bind:value={contextSource}>{#each modulation.sources.filter(s=>s.id!==0) as source}<option value={source.id}>{source.name}</option>{/each}</select></label><button disabled={!powered} onclick={()=>safe(()=>{bridge.assignModulation(contextSource,contextIndex!);contextIndex=null;})}>Add modulation</button>
-        <div class="patch-row">{#each Array.from({length:modulation.macroCount},(_,i)=>i) as macro}<button disabled={!powered} onclick={()=>safe(()=>{bridge.assignMacro(macro,contextIndex!);contextIndex=null;})}>Assign to Macro {macro+1}</button>{/each}</div>
-      {/if}
-      <div class="controls"><label>Low range %<input aria-label="MIDI learn low range" type="number" min="0" max="100" bind:value={learnLow} /></label><label>High range %<input aria-label="MIDI learn high range" type="number" min="0" max="100" bind:value={learnHigh} /></label></div>
-      <label class="inline-label"><input aria-label="Save mapping per preset" type="checkbox" bind:checked={learnPerPatch} />Save mapping per preset</label><label class="inline-label"><input aria-label="Learn on all MIDI channels" type="checkbox" bind:checked={learnOmni} />All MIDI channels</label>
-      <button disabled={!powered} onclick={()=>safe(()=>{bridge.learnMidi(contextIndex!,learnPerPatch,learnOmni,learnLow/100,learnHigh/100);contextIndex=null;})}>MIDI Learn</button>
-    </dialog>
-  {/if}
-  <div class="control-groups">
-    {#each groups.filter(g=>g!=='Macros'&&g!=='Matrix'&&!g.startsWith('FX')) as group}
-      <details open={group!=='Diagnostics' && group!=='DNA' && group!=='MIDI'}>
-        <summary>{group}</summary>
-        <div class="controls">
-          {#each parameters as parameter,index}
-            {#if parameter.group===group}
-              <div use:registerMod={index}><ParameterControl {parameter} value={values[index]} disabled={(parameter.id==='clock.tempo'||parameter.id==='clock.send')&&values[clockSourceIndex]>.5}
-                change={(value)=>safe(()=>{values[index]=value;bridge.setParameter(parameter.id,value);})}
-                begin={()=>bridge.beginGesture(parameter.id)} end={()=>bridge.endGesture(parameter.id)}
-                configure={parameter.learnable?()=>configure(index):undefined} assign={parameter.modulatable?(source)=>safe(()=>bridge.assignModulation(source,index)):undefined} /></div>
-            {/if}
-          {/each}
+{#snippet bank(ids:readonly string[],className='',size:'l'|'m'|'s'='m',large:string[]=[],small:string[]=[])}
+  <ControlBank {ids} {values} {change} {begin} {end} {configure} {assign} {registerMod} {size} {large} {small} {className} labels={macroLabels}/>
+{/snippet}
+<main aria-hidden={topModal?true:undefined} class="panel-workspace" class:phone style={'--panel-scale:'+scale}>
+  {#if !phone}<h1 class="sr-only">NATURA</h1>{/if}
+  {#if phone}<div class="bigger-screen"><img src="/brand/symbol-bone.svg" alt=""/><h1>Natura needs a bigger screen</h1><p>Open Natura Synth on a desktop or laptop. The panel needs at least 960 × 600 pixels.</p><p>Survival of the Fattest.</p>{#if powered}<button disabled={pending} onclick={togglePower}>Turn sound off</button>{/if}</div>{/if}
+  <div class="panel-stage" style={'width:'+parseFloat(tokens.layout['panel-width'])*scale+'px;height:'+parseFloat(tokens.layout['panel-height'])*scale+'px'}>
+    <div class="instrument" data-testid="instrument" aria-label="Natura Synth panel">
+      <div class="metal-trim"></div>
+      <header class="top-bar">
+        <button class="brand-lockup" aria-label="About Natura Synth" onclick={()=>show(aboutDialog)}><img src={'/brand/wordmark-'+(theme==='highContrast'?'white':'bone')+'.svg'} alt="NATURA"/><small>by DJ NATURAL SELECTION</small></button>
+        <div class="preset-bank"><button aria-label="Previous patch" disabled={!powered} onclick={()=>loadPatch((selectedPatch+patches.length-1)%patches.length)}>‹</button><div class="preset-lcd"><select aria-label="Basic patch" value={selectedPatch} disabled={!powered} onchange={(event)=>loadPatch(Number(event.currentTarget.value))}>{#if !patches.length}<option value={0}>First Light</option>{/if}{#each patches as patch}<option value={patch.index}>{patch.name}</option>{/each}</select>{#if lcdIndex!==null}<output class="lcd-live" aria-live="off">{format(lcdIndex)}</output>{/if}</div><button aria-label="Next patch" disabled={!powered} onclick={()=>loadPatch((selectedPatch+1)%patches.length)}>›</button></div>
+        <button class="bank-button" onclick={()=>activeTab='BROWSER'}>SOUNDS</button>
+        <div class="top-macros">{#each [1,2,3,4] as number}{@render bank(['macro'+number+'.value'],'','s')}{/each}</div>
+        {@render bank(['voice.dna'],'top-dna','s')}
+        <div class="output-hud"><span>OUTPUT</span><div class="output-meter"><i bind:this={outputMeter}></i></div><i class="clip-led" role="img" bind:this={clipLed} aria-label="No clip"></i></div>
+        <button class="settings-button" aria-label="Settings" onclick={()=>show(settingsDialog)}>⚙</button>
+      </header>
+      <div class="transport-bar" role="group" aria-label="Transport">
+        <button disabled={!powered} aria-label="Play" onclick={()=>safe(()=>bridge.transport('play'))}>▶</button><button disabled={!powered} aria-label="Stop" onclick={()=>safe(()=>bridge.transport('stop'))}>■</button><button disabled={!powered} aria-label="Restart" onclick={()=>safe(()=>bridge.transport('restart'))}>↻</button>
+        <div class="tempo-control">{@render bank(['clock.tempo'],'','s')}</div><button disabled={!powered} onclick={()=>safe(()=>bridge.transport('tap'))}>TAP</button>
+        {@render bank(['clock.swing'],'transport-controls','s')}
+        <div class="time-signature">{#each ['clock.numerator','clock.denominator'] as id}{@const p=parameters[index(id)]}<label><span class="sr-only">{p.name}</span>{#if 'options' in p}<select aria-label={p.name} value={values[index(id)]} onchange={(event)=>change(index(id),Number(event.currentTarget.value))}>{#each p.options as option}<option value={option.value}>{option.label}</option>{/each}</select>{:else}<input type="number" aria-label={p.name} min={p.min} max={p.max} step={'step' in p?p.step:1} value={values[index(id)]} onchange={(event)=>change(index(id),event.currentTarget.valueAsNumber)}/>{/if}</label>{#if id==='clock.numerator'}<span>/</span>{/if}{/each}</div>
+        {#each ['clock.metronome','clock.countin'] as id}{@const p=parameters[index(id)]}<label class="transport-choice">{p.name}<select aria-label={p.name} value={values[index(id)]} onchange={(event)=>change(index(id),Number(event.currentTarget.value))}>{#each ('options' in p?p.options:[]) as option}<option value={option.value}>{option.label}</option>{/each}</select></label>{/each}
+        <div class="transport-patterns" aria-label="Pattern slots">{#each Array.from({length:16},(_,i)=>i) as at}<button use:registerPad={at} disabled={!powered} aria-label={'Pattern '+(at+1)+(sequenceState?.filled[at]?' filled':' empty')} onclick={()=>safe(()=>bridge.selectPattern(at,0))}>{at+1}</button>{/each}</div>
+        <button disabled={!powered} onpointerdown={(event)=>{event.currentTarget.setPointerCapture(event.pointerId);safe(()=>bridge.fill(true));}} onpointerup={()=>safe(()=>bridge.fill(false))} onpointercancel={()=>safe(()=>bridge.fill(false))} onlostpointercapture={()=>safe(()=>bridge.fill(false))} onkeydown={(event)=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();safe(()=>bridge.fill(true));}}} onkeyup={()=>safe(()=>bridge.fill(false))} onblur={()=>safe(()=>bridge.fill(false))}>FILL</button>
+        <button aria-label="MIDI settings" onclick={()=>show(settingsDialog)}>MIDI <i class="status-dot" data-active={midiInputs.length>0}></i></button>
+      </div>
+      <div class="walnut left"></div><div class="walnut right"></div>{#each ['tl','tr','bl','br'] as corner}<i class={'hex-screw '+corner}></i>{/each}
+      <div class="main-panel">
+        <section class="hardware-section controllers" aria-label="Controllers"><div class="section-body">{@render bank(['master.tune','voice.glide','controllers.mix','controllers.osc','controllers.filter','midi.bendup','midi.benddown'],'controllers-bank','m',[],['midi.bendup','midi.benddown'])}</div><h2>CONTROLLERS</h2></section>
+        <section class="hardware-section oscillator-bank" aria-label="Oscillator bank"><div class="section-body">{#each [1,2,3] as number}<div class="oscillator-row"><h3>OSC {number}</h3>{@render bank(number===1?['osc1.range','osc1.shape','osc1.width','osc1.fm']:number===2?['osc2.range','osc2.tune','osc2.shape','osc2.width','osc2.sync']:['osc3.range','osc3.tune','osc3.shape','osc3.width','osc3.keyboard'],'oscillator-controls')}</div>{/each}</div><h2>OSCILLATOR BANK</h2></section>
+        <section class="hardware-section mixer" aria-label="Mixer"><div class="section-body">{#each ['osc1','osc2','osc3','noise','fifth'] as channel}<div class="mixer-row">{@render bank(['mixer.'+channel,'mixer.'+channel+'.enabled'],'mixer-controls')}{#if channel==='noise'}{@render bank(['noise.color'],'row-source','s')}{:else if channel==='fifth'}{@render bank(['input.source'],'row-source','s')}{/if}</div>{/each}</div><h2>MIXER</h2></section>
+        <section class="hardware-section modifiers" aria-label="Modifiers"><div class="section-body"><div class="filter-row">{@render bank(['filter.cutoff','filter.emphasis','filter.contour','filter.drive','filter.basscomp','filter.mode','filter.keytrack'],'filter-controls','m',['filter.cutoff'],['filter.drive','filter.basscomp','filter.mode','filter.keytrack'])}</div><div class="contour-row"><h3>FILTER CONTOUR</h3>{@render bank(['filterenv.attack','filterenv.decay','filterenv.sustain','filterenv.release','filterenv.releasetie'],'envelope-controls')}</div><div class="contour-row"><h3>LOUDNESS CONTOUR</h3>{@render bank(['ampenv.attack','ampenv.decay','ampenv.sustain','ampenv.release','ampenv.releasetie'],'envelope-controls')}</div></div><h2>MODIFIERS</h2></section>
+        <section class="hardware-section output" aria-label="Output"><div class="section-body">{@render bank(['master.volume'],'volume-control','l')}{@render bank(['master.drive'],'','s')}<svg class="panel-scope" viewBox="0 0 310 160" role="img" aria-label="Live voice waveform"><path d="M0 80H310"/><polyline bind:this={scope} points=""/></svg><div class="panel-voice-leds" aria-label="8 voice activity indicators">{#each Array.from({length:8},(_,i)=>i) as at}<i use:registerLed={at} data-active="false"></i>{/each}</div><button class="power-rocker" role="switch" aria-checked={powered} aria-label="POWER" disabled={pending} onclick={togglePower}><span class="rocker-face" data-active={powered}></span><span>{pending?'WAIT':powered?'ON':'OFF'}</span></button><div class="pilot-row"><i class="pilot-lamp" bind:this={pilot} data-active={powered}></i><span>POWER</span></div></div><h2>OUTPUT</h2></section>
+      </div>
+      <div class="deck"><div role="tablist" aria-label="Deck">{#each tabs as tab,at}<button role="tab" id={'tab-'+tab} aria-controls={'deck-'+tab} aria-selected={activeTab===tab} tabindex={activeTab===tab?0:-1} onclick={()=>activeTab=tab} onkeydown={(event)=>tabKey(event,at)}>{tab}</button>{/each}<output aria-label="Transport position" bind:this={positionText}>Stopped</output></div>
+        <div class="deck-content" role="tabpanel" id={'deck-'+activeTab} aria-labelledby={'tab-'+activeTab} tabindex="0">
+          {#if activeTab==='FX'}<EffectsPanel {bridge} rackState={modState} {powered} {values} {change} {safe} {configure} {registerMod}/>
+          {:else if activeTab==='MOD'}<ModulationPanel {bridge} state={modState} {powered} {values} {change} {safe} {configure} {registerSource}/>
+          {:else if activeTab==='SEQ'}<CompactSequencer {bridge} patternState={sequenceState} {powered} {safe} {openEditor} bind:this={compact}/>
+          {:else if activeTab==='LFO'}<div class="lfo-deck">{#each ['LFO 1','LFO 2','Mod Envelope'] as group}<section><h3>{group.toUpperCase()}</h3>{@render bank(parameters.filter(p=>p.group===group).map(p=>p.id),'deck-knobs','s')}</section>{/each}</div>
+          {:else if activeTab==='ARP'}<div class="arp-deck">{@render bank(parameters.filter(p=>p.group==='Arpeggiator').map(p=>p.id),'deck-knobs','s')}<button disabled={!powered} onclick={()=>safe(()=>bridge.captureChord())}>Capture chord</button><p>{sequenceState?.chord.length?'Captured intervals: '+sequenceState.chord.join(', '):'Hold a chord, then Capture. Enable Chord memory to transpose it.'}</p></div>
+          {:else if activeTab==='VOICE'}<div class="voice-deck">{#each ['Voice','DNA','Filter 2'] as group}<section><h3>{group.toUpperCase()}</h3>{@render bank(parameters.filter(p=>(p.group===group&&p.id!=='voice.dna'&&p.id!=='master.reference')||group==='Voice'&&['controllers.wheel','osc.reset','osc3.lowrate','osc1.pitch','osc2.pitch','osc3.pitch','filterenv.velocity','ampenv.velocity','controllers.pitchdepth','controllers.filterdepth','amp.level'].includes(p.id)).map(p=>p.id),'deck-knobs','s')}</section>{/each}</div>
+          {:else if activeTab==='TUNE'}<h3>TUNING &amp; EXPRESSION</h3>{@render bank(parameters.filter(p=>p.group==='MIDI'||p.id==='master.reference').map(p=>p.id),'deck-knobs','s')}
+          {:else}<div class="sound-browser"><section><h3>ORIGINAL SOUNDS</h3><p>{patches.find(p=>p.index===selectedPatch)?.description??'Flip POWER to browse and audition the sounds.'}</p><div class="sound-list">{#each patches as patch}<button disabled={!powered} aria-pressed={selectedPatch===patch.index} onclick={()=>loadPatch(patch.index)}>{patch.name}</button>{/each}</div><button disabled={!powered} onclick={()=>safe(()=>bridge.playDemo())}>Play phrase</button><button disabled={!powered} onclick={()=>safe(panic)}>All notes off</button></section><section><h3>LISTENING STUDIES</h3><p>Ten effects studies and five groove studies use the same live engine.</p><button onclick={()=>activeTab='FX'}>Effects studies</button><button onclick={()=>{activeTab='SEQ';openEditor(0);}}>Sequencer studies</button><a href="/renders/m5/index.html" target="_blank" rel="noreferrer">Open the listening room ↗</a><a href="/renders/m5/INDEX.md" target="_blank" rel="noreferrer">Render index ↗</a></section></div>{/if}
         </div>
-      </details>
-    {/each}
+      </div>
+      <KeyboardStrip wheel={values[index('controllers.wheel')]} {bridge} {powered} {keys} {registerKey} {safe} {octave} bind:this={keyboardStrip}/>
+    </div>
   </div>
-  <footer><p>{version} · Effects preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m5/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>Advanced sequencer editing, the full library and designed panel arrive in later milestones.</p></footer>
+  {#if error}<p class="panel-message error" role="alert">{error}</p>{/if}
+  <p class="sr-only" role="status">{status}</p>
+  {#if !isolated}<p class="panel-message warning" role="alert">Cross-origin isolation is unavailable. MessagePort fallback is active; control timing may vary. Open the preview directly or use a host with COOP and COEP headers.</p>{/if}
 </main>
+
+<dialog onkeydown={trapFocus} id="settings-overlay" onclose={syncDialogs} aria-hidden={topModal&&topModal!=='settings-overlay'?true:undefined} bind:this={settingsDialog} class="panel-dialog settings-dialog" aria-labelledby="settings-title"><header><h2 id="settings-title">Settings</h2><button onclick={()=>settingsDialog.close()}>Close settings</button></header>
+  {#if error}<p class="error" role="alert">{error}</p>{/if}<button disabled={!powered} onclick={panic}>All notes off</button>
+  <div class="settings-grid"><section><h3>DISPLAY</h3><label>Theme<select aria-label="Theme" bind:value={theme} onchange={applyPreferences}><option value="classic">Classic</option><option value="night">Night</option><option value="highContrast">High Contrast</option></select></label><label>Panel zoom<select aria-label="Panel zoom" bind:value={zoom} onchange={applyPreferences}><option value="fit">Fit window</option>{#each [.75,1,1.25,1.5,1.75,2] as at}<option value={String(at)}>{at*100}%</option>{/each}</select></label><label class="inline-label"><input type="checkbox" aria-label="Reduce Motion" bind:checked={reduceMotion} onchange={applyPreferences}/>Reduce Motion</label><button onclick={fullscreen}>Fullscreen</button><button onclick={()=>show(welcomeDialog)}>Show first-run tips</button><button onclick={()=>show(helpDialog)}>Keyboard shortcuts</button></section>
+    <section><h3>AUDIO &amp; MIDI</h3><p>{details}</p><button disabled={!powered||devicePending} onclick={connectMidi}>Connect MIDI</button>{#if midiInputs.length}<label>MIDI input<select aria-label="MIDI input" bind:value={midiId} onchange={()=>safe(()=>bridge.selectMidi(midiId))}>{#each midiInputs as input}<option value={input.id}>{input.name}</option>{/each}</select></label><button onclick={()=>{bridge.disconnectMidi();midiInputs=[];midiOutputs=[];midiStatus='MIDI disconnected';}}>Disconnect MIDI</button>{/if}{#if midiOutputs.length}<label>MIDI clock output<select aria-label="MIDI clock output" bind:value={midiOutputId} onchange={()=>safe(()=>bridge.selectMidiOutput(midiOutputId))}><option value="">None</option>{#each midiOutputs as output}<option value={output.id}>{output.name}</option>{/each}</select></label>{/if}<p data-testid="midi-status">{midiStatus}</p><button disabled={!powered||devicePending||inputConnected} onclick={connectInput}>Connect audio input</button>{#if inputConnected}<button onclick={()=>{bridge.disconnectInput();inputConnected=false;inputStatus='Audio input disconnected';}}>Disconnect audio input</button>{/if}<p data-testid="input-status">{inputStatus}</p><small>For external audio: select External, enable the fifth mixer channel, raise its level and hold a note. Use headphones.</small><a href="/benchmark.html" target="_blank" rel="noreferrer">Measure engine CPU silently ↗</a><div class="patch-row"><button disabled={!powered} aria-label="Play" onclick={()=>safe(()=>bridge.transport('play'))}>Play</button><button disabled={!powered} aria-label="Stop" onclick={()=>safe(()=>bridge.transport('stop'))}>Stop</button></div>{@render bank(['quality.mode','master.limiter',...parameters.filter(p=>p.group==='Clock Reference'||p.group==='Transport').map(p=>p.id)],'settings-controls','s')}</section></div>
+  <details><summary>Diagnostics</summary>{@render bank(parameters.filter(p=>p.group==='Diagnostics').map(p=>p.id),'settings-controls','s')}</details>
+  <div class="diagnostics"><dl><div><dt>Cross-origin isolation</dt><dd data-testid="isolation">{isolated?'Active':'Unavailable'}</dd></div><div><dt>Control transport</dt><dd>{isolated?'SharedArrayBuffer':'MessagePort fallback'}</dd></div><div><dt>Rendered frames</dt><dd bind:this={frameText} data-testid="frames">0</dd></div><div><dt>Output peak</dt><dd bind:this={peakText} data-testid="peak">0.0000</dd></div><div><dt>Current note</dt><dd bind:this={noteText} data-testid="note">69</dd></div><div><dt>Active voices</dt><dd bind:this={activeText} data-testid="active-voices">0</dd></div><div><dt>Voice steals</dt><dd bind:this={stealsText} data-testid="steals">0</dd></div><div><dt>Computer keyboard</dt><dd bind:this={keyboardText} data-testid="keyboard">C3 · velocity 100</dd></div><div><dt>Observed quantum gaps</dt><dd bind:this={gapsText} data-testid="quantum-gaps">0</dd></div><div><dt>Voice envelope</dt><dd bind:this={levelText} data-testid="voice-level">0.0000</dd></div></dl></div>
+  <section><h3>MIDI LEARN</h3>{#if modState?.armed}<p role="status">MIDI Learn: waiting for a control change…</p><button onclick={()=>safe(()=>bridge.cancelLearn())}>Cancel MIDI learn</button>{/if}<div class="patch-row"><button disabled={!powered} onclick={exportMidi}>Export MIDI mappings</button><label>Import MIDI mappings<input aria-label="Import MIDI mappings" type="file" accept=".naturamidi,.txt" disabled={!powered} onchange={importMidi}/></label></div>{#each modState?.mappings??[] as mapping}<form class="mapping-row" onsubmit={(event)=>{event.preventDefault();const form=new FormData(event.currentTarget);safe(()=>bridge.setMappingRange(mapping.slot,Number(form.get('low'))/100,Number(form.get('high'))/100));}}><span>{parameters[mapping.parameter].name} · CC {mapping.cc}</span><label>Low %<input name="low" aria-label={'Mapping '+mapping.slot+' low'} type="number" min="0" max="100" value={mapping.low*100}/></label><label>High %<input name="high" aria-label={'Mapping '+mapping.slot+' high'} type="number" min="0" max="100" value={mapping.high*100}/></label><button>Save range</button><button type="button" aria-label={'Remove mapping '+mapping.slot} onclick={()=>safe(()=>bridge.removeMapping(mapping.slot))}>Remove</button></form>{/each}</section><footer>{version} · Embryo · by DJ Natural Selection</footer>
+</dialog>
+<dialog onkeydown={trapFocus} id="welcome-overlay" onclose={()=>{welcomeDismissed=true;preferences();syncDialogs();}} aria-hidden={topModal&&topModal!=='welcome-overlay'?true:undefined} bind:this={welcomeDialog} class="panel-dialog welcome-dialog" aria-labelledby="welcome-title"><header><h2 id="welcome-title">Welcome to Natura</h2><button aria-label="Close first-run tips" onclick={dismissWelcome}>Close</button></header><p class="eyebrow">SURVIVAL OF THE FATTEST.</p><ol><li>Signal flows left to right.</li><li>Drag a green source jack onto a control to modulate it.</li><li>Flip POWER and press Play to hear your pattern.</li></ol><div class="patch-row"><button onclick={()=>firstAction('browse')}>Browse Presets</button><button onclick={()=>firstAction('demo')}>Play a Demo</button><button onclick={()=>firstAction('midi')}>Connect MIDI</button></div></dialog>
+<dialog onkeydown={trapFocus} id="about-overlay" onclose={syncDialogs} aria-hidden={topModal&&topModal!=='about-overlay'?true:undefined} bind:this={aboutDialog} class="panel-dialog" aria-labelledby="about-title"><header><h2 id="about-title">Natura Synth</h2><button onclick={()=>aboutDialog.close()}>Close About</button></header><img class="about-symbol" src="/brand/symbol-bone.svg" alt="Seed Knob"/><p>Survival of the Fattest.</p><p>by DJ Natural Selection · {version} Embryo</p><p>An original analog instrument. Signal flows from the controllers through three oscillators, the mixer and modifiers to the output. The Deck opens the sound’s wider habitat.</p></dialog>
+<dialog onkeydown={trapFocus} id="help-overlay" onclose={syncDialogs} aria-hidden={topModal&&topModal!=='help-overlay'?true:undefined} bind:this={helpDialog} class="panel-dialog" aria-labelledby="shortcuts-title"><header><h2 id="shortcuts-title">Keyboard shortcuts</h2><button onclick={()=>helpDialog.close()}>Close shortcuts</button></header><dl><div><dt>Space / Shift Space</dt><dd>Play or stop / restart</dd></div><div><dt>A W S E D F T G Y H U J K</dt><dd>Play notes</dd></div><div><dt>Z / X · C / V</dt><dd>Octave · velocity</dd></div><div><dt>Shift-drag / right-drag</dt><dd>Fine adjustment</dd></div><div><dt>Cmd/Ctrl-click / double-click</dt><dd>Type a value / reset</dd></div><div><dt>Arrow keys / wheel</dt><dd>Adjust focused control</dd></div><div><dt>?</dt><dd>Shortcuts</dd></div><div><dt>Escape</dt><dd>Close an overlay</dd></div></dl></dialog>
+<dialog onkeydown={trapFocus} id="editor-overlay" onclose={syncDialogs} aria-hidden={topModal&&topModal!=='editor-overlay'?true:undefined} bind:this={editorDialog} class="panel-dialog step-editor-dialog" aria-label="Step editor"><header><h2>Sequencer editor</h2><button disabled={!powered} onclick={panic}>All notes off</button><button onclick={()=>editorDialog.close()}>Close step editor</button></header>{#if error}<p class="error" role="alert">{error}</p>{/if}<SequencerPanel {bridge} patternState={sequenceState} {powered} {safe} bind:this={sequencePanel}/></dialog>
+{#if contextIndex!==null}{@const parameter=parameters[contextIndex]}<dialog open class="control-menu" aria-labelledby="control-menu-title" aria-modal="false"><div class="patch-row"><h2 id="control-menu-title">{parameter.name}</h2><button aria-label="Close control menu" onclick={()=>contextIndex=null}>Close</button></div><button disabled={!powered} onclick={()=>{change(contextIndex!,parameter.default);contextIndex=null;}}>Reset</button><button onclick={()=>{copiedValue=values[contextIndex!];contextIndex=null;}}>Copy value</button><button disabled={copiedValue===null||copiedValue<parameter.min||copiedValue>parameter.max} onclick={()=>{change(contextIndex!,copiedValue!);contextIndex=null;}}>Paste value</button>
+  {#if parameter.modulatable}<label>Modulate with…<select aria-label="Modulate with" bind:value={contextSource}>{#each modulation.sources.filter(source=>source.id!==0) as source}<option value={source.id}>{source.name}</option>{/each}</select></label><button disabled={!powered} onclick={()=>safe(()=>{bridge.assignModulation(contextSource,contextIndex!);contextIndex=null;})}>Add modulation</button><div class="patch-row">{#each [0,1,2,3] as macro}<button disabled={!powered} onclick={()=>safe(()=>{bridge.assignMacro(macro,contextIndex!);contextIndex=null;})}>Assign to Macro {macro+1}</button>{/each}</div>{/if}
+  <div class="controls"><label>Low range %<input aria-label="MIDI learn low range" type="number" min="0" max="100" bind:value={learnLow}/></label><label>High range %<input aria-label="MIDI learn high range" type="number" min="0" max="100" bind:value={learnHigh}/></label></div><label class="inline-label"><input aria-label="Save mapping per preset" type="checkbox" bind:checked={learnPerPatch}/>Save mapping per preset</label><label class="inline-label"><input aria-label="Learn on all MIDI channels" type="checkbox" bind:checked={learnOmni}/>All MIDI channels</label><button disabled={!powered} onclick={()=>safe(()=>{bridge.learnMidi(contextIndex!,learnPerPatch,learnOmni,learnLow/100,learnHigh/100);contextIndex=null;show(settingsDialog);})}>MIDI Learn</button></dialog>{/if}

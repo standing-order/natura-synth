@@ -100,7 +100,7 @@ void Engine::configureZones() noexcept {
   if(low&&high&&low+high>14){if(zoneLastUpper_)low=high>=15?0:14-high;else high=low>=15?0:14-low;}
   if(targets_[index(Param::midi_mpe)]>0.5){targets_[index(Param::midi_members)]=low;targets_[index(Param::midi_uppermembers)]=high;baseTargets_[index(Param::midi_members)]=low;baseTargets_[index(Param::midi_uppermembers)]=high;}
   if(low==lowerMembers_&&high==upperMembers_)return;
-  bank_.allNotesOff();oldBank_.allNotesOff();channels_.fill({});lowerMembers_=low;upperMembers_=high;expressionDirty_=true;
+  bank_.allNotesOff();oldBank_.allNotesOff();channels_.fill({});lowerMembers_=low;upperMembers_=high;if(panelHold_)for(unsigned channel:{internal,17u}){bank_.pedal(channel,true,values_);arp_.sustain(channel,true,targets_[index(Param::arp_latch)]>.5);}expressionDirty_=true;
 }
 void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
   if(c>=channels_.size()){++eventErrors_;return;}

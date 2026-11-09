@@ -8,3 +8,5 @@ const themes=Object.entries(tokens.themes??{}).map(([name,colors])=>`[data-theme
 writeFileSync('web/src/generated/tokens.css', '/* Generated. Do not edit. */\n:root {\n'+base+'\n}\n'+themes+'\n');
 writeFileSync('web/src/generated/tokens.ts', '// Generated. Do not edit.\nexport const tokens = ' + JSON.stringify(tokens, null, 2) + ' as const;\n');
 writeFileSync('web/src/generated/version.ts', '// Generated. Do not edit.\nexport const version = ' + JSON.stringify(version) + ';\n');
+
+await import('./brand.mjs');

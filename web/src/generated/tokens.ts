@@ -123,7 +123,11 @@ export const tokens = {
       "muted": "#D0D0D0",
       "active": "#FFB000",
       "wood": "#000000",
-      "grain": "#000000"
+      "grain": "#000000",
+      "lcd": "#000000",
+      "mod": "#C4EB89",
+      "time": "#9DDED5",
+      "alert": "#FFB8A9"
     }
   },
   "motion": {

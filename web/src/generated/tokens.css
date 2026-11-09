@@ -124,4 +124,8 @@
   --color-active: #FFB000;
   --color-wood: #000000;
   --color-grain: #000000;
+  --color-lcd: #000000;
+  --color-mod: #C4EB89;
+  --color-time: #9DDED5;
+  --color-alert: #FFB8A9;
 }

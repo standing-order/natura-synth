@@ -182,11 +182,12 @@ TEST_CASE("Panel held-note masks follow chords, sustain, channel release and pan
 
 TEST_CASE("Panel Hold and a physical pedal coexist without changing external channels") {
   natura::Engine e;REQUIRE(e.prepare(48000));e.setPower(true);set(e,Param::voice_mode,2);set(e,Param::voice_polyphony,8);advance(e,512);
-  REQUIRE(e.keyboard(17,true));REQUIRE(e.noteOn(48,100,0,17));REQUIRE(e.noteOn(60,100,0,0));advance(e,128);
+  REQUIRE(e.learn(natura::index(Param::filter_cutoff),false,true));REQUIRE(e.keyboard(17,true));REQUIRE(e.midiLearn().armed());e.cancelLearn();REQUIRE(e.noteOn(48,100,0,17));REQUIRE(e.noteOn(60,100,0,0));advance(e,128);
   REQUIRE(e.noteOff(48,0,17));REQUIRE(e.noteOff(60,0,0));advance(e,128);REQUIRE(e.heldMask(1)==(1u<<16));
   REQUIRE(e.midi(0xb0,64,127));advance(e,128);REQUIRE(e.keyboard(17,false));advance(e,128);REQUIRE(e.heldMask(1)==(1u<<16));
   REQUIRE(e.keyboard(17,true));REQUIRE(e.midi(0xb0,64,0));advance(e,128);REQUIRE(e.heldMask(1)==(1u<<16));
   REQUIRE(e.keyboard(17,false));advance(e,128);REQUIRE(e.heldMask(1)==0);
   REQUIRE(e.keyboard(17,true));REQUIRE(e.noteOn(64,100,0,17));advance(e,128);e.allNotesOff();REQUIRE(e.heldMask(2)==0);
-  REQUIRE(e.noteOn(64,100,0,17));advance(e,128);REQUIRE(e.noteOff(64,0,17));advance(e,128);REQUIRE(e.heldMask(2)==0);REQUIRE(e.eventErrors()==0);
+  REQUIRE(e.noteOn(64,100,0,17));advance(e,128);REQUIRE(e.noteOff(64,0,17));advance(e,128);REQUIRE(e.heldMask(2)==0);
+  REQUIRE(e.keyboard(17,true));set(e,Param::midi_mpe,1);set(e,Param::midi_members,2);advance(e,1024);REQUIRE(e.noteOn(67,100,0,17));advance(e,128);REQUIRE(e.noteOff(67,0,17));advance(e,128);REQUIRE(e.heldMask(2)==8);REQUIRE(e.keyboard(17,false));advance(e,128);REQUIRE(e.heldMask(2)==0);REQUIRE(e.eventErrors()==0);
 }

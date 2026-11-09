@@ -16,6 +16,7 @@
   let chosenLock=$derived(lockable.find(x=>x.i===lockParameter)??lockable[0]);
   function registerStep(node:HTMLElement,index:number){stepNodes.set(index,node);return {destroy(){stepNodes.delete(index);}};}
   function registerPad(node:HTMLElement,index:number){padNodes.set(index,node);return {destroy(){padNodes.delete(index);}};}
+  export function selectStep(index:number){selected=index;selection=[index];page=Math.floor(index/16);}
   export function paint(data:Float64Array){
     const at=TIMING_OFFSET,running=data[at]===1,pattern=data[at+2],step=data[at+4],queued=data[at+3];
     const text=(data[at+10]?'Count-in':running?'Playing':'Stopped')+' · quarter '+data[at+1].toFixed(2)+' · pattern '+(pattern+1)+' · step '+(step+1)+' · '+data[at+8].toFixed(1)+' BPM';if(playbackText&&playbackText.textContent!==text)playbackText.textContent=text;
