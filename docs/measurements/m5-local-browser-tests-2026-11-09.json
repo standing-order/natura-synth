@@ -1,0 +1,999 @@
+{
+  "sourceCommit": "b8640d55b146a6aaf406e844bc7ae5ea838d01da",
+  "testedUrl": "http://127.0.0.1:5174",
+  "passed": 160,
+  "failed": 0,
+  "durationText": "6.6m (rounded Playwright summary)",
+  "projects": {
+    "chromium": 32,
+    "firefox": 32,
+    "webkit": 32,
+    "chrome": 32,
+    "edge-portable": 32
+  },
+  "methodology": "Sequential Playwright suite on the exact local production build, with Chromium, Firefox, WebKit, installed Chrome and portable Edge. No protected hosted access or browser credentials used. CI and local JavaScript/WASM bytes match.",
+  "builtJavascript": [
+    {
+      "file": "assets/WebEngineBridge-Cv9LWd92.js",
+      "sha256": "6d1ec52c941ab0d9d602586e3ab3e5b0f774aae63276b8161e06ff76ea09bbee"
+    },
+    {
+      "file": "assets/benchmark-C1FX-ab6.js",
+      "sha256": "d4fd8411c2ede5bc57f2e5add8d7085694f31db193f8f19681a8695c6b1ae5ad"
+    },
+    {
+      "file": "assets/benchmark.worker-DPQdxul7.js",
+      "sha256": "a83e02ce4e5f06c63e6e2e5d4e3c52a80b9c6bf3cb84d7ca3b07ca3d6a4ef80d"
+    },
+    {
+      "file": "assets/main-D5hm4UfB.js",
+      "sha256": "02b6fd816e0c8de74d866cfe606c230535b96cab36097e8232a93db86e697a9d"
+    },
+    {
+      "file": "assets/processor-CbZnYKwE.js",
+      "sha256": "d65e703d7b700c271b85c5cfea8752142f599b4aeabde80a68040e97f5ce8088"
+    }
+  ],
+  "tests": [
+    {
+      "number": 1,
+      "project": "chromium",
+      "test": "tests/e2e/effects.spec.ts:4:1 \u203a effects order is authoritative, keyboard accessible and fixed after space",
+      "seconds": 2.8
+    },
+    {
+      "number": 2,
+      "project": "chromium",
+      "test": "tests/e2e/effects.spec.ts:11:1 \u203a full effects study plays eight voices and retains tails after Stop and bypass",
+      "seconds": 3.9
+    },
+    {
+      "number": 3,
+      "project": "chromium",
+      "test": "tests/e2e/effects.spec.ts:17:1 \u203a ten effects listening studies have valid measured stereo WAVs and released endings",
+      "seconds": 0.234
+    },
+    {
+      "number": 4,
+      "project": "chromium",
+      "test": "tests/e2e/foundation.spec.ts:3:1 \u203a POWER starts a WASM tone, controls work, and POWER suspends audio",
+      "seconds": 2.9
+    },
+    {
+      "number": 5,
+      "project": "chromium",
+      "test": "tests/e2e/foundation.spec.ts:34:1 \u203a MessagePort fallback plays and warns when isolation is unavailable",
+      "seconds": 1.6
+    },
+    {
+      "number": 6,
+      "project": "chromium",
+      "test": "tests/e2e/foundation.spec.ts:44:1 \u203a C++ patch bank, held notes, demo phrase and panic work through EngineBridge",
+      "seconds": 2.3
+    },
+    {
+      "number": 7,
+      "project": "chromium",
+      "test": "tests/e2e/foundation.spec.ts:64:1 \u203a Listening room exposes eight decodable six-second WAVs",
+      "seconds": 0.169
+    },
+    {
+      "number": 8,
+      "project": "chromium",
+      "test": "tests/e2e/foundation.spec.ts:76:1 \u203a Offline benchmark cancels, recovers and reports eighteen dry sounds and the full FX rack without opening audio",
+      "seconds": 3.3
+    },
+    {
+      "number": 9,
+      "project": "chromium",
+      "test": "tests/e2e/input.spec.ts:4:1 \u203a Computer chords, octave changes, quality changes and blur release all voices",
+      "seconds": 3.5
+    },
+    {
+      "number": 10,
+      "project": "chromium",
+      "test": "tests/e2e/input.spec.ts:22:1 \u203a Web MIDI requests permission only on Connect and transports MPE notes and sustain",
+      "seconds": 3.1
+    },
+    {
+      "number": 11,
+      "project": "chromium",
+      "test": "tests/e2e/input.spec.ts:43:1 \u203a External input uses an explicit connection and stops its stream on disconnect",
+      "seconds": 2.6
+    },
+    {
+      "number": 12,
+      "project": "chromium",
+      "test": "tests/e2e/input.spec.ts:70:1 \u203a Milestone two listening room delivers four current stereo renders",
+      "seconds": 0.121
+    },
+    {
+      "number": 13,
+      "project": "chromium",
+      "test": "tests/e2e/input.spec.ts:80:1 \u203a Pre-POWER edits survive telemetry arriving before the engine is ready",
+      "seconds": 1.5
+    },
+    {
+      "number": 14,
+      "project": "chromium",
+      "test": "tests/e2e/input.spec.ts:102:1 \u203a reselecting the connected MIDI input preserves its receiver",
+      "seconds": 1.4
+    },
+    {
+      "number": 15,
+      "project": "chromium",
+      "test": "tests/e2e/modulation.spec.ts:12:1 \u203a source drop context menu curves via and live modulation travel through C++",
+      "seconds": 2.2
+    },
+    {
+      "number": 16,
+      "project": "chromium",
+      "test": "tests/e2e/modulation.spec.ts:31:1 \u203a four macros retain UTF-8 labels and useful target ranges",
+      "seconds": 2.1
+    },
+    {
+      "number": 17,
+      "project": "chromium",
+      "test": "tests/e2e/modulation.spec.ts:43:1 \u203a MIDI learn edits ranges persists across reload and imports an opaque backup",
+      "seconds": 3.9
+    },
+    {
+      "number": 18,
+      "project": "chromium",
+      "test": "tests/e2e/modulation.spec.ts:56:1 \u203a MessagePort fallback applies routing and macro labels",
+      "seconds": 1.7
+    },
+    {
+      "number": 19,
+      "project": "chromium",
+      "test": "tests/e2e/modulation.spec.ts:61:1 \u203a six modulation renders decode and their downloads retain measured stereo bytes",
+      "seconds": 0.147
+    },
+    {
+      "number": 20,
+      "project": "chromium",
+      "test": "tests/e2e/modulation.spec.ts:66:1 \u203a rapid matrix edits retain every field until the C++ acknowledgment",
+      "seconds": 1.7
+    },
+    {
+      "number": 21,
+      "project": "chromium",
+      "test": "tests/e2e/modulation.spec.ts:76:1 \u203a steady telemetry leaves static indicators unchanged and active graphics keep moving",
+      "seconds": 2.7
+    },
+    {
+      "number": 22,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:4:1 \u203a transport test projects play stop continue and restart through C++",
+      "seconds": 2.2
+    },
+    {
+      "number": 23,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:9:1 \u203a all step fields poly notes locks lane lengths and keyboard entry are authoritative",
+      "seconds": 3.7
+    },
+    {
+      "number": 24,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:18:1 \u203a chord capture records the held chord inside the engine",
+      "seconds": 1.6
+    },
+    {
+      "number": 25,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:21:1 \u203a MIDI output without clear receives timestamped clock and transport",
+      "seconds": 2.6
+    },
+    {
+      "number": 26,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:30:1 \u203a playhead follows the visible page without marking an unrelated step",
+      "seconds": 4.1
+    },
+    {
+      "number": 27,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:35:1 \u203a a typed numeric draft survives a fresh engine snapshot and commits on blur",
+      "seconds": 1.9
+    },
+    {
+      "number": 28,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:40:1 \u203a five original sequencer renders load with measured stereo WAV metadata",
+      "seconds": 0.159
+    },
+    {
+      "number": 29,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:46:1 \u203a incoming MIDI transport and song position cross EngineBridge to the clock",
+      "seconds": 1.7
+    },
+    {
+      "number": 30,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:53:1 \u203a stale positive device anchors use one calibrated fallback epoch",
+      "seconds": 3.1
+    },
+    {
+      "number": 31,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (shared ring)",
+      "seconds": 4.1
+    },
+    {
+      "number": 32,
+      "project": "chromium",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (MessagePort)",
+      "seconds": 4.1
+    },
+    {
+      "number": 33,
+      "project": "firefox",
+      "test": "tests/e2e/effects.spec.ts:4:1 \u203a effects order is authoritative, keyboard accessible and fixed after space",
+      "seconds": 4.8
+    },
+    {
+      "number": 34,
+      "project": "firefox",
+      "test": "tests/e2e/effects.spec.ts:11:1 \u203a full effects study plays eight voices and retains tails after Stop and bypass",
+      "seconds": 3.9
+    },
+    {
+      "number": 35,
+      "project": "firefox",
+      "test": "tests/e2e/effects.spec.ts:17:1 \u203a ten effects listening studies have valid measured stereo WAVs and released endings",
+      "seconds": 0.503
+    },
+    {
+      "number": 36,
+      "project": "firefox",
+      "test": "tests/e2e/foundation.spec.ts:3:1 \u203a POWER starts a WASM tone, controls work, and POWER suspends audio",
+      "seconds": 2.9
+    },
+    {
+      "number": 37,
+      "project": "firefox",
+      "test": "tests/e2e/foundation.spec.ts:34:1 \u203a MessagePort fallback plays and warns when isolation is unavailable",
+      "seconds": 2.0
+    },
+    {
+      "number": 38,
+      "project": "firefox",
+      "test": "tests/e2e/foundation.spec.ts:44:1 \u203a C++ patch bank, held notes, demo phrase and panic work through EngineBridge",
+      "seconds": 2.4
+    },
+    {
+      "number": 39,
+      "project": "firefox",
+      "test": "tests/e2e/foundation.spec.ts:64:1 \u203a Listening room exposes eight decodable six-second WAVs",
+      "seconds": 0.316
+    },
+    {
+      "number": 40,
+      "project": "firefox",
+      "test": "tests/e2e/foundation.spec.ts:76:1 \u203a Offline benchmark cancels, recovers and reports eighteen dry sounds and the full FX rack without opening audio",
+      "seconds": 4.4
+    },
+    {
+      "number": 41,
+      "project": "firefox",
+      "test": "tests/e2e/input.spec.ts:4:1 \u203a Computer chords, octave changes, quality changes and blur release all voices",
+      "seconds": 3.3
+    },
+    {
+      "number": 42,
+      "project": "firefox",
+      "test": "tests/e2e/input.spec.ts:22:1 \u203a Web MIDI requests permission only on Connect and transports MPE notes and sustain",
+      "seconds": 3.3
+    },
+    {
+      "number": 43,
+      "project": "firefox",
+      "test": "tests/e2e/input.spec.ts:43:1 \u203a External input uses an explicit connection and stops its stream on disconnect",
+      "seconds": 2.6
+    },
+    {
+      "number": 44,
+      "project": "firefox",
+      "test": "tests/e2e/input.spec.ts:70:1 \u203a Milestone two listening room delivers four current stereo renders",
+      "seconds": 0.264
+    },
+    {
+      "number": 45,
+      "project": "firefox",
+      "test": "tests/e2e/input.spec.ts:80:1 \u203a Pre-POWER edits survive telemetry arriving before the engine is ready",
+      "seconds": 1.5
+    },
+    {
+      "number": 46,
+      "project": "firefox",
+      "test": "tests/e2e/input.spec.ts:102:1 \u203a reselecting the connected MIDI input preserves its receiver",
+      "seconds": 1.3
+    },
+    {
+      "number": 47,
+      "project": "firefox",
+      "test": "tests/e2e/modulation.spec.ts:12:1 \u203a source drop context menu curves via and live modulation travel through C++",
+      "seconds": 2.7
+    },
+    {
+      "number": 48,
+      "project": "firefox",
+      "test": "tests/e2e/modulation.spec.ts:31:1 \u203a four macros retain UTF-8 labels and useful target ranges",
+      "seconds": 2.5
+    },
+    {
+      "number": 49,
+      "project": "firefox",
+      "test": "tests/e2e/modulation.spec.ts:43:1 \u203a MIDI learn edits ranges persists across reload and imports an opaque backup",
+      "seconds": 6.4
+    },
+    {
+      "number": 50,
+      "project": "firefox",
+      "test": "tests/e2e/modulation.spec.ts:56:1 \u203a MessagePort fallback applies routing and macro labels",
+      "seconds": 1.7
+    },
+    {
+      "number": 51,
+      "project": "firefox",
+      "test": "tests/e2e/modulation.spec.ts:61:1 \u203a six modulation renders decode and their downloads retain measured stereo bytes",
+      "seconds": 0.302
+    },
+    {
+      "number": 52,
+      "project": "firefox",
+      "test": "tests/e2e/modulation.spec.ts:66:1 \u203a rapid matrix edits retain every field until the C++ acknowledgment",
+      "seconds": 1.8
+    },
+    {
+      "number": 53,
+      "project": "firefox",
+      "test": "tests/e2e/modulation.spec.ts:76:1 \u203a steady telemetry leaves static indicators unchanged and active graphics keep moving",
+      "seconds": 3.4
+    },
+    {
+      "number": 54,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:4:1 \u203a transport test projects play stop continue and restart through C++",
+      "seconds": 2.1
+    },
+    {
+      "number": 55,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:9:1 \u203a all step fields poly notes locks lane lengths and keyboard entry are authoritative",
+      "seconds": 5.2
+    },
+    {
+      "number": 56,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:18:1 \u203a chord capture records the held chord inside the engine",
+      "seconds": 2.6
+    },
+    {
+      "number": 57,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:21:1 \u203a MIDI output without clear receives timestamped clock and transport",
+      "seconds": 3.2
+    },
+    {
+      "number": 58,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:30:1 \u203a playhead follows the visible page without marking an unrelated step",
+      "seconds": 3.8
+    },
+    {
+      "number": 59,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:35:1 \u203a a typed numeric draft survives a fresh engine snapshot and commits on blur",
+      "seconds": 1.9
+    },
+    {
+      "number": 60,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:40:1 \u203a five original sequencer renders load with measured stereo WAV metadata",
+      "seconds": 0.294
+    },
+    {
+      "number": 61,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:46:1 \u203a incoming MIDI transport and song position cross EngineBridge to the clock",
+      "seconds": 1.5
+    },
+    {
+      "number": 62,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:53:1 \u203a stale positive device anchors use one calibrated fallback epoch",
+      "seconds": 3.7
+    },
+    {
+      "number": 63,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (shared ring)",
+      "seconds": 4.1
+    },
+    {
+      "number": 64,
+      "project": "firefox",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (MessagePort)",
+      "seconds": 4.0
+    },
+    {
+      "number": 65,
+      "project": "webkit",
+      "test": "tests/e2e/effects.spec.ts:4:1 \u203a effects order is authoritative, keyboard accessible and fixed after space",
+      "seconds": 3.3
+    },
+    {
+      "number": 66,
+      "project": "webkit",
+      "test": "tests/e2e/effects.spec.ts:11:1 \u203a full effects study plays eight voices and retains tails after Stop and bypass",
+      "seconds": 4.2
+    },
+    {
+      "number": 67,
+      "project": "webkit",
+      "test": "tests/e2e/effects.spec.ts:17:1 \u203a ten effects listening studies have valid measured stereo WAVs and released endings",
+      "seconds": 0.854
+    },
+    {
+      "number": 68,
+      "project": "webkit",
+      "test": "tests/e2e/foundation.spec.ts:3:1 \u203a POWER starts a WASM tone, controls work, and POWER suspends audio",
+      "seconds": 2.9
+    },
+    {
+      "number": 69,
+      "project": "webkit",
+      "test": "tests/e2e/foundation.spec.ts:34:1 \u203a MessagePort fallback plays and warns when isolation is unavailable",
+      "seconds": 1.9
+    },
+    {
+      "number": 70,
+      "project": "webkit",
+      "test": "tests/e2e/foundation.spec.ts:44:1 \u203a C++ patch bank, held notes, demo phrase and panic work through EngineBridge",
+      "seconds": 2.6
+    },
+    {
+      "number": 71,
+      "project": "webkit",
+      "test": "tests/e2e/foundation.spec.ts:64:1 \u203a Listening room exposes eight decodable six-second WAVs",
+      "seconds": 0.547
+    },
+    {
+      "number": 72,
+      "project": "webkit",
+      "test": "tests/e2e/foundation.spec.ts:76:1 \u203a Offline benchmark cancels, recovers and reports eighteen dry sounds and the full FX rack without opening audio",
+      "seconds": 3.5
+    },
+    {
+      "number": 73,
+      "project": "webkit",
+      "test": "tests/e2e/input.spec.ts:4:1 \u203a Computer chords, octave changes, quality changes and blur release all voices",
+      "seconds": 3.1
+    },
+    {
+      "number": 74,
+      "project": "webkit",
+      "test": "tests/e2e/input.spec.ts:22:1 \u203a Web MIDI requests permission only on Connect and transports MPE notes and sustain",
+      "seconds": 3.0
+    },
+    {
+      "number": 75,
+      "project": "webkit",
+      "test": "tests/e2e/input.spec.ts:43:1 \u203a External input uses an explicit connection and stops its stream on disconnect",
+      "seconds": 2.9
+    },
+    {
+      "number": 76,
+      "project": "webkit",
+      "test": "tests/e2e/input.spec.ts:70:1 \u203a Milestone two listening room delivers four current stereo renders",
+      "seconds": 0.441
+    },
+    {
+      "number": 77,
+      "project": "webkit",
+      "test": "tests/e2e/input.spec.ts:80:1 \u203a Pre-POWER edits survive telemetry arriving before the engine is ready",
+      "seconds": 1.7
+    },
+    {
+      "number": 78,
+      "project": "webkit",
+      "test": "tests/e2e/input.spec.ts:102:1 \u203a reselecting the connected MIDI input preserves its receiver",
+      "seconds": 1.7
+    },
+    {
+      "number": 79,
+      "project": "webkit",
+      "test": "tests/e2e/modulation.spec.ts:12:1 \u203a source drop context menu curves via and live modulation travel through C++",
+      "seconds": 2.5
+    },
+    {
+      "number": 80,
+      "project": "webkit",
+      "test": "tests/e2e/modulation.spec.ts:31:1 \u203a four macros retain UTF-8 labels and useful target ranges",
+      "seconds": 2.4
+    },
+    {
+      "number": 81,
+      "project": "webkit",
+      "test": "tests/e2e/modulation.spec.ts:43:1 \u203a MIDI learn edits ranges persists across reload and imports an opaque backup",
+      "seconds": 4.2
+    },
+    {
+      "number": 82,
+      "project": "webkit",
+      "test": "tests/e2e/modulation.spec.ts:56:1 \u203a MessagePort fallback applies routing and macro labels",
+      "seconds": 2.0
+    },
+    {
+      "number": 83,
+      "project": "webkit",
+      "test": "tests/e2e/modulation.spec.ts:61:1 \u203a six modulation renders decode and their downloads retain measured stereo bytes",
+      "seconds": 0.523
+    },
+    {
+      "number": 84,
+      "project": "webkit",
+      "test": "tests/e2e/modulation.spec.ts:66:1 \u203a rapid matrix edits retain every field until the C++ acknowledgment",
+      "seconds": 1.8
+    },
+    {
+      "number": 85,
+      "project": "webkit",
+      "test": "tests/e2e/modulation.spec.ts:76:1 \u203a steady telemetry leaves static indicators unchanged and active graphics keep moving",
+      "seconds": 3.0
+    },
+    {
+      "number": 86,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:4:1 \u203a transport test projects play stop continue and restart through C++",
+      "seconds": 2.4
+    },
+    {
+      "number": 87,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:9:1 \u203a all step fields poly notes locks lane lengths and keyboard entry are authoritative",
+      "seconds": 3.6
+    },
+    {
+      "number": 88,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:18:1 \u203a chord capture records the held chord inside the engine",
+      "seconds": 1.9
+    },
+    {
+      "number": 89,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:21:1 \u203a MIDI output without clear receives timestamped clock and transport",
+      "seconds": 2.9
+    },
+    {
+      "number": 90,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:30:1 \u203a playhead follows the visible page without marking an unrelated step",
+      "seconds": 4.0
+    },
+    {
+      "number": 91,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:35:1 \u203a a typed numeric draft survives a fresh engine snapshot and commits on blur",
+      "seconds": 2.2
+    },
+    {
+      "number": 92,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:40:1 \u203a five original sequencer renders load with measured stereo WAV metadata",
+      "seconds": 0.547
+    },
+    {
+      "number": 93,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:46:1 \u203a incoming MIDI transport and song position cross EngineBridge to the clock",
+      "seconds": 1.9
+    },
+    {
+      "number": 94,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:53:1 \u203a stale positive device anchors use one calibrated fallback epoch",
+      "seconds": 3.3
+    },
+    {
+      "number": 95,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (shared ring)",
+      "seconds": 4.4
+    },
+    {
+      "number": 96,
+      "project": "webkit",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (MessagePort)",
+      "seconds": 4.4
+    },
+    {
+      "number": 97,
+      "project": "chrome",
+      "test": "tests/e2e/effects.spec.ts:4:1 \u203a effects order is authoritative, keyboard accessible and fixed after space",
+      "seconds": 3.0
+    },
+    {
+      "number": 98,
+      "project": "chrome",
+      "test": "tests/e2e/effects.spec.ts:11:1 \u203a full effects study plays eight voices and retains tails after Stop and bypass",
+      "seconds": 3.9
+    },
+    {
+      "number": 99,
+      "project": "chrome",
+      "test": "tests/e2e/effects.spec.ts:17:1 \u203a ten effects listening studies have valid measured stereo WAVs and released endings",
+      "seconds": 0.275
+    },
+    {
+      "number": 100,
+      "project": "chrome",
+      "test": "tests/e2e/foundation.spec.ts:3:1 \u203a POWER starts a WASM tone, controls work, and POWER suspends audio",
+      "seconds": 2.9
+    },
+    {
+      "number": 101,
+      "project": "chrome",
+      "test": "tests/e2e/foundation.spec.ts:34:1 \u203a MessagePort fallback plays and warns when isolation is unavailable",
+      "seconds": 1.7
+    },
+    {
+      "number": 102,
+      "project": "chrome",
+      "test": "tests/e2e/foundation.spec.ts:44:1 \u203a C++ patch bank, held notes, demo phrase and panic work through EngineBridge",
+      "seconds": 2.3
+    },
+    {
+      "number": 103,
+      "project": "chrome",
+      "test": "tests/e2e/foundation.spec.ts:64:1 \u203a Listening room exposes eight decodable six-second WAVs",
+      "seconds": 0.215
+    },
+    {
+      "number": 104,
+      "project": "chrome",
+      "test": "tests/e2e/foundation.spec.ts:76:1 \u203a Offline benchmark cancels, recovers and reports eighteen dry sounds and the full FX rack without opening audio",
+      "seconds": 3.5
+    },
+    {
+      "number": 105,
+      "project": "chrome",
+      "test": "tests/e2e/input.spec.ts:4:1 \u203a Computer chords, octave changes, quality changes and blur release all voices",
+      "seconds": 3.4
+    },
+    {
+      "number": 106,
+      "project": "chrome",
+      "test": "tests/e2e/input.spec.ts:22:1 \u203a Web MIDI requests permission only on Connect and transports MPE notes and sustain",
+      "seconds": 2.9
+    },
+    {
+      "number": 107,
+      "project": "chrome",
+      "test": "tests/e2e/input.spec.ts:43:1 \u203a External input uses an explicit connection and stops its stream on disconnect",
+      "seconds": 2.9
+    },
+    {
+      "number": 108,
+      "project": "chrome",
+      "test": "tests/e2e/input.spec.ts:70:1 \u203a Milestone two listening room delivers four current stereo renders",
+      "seconds": 0.165
+    },
+    {
+      "number": 109,
+      "project": "chrome",
+      "test": "tests/e2e/input.spec.ts:80:1 \u203a Pre-POWER edits survive telemetry arriving before the engine is ready",
+      "seconds": 1.5
+    },
+    {
+      "number": 110,
+      "project": "chrome",
+      "test": "tests/e2e/input.spec.ts:102:1 \u203a reselecting the connected MIDI input preserves its receiver",
+      "seconds": 1.5
+    },
+    {
+      "number": 111,
+      "project": "chrome",
+      "test": "tests/e2e/modulation.spec.ts:12:1 \u203a source drop context menu curves via and live modulation travel through C++",
+      "seconds": 2.3
+    },
+    {
+      "number": 112,
+      "project": "chrome",
+      "test": "tests/e2e/modulation.spec.ts:31:1 \u203a four macros retain UTF-8 labels and useful target ranges",
+      "seconds": 2.3
+    },
+    {
+      "number": 113,
+      "project": "chrome",
+      "test": "tests/e2e/modulation.spec.ts:43:1 \u203a MIDI learn edits ranges persists across reload and imports an opaque backup",
+      "seconds": 3.9
+    },
+    {
+      "number": 114,
+      "project": "chrome",
+      "test": "tests/e2e/modulation.spec.ts:56:1 \u203a MessagePort fallback applies routing and macro labels",
+      "seconds": 1.9
+    },
+    {
+      "number": 115,
+      "project": "chrome",
+      "test": "tests/e2e/modulation.spec.ts:61:1 \u203a six modulation renders decode and their downloads retain measured stereo bytes",
+      "seconds": 0.194
+    },
+    {
+      "number": 116,
+      "project": "chrome",
+      "test": "tests/e2e/modulation.spec.ts:66:1 \u203a rapid matrix edits retain every field until the C++ acknowledgment",
+      "seconds": 1.7
+    },
+    {
+      "number": 117,
+      "project": "chrome",
+      "test": "tests/e2e/modulation.spec.ts:76:1 \u203a steady telemetry leaves static indicators unchanged and active graphics keep moving",
+      "seconds": 2.8
+    },
+    {
+      "number": 118,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:4:1 \u203a transport test projects play stop continue and restart through C++",
+      "seconds": 2.1
+    },
+    {
+      "number": 119,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:9:1 \u203a all step fields poly notes locks lane lengths and keyboard entry are authoritative",
+      "seconds": 3.9
+    },
+    {
+      "number": 120,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:18:1 \u203a chord capture records the held chord inside the engine",
+      "seconds": 1.6
+    },
+    {
+      "number": 121,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:21:1 \u203a MIDI output without clear receives timestamped clock and transport",
+      "seconds": 2.8
+    },
+    {
+      "number": 122,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:30:1 \u203a playhead follows the visible page without marking an unrelated step",
+      "seconds": 3.8
+    },
+    {
+      "number": 123,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:35:1 \u203a a typed numeric draft survives a fresh engine snapshot and commits on blur",
+      "seconds": 1.9
+    },
+    {
+      "number": 124,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:40:1 \u203a five original sequencer renders load with measured stereo WAV metadata",
+      "seconds": 0.214
+    },
+    {
+      "number": 125,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:46:1 \u203a incoming MIDI transport and song position cross EngineBridge to the clock",
+      "seconds": 1.7
+    },
+    {
+      "number": 126,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:53:1 \u203a stale positive device anchors use one calibrated fallback epoch",
+      "seconds": 3.1
+    },
+    {
+      "number": 127,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (shared ring)",
+      "seconds": 4.3
+    },
+    {
+      "number": 128,
+      "project": "chrome",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (MessagePort)",
+      "seconds": 4.3
+    },
+    {
+      "number": 129,
+      "project": "edge-portable",
+      "test": "tests/e2e/effects.spec.ts:4:1 \u203a effects order is authoritative, keyboard accessible and fixed after space",
+      "seconds": 3.1
+    },
+    {
+      "number": 130,
+      "project": "edge-portable",
+      "test": "tests/e2e/effects.spec.ts:11:1 \u203a full effects study plays eight voices and retains tails after Stop and bypass",
+      "seconds": 3.9
+    },
+    {
+      "number": 131,
+      "project": "edge-portable",
+      "test": "tests/e2e/effects.spec.ts:17:1 \u203a ten effects listening studies have valid measured stereo WAVs and released endings",
+      "seconds": 0.271
+    },
+    {
+      "number": 132,
+      "project": "edge-portable",
+      "test": "tests/e2e/foundation.spec.ts:3:1 \u203a POWER starts a WASM tone, controls work, and POWER suspends audio",
+      "seconds": 2.8
+    },
+    {
+      "number": 133,
+      "project": "edge-portable",
+      "test": "tests/e2e/foundation.spec.ts:34:1 \u203a MessagePort fallback plays and warns when isolation is unavailable",
+      "seconds": 1.7
+    },
+    {
+      "number": 134,
+      "project": "edge-portable",
+      "test": "tests/e2e/foundation.spec.ts:44:1 \u203a C++ patch bank, held notes, demo phrase and panic work through EngineBridge",
+      "seconds": 2.3
+    },
+    {
+      "number": 135,
+      "project": "edge-portable",
+      "test": "tests/e2e/foundation.spec.ts:64:1 \u203a Listening room exposes eight decodable six-second WAVs",
+      "seconds": 0.195
+    },
+    {
+      "number": 136,
+      "project": "edge-portable",
+      "test": "tests/e2e/foundation.spec.ts:76:1 \u203a Offline benchmark cancels, recovers and reports eighteen dry sounds and the full FX rack without opening audio",
+      "seconds": 3.5
+    },
+    {
+      "number": 137,
+      "project": "edge-portable",
+      "test": "tests/e2e/input.spec.ts:4:1 \u203a Computer chords, octave changes, quality changes and blur release all voices",
+      "seconds": 3.5
+    },
+    {
+      "number": 138,
+      "project": "edge-portable",
+      "test": "tests/e2e/input.spec.ts:22:1 \u203a Web MIDI requests permission only on Connect and transports MPE notes and sustain",
+      "seconds": 3.0
+    },
+    {
+      "number": 139,
+      "project": "edge-portable",
+      "test": "tests/e2e/input.spec.ts:43:1 \u203a External input uses an explicit connection and stops its stream on disconnect",
+      "seconds": 2.7
+    },
+    {
+      "number": 140,
+      "project": "edge-portable",
+      "test": "tests/e2e/input.spec.ts:70:1 \u203a Milestone two listening room delivers four current stereo renders",
+      "seconds": 0.169
+    },
+    {
+      "number": 141,
+      "project": "edge-portable",
+      "test": "tests/e2e/input.spec.ts:80:1 \u203a Pre-POWER edits survive telemetry arriving before the engine is ready",
+      "seconds": 1.6
+    },
+    {
+      "number": 142,
+      "project": "edge-portable",
+      "test": "tests/e2e/input.spec.ts:102:1 \u203a reselecting the connected MIDI input preserves its receiver",
+      "seconds": 1.5
+    },
+    {
+      "number": 143,
+      "project": "edge-portable",
+      "test": "tests/e2e/modulation.spec.ts:12:1 \u203a source drop context menu curves via and live modulation travel through C++",
+      "seconds": 2.3
+    },
+    {
+      "number": 144,
+      "project": "edge-portable",
+      "test": "tests/e2e/modulation.spec.ts:31:1 \u203a four macros retain UTF-8 labels and useful target ranges",
+      "seconds": 2.4
+    },
+    {
+      "number": 145,
+      "project": "edge-portable",
+      "test": "tests/e2e/modulation.spec.ts:43:1 \u203a MIDI learn edits ranges persists across reload and imports an opaque backup",
+      "seconds": 4.1
+    },
+    {
+      "number": 146,
+      "project": "edge-portable",
+      "test": "tests/e2e/modulation.spec.ts:56:1 \u203a MessagePort fallback applies routing and macro labels",
+      "seconds": 1.8
+    },
+    {
+      "number": 147,
+      "project": "edge-portable",
+      "test": "tests/e2e/modulation.spec.ts:61:1 \u203a six modulation renders decode and their downloads retain measured stereo bytes",
+      "seconds": 0.179
+    },
+    {
+      "number": 148,
+      "project": "edge-portable",
+      "test": "tests/e2e/modulation.spec.ts:66:1 \u203a rapid matrix edits retain every field until the C++ acknowledgment",
+      "seconds": 1.7
+    },
+    {
+      "number": 149,
+      "project": "edge-portable",
+      "test": "tests/e2e/modulation.spec.ts:76:1 \u203a steady telemetry leaves static indicators unchanged and active graphics keep moving",
+      "seconds": 2.7
+    },
+    {
+      "number": 150,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:4:1 \u203a transport test projects play stop continue and restart through C++",
+      "seconds": 2.2
+    },
+    {
+      "number": 151,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:9:1 \u203a all step fields poly notes locks lane lengths and keyboard entry are authoritative",
+      "seconds": 3.7
+    },
+    {
+      "number": 152,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:18:1 \u203a chord capture records the held chord inside the engine",
+      "seconds": 1.8
+    },
+    {
+      "number": 153,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:21:1 \u203a MIDI output without clear receives timestamped clock and transport",
+      "seconds": 2.7
+    },
+    {
+      "number": 154,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:30:1 \u203a playhead follows the visible page without marking an unrelated step",
+      "seconds": 3.9
+    },
+    {
+      "number": 155,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:35:1 \u203a a typed numeric draft survives a fresh engine snapshot and commits on blur",
+      "seconds": 1.9
+    },
+    {
+      "number": 156,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:40:1 \u203a five original sequencer renders load with measured stereo WAV metadata",
+      "seconds": 0.193
+    },
+    {
+      "number": 157,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:46:1 \u203a incoming MIDI transport and song position cross EngineBridge to the clock",
+      "seconds": 1.8
+    },
+    {
+      "number": 158,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:53:1 \u203a stale positive device anchors use one calibrated fallback epoch",
+      "seconds": 3.2
+    },
+    {
+      "number": 159,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (shared ring)",
+      "seconds": 4.3
+    },
+    {
+      "number": 160,
+      "project": "edge-portable",
+      "test": "tests/e2e/sequencer.spec.ts:62:36 \u203a MIDI delivery continues while UI painting is paused (MessagePort)",
+      "seconds": 4.2
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "url": "https://natura-synth-1gk0eqn0v-campus-chaos.vercel.app",
+  "sourceCommit": "4a92fcce39241f8c7915bf0b29a1015d6716762b",
+  "status": 200,
+  "anonymousStatus": 302,
+  "headers": {
+    "cross-origin-embedder-policy": "require-corp",
+    "cross-origin-opener-policy": "same-origin",
+    "x-content-type-options": "nosniff"
+  },
+  "isolated": true,
+  "binaries": [
+    {
+      "file": "natura-wasm.wasm",
+      "bytes": 335400,
+      "sha256": "23ca08f4d4ec406faf8048cf0ec1dee85673e1506425d1a1a9445ca7d3d1e689"
+    },
+    {
+      "file": "natura-clock.wasm",
+      "bytes": 1097,
+      "sha256": "30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4"
+    }
+  ],
+  "renderHashesMatch": 10,
+  "feedbackScriptCount": 0,
+  "layouts": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fields": [
+        {
+          "name": "EQ mid frequency",
+          "width": 472
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "scrollWidth": 720,
+      "fields": [
+        {
+          "name": "EQ mid frequency",
+          "width": 282
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "fields": [
+        {
+          "name": "EQ mid frequency",
+          "width": 274
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,12 @@
+{
+  "dryMacroLiveMix": 0,
+  "wetMacroLiveMix": 99.99999999999999,
+  "maxAudioDifference": 0.7475374937057495,
+  "rmsAudioDifference": 0.2624260982031035,
+  "errors": 0,
+  "sourceCommit": "4a92fcce39241f8c7915bf0b29a1015d6716762b",
+  "nativeLibrarySha256": "1879f24a7dd322bdda56c8ef148e5f9d5b770340c27a6f134d50f41f5a984325",
+  "methodology": "C++ delay fixture rendered twice, seed 123, 48 kHz High, three audio seconds, 128-frame blocks; macro target spans Mix 0 to 100. Exact helper source and compile flags included.",
+  "helperSource": "#include \"Engine.h\"\n#include <iostream>\n#include <iomanip>\n#include <vector>\n#include <cmath>\nstruct Result{std::vector<float> audio;double live{};unsigned errors{};};\nResult run(bool high){natura::Engine e;if(!e.prepare(48000)||!e.loadEffectFixture(3)||!e.setMacroTarget(0,0,natura::index(natura::Param::fx_delay_mix),0,100))std::abort();const auto& p=natura::parameters[natura::index(natura::Param::macro1_value)];e.setParameter(natura::index(natura::Param::macro1_value),high?p.maximum:p.minimum);e.setSeed(123);e.setPower(true);e.transport(natura::Engine::Transport::Restart);Result result;result.audio.resize(144000);for(unsigned n=0;n<144000;n+=128){const auto count=std::min(128u,144000-n);e.render(count);std::copy_n(e.left(),count,result.audio.data()+n);}result.live=e.modulationValue(natura::index(natura::Param::fx_delay_mix));result.errors=e.eventErrors();return result;}\nint main(){const auto a=run(false),b=run(true);double peak=0,energy=0;for(unsigned i=0;i<a.audio.size();i++){const double d=a.audio[i]-b.audio[i];peak=std::max(peak,std::abs(d));energy+=d*d;}std::cout<<std::setprecision(17)<<\"{\\\"dryMacroLiveMix\\\":\"<<a.live<<\",\\\"wetMacroLiveMix\\\":\"<<b.live<<\",\\\"maxAudioDifference\\\":\"<<peak<<\",\\\"rmsAudioDifference\\\":\"<<std::sqrt(energy/a.audio.size())<<\",\\\"errors\\\":\"<<a.errors+b.errors<<\"}\\n\";return std::abs(a.live)>1e-8||std::abs(b.live-100)>1e-8||peak<.01||a.errors||b.errors;}\n",
+  "compileFlags": "-O3 -DNDEBUG -std=c++20 -arch arm64 -fno-fast-math -ffp-contract=off -Iengine"
+}

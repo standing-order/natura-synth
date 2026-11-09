@@ -1,33 +1,33 @@
 {
-  "date": "2026-11-09T07:43:07.998Z",
-  "revision": "b9f1ecfed5a4903d0bc76633062cb11418b16f0c",
+  "date": "2026-11-09T10:22:12.759Z",
+  "revision": "4a92fcce39241f8c7915bf0b29a1015d6716762b",
   "hardware": "Apple M3",
   "platform": "darwin",
-  "currentRendererSha256": "3c8cc568d2b5eac4ac991bb6c3785d4233e96acd34e76aec58b2ddc31916d225",
+  "currentRendererSha256": "cab2bc4be3bc5d8ae6979aaf2114b10e01a60c022fe4295165a74c6df9e46b58",
   "referenceRendererSha256": "522335c26151e37c7c6ae705eec2153d294e9d2b1be797611388860152f66b67",
   "method": "Alternating matched three-trial native process CPU/audio on Apple M3 arm64; 48 kHz, High 4x, seed123, warmup10 and measured60 audio seconds. No concurrent browser, build or render jobs. Reference is the saved final M4 executable. Dry patches compare unchanged workloads; full FX+sequencer is a new separate workload. M1 acceptance remains open.",
   "cases": [
     {
       "patch": 0,
-      "m4Median": 2.37377,
-      "m5Median": 2.35576,
-      "increasePercent": -0.7587087207269416,
+      "m4Median": 2.24141,
+      "m5Median": 2.27553,
+      "increasePercent": 1.5222560798782814,
       "trials": [
         {
           "m4": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 1.3659,
-            "cpuSeconds": 1.36545,
-            "oneCorePercent": 2.27575,
+            "renderSeconds": 1.38474,
+            "cpuSeconds": 1.37636,
+            "oneCorePercent": 2.29394,
             "oversampling": 4
           },
           "m5": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 1.40075,
-            "cpuSeconds": 1.40035,
-            "oneCorePercent": 2.33392,
+            "renderSeconds": 1.36534,
+            "cpuSeconds": 1.36532,
+            "oneCorePercent": 2.27553,
             "oversampling": 4
           }
         },
@@ -35,17 +35,17 @@
           "m5": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 1.41383,
-            "cpuSeconds": 1.41346,
-            "oneCorePercent": 2.35576,
+            "renderSeconds": 1.37599,
+            "cpuSeconds": 1.37562,
+            "oneCorePercent": 2.2927,
             "oversampling": 4
           },
           "m4": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 1.49849,
-            "cpuSeconds": 1.44009,
-            "oneCorePercent": 2.40015,
+            "renderSeconds": 1.34489,
+            "cpuSeconds": 1.34484,
+            "oneCorePercent": 2.24141,
             "oversampling": 4
           }
         },
@@ -53,17 +53,17 @@
           "m4": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 1.42697,
-            "cpuSeconds": 1.42426,
-            "oneCorePercent": 2.37377,
+            "renderSeconds": 1.33992,
+            "cpuSeconds": 1.33985,
+            "oneCorePercent": 2.23308,
             "oversampling": 4
           },
           "m5": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 1.47556,
-            "cpuSeconds": 1.45494,
-            "oneCorePercent": 2.42491,
+            "renderSeconds": 1.36223,
+            "cpuSeconds": 1.36223,
+            "oneCorePercent": 2.27039,
             "oversampling": 4
           }
         }
@@ -71,25 +71,25 @@
     },
     {
       "patch": 12,
-      "m4Median": 17.4986,
-      "m5Median": 17.9591,
-      "increasePercent": 2.631639102556771,
+      "m4Median": 16.5438,
+      "m5Median": 16.5216,
+      "increasePercent": -0.1341892431001468,
       "trials": [
         {
           "m4": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 15.5274,
-            "cpuSeconds": 12.1517,
-            "oneCorePercent": 20.2529,
+            "renderSeconds": 9.73199,
+            "cpuSeconds": 9.7318,
+            "oneCorePercent": 16.2197,
             "oversampling": 4
           },
           "m5": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 13.3253,
-            "cpuSeconds": 11.1678,
-            "oneCorePercent": 18.613,
+            "renderSeconds": 9.83413,
+            "cpuSeconds": 9.79458,
+            "oneCorePercent": 16.3243,
             "oversampling": 4
           }
         },
@@ -97,17 +97,17 @@
           "m5": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 11.811,
-            "cpuSeconds": 10.7755,
-            "oneCorePercent": 17.9591,
+            "renderSeconds": 9.92066,
+            "cpuSeconds": 9.91298,
+            "oneCorePercent": 16.5216,
             "oversampling": 4
           },
           "m4": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 10.5567,
-            "cpuSeconds": 10.4991,
-            "oneCorePercent": 17.4986,
+            "renderSeconds": 9.93106,
+            "cpuSeconds": 9.93018,
+            "oneCorePercent": 16.5503,
             "oversampling": 4
           }
         },
@@ -115,17 +115,17 @@
           "m4": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 10.5076,
-            "cpuSeconds": 10.4701,
-            "oneCorePercent": 17.4502,
+            "renderSeconds": 9.92707,
+            "cpuSeconds": 9.92628,
+            "oneCorePercent": 16.5438,
             "oversampling": 4
           },
           "m5": {
             "audioSeconds": 60,
             "warmupSeconds": 10,
-            "renderSeconds": 10.486,
-            "cpuSeconds": 10.449,
-            "oneCorePercent": 17.415,
+            "renderSeconds": 10.1156,
+            "cpuSeconds": 10.1022,
+            "oneCorePercent": 16.837,
             "oversampling": 4
           }
         }
@@ -134,34 +134,36 @@
   ],
   "fullEffects": {
     "fixture": 9,
-    "median": 21.7938,
+    "median": 21.0947,
     "trials": [
       {
         "audioSeconds": 60,
         "warmupSeconds": 10,
-        "renderSeconds": 13.2403,
-        "cpuSeconds": 13.0763,
-        "oneCorePercent": 21.7938,
+        "renderSeconds": 12.9604,
+        "cpuSeconds": 12.6568,
+        "oneCorePercent": 21.0947,
         "oversampling": 4
       },
       {
         "audioSeconds": 60,
         "warmupSeconds": 10,
-        "renderSeconds": 13.0678,
-        "cpuSeconds": 13.0556,
-        "oneCorePercent": 21.7593,
+        "renderSeconds": 12.7528,
+        "cpuSeconds": 12.7473,
+        "oneCorePercent": 21.2455,
         "oversampling": 4
       },
       {
         "audioSeconds": 60,
         "warmupSeconds": 10,
-        "renderSeconds": 13.6239,
-        "cpuSeconds": 13.2182,
-        "oneCorePercent": 22.0304,
+        "renderSeconds": 12.6101,
+        "cpuSeconds": 12.61,
+        "oneCorePercent": 21.0167,
         "oversampling": 4
       }
     ]
   },
-  "engineSource": "862e171ef95262edd702128c1f216feddad37e19",
-  "measuredWithUiAndTestEdits": true
+  "engineSource": "f40cb5681897929376b8a786247b01bd05f996b9",
+  "measuredWithUiAndTestEdits": false,
+  "reusedForRuntime": "b8640d55b146a6aaf406e844bc7ae5ea838d01da",
+  "reuseReason": "The measured C++ renderer binary is unchanged; subsequent changes affect browser I/O, host diagnostics, CI and documentation."
 }

@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "b8640d55b146a6aaf406e844bc7ae5ea838d01da",
+  "status": "awaitingAccessApproval",
+  "passed": null,
+  "previousVerifiedSource": "4a92fcce39241f8c7915bf0b29a1015d6716762b",
+  "previousPassed": 150,
+  "previousEvidence": "m5-hosted-tests-before-delivery-poll-2026-11-09.json",
+  "reason": "Automatic approval review requires explicit permission for the existing preview-bypass credential and temporary authenticated browser state."
+}

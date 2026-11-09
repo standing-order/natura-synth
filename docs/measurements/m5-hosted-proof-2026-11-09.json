@@ -1,0 +1,13 @@
+{
+  "status": "awaitingAccessApproval",
+  "deployment": {
+    "id": "dpl_8SKCoMvTh59smtaCKfPNsxQEN4NK",
+    "url": "https://natura-synth-odn7nnwmb-campus-chaos.vercel.app",
+    "state": "READY",
+    "target": null,
+    "sourceCommit": "b8640d55b146a6aaf406e844bc7ae5ea838d01da"
+  },
+  "previousVerifiedSource": "4a92fcce39241f8c7915bf0b29a1015d6716762b",
+  "previousProof": "m5-hosted-proof-before-delivery-poll-2026-11-09.json",
+  "reason": "Automatic approval review requires explicit authorization for the existing preview-bypass credential and temporary browser auth state. No access settings changed."
+}

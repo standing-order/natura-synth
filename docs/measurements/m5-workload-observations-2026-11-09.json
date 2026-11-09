@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "b8640d55b146a6aaf406e844bc7ae5ea838d01da",
+  "polyphonyCapacity": 8,
+  "capacityDefinition": "engine/patch/BasicPatches.h canopyChanges sets voice.polyphony to 8; effects study 9 uses that patch",
+  "methodology": "Seeded musical sequencer fixture. Active voice count is observed in the existing roughly ten-second snapshots; voices are not held continuously. The M1 full-rack CPU target remains unverified.",
+  "ci": {
+    "samples": 61,
+    "minimum": 6,
+    "maximum": 8,
+    "counts": {
+      "6": 9,
+      "7": 1,
+      "8": 51
+    }
+  },
+  "local": {
+    "samples": 61,
+    "minimum": 6,
+    "maximum": 8,
+    "counts": {
+      "6": 8,
+      "7": 4,
+      "8": 49
+    }
+  }
+}

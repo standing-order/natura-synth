@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-09T08:12:07.676Z",
+  "revision": "b1eb65c291c18671a978d247612efeb9e36760f3",
+  "hardware": "Apple M3",
+  "platform": "darwin",
+  "currentRendererSha256": "577ad1cefc3c14b84ad78bb5b32d78639ccc49f0ded6451551171f867411612c",
+  "referenceRendererSha256": "522335c26151e37c7c6ae705eec2153d294e9d2b1be797611388860152f66b67",
+  "method": "Alternating matched three-trial native process CPU/audio on Apple M3 arm64; 48 kHz, High 4x, seed123, warmup10 and measured60 audio seconds. No concurrent browser, build or render jobs. Reference is the saved final M4 executable. Dry patches compare unchanged workloads; full FX+sequencer is a new separate workload. M1 acceptance remains open.",
+  "cases": [
+    {
+      "patch": 0,
+      "m4Median": 2.34431,
+      "m5Median": 2.38054,
+      "increasePercent": 1.5454440752289411,
+      "trials": [
+        {
+          "m4": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 1.42902,
+            "cpuSeconds": 1.42827,
+            "oneCorePercent": 2.38044,
+            "oversampling": 4
+          },
+          "m5": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 1.47873,
+            "cpuSeconds": 1.43069,
+            "oneCorePercent": 2.38449,
+            "oversampling": 4
+          }
+        },
+        {
+          "m5": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 1.42142,
+            "cpuSeconds": 1.42124,
+            "oneCorePercent": 2.36873,
+            "oversampling": 4
+          },
+          "m4": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 1.40774,
+            "cpuSeconds": 1.40658,
+            "oneCorePercent": 2.34431,
+            "oversampling": 4
+          }
+        },
+        {
+          "m4": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 1.39625,
+            "cpuSeconds": 1.396,
+            "oneCorePercent": 2.32667,
+            "oversampling": 4
+          },
+          "m5": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 1.4296,
+            "cpuSeconds": 1.42832,
+            "oneCorePercent": 2.38054,
+            "oversampling": 4
+          }
+        }
+      ]
+    },
+    {
+      "patch": 12,
+      "m4Median": 17.2682,
+      "m5Median": 17.3202,
+      "increasePercent": 0.30113155974564876,
+      "trials": [
+        {
+          "m4": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.2145,
+            "cpuSeconds": 10.2108,
+            "oneCorePercent": 17.018,
+            "oversampling": 4
+          },
+          "m5": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.4449,
+            "cpuSeconds": 10.3137,
+            "oneCorePercent": 17.1895,
+            "oversampling": 4
+          }
+        },
+        {
+          "m5": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.4974,
+            "cpuSeconds": 10.3921,
+            "oneCorePercent": 17.3202,
+            "oversampling": 4
+          },
+          "m4": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.542,
+            "cpuSeconds": 10.3838,
+            "oneCorePercent": 17.3064,
+            "oversampling": 4
+          }
+        },
+        {
+          "m4": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.4034,
+            "cpuSeconds": 10.3609,
+            "oneCorePercent": 17.2682,
+            "oversampling": 4
+          },
+          "m5": {
+            "audioSeconds": 60,
+            "warmupSeconds": 10,
+            "renderSeconds": 10.7112,
+            "cpuSeconds": 10.4654,
+            "oneCorePercent": 17.4423,
+            "oversampling": 4
+          }
+        }
+      ]
+    }
+  ],
+  "fullEffects": {
+    "fixture": 9,
+    "median": 21.7371,
+    "trials": [
+      {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 13.4236,
+        "cpuSeconds": 13.035,
+        "oneCorePercent": 21.725,
+        "oversampling": 4
+      },
+      {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 13.234,
+        "cpuSeconds": 13.0422,
+        "oneCorePercent": 21.7371,
+        "oversampling": 4
+      },
+      {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 13.4174,
+        "cpuSeconds": 13.1138,
+        "oneCorePercent": 21.8563,
+        "oversampling": 4
+      }
+    ]
+  },
+  "engineSource": "8e3d02385bf8e52a16a3860e8396c1c9c8ca448f",
+  "measuredWithUiAndTestEdits": false
+}

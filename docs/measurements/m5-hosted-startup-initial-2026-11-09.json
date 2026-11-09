@@ -1,0 +1,14 @@
+{
+  "source": "b1eb65c291c18671a978d247612efeb9e36760f3",
+  "result": {
+    "passed": 139,
+    "failed": 1
+  },
+  "browser": "WebKit on macOS",
+  "test": "steady telemetry leaves static indicators unchanged and active graphics keep moving",
+  "observedStaticAttributeWrites": 2,
+  "required": 0,
+  "renderedFramesAtFailure": 10240,
+  "resolution": "Anchor the observation to actual rendered frames and avoid setting already-equal SVG attributes. The zero-mutation requirement is unchanged. Five hosted startup-wait repeats, five local updated-UI repeats and the subsequent full 140-check hosted suite pass.",
+  "subsequentRuntime": "17cd4e30276f9d2db6822c3684423b644f8d63cc"
+}

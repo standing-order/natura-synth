@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "b8640d55b146a6aaf406e844bc7ae5ea838d01da",
+  "methodology": "Direct final local binary instantiation; CI bytes match. Each fixed memory rejects grow(1).",
+  "modules": [
+    {
+      "file": "natura-wasm.wasm",
+      "bytes": 335400,
+      "sha256": "23ca08f4d4ec406faf8048cf0ec1dee85673e1506425d1a1a9445ca7d3d1e689",
+      "imports": [],
+      "memoryBytes": 67108864,
+      "grew": false,
+      "parameters": 228,
+      "telemetryWidth": 579,
+      "effectFixtures": 10,
+      "defaultOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fixedSlotMoveAccepted": 0
+    },
+    {
+      "file": "natura-clock.wasm",
+      "bytes": 1097,
+      "sha256": "30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4",
+      "imports": [],
+      "memoryBytes": 65536,
+      "grew": false
+    }
+  ]
+}

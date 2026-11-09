@@ -1,0 +1,12 @@
+{
+  "deployment": {
+    "id": "dpl_8SKCoMvTh59smtaCKfPNsxQEN4NK",
+    "url": "https://natura-synth-odn7nnwmb-campus-chaos.vercel.app",
+    "state": "READY",
+    "target": null,
+    "sourceCommit": "b8640d55b146a6aaf406e844bc7ae5ea838d01da"
+  },
+  "anonymousStatus": 302,
+  "redirectDestination": "https://vercel.com/sso-api",
+  "authenticatedVerification": "Pending access approval; no preview-bypass credential used"
+}
