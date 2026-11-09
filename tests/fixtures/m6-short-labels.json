@@ -1,0 +1,50 @@
+{
+  "osc3.keyboard": {
+    "before": "KEYBOARD",
+    "after": "KBD"
+  },
+  "filter.contour": {
+    "before": "FILTERCO",
+    "after": "CONTOUR"
+  },
+  "filter.keytrack": {
+    "before": "FILTERKE",
+    "after": "TRACK"
+  },
+  "filter.drive": {
+    "before": "FILTERDR",
+    "after": "DRIVE"
+  },
+  "filter.basscomp": {
+    "before": "BASSCOMP",
+    "after": "BASS"
+  },
+  "filter.mode": {
+    "before": "LADDERMO",
+    "after": "MODE"
+  },
+  "filterenv.releasetie": {
+    "before": "RELEASET",
+    "after": "R = D"
+  },
+  "ampenv.releasetie": {
+    "before": "RELEASET",
+    "after": "R = D"
+  },
+  "master.tune": {
+    "before": "MASTERTU",
+    "after": "TUNE"
+  },
+  "master.drive": {
+    "before": "MASTERDR",
+    "after": "DRIVE"
+  },
+  "midi.bendup": {
+    "before": "PITCHBEN",
+    "after": "BEND UP"
+  },
+  "midi.benddown": {
+    "before": "PITCHBEN",
+    "after": "BEND DN"
+  }
+}

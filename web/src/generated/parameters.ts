@@ -467,7 +467,7 @@ export const parameters = [
   {
     "id": "osc3.keyboard",
     "name": "OSC 3 keyboard",
-    "shortName": "KEYBOARD",
+    "shortName": "KBD",
     "group": "Oscillator 3",
     "min": 0,
     "max": 1,
@@ -801,7 +801,7 @@ export const parameters = [
   {
     "id": "filter.contour",
     "name": "Filter contour amount",
-    "shortName": "FILTERCO",
+    "shortName": "CONTOUR",
     "group": "Ladder filter",
     "min": -8,
     "max": 8,
@@ -824,7 +824,7 @@ export const parameters = [
   {
     "id": "filter.keytrack",
     "name": "Filter key track",
-    "shortName": "FILTERKE",
+    "shortName": "TRACK",
     "group": "Ladder filter",
     "min": 0,
     "max": 1,
@@ -865,7 +865,7 @@ export const parameters = [
   {
     "id": "filter.drive",
     "name": "Filter drive",
-    "shortName": "FILTERDR",
+    "shortName": "DRIVE",
     "group": "Ladder filter",
     "min": 0,
     "max": 10,
@@ -888,7 +888,7 @@ export const parameters = [
   {
     "id": "filter.basscomp",
     "name": "Bass compensation",
-    "shortName": "BASSCOMP",
+    "shortName": "BASS",
     "group": "Ladder filter",
     "min": 0,
     "max": 1,
@@ -911,7 +911,7 @@ export const parameters = [
   {
     "id": "filter.mode",
     "name": "Ladder mode",
-    "shortName": "LADDERMO",
+    "shortName": "MODE",
     "group": "Ladder filter",
     "min": 0,
     "max": 3,
@@ -1047,7 +1047,7 @@ export const parameters = [
   {
     "id": "filterenv.releasetie",
     "name": "Filter contour R = D",
-    "shortName": "RELEASET",
+    "shortName": "R = D",
     "group": "Filter contour",
     "min": 0,
     "max": 1,
@@ -1188,7 +1188,7 @@ export const parameters = [
   {
     "id": "ampenv.releasetie",
     "name": "Loudness contour R = D",
-    "shortName": "RELEASET",
+    "shortName": "R = D",
     "group": "Loudness contour",
     "min": 0,
     "max": 1,
@@ -1383,7 +1383,7 @@ export const parameters = [
   {
     "id": "master.tune",
     "name": "Master tune",
-    "shortName": "MASTERTU",
+    "shortName": "TUNE",
     "group": "Controllers",
     "min": -100,
     "max": 100,
@@ -1430,7 +1430,7 @@ export const parameters = [
   {
     "id": "master.drive",
     "name": "Master drive",
-    "shortName": "MASTERDR",
+    "shortName": "DRIVE",
     "group": "Output",
     "min": 0,
     "max": 10,
@@ -2329,7 +2329,7 @@ export const parameters = [
   {
     "id": "midi.bendup",
     "name": "Pitch bend up",
-    "shortName": "PITCHBEN",
+    "shortName": "BEND UP",
     "group": "Controllers",
     "min": 0,
     "max": 24,
@@ -2352,7 +2352,7 @@ export const parameters = [
   {
     "id": "midi.benddown",
     "name": "Pitch bend down",
-    "shortName": "PITCHBEN",
+    "shortName": "BEND DN",
     "group": "Controllers",
     "min": 0,
     "max": 24,
