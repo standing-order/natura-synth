@@ -39,8 +39,8 @@ test('a typed numeric draft survives a fresh engine snapshot and commits on blur
 });
 test('five original sequencer renders load with measured stereo WAV metadata',async({page})=>{
   await page.goto('/renders/m4/index.html');await expect(page.getByRole('heading',{name:'Sequencer listening room',exact:true})).toBeVisible();const players=page.locator('audio');await expect(players).toHaveCount(5);await expect.poll(()=>players.evaluateAll(nodes=>nodes.filter(n=>n.duration===10&&n.readyState>=1).length)).toBe(5);
-  const metadata=await(await page.request.get('/renders/m4/metrics.json')).json();expect(metadata.results).toHaveLength(5);expect(metadata.effects).toBe(false);expect(metadata.normalization).toBe(false);
-  for(const item of metadata.results){const response=await page.request.get('/renders/m4/'+item.file);expect(response.ok()).toBe(true);const bytes=await response.body();expect(bytes.length).toBe(3840044);expect(bytes.readUInt16LE(20)).toBe(3);expect(bytes.readUInt16LE(22)).toBe(2);expect(bytes.readUInt32LE(24)).toBe(48000);expect(item.peakDbFS).toBeLessThan(0);expect(Math.abs(item.dc)).toBeLessThan(.001);}
+  const metadata=await(await page.request.get('/renders/m4/metrics.json')).json();expect(metadata.results).toHaveLength(5);expect(metadata.effects).toBe(false);expect(metadata.normalization).toBe(false);expect(metadata.endingFadeMs).toBe(10);
+  for(const item of metadata.results){const response=await page.request.get('/renders/m4/'+item.file);expect(response.ok()).toBe(true);const bytes=await response.body();expect(bytes.length).toBe(3840044);expect(bytes.readUInt16LE(20)).toBe(3);expect(bytes.readUInt16LE(22)).toBe(2);expect(bytes.readUInt32LE(24)).toBe(48000);expect(bytes.readFloatLE(bytes.length-8)).toBe(0);expect(bytes.readFloatLE(bytes.length-4)).toBe(0);expect(item.peakDbFS).toBeLessThan(0);expect(Math.abs(item.dc)).toBeLessThan(.001);}
 });
 
 test('incoming MIDI transport and song position cross EngineBridge to the clock',async({page})=>{

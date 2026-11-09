@@ -21,7 +21,7 @@ void u32(std::ofstream& s,std::uint32_t v){u16(s,v&65535);u16(s,v>>16);}
 int main(int argc,char** argv){
   static_assert(std::endian::native==std::endian::little);
   unsigned rate=48000,block=128,patch=0,factor=8,seed=1,note=48,sequence=~0u;double seconds=6,warmup=0;
-  std::string wav,raw,rawRight,midiIn,midiOut;bool benchmark=false,diagnostic=false,demo=false,qualitySet=false;
+  std::string wav,raw,rawRight,midiIn,midiOut;bool benchmark=false,diagnostic=false,demo=false,qualitySet=false,fadeOut=false;
   std::vector<std::pair<unsigned,float>> overrides;
   for(int i=1;i<argc;i++){
     const std::string arg=argv[i];
@@ -33,6 +33,7 @@ int main(int argc,char** argv){
     }
     if(arg=="--diagnostic"){diagnostic=true;continue;}
     if(arg=="--demo"){demo=true;continue;}
+    if(arg=="--fade-out"){fadeOut=true;continue;}
     if(i+1>=argc){std::cerr<<"Missing argument\n";return 1;}
     const std::string value=argv[++i];
     try{
@@ -75,12 +76,16 @@ int main(int argc,char** argv){
     else{if(benchmark)engine.holdFixture();else engine.noteOn(note,100);if(!benchmark)engine.noteOff(note,static_cast<unsigned>(rate*seconds*0.7));}
   }
   const auto frames=static_cast<std::uint32_t>(rate*seconds);
+  const auto fadeFrames=static_cast<unsigned>(rate*.01);
+  if(fadeOut&&(benchmark||frames<fadeFrames))return 1;
+  const auto fadeStart=fadeOut?frames-fadeFrames:frames;
   std::vector<float> audio(frames),right(frames);
   for(auto remaining=static_cast<std::uint32_t>(rate*warmup);remaining;){const auto count=std::min(block,remaining);if(!engine.render(count))return 1;remaining-=count;}
   const auto start=std::chrono::steady_clock::now();
   const auto cpuStart=std::clock();
   for(std::uint32_t offset=0;offset<frames;){
-    const auto count=std::min(block,frames-offset);if(!engine.render(count))return 1;
+    if(offset==fadeStart)engine.setPower(false);
+    const auto count=std::min({block,frames-offset,offset<fadeStart?fadeStart-offset:frames-offset});if(!engine.render(count))return 1;
     std::copy_n(engine.left(),count,audio.data()+offset);std::copy_n(engine.right(),count,right.data()+offset);offset+=count;
   }
   const double elapsed=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
