@@ -199,3 +199,17 @@ TEST_CASE("Late MIDI delivery keeps the device timestamp tempo", "[sequencer][mi
     std::cout<<"MIDI_LATE bpm="<<bpm<<" maxReferenceErrorPercent="<<worst<<" maxRunningRateErrorPercent="<<worstRate<<"\n";CHECK(worst<.000001);CHECK(worstRate<=.5);CHECK(engine.eventErrors()==0);
   }
 }
+TEST_CASE("Device anchor screening rejects positive but stale clock epochs", "[sequencer][midi-clock]"){
+  using Mapper=natura::seq::ClockMapper;
+  CHECK(Mapper::anchorValid(103000,3,103050,3.05,.01,.04));
+  CHECK(Mapper::anchorValid(103050,3,103050,3.05,.01,.04));
+  CHECK_FALSE(Mapper::anchorValid(105050,3.05,103050,3.05,.003,0));
+  CHECK_FALSE(Mapper::anchorValid(103050,.85,103050,3.05,.003,0));
+  CHECK_FALSE(Mapper::anchorValid(103050,0,103050,3.05,.003,0));
+  CHECK_FALSE(Mapper::anchorValid(NAN,3,103050,3.05,.003,0));
+}
+TEST_CASE("Spurious device epoch jumps cannot move announced MIDI timestamps", "[sequencer][midi-clock]"){
+  natura::seq::ClockMapper mapper;REQUIRE(mapper.prepare(48000));mapper.observe(100000,0);double previous=mapper.timestamp(0),worst=0;
+  for(unsigned i=1;i<1000;i++){const double seconds=i/48.;mapper.observe(100000+seconds*1000+(i%17==0?338.783832934:0),seconds);const double stamp=mapper.timestamp(i*1000.);worst=std::max(worst,std::abs(stamp-previous-1000./48));previous=stamp;}
+  std::cout<<"HOST_MAP_OUTLIER maxIntervalJitterMs="<<worst<<"\n";CHECK(worst<1e-8);mapper.reset();mapper.observe(200000,0);CHECK(mapper.timestamp(0)==200000);
+}

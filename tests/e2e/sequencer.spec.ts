@@ -49,3 +49,12 @@ test('incoming MIDI transport and song position cross EngineBridge to the clock'
   const send=async(bytes:number[])=>page.evaluate(bytes=>(window as any).__clockInput.onmidimessage({data:new Uint8Array(bytes),timeStamp:performance.now()}),bytes);
   const output=page.locator('output[aria-label="Transport position"]');await send([0xfa]);await expect(output).toContainText('Playing');await send([0xf2,32,0]);await expect(output).toContainText('quarter 8.');await send([0xfc]);await expect(output).toContainText('Stopped');await send([0xfb]);await expect(output).toContainText('Playing');
 });
+
+test('stale positive device anchors use one calibrated fallback epoch',async({page})=>{
+  await page.addInitScript(()=>{
+    AudioContext.prototype.getOutputTimestamp=function(){return {performanceTime:performance.now()+2200,contextTime:Math.max(.001,this.currentTime)};};
+    const sent:any[]=[];const output={id:'stale-clock',name:'Stale anchor sink',state:'connected',open:async()=>{},close:async()=>{},send:(bytes:Iterable<number>,timestamp:number)=>sent.push({bytes:Array.from(bytes),timestamp,received:performance.now()})};Object.assign(window,{__staleMidi:sent});Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map(),outputs:new Map([['stale-clock',output]]),onstatechange:null})});
+  });
+  await power(page);await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();await page.getByRole('combobox',{name:'MIDI clock output',exact:true}).selectOption('stale-clock');await page.getByRole('combobox',{name:'Send MIDI clock',exact:true}).selectOption('1');await page.getByRole('button',{name:'Play',exact:true}).click();await expect.poll(()=>page.evaluate(()=>(window as any).__staleMidi.filter((e:any)=>e.bytes[0]===0xf8).length)).toBeGreaterThan(24);
+  const result=await page.evaluate(()=>{const clocks=(window as any).__staleMidi.filter((e:any)=>e.bytes[0]===0xf8);return {leads:clocks.map((e:any)=>e.timestamp-e.received),intervals:clocks.slice(1).map((e:any,i:number)=>e.timestamp-clocks[i].timestamp)};});await test.info().attach('stale-anchor-clock.json',{body:JSON.stringify(result),contentType:'application/json'});expect(Math.min(...result.leads)).toBeGreaterThan(0);expect(Math.max(...result.leads)).toBeLessThan(250);expect(Math.max(...result.intervals.map((n:number)=>Math.abs(n-1000/48)))).toBeLessThanOrEqual(1);
+});
