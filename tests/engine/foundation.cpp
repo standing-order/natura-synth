@@ -50,6 +50,7 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   accepted &= engine.setParameter(0, 880);
   accepted &= engine.noteOn(48,100);
   accepted &= engine.loadBasicPatch(3);
+  for(const auto parameter:natura::fx::enabledParameters)accepted &= engine.setParameter(parameter,1);
   engine.setParameter(natura::index(natura::Param::voice_mode),2);
   engine.setParameter(natura::index(natura::Param::unison_enabled),1);
   engine.setParameter(natura::index(natura::Param::unison_count),4);
@@ -60,7 +61,9 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   engine.midi(0xb0,64,127);engine.midi(0x91,60,100);engine.keyboard(0,true);
   for (int i = 0; i < 1024; i++) { accepted &= engine.render(128); if(i==256)engine.setParameter(natura::index(natura::Param::quality_mode),2);
     if(i==512){accepted &= engine.noteOff(48);engine.midi(0xb0,64,0);engine.keyboard(0,false);}
-    if(i==768)engine.setParameter(natura::index(natura::Param::voice_mode),3); }
+    if(i==384){accepted &= engine.moveEffect(0,4);accepted &= engine.setParameter(natura::index(natura::Param::fx_reverb_mode),2);}
+    if(i==640){accepted &= engine.setParameter(natura::index(natura::Param::fx_delay_mode),2);accepted &= engine.setParameter(natura::index(natura::Param::fx_bypass),1);}
+    if(i==768){engine.setParameter(natura::index(natura::Param::voice_mode),3);engine.setParameter(natura::index(natura::Param::fx_bypass),0);} }
   trackAllocation = false;
   REQUIRE(accepted); REQUIRE(allocations == 0);REQUIRE(engine.eventErrors()==0);
 }

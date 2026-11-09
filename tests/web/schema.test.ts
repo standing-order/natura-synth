@@ -20,3 +20,9 @@ it('preserves M3 identities and makes the schema-5 configuration metadata transi
     expect(parameters[index].automatable).toBe(changed.includes(previous[index].id)?false:previous[index].automatable);
   }
 });
+
+it('preserves every shipped M4 parameter field and appends FX identities',()=>{
+  const previous=JSON.parse(readFileSync('tests/fixtures/m4-parameter-ids.json','utf8'));
+  for(let index=0;index<previous.length;index++)expect(parameters[index]).toEqual(previous[index]);
+  expect(parameters.length).toBe(228);expect(parameters[previous.length].id).toBe('fx.bypass');
+});

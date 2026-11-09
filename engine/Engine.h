@@ -2,6 +2,8 @@
 #include "voice/VoiceBank.h"
 #include "mod/MidiLearn.h"
 #include "seq/Arpeggiator.h"
+#include "fx/Rack.h"
+#include "fx/Output.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -47,7 +49,7 @@ public:
   unsigned activeVoices()const noexcept {return bank_.activeVoices();}
   float voiceLevel(unsigned i)const noexcept {return static_cast<float>(bank_.voiceLevel(i));}
   std::uint64_t steals()const noexcept {return bank_.steals();}
-  double preLimiterPeak()const noexcept {return bank_.preLimiterPeak();}
+  double preLimiterPeak()const noexcept {return std::max(bank_.preLimiterPeak(),fxOutput_.peak());}
   unsigned patch()const noexcept {return patch_;}
   unsigned eventErrors()const noexcept {return eventErrors_;}
   double expressionBend(unsigned channel)const noexcept {return channel<expressions_.size()?expressions_[channel].note.bend+expressions_[channel].global.bend:0;}
@@ -75,6 +77,7 @@ public:
   const seq::Sequencer& sequencer()const noexcept{return sequencer_;}
   bool selectPattern(unsigned pattern,unsigned boundary)noexcept;
   bool loadSequence(unsigned fixture)noexcept;
+  bool loadEffectFixture(unsigned fixture)noexcept;
   bool captureChord()noexcept{const bool ok=arp_.capture();if(ok)++sequenceRevision_;return ok;}
   const seq::Arpeggiator& arpeggiator()const noexcept{return arp_;}
   bool countingIn()const noexcept{return transportClock_.running()&&!transportClock_.reached(sequenceStartBeat_);}
@@ -84,6 +87,8 @@ public:
   double midiHostOffset()const noexcept{return hostFrame_;}
   bool sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f)noexcept;
   unsigned sequenceRevision()const noexcept{return sequenceRevision_+sequencer_.revision();}
+  const fx::Rack& effects()const noexcept{return effects_;}
+  bool moveEffect(unsigned from,unsigned to)noexcept {if(!effects_.move(from,to))return false;++stateRevision_;return true;}
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
 private:
   enum class Kind {Note,Midi,Transport,Tempo};
@@ -135,6 +140,7 @@ private:
   unsigned stateRevision_{};
   mod::MidiLearn learn_{},learnStaging_{};
   Values queuedValues_{};std::array<bool,parameters.size()> queuedOverrides_{};
+  fx::Rack effects_{};fx::Output fxOutput_{};fx::Ramp fxBlend_{};
   seq::Clock transportClock_{};seq::Sequencer sequencer_{};seq::Arpeggiator arp_{};
   std::array<MidiOut,256> midiOutput_{};unsigned midiOutputRead_{},midiOutputWrite_{};
   std::array<std::array<bool,128>,VoiceBank::channels> transposeHeld_{};

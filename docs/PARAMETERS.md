@@ -174,3 +174,61 @@ Generated from params/parameters.json. Only implemented controls are exposed. Gr
 | arp.globalswing | Follow global swing | 0 to 1  | 1 | Uses the transport swing for the arpeggiator. Adjust while the transport plays to hear the result. |
 | arp.chordmemory | Chord memory | 0 to 1  | 0 | Transposes the captured chord from a single key. Adjust while the transport plays to hear the result. |
 | seq.slidetime | Sequencer slide time | 5 to 500 ms | 80 | Sets per-step slide duration without changing the voice glide control. Adjust while the transport plays to hear the result. |
+| fx.bypass | FX Bypass | 0 to 1  | 0 | FX Bypass. Changes are smoothed in the portable engine. |
+| fx.drive.enabled | Drive enabled | 0 to 1  | 0 | Drive enabled. Changes are smoothed in the portable engine. |
+| fx.drive.mode | Drive character | 0 to 3  | 0 | Drive character. Changes are smoothed in the portable engine. |
+| fx.drive.amount | Drive amount | 0 to 24 dB | 6 | Drive amount. Changes are smoothed in the portable engine. |
+| fx.drive.tone | Drive tone | 0 to 100 % | 60 | Drive tone. Changes are smoothed in the portable engine. |
+| fx.drive.mix | Drive mix | 0 to 100 % | 100 | Drive mix. Changes are smoothed in the portable engine. |
+| fx.drive.output | Drive output | -18 to 12 dB | 0 | Drive output. Changes are smoothed in the portable engine. |
+| fx.ensemble.enabled | Ensemble enabled | 0 to 1  | 0 | Ensemble enabled. Changes are smoothed in the portable engine. |
+| fx.ensemble.mode | Ensemble character | 0 to 2  | 2 | Ensemble character. Changes are smoothed in the portable engine. |
+| fx.ensemble.rate | Ensemble rate | 0.05 to 5 Hz | 0.6 | Ensemble rate. Changes are smoothed in the portable engine. |
+| fx.ensemble.depth | Ensemble depth | 0 to 100 % | 50 | Ensemble depth. Changes are smoothed in the portable engine. |
+| fx.ensemble.width | Ensemble width | 0 to 100 % | 80 | Ensemble width. Changes are smoothed in the portable engine. |
+| fx.ensemble.mix | Ensemble mix | 0 to 100 % | 35 | Ensemble mix. Changes are smoothed in the portable engine. |
+| fx.phaser.enabled | Phaser enabled | 0 to 1  | 0 | Phaser enabled. Changes are smoothed in the portable engine. |
+| fx.phaser.stages | Phaser stages | 0 to 2  | 1 | Phaser stages. Changes are smoothed in the portable engine. |
+| fx.phaser.rate | Phaser rate | 0.03 to 8 Hz | 0.3 | Phaser rate. Changes are smoothed in the portable engine. |
+| fx.phaser.sync | Phaser sync | 0 to 1  | 0 | Phaser sync. Changes are smoothed in the portable engine. |
+| fx.phaser.division | Phaser division | 0 to 8  | 6 | Phaser division. Changes are smoothed in the portable engine. |
+| fx.phaser.depth | Phaser depth | 0 to 100 % | 70 | Phaser depth. Changes are smoothed in the portable engine. |
+| fx.phaser.feedback | Phaser feedback | -90 to 90 % | 20 | Phaser feedback. Changes are smoothed in the portable engine. |
+| fx.phaser.spread | Phaser spread | 0 to 180 deg | 45 | Phaser spread. Changes are smoothed in the portable engine. |
+| fx.phaser.quadrature | Phaser quadrature | 0 to 1  | 1 | Phaser quadrature. Changes are smoothed in the portable engine. |
+| fx.phaser.mix | Phaser mix | 0 to 100 % | 35 | Phaser mix. Changes are smoothed in the portable engine. |
+| fx.delay.enabled | Delay enabled | 0 to 1  | 0 | Delay enabled. Changes are smoothed in the portable engine. |
+| fx.delay.mode | Delay character | 0 to 2  | 0 | Delay character. Changes are smoothed in the portable engine. |
+| fx.delay.time | Delay time | 5 to 2000 ms | 375 | Delay time. Changes are smoothed in the portable engine. |
+| fx.delay.sync | Delay sync | 0 to 1  | 0 | Delay sync. Changes are smoothed in the portable engine. |
+| fx.delay.division | Delay division | 0 to 8  | 6 | Delay division. Changes are smoothed in the portable engine. |
+| fx.delay.feedback | Delay feedback | 0 to 115 % | 40 | Delay feedback. Changes are smoothed in the portable engine. |
+| fx.delay.pingpong | Delay ping-pong | 0 to 1  | 1 | Delay ping-pong. Changes are smoothed in the portable engine. |
+| fx.delay.highpass | Delay loop high-pass | 10 to 2000 Hz | 80 | Delay loop high-pass. Changes are smoothed in the portable engine. |
+| fx.delay.lowpass | Delay loop low-pass | 500 to 20000 Hz | 8000 | Delay loop low-pass. Changes are smoothed in the portable engine. |
+| fx.delay.duck | Delay ducking | 0 to 100 % | 20 | Delay ducking. Changes are smoothed in the portable engine. |
+| fx.delay.mix | Delay mix | 0 to 100 % | 25 | Delay mix. Changes are smoothed in the portable engine. |
+| fx.reverb.enabled | Reverb enabled | 0 to 1  | 0 | Reverb enabled. Changes are smoothed in the portable engine. |
+| fx.reverb.mode | Reverb character | 0 to 2  | 0 | Reverb character. Changes are smoothed in the portable engine. |
+| fx.reverb.springs | Reverb spring count | 2 to 3  | 3 | Reverb spring count. Changes are smoothed in the portable engine. |
+| fx.reverb.size | Reverb size / tension | 0 to 100 % | 50 | Reverb size / tension. Changes are smoothed in the portable engine. |
+| fx.reverb.decay | Reverb decay | 0.2 to 20 s | 2.5 | Reverb decay. Changes are smoothed in the portable engine. |
+| fx.reverb.predelay | Reverb pre-delay | 0 to 250 ms | 20 | Reverb pre-delay. Changes are smoothed in the portable engine. |
+| fx.reverb.damping | Reverb damping | 0 to 100 % | 50 | Reverb damping. Changes are smoothed in the portable engine. |
+| fx.reverb.width | Reverb width | 0 to 100 % | 80 | Reverb width. Changes are smoothed in the portable engine. |
+| fx.reverb.mix | Reverb mix | 0 to 100 % | 20 | Reverb mix. Changes are smoothed in the portable engine. |
+| fx.eq.enabled | EQ enabled | 0 to 1  | 0 | EQ enabled. Changes are smoothed in the portable engine. |
+| fx.eq.low | EQ low shelf | -12 to 12 dB | 0 | EQ low shelf. Changes are smoothed in the portable engine. |
+| fx.eq.midfreq | EQ mid frequency | 150 to 8000 Hz | 1000 | EQ mid frequency. Changes are smoothed in the portable engine. |
+| fx.eq.mid | EQ mid gain | -12 to 12 dB | 0 | EQ mid gain. Changes are smoothed in the portable engine. |
+| fx.eq.high | EQ high shelf | -12 to 12 dB | 0 | EQ high shelf. Changes are smoothed in the portable engine. |
+| fx.eq.highpass | EQ high-pass | 10 to 1000 Hz | 20 | EQ high-pass. Changes are smoothed in the portable engine. |
+| fx.eq.lowpass | EQ low-pass | 2000 to 20000 Hz | 20000 | EQ low-pass. Changes are smoothed in the portable engine. |
+| fx.eq.mix | EQ mix | 0 to 100 % | 100 | EQ mix. Changes are smoothed in the portable engine. |
+| fx.comp.enabled | Comp enabled | 0 to 1  | 0 | Comp enabled. Changes are smoothed in the portable engine. |
+| fx.comp.threshold | Comp threshold | -60 to 0 dB | -18 | Comp threshold. Changes are smoothed in the portable engine. |
+| fx.comp.ratio | Comp ratio | 1 to 20 :1 | 3 | Comp ratio. Changes are smoothed in the portable engine. |
+| fx.comp.attack | Comp attack | 0.1 to 100 ms | 10 | Comp attack. Changes are smoothed in the portable engine. |
+| fx.comp.release | Comp release | 10 to 1000 ms | 120 | Comp release. Changes are smoothed in the portable engine. |
+| fx.comp.makeup | Comp makeup | -12 to 18 dB | 0 | Comp makeup. Changes are smoothed in the portable engine. |
+| fx.comp.mix | Comp mix | 0 to 100 % | 100 | Comp mix. Changes are smoothed in the portable engine. |

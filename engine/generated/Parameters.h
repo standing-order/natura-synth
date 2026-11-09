@@ -4,7 +4,7 @@
 #include <string_view>
 namespace natura {
 struct Parameter { std::string_view id; float minimum, maximum, initial, smoothingMs, skew; bool logarithmic,modulatable,automatable,learnable; unsigned scope; float modSpan,quantum; };
-inline constexpr std::array<Parameter, 170> parameters {{
+inline constexpr std::array<Parameter, 228> parameters {{
   {"test.frequency", 20.0f, 2000.0f, 220.0f, 10.0f, 0.35f, true, false, false, false, 0, 1.0f, 0.0f},
   {"master.volume", 0.0f, 1.0f, 0.2f, 10.0f, 1.0f, false, true, true, true, 1, 1.0f, 0.0f},
   {"test.enabled", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, true, 0, 1.0f, 1.0f},
@@ -174,9 +174,67 @@ inline constexpr std::array<Parameter, 170> parameters {{
   {"arp.swing", 50.0f, 75.0f, 50.0f, 5.0f, 1.0f, false, false, true, true, 1, 1.0f, 0.1f},
   {"arp.globalswing", 0.0f, 1.0f, 1.0f, 5.0f, 1.0f, false, false, true, true, 1, 1.0f, 1.0f},
   {"arp.chordmemory", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, true, 1, 1.0f, 1.0f},
-  {"seq.slidetime", 5.0f, 500.0f, 80.0f, 5.0f, 1.0f, false, false, true, true, 1, 1.0f, 0.0f}
+  {"seq.slidetime", 5.0f, 500.0f, 80.0f, 5.0f, 1.0f, false, false, true, true, 1, 1.0f, 0.0f},
+  {"fx.bypass", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.drive.enabled", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.drive.mode", 0.0f, 3.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.drive.amount", 0.0f, 24.0f, 6.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.drive.tone", 0.0f, 100.0f, 60.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.drive.mix", 0.0f, 100.0f, 100.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.drive.output", -18.0f, 12.0f, 0.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.ensemble.enabled", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.ensemble.mode", 0.0f, 2.0f, 2.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.ensemble.rate", 0.05f, 5.0f, 0.6f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.ensemble.depth", 0.0f, 100.0f, 50.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.ensemble.width", 0.0f, 100.0f, 80.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.ensemble.mix", 0.0f, 100.0f, 35.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.phaser.enabled", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.phaser.stages", 0.0f, 2.0f, 1.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.phaser.rate", 0.03f, 8.0f, 0.3f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.phaser.sync", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.phaser.division", 0.0f, 8.0f, 6.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.phaser.depth", 0.0f, 100.0f, 70.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.phaser.feedback", -90.0f, 90.0f, 20.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.phaser.spread", 0.0f, 180.0f, 45.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.phaser.quadrature", 0.0f, 1.0f, 1.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.phaser.mix", 0.0f, 100.0f, 35.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.delay.enabled", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.delay.mode", 0.0f, 2.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.delay.time", 5.0f, 2000.0f, 375.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.delay.sync", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.delay.division", 0.0f, 8.0f, 6.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.delay.feedback", 0.0f, 115.0f, 40.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.delay.pingpong", 0.0f, 1.0f, 1.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.delay.highpass", 10.0f, 2000.0f, 80.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.delay.lowpass", 500.0f, 20000.0f, 8000.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.delay.duck", 0.0f, 100.0f, 20.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.delay.mix", 0.0f, 100.0f, 25.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.reverb.enabled", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.reverb.mode", 0.0f, 2.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.reverb.springs", 2.0f, 3.0f, 3.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.reverb.size", 0.0f, 100.0f, 50.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.reverb.decay", 0.2f, 20.0f, 2.5f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.reverb.predelay", 0.0f, 250.0f, 20.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.reverb.damping", 0.0f, 100.0f, 50.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.reverb.width", 0.0f, 100.0f, 80.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.reverb.mix", 0.0f, 100.0f, 20.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.eq.enabled", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.eq.low", -12.0f, 12.0f, 0.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.eq.midfreq", 150.0f, 8000.0f, 1000.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.eq.mid", -12.0f, 12.0f, 0.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.eq.high", -12.0f, 12.0f, 0.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.eq.highpass", 10.0f, 1000.0f, 20.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.eq.lowpass", 2000.0f, 20000.0f, 20000.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.eq.mix", 0.0f, 100.0f, 100.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.comp.enabled", 0.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, true, 1, 0.5f, 1.0f},
+  {"fx.comp.threshold", -60.0f, 0.0f, -18.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.comp.ratio", 1.0f, 20.0f, 3.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.comp.attack", 0.1f, 100.0f, 10.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.comp.release", 10.0f, 1000.0f, 120.0f, 20.0f, 1.0f, true, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.comp.makeup", -12.0f, 18.0f, 0.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f},
+  {"fx.comp.mix", 0.0f, 100.0f, 100.0f, 20.0f, 1.0f, false, true, true, true, 1, 0.5f, 0.0f}
 }};
-enum class Param : unsigned { test_frequency, master_volume, test_enabled, osc1_range, osc1_shape, osc1_width, osc2_range, osc2_shape, osc2_width, osc2_tune, osc3_range, osc3_shape, osc3_width, osc3_tune, osc2_sync, osc1_fm, osc3_keyboard, osc3_lowrate, osc_reset, mixer_osc1, mixer_osc1_enabled, mixer_osc2, mixer_osc2_enabled, mixer_osc3, mixer_osc3_enabled, mixer_noise, mixer_noise_enabled, noise_color, filter_cutoff, filter_emphasis, filter_contour, filter_keytrack, filter_drive, filter_basscomp, filter_mode, filterenv_attack, filterenv_decay, filterenv_release, filterenv_sustain, filterenv_releasetie, filterenv_velocity, ampenv_attack, ampenv_decay, ampenv_release, ampenv_sustain, ampenv_releasetie, ampenv_velocity, voice_priority, voice_glide, voice_glidemode, voice_glidelegato, voice_retrigger, master_tune, master_reference, master_drive, master_limiter, voice_curve, voice_mode, voice_polyphony, unison_enabled, unison_count, unison_detune, voice_spread, voice_dna, dna_tuning, dna_drift, dna_filter, dna_envelope, dna_vca, dna_asymmetry, dna_curvature, quality_mode, mixer_fifth, mixer_fifth_enabled, input_source, filter2_cutoff, filter2_resonance, filter2_keytrack, filter2_mode, filter2_routing, midi_mpe, midi_members, midi_bendup, midi_benddown, midi_mpebend, midi_pressure, midi_slide, midi_velocitycurve, midi_fixedvelocity, audition_loop, midi_uppermembers, osc1_pitch, osc2_pitch, osc3_pitch, amp_level, voice_pan, lfo1_rate, lfo1_shape, lfo1_sync, lfo1_division, lfo1_fade, lfo1_phase, lfo1_bipolar, lfo1_trigger, lfo1_depth, lfo2_rate, lfo2_shape, lfo2_sync, lfo2_division, lfo2_fade, lfo2_phase, lfo2_bipolar, lfo2_trigger, lfo2_depth, modenv_attack, modenv_decay, modenv_sustain, modenv_release, modenv_loop, modenv_curve, controllers_mix, controllers_osc, controllers_filter, controllers_pitchdepth, controllers_filterdepth, controllers_wheel, macro1_value, macro2_value, macro3_value, macro4_value, matrix1_amount, matrix2_amount, matrix3_amount, matrix4_amount, matrix5_amount, matrix6_amount, matrix7_amount, matrix8_amount, matrix9_amount, matrix10_amount, matrix11_amount, matrix12_amount, matrix13_amount, matrix14_amount, matrix15_amount, matrix16_amount, clock_tempo, clock_numerator, clock_denominator, clock_swing, clock_swingdivision, clock_metronome, clock_clicklevel, clock_countin, clock_source, clock_send, seq_enabled, seq_accent, seq_transpose, seq_latch, arp_enabled, arp_mode, arp_octaves, arp_division, arp_gate, arp_latch, arp_swing, arp_globalswing, arp_chordmemory, seq_slidetime };
+enum class Param : unsigned { test_frequency, master_volume, test_enabled, osc1_range, osc1_shape, osc1_width, osc2_range, osc2_shape, osc2_width, osc2_tune, osc3_range, osc3_shape, osc3_width, osc3_tune, osc2_sync, osc1_fm, osc3_keyboard, osc3_lowrate, osc_reset, mixer_osc1, mixer_osc1_enabled, mixer_osc2, mixer_osc2_enabled, mixer_osc3, mixer_osc3_enabled, mixer_noise, mixer_noise_enabled, noise_color, filter_cutoff, filter_emphasis, filter_contour, filter_keytrack, filter_drive, filter_basscomp, filter_mode, filterenv_attack, filterenv_decay, filterenv_release, filterenv_sustain, filterenv_releasetie, filterenv_velocity, ampenv_attack, ampenv_decay, ampenv_release, ampenv_sustain, ampenv_releasetie, ampenv_velocity, voice_priority, voice_glide, voice_glidemode, voice_glidelegato, voice_retrigger, master_tune, master_reference, master_drive, master_limiter, voice_curve, voice_mode, voice_polyphony, unison_enabled, unison_count, unison_detune, voice_spread, voice_dna, dna_tuning, dna_drift, dna_filter, dna_envelope, dna_vca, dna_asymmetry, dna_curvature, quality_mode, mixer_fifth, mixer_fifth_enabled, input_source, filter2_cutoff, filter2_resonance, filter2_keytrack, filter2_mode, filter2_routing, midi_mpe, midi_members, midi_bendup, midi_benddown, midi_mpebend, midi_pressure, midi_slide, midi_velocitycurve, midi_fixedvelocity, audition_loop, midi_uppermembers, osc1_pitch, osc2_pitch, osc3_pitch, amp_level, voice_pan, lfo1_rate, lfo1_shape, lfo1_sync, lfo1_division, lfo1_fade, lfo1_phase, lfo1_bipolar, lfo1_trigger, lfo1_depth, lfo2_rate, lfo2_shape, lfo2_sync, lfo2_division, lfo2_fade, lfo2_phase, lfo2_bipolar, lfo2_trigger, lfo2_depth, modenv_attack, modenv_decay, modenv_sustain, modenv_release, modenv_loop, modenv_curve, controllers_mix, controllers_osc, controllers_filter, controllers_pitchdepth, controllers_filterdepth, controllers_wheel, macro1_value, macro2_value, macro3_value, macro4_value, matrix1_amount, matrix2_amount, matrix3_amount, matrix4_amount, matrix5_amount, matrix6_amount, matrix7_amount, matrix8_amount, matrix9_amount, matrix10_amount, matrix11_amount, matrix12_amount, matrix13_amount, matrix14_amount, matrix15_amount, matrix16_amount, clock_tempo, clock_numerator, clock_denominator, clock_swing, clock_swingdivision, clock_metronome, clock_clicklevel, clock_countin, clock_source, clock_send, seq_enabled, seq_accent, seq_transpose, seq_latch, arp_enabled, arp_mode, arp_octaves, arp_division, arp_gate, arp_latch, arp_swing, arp_globalswing, arp_chordmemory, seq_slidetime, fx_bypass, fx_drive_enabled, fx_drive_mode, fx_drive_amount, fx_drive_tone, fx_drive_mix, fx_drive_output, fx_ensemble_enabled, fx_ensemble_mode, fx_ensemble_rate, fx_ensemble_depth, fx_ensemble_width, fx_ensemble_mix, fx_phaser_enabled, fx_phaser_stages, fx_phaser_rate, fx_phaser_sync, fx_phaser_division, fx_phaser_depth, fx_phaser_feedback, fx_phaser_spread, fx_phaser_quadrature, fx_phaser_mix, fx_delay_enabled, fx_delay_mode, fx_delay_time, fx_delay_sync, fx_delay_division, fx_delay_feedback, fx_delay_pingpong, fx_delay_highpass, fx_delay_lowpass, fx_delay_duck, fx_delay_mix, fx_reverb_enabled, fx_reverb_mode, fx_reverb_springs, fx_reverb_size, fx_reverb_decay, fx_reverb_predelay, fx_reverb_damping, fx_reverb_width, fx_reverb_mix, fx_eq_enabled, fx_eq_low, fx_eq_midfreq, fx_eq_mid, fx_eq_high, fx_eq_highpass, fx_eq_lowpass, fx_eq_mix, fx_comp_enabled, fx_comp_threshold, fx_comp_ratio, fx_comp_attack, fx_comp_release, fx_comp_makeup, fx_comp_mix };
 inline constexpr unsigned index(Param p) { return static_cast<unsigned>(p); }
 inline constexpr const Parameter& definition(Param p) { return parameters[index(p)]; }
 }

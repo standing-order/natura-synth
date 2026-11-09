@@ -1,6 +1,7 @@
 #include "Engine.h"
 #include "patch/BasicPatches.h"
 #include "seq/Fixtures.h"
+#include "fx/Fixtures.h"
 #include "seq/MidiPattern.h"
 namespace {
 natura::Engine engine;std::array<char,natura::mod::stateBytes> state;
@@ -56,6 +57,10 @@ double natura_patch_value(unsigned p,unsigned parameter) { return natura::basicV
 unsigned natura_audition_count() { return natura::auditionNotes.size(); }
 unsigned natura_audition_note(unsigned n) { return n<natura::auditionNotes.size()?natura::auditionNotes[n]:0; }
 const char* natura_audition_name(unsigned n) { return n<natura::auditionNames.size()?natura::auditionNames[n]:""; }
+int natura_fx_command(unsigned op,unsigned a,unsigned b){return op==0?engine.moveEffect(a,b):op==1?engine.loadEffectFixture(a):0;}
+unsigned natura_fx_order(unsigned position){return position<natura::fx::moduleCount?engine.effects().order()[position]:~0u;}
+unsigned natura_fx_fixture_count(){return natura::fx::fixtures.size();}
+const char* natura_fx_fixture(unsigned i,unsigned kind){return i<natura::fx::fixtures.size()?(kind?natura::fx::fixtures[i].description:natura::fx::fixtures[i].name):"";}
 int natura_mod_command(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f) {
   switch(op){
     case 0:return engine.setRoute(a,b,c,static_cast<unsigned>(d),static_cast<unsigned>(e));

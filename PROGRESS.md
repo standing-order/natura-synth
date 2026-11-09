@@ -1,5 +1,11 @@
 # Natura Synth progress
 
+## Milestone 5 · Effects · In progress
+
+Owner authorized continuation on 2026-11-09. Branch codex/m5-effects, based on completed M4. Phase 1 only. Plan: seven original portable effects; fixed startup storage and constant-time transition snapshots; master insertion and modulation; EngineBridge rack controls; click/tail/stability/parity/CPU measurements; original renders; private Vercel preview and CI. Stop after M5.
+
+The M1, physical-device and UI-budget gates remain open. Preserve all prior Linux output and Mac clock diagnostics. CI retains the owner's engine-clock acceptance policy; strict playback stays the CLI default. No effect is marked complete yet.
+
 ## Milestone 4 · Transport and sequencer core · Ready for listening; reference checks open
 
 Phase 1 only. The owner authorized M4 with "continue" and explicitly chose locks, polymeter and MIDI-file round trips now, with advanced editing left for M7. Branch [codex/m4-transport-sequencer](https://github.com/standing-order/natura-synth/tree/codex/m4-transport-sequencer). Runtime source: `c06b3913edd2cf1445f984d87b974b5ab20dc085`. Subsequent report/evidence commits are documentation only.

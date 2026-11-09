@@ -15,7 +15,7 @@ void VoiceBank::prepare(double rate,unsigned factor) noexcept {
   groups_.fill({});pedals_.fill(false);renderVoice_.fill(false);
   for(unsigned i=0;i<voices_.size();i++)voices_[i].prepare(rate,factor,i);
   for(auto& row:pressure_)row.fill(-1);
-  leftDecimator_.reset();rightDecimator_.reset();input_.reset();
+  leftDecimator_.reset();rightDecimator_.reset();input_.reset();rawLeft_.reset();rawRight_.reset();rawRunning_=false;
   previousLeft_=previousRight_=blockedLeft_=blockedRight_=preLimiterPeak_=0;
   setSeed(1);
   dcPole_=dsp::exp(-2*dsp::pi*2.5/rate);fadeLength_=std::max(1u,static_cast<unsigned>(rate*0.003));
@@ -117,9 +117,9 @@ void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Val
       ++count;
     }
   }
-  if(topology.factor!=source.topology_.factor){leftDecimator_.reset();rightDecimator_.reset();input_.reset();}
+  if(topology.factor!=source.topology_.factor){leftDecimator_.reset();rightDecimator_.reset();input_.reset();rawLeft_.reset();rawRight_.reset();rawRunning_=false;}
 }
-Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& expressions,double external,std::uint64_t epoch) noexcept {
+Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& expressions,double external,std::uint64_t epoch,Stereo* preFx) noexcept {
   const unsigned stack=topology_.stack;const double spread=get(p,Param::voice_spread);
   const double normalization=normalization_;
   for(unsigned g=0;g<topology_.capacity;g++){
@@ -147,11 +147,12 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
       leftGain_[slot]=(pan==0?1:std::sqrt(1-pan))*normalization*fade;rightGain_[slot]=(pan==0?1:std::sqrt(1+pan))*normalization*fade;
     }
   }
-  std::array<double,8> input{},left{},right{};
+  std::array<double,8> input{},left{},right{},drivenLeft{},drivenRight{};
   if(get(p,Param::mixer_fifth_enabled)>0&&get(p,Param::mixer_fifth)>0&&get(p,Param::input_source)>0){input=input_.tick(external,topology_.factor);inputRunning_=true;}
   else if(inputRunning_){input_.reset();inputRunning_=false;}
   const auto& masterValues=plan_.active?voices_[referenceVoice_].effective(p):p;
   const double drive=get(masterValues,Param::master_drive),gain=1+drive*0.6,compensation=drive>0?1/(1+drive*0.1):1,wet=std::min(drive,1.0),volume=get(masterValues,Param::master_volume),limiter=get(p,Param::master_limiter);
+  if(preFx&&!rawRunning_){rawLeft_.reset();rawRight_.reset();}rawRunning_=preFx!=nullptr;
   constexpr double ceiling=0.9660508789898133;
   const auto master=[&](double sample){if(drive>0)sample+=(dsp::soft(sample*gain)*compensation-sample)*wet;sample*=volume;preLimiterPeak_=std::max(preLimiterPeak_,std::abs(sample));if(limiter>0){const double limited=ceiling*dsp::soft(sample/ceiling);sample=limiter==1?limited:sample+(limited-sample)*limiter;}return sample;};
   bool mono=true;
@@ -159,11 +160,13 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
     double l=0,r=0;
     for(unsigned i=0;i<topology_.capacity*stack;i++)if(renderVoice_[i]){const double value=voices_[i].tickOversampled(p,input[sub],plan_);l+=value*leftGain_[i];r+=value*rightGain_[i];}
     left[sub]=master(l);right[sub]=l==r?left[sub]:master(r);mono&=l==r;
+    if(preFx){const auto driven=[&](double sample){if(drive>0)sample+=(dsp::soft(sample*gain)*compensation-sample)*wet;return sample;};drivenLeft[sub]=driven(l);drivenRight[sub]=l==r?drivenLeft[sub]:driven(r);}
   }
   // A dormant right decimator receives the previous mono state exactly once,
   // before its first stereo frame. Copying it every mono sample wastes work.
   if(!mono&&previousMono_)rightDecimator_=leftDecimator_;
   const double l=leftDecimator_.tick(left,topology_.factor);const double r=mono?l:rightDecimator_.tick(right,topology_.factor);
+  if(preFx){preFx->left=rawLeft_.tick(drivenLeft,topology_.factor);preFx->right=rawRight_.tick(drivenRight,topology_.factor);}
   previousMono_=mono;
   const bool identicalDc=mono&&previousLeft_==previousRight_&&blockedLeft_==blockedRight_;
   blockedLeft_=dsp::flush(l-previousLeft_+dcPole_*blockedLeft_);blockedRight_=identicalDc?blockedLeft_:dsp::flush(r-previousRight_+dcPole_*blockedRight_);previousLeft_=l;previousRight_=r;

@@ -1,3 +1,4 @@
+#include "fx/Fixtures.h"
 #include "Engine.h"
 #include "patch/BasicPatches.h"
 #include "seq/Fixtures.h"
@@ -7,6 +8,8 @@ namespace natura {
 namespace {constexpr unsigned internal=16;}
 bool Engine::prepare(double rate,unsigned factor) noexcept {
   if(!std::isfinite(rate)||rate<44100||rate>192000||(factor!=2&&factor!=4&&factor!=8))return false;
+  if(!effects_.prepare(rate))return false;
+  fxOutput_.prepare(rate);fxBlend_={};
   sampleRate_=rate;clock_=0;forecastEventCount_=0;forecastFrame_=forecastPulse_=lastScheduledStart_=0;forecasting_=applyingTempo_=false;forecastClock_.prepare(rate);valueEpoch_=oldValueEpoch_=1;eventCount_=eventErrors_=changingCount_=0;patch_=lastPriority_=0;pendingPatch_=~0u;
   crossfade_=0;phase_=power_=powerStep_=powerTarget_=0;powerFrames_=0;crossfadeLength_=static_cast<unsigned>(rate*0.01);peak_=rms_=0;
   for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=parameters[i].initial;remaining_[i]=0;steps_[i]=0;}
@@ -33,6 +36,7 @@ bool Engine::setParameter(unsigned i,float value) noexcept {
   return setEffectiveParameter(i,value);
 }
 bool Engine::setEffectiveParameter(unsigned i,float value)noexcept {
+  if(i>=fx::firstParameter)effects_.invalidate();
   if(i>=parameters.size()||!std::isfinite(value))return false;
   if(parameters[i].quantum>0)value=static_cast<float>(std::round(value/parameters[i].quantum)*parameters[i].quantum);
   if(i==index(Param::voice_mode)||i==index(Param::voice_polyphony)||i==index(Param::unison_enabled)||i==index(Param::unison_count)||i==index(Param::quality_mode))topologyDirty_=true;
@@ -49,7 +53,7 @@ void Engine::tickParameters() noexcept {
     if(!--remaining_[i]){values_[i]=targets_[i];changing_[j]=changing_[--changingCount_];}else ++j;}
 }
 void Engine::setPower(bool enabled) noexcept {powerTarget_=enabled?1:0;powerFrames_=crossfadeLength_;powerStep_=(powerTarget_-power_)/powerFrames_;if(!enabled)allNotesOff(false);}
-void Engine::setSeed(std::uint32_t seed) noexcept {bank_.setSeed(seed);oldBank_.setSeed(seed);sequencer_.seed(seed);arp_.seed(seed);}
+void Engine::setSeed(std::uint32_t seed) noexcept {bank_.setSeed(seed);oldBank_.setSeed(seed);effects_.setSeed(seed);sequencer_.seed(seed);arp_.seed(seed);}
 bool Engine::enqueue(Event event) noexcept {
   if(eventCount_==events_.size()){++eventErrors_;return false;}unsigned at=eventCount_;
   while(at&&events_[at-1].frame>event.frame){events_[at]=events_[at-1];--at;}events_[at]=event;++eventCount_;return true;
@@ -77,7 +81,7 @@ bool Engine::keyboard(unsigned key,bool down) noexcept {
   if(!down&&keys_[key]>=0){const auto note=static_cast<unsigned>(keys_[key]);keys_[key]=-1;return noteOff(note);}
   return true;
 }
-void Engine::allNotesOff(bool hard) noexcept {if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
+void Engine::allNotesOff(bool hard) noexcept {if(hard)effects_.panic();if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
 unsigned Engine::velocity(unsigned value)const noexcept {
   const auto mode=static_cast<unsigned>(std::round(values_[index(Param::midi_velocitycurve)]));const double v=value/127.0;
   return static_cast<unsigned>(std::clamp(std::round(mode==0?std::sqrt(v)*127:mode==2?v*v*127:mode==3?values_[index(Param::midi_fixedvelocity)]:value),1.0,127.0));
@@ -179,7 +183,7 @@ void Engine::applyPatch(unsigned patch,bool queued)noexcept {
   ++valueEpoch_;
   if(!queued)pendingPlan_=basicPlan(patch);
   bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;
-  changingCount_=0;expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;
+  changingCount_=0;for(unsigned i=fx::firstParameter;i<parameters.size();i++){values_[i]=oldValues_[i];remaining_[i]=std::max(1u,static_cast<unsigned>(sampleRate_*parameters[i].smoothingMs*.001));steps_[i]=(targets_[i]-values_[i])/remaining_[i];changing_[changingCount_++]=i;}effects_.invalidate();expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;
 }
 bool Engine::setRoute(unsigned slot,unsigned source,unsigned destination,unsigned via,unsigned curve)noexcept {if(!pendingPlan_.setRoute(slot,source,destination,via,curve))return false;if(!source)setParameter(index(Param::matrix1_amount)+slot,0);planDirty_=true;++stateRevision_;return true;}
 bool Engine::assignModulation(unsigned source,unsigned destination)noexcept {const int slot=pendingPlan_.assign(source,destination);if(slot<0)return false;setParameter(index(Param::matrix1_amount)+static_cast<unsigned>(slot),static_cast<float>(mod::assignmentAmount));planDirty_=true;++stateRevision_;return true;}
@@ -242,14 +246,17 @@ bool Engine::render(std::size_t frames) noexcept {
     while(eventCount_&&events_[0].frame<=clock_){dispatch(events_[0]);for(unsigned j=1;j<eventCount_;j++)events_[j-1]=events_[j];--eventCount_;}
     timing();
     if(expressionDirty_)updateExpressions();
-    if(powerFrames_){power_+=powerStep_;if(!--powerFrames_){power_=powerTarget_;if(power_==0){bank_.allNotesOff();oldBank_.allNotesOff();}}}
+    if(powerFrames_){power_+=powerStep_;if(!--powerFrames_){power_=powerTarget_;if(power_==0){bank_.allNotesOff();oldBank_.allNotesOff();effects_.reset();fxOutput_.prepare(sampleRate_);fxBlend_={};}}}
     const auto clean=[](float x){return std::isfinite(x)?std::clamp(static_cast<double>(x),-16.0,16.0):0;};
     const double external=(clean(input_[0][i])+clean(input_[1][i]))*0.5;
     const double blend=values_[index(Param::test_enabled)],oldBlend=oldValues_[index(Param::test_enabled)];
     const double tone=(blend>0||(crossfade_&&oldBlend>0))?dsp::sine(phase_):0;
-    Stereo audio=blend<1?bank_.frame(values_,expressions_,external,valueEpoch_):Stereo{};
+    const bool fxNeeded=(power_>0||powerFrames_>0||powerTarget_>0)&&(effects_.requiresAudio(targets_)||fxBlend_.value>0);Stereo raw{};
+    Stereo audio=blend<1?bank_.frame(values_,expressions_,external,valueEpoch_,fxNeeded?&raw:nullptr):Stereo{};
+    if(fxNeeded){raw.left=raw.left*(1-blend)+tone*blend;raw.right=raw.right*(1-blend)+tone*blend;}
     audio.left=audio.left*(1-blend)+tone*values_[index(Param::master_volume)]*blend;audio.right=audio.right*(1-blend)+tone*values_[index(Param::master_volume)]*blend;
-    if(crossfade_){auto previous=oldBlend<1?oldBank_.frame(oldValues_,oldExpressions_,external,oldValueEpoch_):Stereo{};previous.left=previous.left*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;previous.right=previous.right*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;const double fade=static_cast<double>(crossfade_--)/crossfadeLength_;audio.left=audio.left*(1-fade)+previous.left*fade;audio.right=audio.right*(1-fade)+previous.right*fade;}
+    if(crossfade_){Stereo oldRaw{};auto previous=oldBlend<1?oldBank_.frame(oldValues_,oldExpressions_,external,oldValueEpoch_,fxNeeded?&oldRaw:nullptr):Stereo{};previous.left=previous.left*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;previous.right=previous.right*(1-oldBlend)+tone*oldValues_[index(Param::master_volume)]*oldBlend;const double fade=static_cast<double>(crossfade_--)/crossfadeLength_;audio.left=audio.left*(1-fade)+previous.left*fade;audio.right=audio.right*(1-fade)+previous.right*fade;if(fxNeeded){raw.left=raw.left*(1-fade)+(oldRaw.left*(1-oldBlend)+tone*oldBlend)*fade;raw.right=raw.right*(1-fade)+(oldRaw.right*(1-oldBlend)+tone*oldBlend)*fade;}}
+    if(fxNeeded){const auto& controls=bank_.masterValues(values_);const auto wet=effects_.frame({raw.left,raw.right},controls,targets_,transportClock_.tempo());const auto out=fxOutput_.tick(wet,controls[index(Param::master_volume)],values_[index(Param::master_limiter)]);const double amount=fxBlend_.tick(effects_.desiredWeight(targets_),crossfadeLength_);audio.left+=(out.left-audio.left)*amount;audio.right+=(out.right-audio.right)*amount;}else effects_.idle();
     if(blend>0||(crossfade_&&oldBlend>0)){phase_+=(blend>0?values_[index(Param::test_frequency)]:oldValues_[index(Param::test_frequency)])/sampleRate_;if(phase_>=1)phase_-=1;}
     if(clickEnvelope_>1e-8){const double click=dsp::sine(clickPhase_)*clickEnvelope_*values_[index(Param::clock_clicklevel)]*values_[index(Param::master_volume)]*(countingIn()?1:values_[index(Param::clock_metronome)]);clickPhase_+=clickFrequency_/sampleRate_;if(clickPhase_>=1)clickPhase_-=1;clickEnvelope_*=1-1/(sampleRate_*.0025);audio.left+=click;audio.right+=click;}
     const double limiter=values_[index(Param::master_limiter)];
@@ -269,6 +276,20 @@ bool Engine::loadSequence(unsigned fixture)noexcept {
   set(Param::clock_tempo,f.tempo);set(Param::clock_swing,f.swing);set(Param::clock_numerator,f.numerator);set(Param::clock_denominator,f.denominator==8?2:1);set(Param::clock_source,0);set(Param::seq_enabled,1);set(Param::arp_enabled,f.arp?1:0);set(Param::arp_mode,2);set(Param::arp_octaves,2);set(Param::seq_transpose,0);stepEntry_=false;
   if(fixture==3){assignModulation(static_cast<unsigned>(mod::Source::SeqLane1),index(Param::filter_cutoff));assignModulation(static_cast<unsigned>(mod::Source::SeqLane2),index(Param::voice_pan));set(Param::voice_pan,-.25);}
   return true;
+}
+bool Engine::loadEffectFixture(unsigned fixture)noexcept {
+  if(fixture>=fx::fixtures.size()||!loadSequence(fx::fixtures[fixture].sequence))return false;
+  const auto set=[&](Param p,double value){setParameter(index(p),static_cast<float>(value));};
+  set(Param::fx_bypass,0);
+  for(unsigned m=0;m<fx::moduleCount;m++)setParameter(fx::enabledParameters[m],fixture==9||m==(fixture<4?fixture:fixture<7?4:fixture-2)?1:0);
+  set(Param::master_volume,.58);set(Param::fx_drive_amount,fixture==0?14:5);set(Param::fx_drive_mix,fixture==9?24:100);
+  set(Param::fx_ensemble_mix,fixture==9?22:55);set(Param::fx_phaser_mix,fixture==9?20:55);
+  set(Param::fx_delay_sync,1);set(Param::fx_delay_division,4);set(Param::fx_delay_feedback,48);set(Param::fx_delay_mix,fixture==9?22:40);
+  set(Param::fx_reverb_mode,fixture==5?1:fixture==6||fixture==9?2:0);set(Param::fx_reverb_decay,fixture==6?3.6:2.5);set(Param::fx_reverb_mix,fixture==9?18:35);
+  if(fixture==7){set(Param::fx_eq_low,4);set(Param::fx_eq_mid,-7);set(Param::fx_eq_midfreq,850);set(Param::fx_eq_high,3);set(Param::fx_eq_highpass,70);set(Param::fx_eq_lowpass,9000);}
+  if(fixture==8||fixture==9){set(Param::fx_comp_threshold,-27);set(Param::fx_comp_ratio,4);set(Param::fx_comp_makeup,4);}
+  if(fixture<4){const std::array<Param,4> mode{Param::fx_drive_mode,Param::fx_ensemble_mode,Param::fx_phaser_stages,Param::fx_delay_mode};auto& pattern=sequencer_.patterns[0];pattern.lockParameters[0]=index(mode[fixture]);for(unsigned step=0;step<seq::stepCount;step++){pattern.steps[step].locked[0]=true;pattern.steps[step].locks[0]=fixture==0?(step%16)/4:(step%16)*3/16;}}
+  ++sequenceRevision_;++stateRevision_;return true;
 }
 bool Engine::selectPattern(unsigned pattern,unsigned boundary)noexcept {return sequencer_.select(pattern,boundary,transportClock_,transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])));}
 void Engine::midiOut(unsigned status,unsigned one,unsigned two,std::uint64_t frame)noexcept {

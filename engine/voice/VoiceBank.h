@@ -23,7 +23,8 @@ public:
   void latchExpression(unsigned channel,unsigned note,const Performance& p) noexcept;
   void polyPressure(unsigned channel,unsigned note,double value) noexcept { if(channel<channels&&note<128)pressure_[channel][note]=value; }
   void priorityChanged(const Values& values,const Values& targets) noexcept;
-  Stereo frame(const Values& values,const std::array<Performance,channels>& expressions,double external,std::uint64_t epoch=0) noexcept;
+  Stereo frame(const Values& values,const std::array<Performance,channels>& expressions,double external,std::uint64_t epoch=0,Stereo* preFx=nullptr) noexcept;
+  const Values& masterValues(const Values& base)const noexcept {return plan_.active?voices_[referenceVoice_].effective(base):base;}
   const Topology& topology()const noexcept { return topology_; }
   unsigned note()const noexcept { return topology_.mode==2?latestNote_:groups_[0].note; }
   double level()const noexcept;
@@ -59,7 +60,7 @@ private:
   std::array<double,maxVoices> leftGain_{},rightGain_{};
   std::array<bool,maxVoices> renderVoice_{};
   dsp::Interpolator input_{};bool inputRunning_{},previousMono_{true};double normalization_{1};
-  dsp::Decimator leftDecimator_{},rightDecimator_{};
+  dsp::Decimator leftDecimator_{},rightDecimator_{},rawLeft_{},rawRight_{};bool rawRunning_{};
   Topology topology_{};
   double rate_{48000},dcPole_{},previousLeft_{},previousRight_{},blockedLeft_{},blockedRight_{},preLimiterPeak_{};
   unsigned fadeLength_{144},latestNote_{69},priority_{};
