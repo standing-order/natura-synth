@@ -13,3 +13,11 @@ Each worklet callback reuses typed arrays, views, fixed label staging and ring p
 The same engine links into natura-render and Catch2 and compiles to one standalone SIMD WASM module. Fast-math and floating-point contraction are disabled. WASM has fixed 16 MiB memory and a 64 KiB stack. Native blocks support 1–4096 frames at 44.1–192 kHz; browser quanta are fixed at 128 frames.
 
 All processing storage is fixed before POWER. Render operations allocate no memory and take no locks, exceptions, logging or system calls. Tests count allocation through parameter changes, patch/configuration changes, learning and rendering. Crossfades reuse the old bank and values for ten milliseconds. Rapid patch changes keep the latest request and retain subsequent routing and parameter edits.
+
+## Transport and sequencer core
+
+The seq/ module owns the integer musical clock, fixed 16×64 patterns, seeded probability, ahead-planned micro-timing, stable note tokens, polymetric lanes, arpeggiator and bounded Standard MIDI File conversion. Engine routes live keyboard, sequencer and arp through separate internal voice channels. Effective step locks and ordinary base targets are separate C++ state. Clock/transport and MPE zone configuration remain global. See SEQUENCER.md for limits and semantics.
+
+Internal MIDI output uses a second C++ clock to forecast 100 ms ahead; clock-send transport/tempo edits enter both clocks 120 ms ahead. Events leave the worklet through a fixed MIDI ring, with fallback reads outside process(). The separate natura-clock.wasm adapter correlates audio frames with the device's monotonic timestamp domain. It is fixed at 64 KiB and never generates musical events. The audio module remains fixed at 16 MiB. TypeScript passes device anchors and returned timestamps unchanged.
+
+Sequence snapshots have a fixed packed C++ representation and are fetched outside the audio callback. Numeric drafts keep focus and command identity until acknowledgment. The step playhead is painted directly; cells are keyed by absolute step to preserve page identity. No new runtime dependency is added.
