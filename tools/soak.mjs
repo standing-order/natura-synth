@@ -52,7 +52,7 @@ try{
   },fxIndices);
   if(uiTab)await page.getByRole('tab',{name:uiTab,exact:true}).click();
   if(warmupSeconds)await page.waitForTimeout(warmupSeconds*1000);
-  if(profile)await page.evaluate(()=>{const sample={frames:0,first:performance.now(),last:0,maxIntervalMs:0,over25ms:0};Object.assign(window,{__uiFrames:sample});const tick=time=>{if(sample.last){const interval=time-sample.last;sample.maxIntervalMs=Math.max(sample.maxIntervalMs,interval);if(interval>25)sample.over25ms++;}sample.frames++;sample.last=time;requestAnimationFrame(tick);};requestAnimationFrame(tick);});
+  if(profile)await page.evaluate(()=>{const sample={frames:0,first:performance.now(),last:0,maxIntervalMs:0,over25ms:0,scopeUpdates:0};Object.assign(window,{__uiFrames:sample});const scope=document.querySelector('.panel-scope polyline');if(scope)new MutationObserver(records=>sample.scopeUpdates+=records.length).observe(scope,{attributes:true,attributeFilter:['points']});const tick=time=>{if(sample.last){const interval=time-sample.last;sample.maxIntervalMs=Math.max(sample.maxIntervalMs,interval);if(interval>25)sample.over25ms++;}sample.frames++;sample.last=time;requestAnimationFrame(tick);};requestAnimationFrame(tick);});
   const firstProfile=profile?await profile():undefined;
   const first=await read(),started=Date.now(),samples=[first];let last=first,failure=effect===9&&!fullEffects(first)?'Full FX fixture is not active':'';
   console.log(JSON.stringify({type:'started',seconds,sampleRate:first.sampleRate,activeVoices:first.activeVoices}));
@@ -83,7 +83,7 @@ try{
   report.fullEffectsObserved=effect===9?samples.every(fullEffects):null;
   if(failure)report.failure=failure;
   report.acceptance=assessSoak(report,acceptanceMode,seconds);
-  if(profile){report.animationFrames=await page.evaluate(()=>window.__uiFrames);report.framesPerWallSecond=report.animationFrames.frames/report.wallSeconds;report.cpuProfile={timeDomain:'timeTicks',first:firstProfile,last:await profile()};const metric=(p,name)=>p.main.find(m=>m.name===name).value;report.uiTaskWallPercent=100*(metric(report.cpuProfile.last,'TaskDuration')-metric(firstProfile,'TaskDuration'))/report.wallSeconds;report.uiThreadOneCorePercent=100*(metric(report.cpuProfile.last,'ThreadTime')-metric(firstProfile,'ThreadTime'))/report.wallSeconds;}
+  if(profile){report.animationFrames=await page.evaluate(()=>window.__uiFrames);report.framesPerWallSecond=report.animationFrames.frames/report.wallSeconds;report.paintUpdatesPerWallSecond=report.animationFrames.scopeUpdates/report.wallSeconds;report.cpuProfile={timeDomain:'timeTicks',first:firstProfile,last:await profile()};const metric=(p,name)=>p.main.find(m=>m.name===name).value;report.uiTaskWallPercent=100*(metric(report.cpuProfile.last,'TaskDuration')-metric(firstProfile,'TaskDuration'))/report.wallSeconds;report.uiThreadOneCorePercent=100*(metric(report.cpuProfile.last,'ThreadTime')-metric(firstProfile,'ThreadTime'))/report.wallSeconds;}
   const output=process.env.SOAK_OUTPUT||'renders/m6/soak.json';mkdirSync(path.dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(report,null,2)+'\n');
   // Preserve the complete observations even when the acceptance check fails.
   if(!report.acceptance.passed)throw Error('Soak acceptance failed: '+JSON.stringify(report.acceptance));

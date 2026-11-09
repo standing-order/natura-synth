@@ -20,3 +20,9 @@ it('panel regions preserve the specified 1280 by 800 canvas and hit targets',()=
   expect(['controllers','oscillators','mixer','modifiers','output'].reduce((sum,key)=>sum+n(l[(key+'-width') as keyof typeof l]),0)+2*n(l.cheek)).toBe(n(l['panel-width']));
   expect(n(tokens.size.hit)).toBeGreaterThanOrEqual(24);
 });
+
+import {visualFrameSlot} from '../../web/src/ui/geometry';
+it('visual updates stay within 60 slots per second on high-refresh displays',()=>{
+  for(const refresh of [60,120,144,240]){const slots=Array.from({length:refresh},(_,i)=>visualFrameSlot(i*1000/refresh+.001));expect(new Set(slots).size).toBe(60);}
+  expect(visualFrameSlot(200)).toBe(12); // A late callback skips visual slots rather than replaying them.
+});
