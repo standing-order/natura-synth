@@ -1,8 +1,12 @@
 # Human listening review
 
-## Milestone 5 · Listening pending
+## Milestone 5 · Positive owner feedback; interaction correction
 
-The owner authorized M5 with "ok, continue" on 2026-11-09. No listening approval is inferred. The M5 room has ten original twelve-second studies; sequencer input stops at eight seconds, then tails release. Start quietly on the usual interface or wired headphones.
+The owner authorized M5 with "ok, continue" on 2026-11-09, then confirmed "the synth is up" after normal Vercel sign-in. After the listening checklist, the owner reported "ok it's good" and a specific interaction defect: dragging Drive Mix picked up the whole Drive card, while clicking its track adjusted the value. The screenshot shows Living Canopy selected and an HTML drag ghost of the Drive card. Browser, audio device and a study-by-study listening assessment were not supplied; the general positive feedback does not close those detailed or hardware checks.
+
+The browser regression reproduces the thumb stopping at 0.525870 instead of following a drag beyond 0.7. The card's draggable ancestor steals the native range gesture. Reordering now begins only on the dedicated ↕ button; a new regression drags all seven effects' Mix thumbs in both directions, checks that no card drag starts and preserves the engine's effect order. Existing tests retain handle dragging, keyboard reordering and fixed EQ/Comp positions.
+
+The M5 room has ten original twelve-second studies; sequencer input stops at eight seconds, then tails release. Start quietly on the usual interface or wired headphones. Detailed listening checks remain:
 
 - Four Embers: compare Tube, Transistor, Tape and Fuzz four-step blocks; does autogain keep their level usable?
 - Fern Choir / Turning Fronds: are the chorus and stage changes smooth, with a clear stereo centre?

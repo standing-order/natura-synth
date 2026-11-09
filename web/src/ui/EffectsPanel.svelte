@@ -25,13 +25,14 @@
   <ol class="fx-rack" aria-label="Effects signal flow">
     {#each order as module,position (module)}
       {@const definition=effects.modules[module]}
-      <li class="fx-card" data-effect={definition.key} draggable={powered&&position<effects.movable}
-        ondragstart={(event)=>{dragged=position;event.dataTransfer?.setData('application/x-natura-effect',String(position));}}
-        ondragend={()=>dragged=-1} ondragover={(event)=>{if(position<effects.movable&&dragged>=0)event.preventDefault();}}
+      <li class="fx-card" data-effect={definition.key}
+        ondragover={(event)=>{if(position<effects.movable&&dragged>=0)event.preventDefault();}}
         ondrop={(event)=>{event.preventDefault();if(position<effects.movable&&dragged>=0)move(dragged,position);dragged=-1;}}>
         <div class="patch-row"><h3>{position+1}. {definition.name}</h3>
           {#if position<effects.movable}
-            <button type="button" draggable={powered} disabled={!powered} aria-label={'Drag '+definition.name}>↕</button>
+            <button type="button" draggable={powered} disabled={!powered} aria-label={'Drag '+definition.name}
+              ondragstart={(event)=>{dragged=position;event.dataTransfer?.setData('application/x-natura-effect',String(position));}}
+              ondragend={()=>dragged=-1}>↕</button>
             <button aria-label={'Move '+definition.name+' earlier'} disabled={!powered||position===0} onclick={()=>move(position,position-1)}>←</button>
             <button aria-label={'Move '+definition.name+' later'} disabled={!powered||position===effects.movable-1} onclick={()=>move(position,position+1)}>→</button>
           {:else}<span class="badge">FIXED</span>{/if}

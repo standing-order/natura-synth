@@ -2,12 +2,18 @@
 
 ## Milestone 5 · Effects · Hosted verification awaiting access approval
 
-Owner authorized M5 with "ok, continue". Phase 1 only. Branch [codex/m5-effects](https://github.com/standing-order/natura-synth/tree/codex/m5-effects). Verified implementation source: `b8640d55b146a6aaf406e844bc7ae5ea838d01da`. Subsequent report/evidence commits are documentation only.
+Owner authorized M5 with "ok, continue". Phase 1 only. Branch [codex/m5-effects](https://github.com/standing-order/natura-synth/tree/codex/m5-effects). Verified baseline implementation source: `b8640d55b146a6aaf406e844bc7ae5ea838d01da`. The slider correction below is a UI-only follow-up.
 
 - [Playable synth](https://natura-synth-odn7nnwmb-campus-chaos.vercel.app/) — Vercel sign-in required.
 - [Ten original listening studies](https://natura-synth-odn7nnwmb-campus-chaos.vercel.app/renders/m5/index.html) and [render index](https://natura-synth-odn7nnwmb-campus-chaos.vercel.app/renders/m5/INDEX.md).
 - [Implementation CI — passed](https://github.com/standing-order/natura-synth/actions/runs/42611943047).
 - [Effects behavior](docs/EFFECTS.md), [DSP measurements](docs/DSP_NOTES.md), [raw CI report](docs/measurements/m5-ci-2026-11-09.json).
+
+### Owner feedback and slider correction · 2026-11-09
+
+The owner confirmed normal preview access, gave general positive sound feedback ("ok it's good") and reported that dragging Drive Mix lifted the whole Drive card. The draggable card ancestor reproduced the defect: the thumb stalled at 0.525870 during a drag expected beyond 0.7. Drag initiation now belongs only to the existing ↕ handle; card drop targets and accessible earlier/later controls remain.
+
+All **20 effects browser checks** pass locally across Chromium, Chrome, Edge, Firefox and WebKit. The new check drags all seven Mix thumbs continuously in both directions, observes **zero card drag starts**, and preserves the engine rack order. Handle dragging, keyboard reorder, fixed EQ/Comp slots, playback/tails and all ten WAVs also pass. **25 unit tests**, generated-file consistency, **119 locked licence checks**, build and zero type errors/warnings pass. Updated preview and CI verification are pending for this correction. DSP and listening renders are unchanged; prior measured CPU and hardware limitations below still apply. Detailed listening feedback is recorded in SOUND_REVIEW.md.
 
 ### Built
 
