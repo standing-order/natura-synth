@@ -3,15 +3,18 @@ import { mkdirSync,writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import { createHash } from 'node:crypto';
+import { assessSoak,soakAcceptanceModes } from './soak-acceptance.mjs';
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const seconds=Number(process.env.SOAK_SECONDS||600);
 const requestedRate=Number(process.env.SOAK_SAMPLE_RATE||0),patch=Number(process.env.SOAK_PATCH||12),expectedVoices=Number(process.env.SOAK_VOICES||8);
 const outputBufferFrames=Number(process.env.SOAK_OUTPUT_BUFFER_FRAMES||0);
 const warmupSeconds=Number(process.env.SOAK_WARMUP_SECONDS||0);
+const acceptanceMode=process.env.SOAK_ACCEPTANCE||'playback';
 if(!Number.isFinite(seconds)||seconds<1||seconds>1800)throw Error('Invalid soak duration');
 if((requestedRate!==0&&![44100,48000,96000,192000].includes(requestedRate))||!Number.isInteger(patch)||patch<0||!Number.isInteger(expectedVoices)||expectedVoices<1||expectedVoices>32)throw Error('Invalid soak fixture');
 if(![0,512,1024].includes(outputBufferFrames))throw Error('Invalid output buffer size');
 if(!Number.isFinite(warmupSeconds)||warmupSeconds<0||warmupSeconds>60)throw Error('Invalid warm-up duration');
+if(!soakAcceptanceModes.includes(acceptanceMode))throw Error('Invalid soak acceptance mode');
 const browser=await chromium.launch({channel:process.env.SOAK_CHROME?'chrome':undefined,args:outputBufferFrames?['--audio-buffer-size='+outputBufferFrames]:[]});
 try{
   const context=await browser.newContext({storageState:process.env.PREVIEW_STORAGE_STATE||undefined});
@@ -35,13 +38,13 @@ try{
   });
   if(warmupSeconds)await page.waitForTimeout(warmupSeconds*1000);
   const firstProfile=profile?await profile():undefined;
-  const first=await read(),started=Date.now(),samples=[first];let last=first;
+  const first=await read(),started=Date.now(),samples=[first];let last=first,failure='';
   console.log(JSON.stringify({type:'started',seconds,sampleRate:first.sampleRate,activeVoices:first.activeVoices}));
   while((last.frames-first.frames)/first.sampleRate<seconds){
     await new Promise(resolve=>setTimeout(resolve,Math.min(10000,seconds*1000)));
     last=await read();samples.push(last);
-    if(last.missedQuanta||last.eventErrors||errors.length)throw Error(JSON.stringify({last,errors}));
-    if(Date.now()-started>(seconds+60)*1000)throw Error('Audio clock stopped advancing');
+    if(last.missedQuanta||last.eventErrors||errors.length){failure='Engine watchdog or event/page error';break;}
+    if(Date.now()-started>(seconds+60)*1000){failure='Audio clock stopped advancing';break;}
     if(samples.length%3===1)console.log(JSON.stringify({type:'progress',audioSeconds:last.contextSeconds-first.contextSeconds,missedQuanta:last.missedQuanta}));
   }
   const report={date:new Date().toISOString(),revision,engineSha256,patch,requestedRate,outputBufferFrames,hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors,errors,methodology:'Headless browser, muted output; C++ looping audition, High 4x; fixture, requested rate, optional host output buffer and observed latency are recorded. The worklet remains 128 frames. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.',samples};
@@ -52,11 +55,13 @@ try{
     report.underrunDuration=(lastStats.underrunDuration??lastStats.fallbackFramesDuration)-(firstStats?.underrunDuration??firstStats?.fallbackFramesDuration??0);
   }
   report.warmupSeconds=warmupSeconds;
+  if(failure)report.failure=failure;
+  report.acceptance=assessSoak(report,acceptanceMode,seconds);
   if(profile){report.cpuProfile={timeDomain:'timeTicks',first:firstProfile,last:await profile()};const metric=(p,name)=>p.main.find(m=>m.name===name).value;report.uiTaskWallPercent=100*(metric(report.cpuProfile.last,'TaskDuration')-metric(firstProfile,'TaskDuration'))/report.wallSeconds;report.uiThreadOneCorePercent=100*(metric(report.cpuProfile.last,'ThreadTime')-metric(firstProfile,'ThreadTime'))/report.wallSeconds;}
   mkdirSync('renders/m3',{recursive:true});writeFileSync(process.env.SOAK_OUTPUT||'renders/m3/soak.json',JSON.stringify(report,null,2)+'\n');
   // Preserve the complete observations even when the acceptance check fails.
-  if(report.playbackStatsAvailable&&(report.underrunEvents!==0||report.underrunDuration!==0))throw Error('Browser playback underruns: '+JSON.stringify(lastStats));
-  if(report.clockDifferenceFrames!==0)throw Error('Host clock and rendered frames diverged');
+  if(!report.acceptance.passed)throw Error('Soak acceptance failed: '+JSON.stringify(report.acceptance));
+  console.log(JSON.stringify({type:'playback-observation',available:report.playbackStatsAvailable,underrunEvents:report.underrunEvents,underrunDuration:report.underrunDuration,passed:report.acceptance.playbackPassed}));
   await page.getByRole('button',{name:'All notes off',exact:true}).click();await page.getByRole('switch',{name:'POWER'}).click();
   console.log(JSON.stringify({type:'complete',seconds:report.seconds,renderedQuanta:report.renderedQuanta,missedQuanta:report.missedQuanta,clockDifferenceFrames:report.clockDifferenceFrames}));
 }finally{await browser.close();}

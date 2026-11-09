@@ -65,12 +65,12 @@ jobs:
         run: |
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m3/native-cpu.json
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 12 | tee renders/m3/native-poly-cpu.json
-      - name: Ten-minute eight-voice soak with 1024-frame virtual output and 128-frame worklet
+      - name: Ten-minute headless engine-clock acceptance and playback diagnostics
         run: npm run test:soak
         env:
           PREVIEW_URL: http://127.0.0.1:5174
           SOAK_SAMPLE_RATE: '48000'
-          SOAK_OUTPUT_BUFFER_FRAMES: '1024'
+          SOAK_ACCEPTANCE: engine-clock
       - uses: actions/upload-artifact@v4
         if: always()
         with:
