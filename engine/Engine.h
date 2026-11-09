@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 namespace natura {
-inline constexpr std::array<const char*,17> keyboardCodes {"KeyA","KeyW","KeyS","KeyE","KeyD","KeyF","KeyT","KeyG","KeyY","KeyH","KeyU","KeyJ","KeyK","KeyZ","KeyX","KeyC","KeyV"};
+inline constexpr std::array<const char*,18> keyboardCodes {"KeyA","KeyW","KeyS","KeyE","KeyD","KeyF","KeyT","KeyG","KeyY","KeyH","KeyU","KeyJ","KeyK","KeyZ","KeyX","KeyC","KeyV","NaturaHold"};
 class Engine {
 public:
   static constexpr std::size_t maxBlock=4096;
@@ -131,7 +131,7 @@ private:
   std::array<int,13> keys_{};
   unsigned eventCount_{},eventErrors_{},lastPriority_{},patch_{},pendingPatch_{~0u};
   unsigned lowerMembers_{},upperMembers_{},keyboardVelocity_{100};int keyboardOctave_{3};
-  bool expressionDirty_{true},hostFrameSet_{},looping_{},topologyDirty_{true},zoneLastUpper_{},zoneDirty_{true},priorityDirty_{true};
+  bool panelHold_{},expressionDirty_{true},hostFrameSet_{},looping_{},topologyDirty_{true},zoneLastUpper_{},zoneDirty_{true},priorityDirty_{true};
   std::uint64_t clock_{},nextDemo_{};double hostFrame_{};
   std::array<std::array<float,maxBlock>,2> output_{},input_{};
   double sampleRate_{48000},phase_{},power_{},powerStep_{},powerTarget_{};

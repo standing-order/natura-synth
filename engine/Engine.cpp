@@ -15,7 +15,7 @@ bool Engine::prepare(double rate,unsigned factor) noexcept {
   for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=parameters[i].initial;remaining_[i]=0;steps_[i]=0;}
   values_[index(Param::quality_mode)]=targets_[index(Param::quality_mode)]=factor==2?0:factor==8?2:1;
   baseTargets_=values_;oldValues_=values_;channels_.fill({});expressions_.fill({});oldExpressions_=expressions_;keys_.fill(-1);
-  lowerMembers_=upperMembers_=0;keyboardOctave_=3;keyboardVelocity_=100;expressionDirty_=topologyDirty_=zoneDirty_=priorityDirty_=true;hostFrameSet_=looping_=false;hostFrame_=0;
+  lowerMembers_=upperMembers_=0;keyboardOctave_=3;keyboardVelocity_=100;expressionDirty_=topologyDirty_=zoneDirty_=priorityDirty_=true;hostFrameSet_=looping_=panelHold_=false;hostFrame_=0;
   bank_.prepare(rate,factor);oldBank_.prepare(rate,factor);pendingPlan_=mod::Plan{};planDirty_=false;stateRevision_=0;learn_=mod::MidiLearn{};queuedOverrides_.fill(false);
   transportClock_.prepare(rate);sequencer_.prepare();arp_.prepare();midiOutputRead_=midiOutputWrite_=0;
   transposeHeld_={};laneValues_.fill(0);transportTempo_=-1;sequenceStartBeat_=0;nextClick_=clickPhase_=clickEnvelope_=0;nextClockPulse_=0;
@@ -73,6 +73,7 @@ bool Engine::midiTimestamp(unsigned status,unsigned a,unsigned b,double stamp,do
 }
 bool Engine::keyboard(unsigned key,bool down) noexcept {
   if(key>=keyboardCodes.size())return false;
+  if(key==17){panelHold_=down;for(unsigned channel:{internal,17u}){bank_.pedal(channel,down||channels_[0].pedal,values_);oldBank_.pedal(channel,down||channels_[0].pedal,oldValues_);arp_.sustain(channel,down||channels_[0].pedal,targets_[index(Param::arp_latch)]>.5);}return true;}
   if(key>=keys_.size()){
     if(down){if(key==13)keyboardOctave_=std::max(0,keyboardOctave_-1);if(key==14)keyboardOctave_=std::min(8,keyboardOctave_+1);if(key==15)keyboardVelocity_=std::max(16u,keyboardVelocity_-std::min(16u,keyboardVelocity_));if(key==16)keyboardVelocity_=std::min(127u,keyboardVelocity_+16);}
     return true;
@@ -81,7 +82,7 @@ bool Engine::keyboard(unsigned key,bool down) noexcept {
   if(!down&&keys_[key]>=0){const auto note=static_cast<unsigned>(keys_[key]);keys_[key]=-1;return noteOff(note);}
   return true;
 }
-void Engine::allNotesOff(bool hard) noexcept {if(hard)effects_.panic();if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
+void Engine::allNotesOff(bool hard) noexcept {panelHold_=false;if(hard)effects_.panic();if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
 unsigned Engine::velocity(unsigned value)const noexcept {
   const auto mode=static_cast<unsigned>(std::round(values_[index(Param::midi_velocitycurve)]));const double v=value/127.0;
   return static_cast<unsigned>(std::clamp(std::round(mode==0?std::sqrt(v)*127:mode==2?v*v*127:mode==3?values_[index(Param::midi_fixedvelocity)]:value),1.0,127.0));
@@ -125,7 +126,7 @@ void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
   if(cc==11){ch.expression=v;}
   if(cc==10){ch.pan=v;}
   if(cc==74){ch.slide=v;}
-  if(cc==64){ch.pedal=v>=64;arp_.sustain(c,ch.pedal,targets_[index(Param::arp_latch)]>.5);bank_.pedal(c,ch.pedal,values_);if((c==0&&lowerMembers_)||(c==15&&upperMembers_))for(unsigned member=0;member<16;member++)if(manager(member)==static_cast<int>(c)){bank_.pedal(member,ch.pedal||channels_[member].pedal,values_);arp_.sustain(member,ch.pedal||channels_[member].pedal,targets_[index(Param::arp_latch)]>.5);}if(c==0)for(unsigned target:{internal,17u}){bank_.pedal(target,ch.pedal,values_);arp_.sustain(target,ch.pedal,targets_[index(Param::arp_latch)]>.5);}}
+  if(cc==64){ch.pedal=v>=64;arp_.sustain(c,ch.pedal,targets_[index(Param::arp_latch)]>.5);bank_.pedal(c,ch.pedal,values_);if((c==0&&lowerMembers_)||(c==15&&upperMembers_))for(unsigned member=0;member<16;member++)if(manager(member)==static_cast<int>(c)){bank_.pedal(member,ch.pedal||channels_[member].pedal,values_);arp_.sustain(member,ch.pedal||channels_[member].pedal,targets_[index(Param::arp_latch)]>.5);}if(c==0)for(unsigned target:{internal,17u}){bank_.pedal(target,ch.pedal||panelHold_,values_);arp_.sustain(target,ch.pedal||panelHold_,targets_[index(Param::arp_latch)]>.5);}}
   if(cc==120||cc==123||cc==121){
     for(unsigned target=0;target<VoiceBank::channels;target++)if(target==c||(target<16&&manager(target)==static_cast<int>(c))||(target>=16&&c==0)){
       if(cc==120||cc==123)arp_.clearChannel(target);

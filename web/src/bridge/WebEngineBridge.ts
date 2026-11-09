@@ -307,7 +307,7 @@ export class WebEngineBridge implements EngineBridge {
   getPatches(): readonly BasicPatch[] { return this.patches; }
   getAuditionKeys(): readonly AuditionKey[] { return this.keys; }
   getKeyboardBank(octave:number):readonly AuditionKey[]{return this.keyboardBanks[octave]??[];}
-  hold(enabled:boolean):void{if(this.powered)this.send(Op.Midi,0xb0,64,enabled?127:0);}
+  hold(enabled:boolean):void{this.keyboard('NaturaHold',enabled);}
   pitchBend(value:number):void{if(this.powered){const raw=Math.max(0,Math.min(16383,Math.round(value)));this.send(Op.Midi,0xe0,raw&127,raw>>>7);}}
   loadPatch(index: number): readonly number[] {
     const patch = this.patches.find(p => p.index === index);

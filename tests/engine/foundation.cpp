@@ -65,6 +65,7 @@ TEST_CASE("No allocation in parameter, power or render operations") {
     if(i==640){accepted &= engine.setParameter(natura::index(natura::Param::fx_delay_mode),2);accepted &= engine.setParameter(natura::index(natura::Param::fx_bypass),1);}
     if(i==900)accepted &= engine.loadEffectFixture(9);
     if(i==768){engine.setParameter(natura::index(natura::Param::voice_mode),3);engine.setParameter(natura::index(natura::Param::fx_bypass),0);} }
+  accepted &= engine.keyboard(17,true);accepted &= engine.keyboard(17,false);
   for(unsigned bank=0;bank<4;bank++)static_cast<void>(engine.heldMask(bank));
   trackAllocation = false;
   REQUIRE(accepted); REQUIRE(allocations == 0);REQUIRE(engine.eventErrors()==0);
