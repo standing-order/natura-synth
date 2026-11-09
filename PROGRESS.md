@@ -1,6 +1,16 @@
 # Natura Synth progress
 
-## Milestone 5 · Effects · Full hosted automation pending
+## Milestone 6 · Panel UI · In progress
+
+Owner approved the deployed Drive Mix correction and explicitly authorized the next step on 2026-11-09: "ok great. continue to the next step!". Branch: `codex/m6-panel`, based on M5 report commit `1b1165b`. This authorizes M6, with the existing M1/physical reference checks, failed virtual-output observations and hosted automation limitation retained. No Phase 2 work.
+
+M6 follows SPEC sections 8 and 9: 1280 × 800 signal-flow panel, SVG controls, transport, eight Deck tabs, compact sequencer, four-octave keyboard, 75–200% zoom/Fit/Fullscreen, three themes, accessibility and first-run guidance. The generator now owns the geometry, control and theme tokens; all defined text/background pairs pass 4.5:1. Jost 5.3.0 is added under OFL-1.1, with actual notices bundled. Shared pointer behavior adds fine drag, wheel adjustment, typed values, reset and timed tooltips. The keyboard receives C++ key-bank metadata and packed held-note masks through EngineBridge; no pitch or note-hold behavior is recreated in TypeScript.
+
+Current work: finish visual fitting, regression navigation and performance measurement, then run CI, deploy and capture each theme/tab/zoom baseline for owner review. M6 is not complete. Native/WASM parity, full FX clock soak and the UI CPU/RAF measurement must be refreshed. M1 stays open at the owner's prior instruction. Audio renders and the M5 listening room remain the comparison reference.
+
+Deferred by milestone ownership: M7 recording/song/expanded editing/audio export; M8 preset/project storage, A/B/undo and Natural Selection; M9 complete Settings and PWA. No fake controls for those actions. Scala parsing and a live engine CPU readout also remain explicit prerequisites; the current UI offers existing A4/MPE controls and the working silent CPU measurement. The first-run third tip describes Play rather than promising unavailable BREED.
+
+## Milestone 5 · Effects · Accepted for continuation; reference checks open
 
 Owner authorized M5 with "ok, continue". Phase 1 only. Branch [codex/m5-effects](https://github.com/standing-order/natura-synth/tree/codex/m5-effects). Verified baseline implementation source: `b8640d55b146a6aaf406e844bc7ae5ea838d01da`. The slider correction below is a UI-only follow-up.
 
@@ -67,7 +77,7 @@ Ten original twelve-second, 48 kHz Ultra stereo float32 WAVs, seed 123, no norma
 - **Living Canopy:** check clarity and timing with eight voices, lanes and the full rack.
 - Live: check reorder, On/Off, FX Bypass, patch changes and POWER. A bypassed tail should finish in its existing space, even if the next mode is prepared.
 
-Record browser, device, study/settings and observations in SOUND_REVIEW.md. **M5 remains open pending hosted verification. Do not start M6 or Phase 2.**
+Record browser, device, study/settings and observations in SOUND_REVIEW.md. **Owner approved continuation to M6 after reviewing the slider correction. Full hosted automation and reference/device acceptance remain open; no Phase 2 work.**
 
 ## Milestone 4 · Transport and sequencer core · Ready for listening; reference checks open
 

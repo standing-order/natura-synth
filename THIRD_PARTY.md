@@ -56,6 +56,7 @@ Every dependency, including transitive and optional packages, has an entry.
 | @fontsource/barlow | 5.3.0 | OFL-1.1 | Runtime/assets |
 | @fontsource/barlow-condensed | 5.3.0 | OFL-1.1 | Runtime/assets |
 | @fontsource/ibm-plex-mono | 5.3.0 | OFL-1.1 | Runtime/assets |
+| @fontsource/jost | 5.3.0 | OFL-1.1 | Runtime/assets |
 | @jridgewell/gen-mapping | 0.3.13 | MIT | Runtime/assets |
 | @jridgewell/remapping | 2.3.5 | MIT | Runtime/assets |
 | @jridgewell/resolve-uri | 3.1.2 | MIT | Runtime/assets |
