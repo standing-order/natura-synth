@@ -17,7 +17,7 @@ test('effects mix thumbs drag continuously without picking up their cards',async
   await rack.evaluate(node=>{Object.assign(window,{__fxCardDragStarts:0});node.addEventListener('dragstart',()=>{(window as any).__fxCardDragStarts++;});});
   for(const parameter of parameters.filter(p=>p.id.startsWith('fx.')&&p.id.endsWith('.mix'))){
     const slider=page.getByRole('slider',{name:parameter.name,exact:true});await slider.fill('0.5');await slider.scrollIntoViewIfNeeded();await expect(slider).toHaveValue('0.5');
-    // WebKit commits nested horizontal/vertical scrolling to hit testing asynchronously.
+    // Require the actual thumb hit target after scrolling, including overlay-scrollbar hosts.
     await expect.poll(()=>slider.evaluate(node=>{const r=node.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===node;})).toBe(true);
     const box=(await slider.boundingBox())!;
     await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);await page.mouse.down();

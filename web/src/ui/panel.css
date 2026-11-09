@@ -160,7 +160,11 @@
 .lfo-deck h3,.voice-deck h3,.arp-deck h3 {margin-bottom:var(--space-sm);color:var(--color-muted);}
 .voice-deck {grid-template-columns:2fr 1fr 1fr;}
 .arp-deck .control-bank {max-width:100%;margin-bottom:var(--space-lg);}
-.deck .fx-rack {display:flex;gap:var(--space-sm);margin:var(--space-sm) 0 0;height:calc(var(--layout-deck-height) - var(--size-lcd-height) - var(--size-control) - var(--space-md));}
+.deck-content:has(.fx-rack) {overflow:hidden;}
+.deck-content>section:has(.fx-rack) {display:flex;flex-direction:column;height:100%;min-height:0;}
+.deck-content>section:has(.fx-rack)>.patch-row {flex:none;}
+.deck-content>section:has(.fx-rack)>.patch-row .parameter>small {display:none;}
+.deck .fx-rack {display:flex;flex:1;min-height:0;gap:var(--space-sm);margin:var(--space-sm) 0 0;overflow-x:auto;overflow-y:hidden;padding-bottom:var(--space-lg);}
 .deck .fx-card {flex:0 0 var(--size-fx-card);padding:var(--space-sm);overflow:auto;background:var(--color-panel);}
 .deck .fx-card .controls {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);margin-top:var(--space-sm);}
 .deck .fx-card h3 {margin-right:auto;font-size:var(--size-section);}
