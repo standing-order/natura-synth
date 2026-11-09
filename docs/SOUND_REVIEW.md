@@ -1,5 +1,17 @@
 # Human listening review
 
+## Milestone 3 · Awaiting producer listening
+
+- Canopy Motion: does the chord breathe gently while the stereo image remains stable?
+- Pollen Pulse: does pulse-width movement stay hollow and smooth, with a regular looping contour?
+- Tidal Steps: do dotted filter steps, random pitch drift and wheel depth feel useful together?
+- Glass Orbit: is the key restart clear, with a natural fade into the triangle cloud?
+- Copper Circuit: does classic wheel vibrato and filter movement preserve the bass centre?
+- Wild Current: is the audio-rate edge textured and controlled, with a useful second-filter motion?
+- On the playable preview: do source drops, macro ranges and learned controllers feel clear and free of clicks on the owner's normal device?
+
+No Milestone 3 listening approval has been supplied. Record the browser, output device, patch and settings with observations. Apple M1 and physical-device checks remain open at the owner's prior instruction.
+
 ## Milestone 2 · Continuation authorized; reference check open
 
 - Forest Choir: can you hear the chord notes clearly, with useful width and a smooth tail?

@@ -17,3 +17,5 @@ CC1 follows ordinary MIDI channels and the MPE zone manager. The screen wheel pr
 MIDI Learn captures the next CC, with global scope by default and an optional current-preset scope. All channels is optional. Save range edits after capture; reversed ranges are allowed. A learned CC replaces its default action. Per-preset bindings replace global bindings for the same control, including when they use another CC. The bounded C++ registry is exported as opaque versioned preferences; the browser stores those bytes locally. A bad import preserves active mappings. Export a backup to carry mappings between preview origins. Full preset/project state remains Milestone 8.
 
 Sequencer modulation sources and effects destinations appear with their implementations in Milestones 7 and 5 respectively. No silent stand-in controls are exposed.
+
+Release velocity updates at physical key-up even under sustain. Screen/computer releases use the engine’s nominal release velocity. Random per Note belongs to the held note and is shared by its unison members; Voice Index follows the physical voice-card slot, and Unison Spread follows its stack position.

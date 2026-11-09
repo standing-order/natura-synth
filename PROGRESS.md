@@ -1,8 +1,69 @@
 # Natura Synth progress
 
-## Milestone 3 · Modulation · In progress
+## Milestone 3 · Modulation · Ready for listening; reference checks open
 
-Owner authorized continuation with "sounds good! continue" on 2026-11-08. Branch: codex/m3-modulation. Building Phase 1 LFOs, looping Mod Env, sixteen modulation routes, four macros, classic wheel modulation and MIDI learn. Apple M1 and physical-device checks remain open. No Phase 2 work.
+Owner authorized continuation with "sounds good! continue" on 2026-11-08. Phase 1 only, branch [codex/m3-modulation](https://github.com/standing-order/natura-synth/tree/codex/m3-modulation). Application implementation: 32796a346497afa353ee38bf727bcf120fd1cc68; adopted acceptance harness: c0b647260f2ef4bb60f42b9866a0a6d75566be52. The UI preserves snapshot identity and caches static SVG attributes; the engine bytes remain unchanged. The C++ cache optimization is baa3b1c88581e9c4ba4ef99d39a11173f74750c5; packed telemetry remains in place. Cache/native-WASM comparisons preserve exact PCM.
+
+- [Playable synth](https://natura-synth-2r4b4n8lq-campus-chaos.vercel.app/) — Vercel sign-in required.
+- [Six new listening renders](https://natura-synth-2r4b4n8lq-campus-chaos.vercel.app/renders/m3/index.html) — stereo WAV players and downloads.
+- [Silent speed check](https://natura-synth-2r4b4n8lq-campus-chaos.vercel.app/benchmark.html).
+- [Implementation CI](https://github.com/standing-order/natura-synth/actions/runs/42538451607) — passed: both jobs, 60 native cases, 16 Vitest tests, 51 Linux browser checks, 216 exact stereo comparisons and the ten-minute headless engine-clock gate. Output observations remain separate diagnostics, per the owner’s explicit instruction. Subsequent report/evidence commits are documentation only.
+
+### Built
+
+Two seeded LFOs have all seven shapes, free or meter-aware tempo divisions with dotted/triplet variants, phase, polarity, depth, fade and Free/Key/Global behavior. A looping Mod Env joins the amp/filter contours. Sixteen fixed C++ matrix slots support signed amounts, via sources and four curves. OSC3/noise into pitch, either cutoff and FM run at every internal sample; other routes interpolate over sixteen base samples. Modulators continue while unassigned; oscillator-three pitch works in LO mode. Moving PWM boundaries receive edge correction.
+
+Four macros each have eight ranged targets and validated UTF-8 labels. The six new C++ audition patches have four useful labeled controls. Source jacks, drop assignment, context menus, potential-range spans and live dots are available on the generated UI. Rapid edits retain their sequence until C++ acknowledges validation. The narrow-screen Via selector has a specific five-browser regression.
+
+Classic Mod Mix blends OSC3/noise into oscillator and filter modulation through a five-millisecond-smoothed wheel. CC1 follows ordinary MIDI channels and MPE zone managers. Release velocity updates at key-up even under sustain. MIDI Learn captures CCs, supports global/per-preset scope and channel capture, edits reversed or forward ranges, and exports/imports opaque C++ preferences. Bad imports preserve existing mappings. Browser storage only transports those preferences; C++ owns mapping and precedence.
+
+The schema has 149 implemented parameters and preserves all 91 prior IDs, ranges, defaults and indices. Eighteen original basic patches are present. No dependency was added. Tempo/meter controls are LFO references; transport and sequencer are later milestones. See docs/MODULATION.md and docs/MIDI.md.
+
+### Validation and measurements
+
+- Native: all 60 cases, 109,954,392 assertions, passed in final Linux CI. Includes allocation counting, all supported rates/qualities, timing, sources, curves/via, every eligible destination, macro limits/ranges, mapping scope/round trip, block independence and queued edits. The targeted final modulation suite passes locally: 20 cases, 9,380,731 assertions.
+- Stability: the M3 fixture runs sixty seconds per sample rate, with eight voices, audio-rate modulation and feedback. No NaN/Inf or event errors. Largest pre-limiter peak 0.692488; worst absolute mean DC 0.0000430066. M3 low-band transition fixtures measure -93.9472 dBFS above 8 kHz. Moving PWM boundary step is 0.916667 versus 1.96 without that correction. Existing oscillator, filter and transition measurements also pass.
+- Native/WASM: all 216 stereo pairs are bit-identical across eighteen patches, four rates and three qualities. The twelve earlier patches retain identical stereo bytes against the saved M2 engine at 48 kHz High, seed 123. WASM: 187,212 bytes, SHA-256 7ec74d1df02f4bdf7257502c08a52b466ad7750ad8aac0909076aafdcf02e21d; fixed 16 MiB memory.
+- Web: 16 Vitest tests; zero type errors/warnings; all 119 locked package licences verified. All 85 hosted checks pass in Chromium, installed Chrome, Edge, Firefox and WebKit. Exact deployed engine and six WAV hashes match local output. Authenticated 200 responses have COOP same-origin, COEP require-corp and nosniff; anonymous requests redirect to Vercel sign-in. No feedback script is injected. Desktop, 720 px and 390 px layouts have no horizontal overflow; all phone matrix fields are 134 px wide.
+- Previous engine-build local real-time soak: actual Chrome on Apple M3, 48 kHz High, eight-voice Canopy Motion loop. 600.320000 audio seconds, 225,120 quanta, zero missed quanta, zero host-clock/frame divergence, zero event errors and zero browser-reported playback underruns. Muted headless output; physical-device acceptance is separate. The two fresh UI-fixed local runs are retained as failed diagnostics below. Report: docs/measurements/m3-m3-soak-2026-11-08.json.
+
+The separate repeating-audition native probe measures 16.1818% of one core over three trials (warm-up ten, measurement sixty audio seconds, seed 1); it includes note releases/restarts. See docs/measurements/m3-looping-native-cpu-2026-11-08.json.
+
+Three-trial performance on Apple M3 / arm64, 48 kHz High, seed 123, ten audio seconds warm-up and sixty measured seconds. Native figures are process CPU/audio; browser figures are offline elapsed/audio proxies.
+
+| Fixture | Native one-core percent | Chrome proxy percent |
+| --- | ---: | ---: |
+| First Light, mono | 2.31952 | 2.69723 |
+| Forest Choir, eight voices | 14.94210 | 16.86815 |
+| Cross Current, eight voices + Filter 2 | 17.79510 | 18.60875 |
+| Canopy Motion, eight voices + modulation | 17.29450 | 19.92940 |
+| Wild Current, mono audio-rate modulation | 4.55647 | 5.23337 |
+
+Full eighteen-patch data: docs/measurements/m3-m3-2026-11-08.json. Matched alternating comparisons to the saved M2 native executable are below the ten-percent regression allowance: First Light 2.19012% → 2.25761% (3.08157%, five trials), Forest Choir 13.9339% → 14.8802% (6.79135%, three trials), Cross Current 16.5264% → 17.7973% (7.69012%, three trials). See m3-mono-regression-2026-11-08.json and m3-poly-regression-2026-11-08.json. Three matched pre-cache/current Canopy trials reduce CPU from 19.8391% to 17.3404% (12.5948%) with identical PCM; m3-cache-cpu-2026-11-08.json retains all trials. Historical unmatched percentages do not establish a regression.
+
+Final CI headless clock run: 600.426667 audio seconds at 48 kHz High, 225,160 quanta, zero missed quanta, zero host-clock divergence, zero event/page errors. Playback diagnostic: 0 virtual-output underruns totaling 0.000000 seconds; that observation passes for this run. Default virtual host buffer, 128-frame worklet. Runner: AMD EPYC 9V45 96-Core Processor. Reported final base/output latency: 10.667/32.000 ms. The engine hash equals the protected preview. Warmed native CI probes: 2.67708% mono and 20.2514% Canopy Motion on this different host. These do not establish M1 acceptance. Full report: docs/measurements/m3-ci-2026-11-08.json.
+
+### Known issues and Deferred
+
+- The two UI-fixed default-output Chrome runs stopped around 300.4 and 280.34 context seconds, each with two watchdog quantum discontinuities and zero browser-reported playback underruns. Available snapshots/progress are retained in docs/measurements/m3-ui-local-first-failure-2026-11-08.json and m3-ui-local-second-failure-2026-11-08.json; missing samples are not reconstructed. No cause is attributed. The earlier successful engine-build run remains separate; default-device/reference validation stays open.
+- Six earlier Linux virtual-output checks reported 16, 32, 25, 1,082, 463 and two playback underruns; every engine-clock watchdog stayed continuous. The last used a 1024-frame virtual host buffer and measured two output underruns/0.042665 s over 600.490667 audio seconds. All six source/hardware reports remain under docs/measurements/m3-ci-*-failure-2026-11-08.json. No cause is attributed.
+- The separate controls retain default-rate/heavy, 48 kHz/heavy, light and buffer comparisons. After the UI fix, the short aligned-server probe records three default-buffer/heavy, zero 1024-buffer/heavy and zero light/default-buffer underruns. Full reports: m3-ci-controls-2026-11-08.json, m3-ci-cached-controls-2026-11-08.json, m3-ci-server48-controls-2026-11-08.json and m3-ci-ui-controls-2026-11-08.json.
+- The owner explicitly selected SPEC 11.4 headless engine-clock acceptance, preserving output diagnostics and keeping M1 reference acceptance open. Duration, missed quanta, clock divergence and event/page errors remain blocking in every mode. Strict playback stays the CLI default and also requires available zero-underrun statistics; CI uses the engine-clock mode and ordinary virtual host buffer. This does not turn failed default-device observations into passes.
+- The short M3 UI profile improves from 17.8458% to 9.52018% main-thread CPU; a warm comparison is 18.2090% to 9.95185%. This still exceeds the five-percent reference budget on this host. Keep the UI budget open for the designed panel/performance pass and M1 testing. Full profile: docs/measurements/m3-ui-profile-2026-11-08.json.
+- Apple M1 reference CPU acceptance remains open at the owner's instruction. M3 and hosted-runner results do not establish it. Windows, physical USB/MPE controllers, microphones/interfaces and owner listening remain unverified.
+- Full-effects/sequencer CPU and soak targets await those implementations. Sequencer modulation lanes and FX destinations appear with their modules. The designed panel is Milestone 6; library, full preset/project state and the 64-preset bank are Milestone 8. No Phase 2 work has started.
+- MIDI preferences are stored per browser origin. Export a backup to carry them to another preview. The current patches are engineering auditions, not the loudness-matched factory library.
+
+### Listening checklist
+
+1. Canopy Motion: smooth shared filter breathing, clear chord notes and stable stereo motion.
+2. Pollen Pulse: hollow PWM and a steady looping contour, without chatter or clicks.
+3. Tidal Steps: useful dotted steps, gentle random drift and responsive wheel depth.
+4. Glass Orbit: clear key restarts, natural fade-in and a coherent unison centre.
+5. Copper Circuit: classic vibrato/filter motion with bass weight through feedback.
+6. Wild Current: controlled audio-rate texture through the second filter. On your normal device, also try macro ranges, source drops and a learned controller.
+
+Render index: web/public/renders/m3/INDEX.md. Listening observations belong in docs/SOUND_REVIEW.md. Stop after the final milestone report and wait for the owner's "continue" before Milestone 4.
 
 ## Milestone 2 · Polyphony, analog and input · Ready for listening; reference hardware open
 

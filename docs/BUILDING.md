@@ -22,7 +22,7 @@ npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 
-Run npm run dev in one terminal; run npm run test:parity in another. The parity harness checks eight C++ patches at 44.1, 48, 96 and 192 kHz in both High and Ultra: 64 native/WASM pairs. Native uses 17-frame blocks and WASM uses 128.
+Run npm run dev in one terminal; run npm run test:parity in another. The parity harness checks eighteen C++ patches at 44.1, 48, 96 and 192 kHz in Eco, High and Ultra: 216 stereo native/WASM pairs. SHA-256 compares the exact sample bytes; a mismatch also computes a null measurement. Native uses 17-frame blocks and WASM uses 128.
 
 On headless Linux, start PulseAudio with a null sink before browser tests. Firefox needs an output backend for its real AudioContext. The workflow records the commands. This is test infrastructure and is never shipped with Natura.
 
@@ -32,10 +32,10 @@ After dependency changes, run node tools/check-licenses.mjs --write and review t
 build/native/natura-render --catalog
 build/native/natura-render --patch 1 --demo --sr 48000 --quality ultra --seed 123 --out /tmp/deep-current.wav
 build/native/natura-render --patch 0 --benchmark --seconds 60
-node tools/generate-core-renders.mjs
+node tools/generate-m3-renders.mjs
 ```
 
-The CLI renders C++ basic patches, scheduled demo phrases or held notes. --param accepts a generated ID and physical value, for example --param filter.cutoff=800. --diagnostic selects the old test tone. --raw writes mono float32 parity data; --out writes stereo float32 WAV. It does not yet parse preset/project files or MIDI. Keep renders/ local; the generated listening set is published under web/public/renders/m1/index.html.
+The CLI renders C++ basic patches, scheduled demo phrases or held notes. --param accepts a generated ID and physical value, for example --param filter.cutoff=800. --diagnostic selects the old test tone. --raw writes mono float32 parity data; --out writes stereo float32 WAV. It does not yet parse preset/project files or MIDI. Keep renders/ local; the generated listening set is published under web/public/renders/m3/index.html.
 
 The optional coefficient-design script requires NumPy 2.5.4 and SciPy 1.18.1 in a separate development environment; neither is a runtime or CI dependency.
 
@@ -44,11 +44,17 @@ The optional coefficient-design script requires NumPy 2.5.4 and SciPy 1.18.1 in 
 With the native/WASM builds ready and npm run dev running:
 
 ```sh
-BENCHMARK_CHROME=1 node tools/benchmark-core.mjs
+BENCHMARK_CHROME=1 BENCHMARK_OUTPUT=renders/m3/benchmark.json node tools/benchmark-core.mjs
 ```
 
-This runs the same silent worker used by /benchmark.html, then measures native CPU separately. Default: eight patches, three trials, ten audio seconds of warm-up and sixty measured seconds per trial, 48 kHz High, 128-frame blocks. BENCHMARK_TRIALS accepts 1, 3 or 5. BENCHMARK_OUTPUT selects a JSON output path (default renders/m1/benchmark.json). BENCHMARK_CHROME=1 uses installed Chrome; otherwise the installed Playwright Chromium is used. PREVIEW_URL and PREVIEW_STORAGE_STATE support authenticated preview testing.
+This runs the same silent worker used by /benchmark.html, then measures native CPU separately. Current catalog: eighteen patches, three trials, ten audio seconds of warm-up and sixty measured seconds per trial, 48 kHz High, 128-frame blocks. BENCHMARK_TRIALS accepts 1, 3 or 5. BENCHMARK_OUTPUT selects a JSON output path (default renders/m1/benchmark.json). BENCHMARK_CHROME=1 uses installed Chrome; otherwise the installed Playwright Chromium is used. PREVIEW_URL and PREVIEW_STORAGE_STATE support authenticated preview testing.
 
 Keep the benchmark tab visible and avoid competing audio/CPU jobs while measuring. Timings from functional browser tests under parallel load must not be treated as acceptance measurements. The browser report includes its exact engine hash and raw trial times. Hardware must be verified separately; this does not establish the Apple M1 or physical-device requirements. The native CLI --warmup 10 option is valid with --benchmark and excludes warm-up from its measured duration.
 
-For final browser verification, run TEST_STATIC=1 npm run test:e2e after npm run build. CI uses the built preview at port 5174; this prevents development reloads from interrupting a long worker measurement. The final local five-browser suite passes 25/25 checks.
+For final browser verification, run TEST_STATIC=1 npm run test:e2e after npm run build. CI uses the built preview at port 5174; this prevents development reloads from interrupting a long worker measurement. The Milestone 3 five-browser suite has 85 checks. TEST_CHROME=1 enables installed Chrome; EDGE_PATH enables an explicitly selected Edge executable. The short benchmark profile is for functional checks; use the standard duration for performance reports.
+
+For a real-time acceptance run against built assets, use PREVIEW_URL=http://127.0.0.1:5174 SOAK_SAMPLE_RATE=48000 npm run test:soak. SOAK_CHROME=1 selects installed Chrome; SOAK_OUTPUT selects the report path. The default is a ten-minute eight-voice High C++ audition loop. The report pins source, engine hash, hardware, sample rate, engine clocks and available browser playback statistics; observations are saved before acceptance assertions. Short SOAK_SECONDS runs and the separate heavy/light diagnostic are setup/profiling checks, not replacements for the ten-minute run.
+
+Native tests run in a separate CI job with BUILD_TESTING=ON. Browser/parity CI uses BUILD_TESTING=OFF for its renderer build; both jobs must pass. The virtual PulseAudio server and sink both use 48 kHz. The owner selected SOAK_ACCEPTANCE=engine-clock for CI, matching SPEC 11.4: full duration, zero missed quanta, zero host-clock divergence, no event/page errors. CI uses the ordinary virtual host buffer. Browser playback statistics are retained separately as true/false/unknown observations and do not establish M1/device acceptance.
+
+The CLI defaults to SOAK_ACCEPTANCE=playback, which also requires available zero-underrun observations. Use that mode for strict hardware playback testing; the M1 check remains open. SOAK_OUTPUT_BUFFER_FRAMES=512 or 1024 is an explicit diagnostic host-buffer option; worklet blocks remain 128 and actual base/output latencies are recorded. SOAK_PROFILE=1 records browser/process and main-thread CPU counters; SOAK_WARMUP_SECONDS is optional and defaults to zero. Short setup/profile runs are not ten-minute acceptance runs. Early watchdog failures save available observations before failing. Nine policy tests ensure clock failures, short durations, errors and unavailable strict-playback statistics never pass.
