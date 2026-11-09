@@ -66,8 +66,8 @@
         const currentState=bridge.getModulationState();if(currentState!==modState)modState=currentState;
         if(modState)for(const [index,nodes] of modulationControls){
           const range=modState.ranges[index],active=!!range&&range.low!==range.high;
-          if(nodes.low!==range?.low||nodes.high!==range?.high){nodes.low=range?.low;nodes.high=range?.high;nodes.range.setAttribute('d',active?'M'+position(index,range.low)+' 6H'+position(index,range.high):'');}
-          if(nodes.active!==active){nodes.active=active;nodes.dot.setAttribute('visibility',active?'visible':'hidden');}
+          if(nodes.low!==range?.low||nodes.high!==range?.high){nodes.low=range?.low;nodes.high=range?.high;const path=active?'M'+position(index,range.low)+' 6H'+position(index,range.high):'';if(nodes.range.getAttribute('d')!==path)nodes.range.setAttribute('d',path);}
+          if(nodes.active!==active){nodes.active=active;const visibility=active?'visible':'hidden';if(nodes.dot.getAttribute('visibility')!==visibility)nodes.dot.setAttribute('visibility',visibility);}
           if(active){const current=position(index,telemetry[LIVE_OFFSET+index]);if(nodes.position!==current){nodes.position=current;nodes.dot.setAttribute('cx',String(current));}}
         }
         for(const meter of document.querySelectorAll<HTMLMeterElement>('meter[data-source]'))meter.value=telemetry[SOURCE_OFFSET+Number(meter.dataset.source)];

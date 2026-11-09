@@ -74,7 +74,10 @@ test('rapid matrix edits retain every field until the C++ acknowledgment',async(
   await page.getByRole('switch',{name:'POWER'}).click();
 });
 test('steady telemetry leaves static indicators unchanged and active graphics keep moving',async({page})=>{
-  await power(page);const control=page.getByRole('group',{name:'Cutoff control',exact:true});await page.waitForTimeout(500);
+  await power(page);const control=page.getByRole('group',{name:'Cutoff control',exact:true});
+  // POWER can precede the first hardware callback, especially in hosted WebKit.
+  // Anchor the steady-state observation to real rendered frames.
+  await expect.poll(async()=>Number((await page.getByTestId('frames').textContent()??'0').replaceAll(',',''))).toBeGreaterThan(0);await page.waitForTimeout(500);
   const mutations=await control.evaluate(node=>new Promise<number>(resolve=>{let count=0;const observer=new MutationObserver(records=>{count+=records.filter(r=>(r.target as Element).matches('.mod-range,.mod-live')).length;});observer.observe(node,{subtree:true,attributes:true,attributeFilter:['d','visibility']});setTimeout(()=>{observer.disconnect();resolve(count);},250);}));
   expect(mutations).toBe(0);
   await configure(page,'Cutoff');await page.getByRole('button',{name:'Add modulation',exact:true}).click();
