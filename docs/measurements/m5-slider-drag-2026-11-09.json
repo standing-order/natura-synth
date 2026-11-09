@@ -1,0 +1,140 @@
+{
+  "sourceCommit": "cd851601076447855be840d1092fa2227f572b22",
+  "scope": "UI-only effect drag initiation; no DSP, parameter, dependency or token changes",
+  "before": {
+    "test": "effects mix thumbs drag continuously without picking up their cards",
+    "browser": "chromium",
+    "passed": false,
+    "firstMix": "Drive mix",
+    "expectedNormalizedValue": "> 0.7 while pointer remains down",
+    "actualNormalizedValue": 0.525870323181152,
+    "reason": "draggable card ancestor steals native range thumb gesture"
+  },
+  "after": {
+    "suite": "tests/e2e/effects.spec.ts",
+    "passed": 20,
+    "failed": 0,
+    "duration": "1.3m",
+    "browsers": [
+      "chromium",
+      "firefox",
+      "webkit",
+      "chrome",
+      "edge-portable"
+    ],
+    "mixControlsPerBrowser": 7,
+    "directionsPerGesture": 2,
+    "cardDragStarts": 0,
+    "effectOrderUnchangedDuringSliderGestures": true,
+    "handleDragKeyboardAndFixedSlotsPass": true,
+    "playbackTailAndTenWavChecksPass": true
+  },
+  "otherChecks": {
+    "build": "passed",
+    "vitest": 25,
+    "typeErrors": 0,
+    "typeWarnings": 0,
+    "generatedFiles": "passed",
+    "lockedLicenses": 119
+  },
+  "preview": {
+    "sourceCommit": "cd851601076447855be840d1092fa2227f572b22",
+    "deployment": {
+      "id": "dpl_4opwY5MRx4iLpWJZgYJtNPBSAuKU",
+      "url": "https://natura-synth-dx6i729pu-campus-chaos.vercel.app/",
+      "state": "READY",
+      "environment": "Preview",
+      "sourceVerification": "Normal signed-in Chrome Vercel deployment overview displays exact source commit and Ready preview status",
+      "dashboard": "https://vercel.com/campus-chaos/natura-synth/4opwY5MRx4iLpWJZgYJtNPBSAuKU"
+    },
+    "anonymous": {
+      "status": 302,
+      "redirect": "https://vercel.com/sso-api"
+    },
+    "normalBrowser": {
+      "browser": "Owner Chrome session",
+      "loaded": true,
+      "method": "Normal Vercel sign-in, no credential extraction or stored authentication",
+      "sliderDrag": "Not yet manually checked; owner browser activity interrupted the check"
+    },
+    "localWasmSha256": {
+      "natura-wasm.wasm": "23ca08f4d4ec406faf8048cf0ec1dee85673e1506425d1a1a9445ca7d3d1e689",
+      "natura-clock.wasm": "30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4"
+    }
+  },
+  "ci": {
+    "run": 42699763449,
+    "url": "https://github.com/standing-order/natura-synth/actions/runs/42699763449",
+    "status": "completed",
+    "native": {
+      "passed": true,
+      "cases": 108,
+      "assertions": 189253682,
+      "seconds": 664.78,
+      "artifactId": 13711722451
+    },
+    "soak": {
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "seconds": 600,
+      "renderedQuanta": 225000,
+      "missedQuanta": 0,
+      "clockDifferenceFrames": 0,
+      "eventErrors": 0,
+      "errors": [],
+      "underrunEvents": 646,
+      "underrunDuration": 6.890235,
+      "acceptance": {
+        "mode": "engine-clock",
+        "minimumSeconds": 600,
+        "clockPassed": true,
+        "playbackPassed": false,
+        "passed": true
+      },
+      "rawReport": "m5-slider-ci-soak-2026-11-09.json",
+      "artifactId": 13711138676,
+      "minimumObservedActiveVoices": 4,
+      "maximumObservedActiveVoices": 8,
+      "watchdogRecords": 0,
+      "maximumControlErrors": 0
+    },
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "native",
+        "id": 129441062828,
+        "conclusion": "success"
+      },
+      {
+        "name": "verify",
+        "id": 129441063445,
+        "conclusion": "success"
+      },
+      {
+        "name": "soak",
+        "id": 129441063394,
+        "conclusion": "success"
+      }
+    ],
+    "vitest": 25,
+    "linuxBrowsers": 99,
+    "typeErrors": 0,
+    "typeWarnings": 0,
+    "lockedLicenses": 119,
+    "stereoParity": {
+      "cases": 396,
+      "bitIdentical": 396,
+      "maxDifference": 0
+    },
+    "verifyArtifactId": 13710459483,
+    "cpu": {
+      "host": "GitHub ubuntu-latest verify job; CPU model not captured",
+      "quality": "High 4x",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "monoOneCorePercent": 2.91993,
+      "fullEffectsOneCorePercent": 27.0601,
+      "referenceHardwareAcceptance": false
+    }
+  },
+  "referenceGates": "M1 and physical devices remain open; no new CPU measurement for this UI-only correction; detailed owner listening and full hosted automation remain open"
+}
