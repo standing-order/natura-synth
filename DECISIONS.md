@@ -159,3 +159,5 @@ Current owner-selected acceptance: SPEC 11.4 headless engine-clock gating, with 
 - The full-FX soak verifies all seven enabled targets and nonzero mixes in every snapshot, in addition to eight voices and the running sequencer. Keep the owner's engine-clock policy and all separate playback diagnostics unchanged.
 
 - The final numeric guard and pre-limiter meter run after 2x interpolation, at the actual safety-limiter input. Interpolation can exceed the base-rate sample peak. An adversarial 3.4 FS source now exercises and measures a 3.95 FS guarded intersample peak; retain this dedicated regression as well as full-engine four-rate stability.
+
+- Effects studies restore their canonical default order when loaded, including after the user edits the rack. This is part of the C++ fixture, not UI patch logic. Use the ordinary ten-millisecond order transition and retain histories; reject an invalid study without changing order.

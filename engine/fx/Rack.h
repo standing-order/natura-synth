@@ -8,6 +8,7 @@ public:
   void setSeed(std::uint32_t seed)noexcept;
   void invalidate()noexcept {dirty_=true;}
   bool move(unsigned from,unsigned to)noexcept;
+  void defaultOrder()noexcept {const std::array<unsigned,moduleCount> order{0,1,2,3,4,5,6};if(desiredOrder_!=order){desiredOrder_=order;dirty_=true;++revision_;}}
   const std::array<unsigned,moduleCount>& order()const noexcept{return desiredOrder_;}
   bool transitioning()const noexcept{return transition_>0;}
   unsigned revision()const noexcept{return revision_;}

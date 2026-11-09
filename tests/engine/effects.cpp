@@ -68,6 +68,7 @@ TEST_CASE("Rack switches, modes, order and tempo are click free", "[effects][cli
       if(n==rate*5/4){p[index(Param::fx_bypass)]=0;rack.invalidate();}
       if(n==rate*3/2){p[index(Param::fx_delay_mode)]=2;p[index(Param::fx_delay_sync)]=1;p[index(Param::fx_phaser_sync)]=1;rack.invalidate();}
       if(n==rate*7/4){p[index(Param::fx_delay_enabled)]=0;p[index(Param::fx_reverb_enabled)]=0;rack.invalidate();}
+      if(n==rate*9/4)rack.defaultOrder();
       const double x=.015*std::min(1.0,n/(rate*.02))*std::sin(2*dsp::pi*1000*n/rate);audio[n]=rack.frame({x,-x},p,p,n<rate*2?120:174).left;
     }
     worst=20*std::log10(measurement::highpassPeak(audio,8000,rate));std::cout<<"FX_SWITCH rate="<<rate<<" residualDb="<<worst<<"\n";CHECK(worst<-50);
@@ -144,4 +145,8 @@ TEST_CASE("Safety headroom includes oversampled interpolation peaks", "[effects]
   fx::Output output;output.prepare(48000);double peak=0;
   for(unsigned n=0;n<48000;n++){const double x=std::sin(n*.63)>0?3.4:-3.4;const auto y=output.tick({x,-x},1,1);REQUIRE(std::isfinite(y.left));REQUIRE(std::isfinite(y.right));peak=std::max({peak,std::abs(y.left),std::abs(y.right)});}
   std::cout<<"FX_INTERSAMPLE sourcePeak=3.4 measuredLimiterInput="<<output.peak()<<" outputPeak="<<peak<<"\n";CHECK(output.peak()>3.6);CHECK(output.peak()<=3.95);
+}
+
+TEST_CASE("Effects studies restore canonical order and reject invalid loads atomically", "[effects][fixtures]"){
+  Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.moveEffect(0,4));const auto changed=engine.effects().order();REQUIRE_FALSE(engine.loadEffectFixture(10));CHECK(engine.effects().order()==changed);REQUIRE(engine.loadEffectFixture(9));CHECK(engine.effects().order()==std::array<unsigned,7>{0,1,2,3,4,5,6});for(const auto p:fx::enabledParameters)CHECK(engine.target(p)==1);
 }

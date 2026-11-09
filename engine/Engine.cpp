@@ -279,6 +279,7 @@ bool Engine::loadSequence(unsigned fixture)noexcept {
 }
 bool Engine::loadEffectFixture(unsigned fixture)noexcept {
   if(fixture>=fx::fixtures.size()||!loadSequence(fx::fixtures[fixture].sequence))return false;
+  effects_.defaultOrder();
   const auto set=[&](Param p,double value){setParameter(index(p),static_cast<float>(value));};
   set(Param::fx_bypass,0);
   for(unsigned m=0;m<fx::moduleCount;m++)setParameter(fx::enabledParameters[m],fixture==9||m==(fixture<4?fixture:fixture<7?4:fixture-2)?1:0);

@@ -1,6 +1,6 @@
 # Effects rack
 
-Milestone 5 adds Drive, Ensemble, Phaser, Delay, Reverb, EQ and Comp. Start POWER, load an Effects study and press Play effects study. Stop and hear tails releases the notes without clearing delay or reverb. The ten studies are C++ engineering fixtures; full preset/project storage remains M8.
+Milestone 5 adds Drive, Ensemble, Phaser, Delay, Reverb, EQ and Comp. Start POWER, load an Effects study and press Play effects study. Stop and hear tails releases the notes without clearing delay or reverb. Loading a study restores its canonical effect order through the same smooth transition path. The ten studies are C++ engineering fixtures; full preset/project storage remains M8.
 
 The first five cards can be dragged or moved with their accessible earlier/later buttons. The engine owns the order and returns the acknowledged order. EQ and Comp stay last. Every module has On and Mix; FX Bypass fades new rack input while the existing tail chain continues. POWER fades the entire output and clears histories logically at the end of its ten-millisecond ramp. All notes off is the panic path and fades FX away in ten milliseconds.
 
