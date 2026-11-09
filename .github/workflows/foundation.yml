@@ -1,4 +1,4 @@
-name: Modulation
+name: Sequencer
 on:
   push:
   pull_request:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: modulation-native-results
+          name: sequencer-native-results
           path: build/native/Testing/Temporary/LastTest.log
   verify:
     runs-on: ubuntu-latest
@@ -61,24 +61,26 @@ jobs:
             sleep 1
           done
           PREVIEW_URL=http://127.0.0.1:5174 npm run test:parity
-      - name: Modulation CPU measurement
+      - name: Sequencer CPU measurement
         run: |
-          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m3/native-cpu.json
-          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 12 | tee renders/m3/native-poly-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m4/native-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --sequence 3 | tee renders/m4/native-poly-cpu.json
       - name: Ten-minute headless engine-clock acceptance and playback diagnostics
         run: npm run test:soak
         env:
           PREVIEW_URL: http://127.0.0.1:5174
           SOAK_SAMPLE_RATE: '48000'
+          SOAK_SEQUENCE: '3'
           SOAK_ACCEPTANCE: engine-clock
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: modulation-results
+          name: sequencer-results
           path: |
-            renders/m3/parity.json
-            renders/m3/native-cpu.json
-            renders/m3/native-poly-cpu.json
-            renders/m3/soak.json
+            renders/m4/parity.json
+            renders/m4/midi-parity.json
+            renders/m4/native-cpu.json
+            renders/m4/native-poly-cpu.json
+            renders/m4/soak.json
             test-results/
             web/dist/

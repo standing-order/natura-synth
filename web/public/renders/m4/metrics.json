@@ -1,0 +1,73 @@
+{
+  "engineRevision": "479dc3a2d6818d11e4845ed12db010e30030fe40",
+  "engineSha256": "e8ee57c52c91d5209529e2fe4740e7baeaf6937d950ec8761eedce1e95d8d811",
+  "nativeRendererSha256": "d660b5b6fd036ffe8fb68913a1bdf13303a0289272ad0b52b0552f7d210e0ebf",
+  "sampleRate": 48000,
+  "format": "stereo float32 WAV",
+  "oversampling": 8,
+  "seed": 123,
+  "normalization": false,
+  "effects": false,
+  "results": [
+    {
+      "index": 0,
+      "name": "Clockwork Seed",
+      "description": "Straight sixteenths at 120 BPM; one note per exact clock division.",
+      "file": "clockwork-seed.wav",
+      "seconds": 10,
+      "peakDbFS": -14.417679637957656,
+      "rmsDbFS": -21.504252317830428,
+      "dc": 0.000007195128385057447,
+      "sha256": "e3e76fd811ac8634a3a3ac768721e318ac8e2240d5317ba4f2a7f287da43fc34",
+      "listen": "Steady straight sixteenths. Check the downbeat against the metronome and listen for clean note gaps."
+    },
+    {
+      "index": 1,
+      "name": "Moss Pocket",
+      "description": "92 BPM, 57 percent swing, accents, slides, ties and ratchets.",
+      "file": "moss-pocket.wav",
+      "seconds": 10,
+      "peakDbFS": -9.52195737850295,
+      "rmsDbFS": -16.74629456504071,
+      "dc": 0.00005068965367942188,
+      "sha256": "aa4c42e6f6f72e65d8bb9a1e85e87c7183c42fa5ff1a5d01eabcf07974b54a04",
+      "listen": "At 92 BPM and 57% swing, listen for the pocket, accents, ties, outgoing slides and ratchets."
+    },
+    {
+      "index": 2,
+      "name": "Seven Stones",
+      "description": "Seven eighth notes in 7/8, with a descending minor phrase.",
+      "file": "seven-stones.wav",
+      "seconds": 10,
+      "peakDbFS": -11.368248211635358,
+      "rmsDbFS": -21.196128422775892,
+      "dc": 0.00002652659026762021,
+      "sha256": "93038e07d94f9b6e4924551808045fa2c33b9081dc49e7544b32b741e1446443",
+      "listen": "Count seven eighths. Does the minor phrase return cleanly to its downbeat?"
+    },
+    {
+      "index": 3,
+      "name": "River Chords",
+      "description": "Four-note chords, probability and independent 16/15/7 lane cycles.",
+      "file": "river-chords.wav",
+      "seconds": 10,
+      "peakDbFS": -9.725930977514704,
+      "rmsDbFS": -24.737983192959074,
+      "dc": 0.0000049102374277094404,
+      "sha256": "9c93317512ebc55b4d94095d63931c4d47eb3dd478107551b5adacfbab5c9656",
+      "listen": "Four-note chords and probability, with 15-step cutoff and seven-step stereo lanes against sixteen notes."
+    },
+    {
+      "index": 4,
+      "name": "Prism Ladder",
+      "description": "Four-note sequencer chords feed a two-octave up/down arpeggiator.",
+      "file": "prism-ladder.wav",
+      "seconds": 10,
+      "peakDbFS": -10.271479447450702,
+      "rmsDbFS": -20.62922670569003,
+      "dc": -0.00001422517128000876,
+      "sha256": "b1a12fddf8df475769114ae155e2b300f068d8881e4a7b28c9c52ea80387d221",
+      "listen": "Hear the sequencer chords feed the two-octave up/down arp. Check clear attacks and steady gate lengths."
+    }
+  ]
+}

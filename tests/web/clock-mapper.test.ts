@@ -1,0 +1,5 @@
+import {it,expect} from 'vitest';import {readFileSync} from 'node:fs';
+it('the fixed-memory C++ clock adapter smooths host anchors without generating beats',()=>{
+  const e=new WebAssembly.Instance(new WebAssembly.Module(readFileSync('web/public/engine/natura-clock.wasm')),{}).exports as {memory:WebAssembly.Memory;_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_observe:(ms:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number;natura_clock_reset:()=>void};e._initialize?.();expect(e.natura_clock_init(48000)).toBe(1);expect(e.memory.buffer.byteLength).toBe(65536);expect(()=>e.memory.grow(1)).toThrow();
+  let last=0,worst=0;for(let i=0;i<1000;i++){e.natura_clock_observe(i*1000/48+(i%2?8:-8),i/48);const value=e.natura_clock_timestamp(i*1000);if(i)worst=Math.max(worst,Math.abs(value-last-1000/48));last=value;}expect(worst).toBeLessThanOrEqual(.050001);e.natura_clock_reset();e.natura_clock_observe(100000,1);expect(e.natura_clock_timestamp(48000)).toBe(100000);expect(e.memory.buffer.byteLength).toBe(65536);
+});

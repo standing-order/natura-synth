@@ -2,11 +2,15 @@ import { chromium } from '@playwright/test';
 import { mkdirSync,writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
+import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { assessSoak,soakAcceptanceModes } from './soak-acceptance.mjs';
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const workingTreeDirty=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0;
 const seconds=Number(process.env.SOAK_SECONDS||600);
 const requestedRate=Number(process.env.SOAK_SAMPLE_RATE||0),patch=Number(process.env.SOAK_PATCH||12),expectedVoices=Number(process.env.SOAK_VOICES||8);
+const sequence=Number(process.env.SOAK_SEQUENCE??-1);
+if(!Number.isInteger(sequence)||sequence< -1||sequence>4)throw Error('Invalid sequencer fixture');
 const outputBufferFrames=Number(process.env.SOAK_OUTPUT_BUFFER_FRAMES||0);
 const warmupSeconds=Number(process.env.SOAK_WARMUP_SECONDS||0);
 const acceptanceMode=process.env.SOAK_ACCEPTANCE||'playback';
@@ -28,13 +32,13 @@ try{
   await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5174');
   const engineSha256=createHash('sha256').update(await(await page.request.get(new URL('/engine/natura-wasm.wasm',page.url()).href)).body()).digest('hex');
   await page.getByRole('switch',{name:'POWER'}).click();await page.getByRole('combobox',{name:'Basic patch'}).selectOption(String(patch));
-  await page.getByText('Diagnostics',{exact:true}).click();
-  await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();
+  if(sequence>=0){await page.getByRole('combobox',{name:'Test project',exact:true}).selectOption(String(sequence));await page.getByRole('button',{name:'Load test project',exact:true}).click();await page.getByRole('button',{name:'Play',exact:true}).click();}
+  else {await page.getByText('Diagnostics',{exact:true}).click();await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();}
   await page.waitForFunction(expected=>document.querySelector('[data-testid="active-voices"]')?.textContent===String(expected),expectedVoices);
   const read=()=>page.evaluate(()=>{
     const context=window.__soakContext,buffer=window.__soakTelemetry,indices=new Int32Array(buffer,0,4),width=(buffer.byteLength-16)/(256*8),head=Atomics.load(indices,0),slot=(head+255)%256,data=new Float64Array(buffer,16+slot*width*8,width);
     const stats=context.playbackStats||context.playoutStats;
-    return {contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],playbackStats:stats?.toJSON?.()||null};
+    return {contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],patch:data[39],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],controlErrors:data[width-13],sequencerRunning:data[width-12]===1,pattern:data[width-10],step:data[width-8],playbackStats:stats?.toJSON?.()||null};
   });
   if(warmupSeconds)await page.waitForTimeout(warmupSeconds*1000);
   const firstProfile=profile?await profile():undefined;
@@ -43,11 +47,11 @@ try{
   while((last.frames-first.frames)/first.sampleRate<seconds){
     await new Promise(resolve=>setTimeout(resolve,Math.min(10000,seconds*1000)));
     last=await read();samples.push(last);
-    if(last.missedQuanta||last.eventErrors||errors.length){failure='Engine watchdog or event/page error';break;}
+    if(last.missedQuanta||last.eventErrors||last.controlErrors||(sequence>=0&&!last.sequencerRunning)||errors.length){failure='Engine watchdog or event/page error';break;}
     if(Date.now()-started>(seconds+60)*1000){failure='Audio clock stopped advancing';break;}
     if(samples.length%3===1)console.log(JSON.stringify({type:'progress',audioSeconds:last.contextSeconds-first.contextSeconds,missedQuanta:last.missedQuanta}));
   }
-  const report={date:new Date().toISOString(),revision,engineSha256,patch,requestedRate,outputBufferFrames,hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors,errors,methodology:'Headless browser, muted output; C++ looping audition, High 4x; fixture, requested rate, optional host output buffer and observed latency are recorded. The worklet remains 128 frames. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects and sequencer are later milestones.',samples};
+  const report={date:new Date().toISOString(),revision,workingTreeDirty,engineSha256,patch:first.patch,requestedPatch:patch,sequence,requestedRate,outputBufferFrames,hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors+last.controlErrors,errors,methodology:'Headless browser, muted output; '+(sequence>=0?'C++ sequencer test project '+sequence:'C++ looping audition')+', High 4x; fixture, requested rate, optional host output buffer and observed latency are recorded. The worklet remains 128 frames. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects are a later milestone.',samples};
   const firstStats=first.playbackStats,lastStats=last.playbackStats;
   report.playbackStatsAvailable=Boolean(lastStats&&(lastStats.totalDuration||lastStats.totalFramesDuration)>0);
   if(report.playbackStatsAvailable){
@@ -58,7 +62,7 @@ try{
   if(failure)report.failure=failure;
   report.acceptance=assessSoak(report,acceptanceMode,seconds);
   if(profile){report.cpuProfile={timeDomain:'timeTicks',first:firstProfile,last:await profile()};const metric=(p,name)=>p.main.find(m=>m.name===name).value;report.uiTaskWallPercent=100*(metric(report.cpuProfile.last,'TaskDuration')-metric(firstProfile,'TaskDuration'))/report.wallSeconds;report.uiThreadOneCorePercent=100*(metric(report.cpuProfile.last,'ThreadTime')-metric(firstProfile,'ThreadTime'))/report.wallSeconds;}
-  mkdirSync('renders/m3',{recursive:true});writeFileSync(process.env.SOAK_OUTPUT||'renders/m3/soak.json',JSON.stringify(report,null,2)+'\n');
+  const output=process.env.SOAK_OUTPUT||'renders/m4/soak.json';mkdirSync(path.dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(report,null,2)+'\n');
   // Preserve the complete observations even when the acceptance check fails.
   if(!report.acceptance.passed)throw Error('Soak acceptance failed: '+JSON.stringify(report.acceptance));
   console.log(JSON.stringify({type:'playback-observation',available:report.playbackStatsAvailable,underrunEvents:report.underrunEvents,underrunDuration:report.underrunDuration,passed:report.acceptance.playbackPassed}));
