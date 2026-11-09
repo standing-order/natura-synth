@@ -1,0 +1,82 @@
+{
+  "revision": "32796a346497afa353ee38bf727bcf120fd1cc68",
+  "engineSha256": "7ec74d1df02f4bdf7257502c08a52b466ad7750ad8aac0909076aafdcf02e21d",
+  "method": "Fresh UI-fixed actual-Chrome local run on Apple M3, requested48k High8voices, default host output buffer. Early watchdog failure; full samples were not saved by this harness version. Preserve final snapshot and printed progress without reconstructing missing data.",
+  "partialResult": {
+    "last": {
+      "contextSeconds": 300.4,
+      "sampleRate": 48000,
+      "baseLatency": 0.005333333333333333,
+      "outputLatency": 0.04,
+      "frames": 14418944,
+      "quanta": 112648,
+      "activeVoices": 8,
+      "missedQuanta": 2,
+      "hostOffset": 256,
+      "hostFrame": 14419072,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 299.64507000000003,
+        "averageLatency": 0.04032,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040350000000000004
+      }
+    },
+    "errors": []
+  },
+  "printedProgress": [
+    {
+      "type": "started",
+      "seconds": 600,
+      "sampleRate": 48000,
+      "activeVoices": 8
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 30.032,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 60.050666666666665,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 90.07466666666666,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 120.09066666666666,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 150.12266666666667,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 180.15466666666666,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 210.18133333333333,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 240.19733333333332,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 270.21333333333337,
+      "missedQuanta": 0
+    }
+  ]
+}

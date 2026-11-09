@@ -1,0 +1,82 @@
+{
+  "revision": "32796a346497afa353ee38bf727bcf120fd1cc68",
+  "engineSha256": "7ec74d1df02f4bdf7257502c08a52b466ad7750ad8aac0909076aafdcf02e21d",
+  "method": "Unchanged-build repeat of UI-fixed actual-Chrome local run on Apple M3, requested48k High8voices, default host output. Early watchdog failure; full samples unavailable in that harness version.",
+  "partialResult": {
+    "last": {
+      "contextSeconds": 280.34133333333335,
+      "sampleRate": 48000,
+      "baseLatency": 0.005333333333333333,
+      "outputLatency": 0.04,
+      "frames": 13455360,
+      "quanta": 105120,
+      "activeVoices": 8,
+      "missedQuanta": 2,
+      "hostOffset": 512,
+      "hostFrame": 13455744,
+      "eventErrors": 0,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 279.60208500000005,
+        "averageLatency": 0.040325,
+        "minimumLatency": 0,
+        "maximumLatency": 0.040345
+      }
+    },
+    "errors": []
+  },
+  "printedProgress": [
+    {
+      "type": "started",
+      "seconds": 600,
+      "sampleRate": 48000,
+      "activeVoices": 8
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 30.034666666666666,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 60.047999999999995,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 90.064,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 120.09066666666666,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 150.10666666666665,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 180.12266666666667,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 210.14133333333334,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 240.16,
+      "missedQuanta": 0
+    },
+    {
+      "type": "progress",
+      "audioSeconds": 270.17333333333335,
+      "missedQuanta": 0
+    }
+  ]
+}

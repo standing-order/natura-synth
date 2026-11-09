@@ -1,0 +1,32 @@
+{
+  "engineRevision": "baa3b1c88581e9c4ba4ef99d39a11173f74750c5",
+  "validationRevision": "32796a346497afa353ee38bf727bcf120fd1cc68",
+  "method": "Apple M3 native process CPU/audio, High4x 48k, seed1, repeating eight-note C++ Canopy Motion audition, warm10 then measure60 audio seconds, three trials. Includes note releases/restarts; differs from the sustained held-chord benchmark.",
+  "median": 16.1818,
+  "trials": [
+    {
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 9.51977,
+      "cpuSeconds": 9.48146,
+      "oneCorePercent": 15.8024,
+      "oversampling": 4
+    },
+    {
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 9.86136,
+      "cpuSeconds": 9.82964,
+      "oneCorePercent": 16.3827,
+      "oversampling": 4
+    },
+    {
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 9.71006,
+      "cpuSeconds": 9.70907,
+      "oneCorePercent": 16.1818,
+      "oversampling": 4
+    }
+  ]
+}
