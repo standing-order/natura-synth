@@ -7,6 +7,7 @@
   let selected=$state(0),dragged=$state(-1);
   const indices=effects.modules.map(module=>module.parameters.map(id=>parameters.findIndex(p=>p.id===id)));
   const bypass=parameters.findIndex(p=>p.id==='fx.bypass');
+  let fixtures=$derived(powered?bridge.getEffectFixtures():[]);
   let order=$derived(rackState?.fxOrder??effects.modules.map((_,i)=>i));
   function move(from:number,to:number){safe(()=>bridge.moveEffect(from,to));}
 </script>
@@ -15,12 +16,12 @@
   <p>Move the first five cards to change signal flow. EQ and Comp stay last. Bypass fades new input while delay and reverb tails continue.</p>
   <div class="patch-row">
     <ParameterControl parameter={parameters[bypass]} value={values[bypass]} disabled={!powered} change={(v)=>change(bypass,v)} begin={()=>bridge.beginGesture(parameters[bypass].id)} end={()=>bridge.endGesture(parameters[bypass].id)} configure={()=>configure(bypass)} />
-    <label>Effects study<select aria-label="Effects study" disabled={!powered} bind:value={selected}>{#each bridge.getEffectFixtures() as fixture,i}<option value={i}>{fixture.name}</option>{/each}</select></label>
+    <label>Effects study<select aria-label="Effects study" disabled={!powered} bind:value={selected}>{#each fixtures as fixture,i}<option value={i}>{fixture.name}</option>{/each}</select></label>
     <button disabled={!powered} onclick={()=>safe(()=>bridge.loadEffectFixture(selected))}>Load effects study</button>
     <button disabled={!powered} onclick={()=>safe(()=>bridge.transport('restart'))}>Play effects study</button>
     <button disabled={!powered} onclick={()=>safe(()=>bridge.transport('stop'))}>Stop and hear tails</button>
   </div>
-  <p>{bridge.getEffectFixtures()[selected]?.description??'Flip POWER to explore ten original effects studies.'}</p>
+  <p>{fixtures[selected]?.description??'Flip POWER to explore ten original effects studies.'}</p>
   <ol class="fx-rack" aria-label="Effects signal flow">
     {#each order as module,position (module)}
       {@const definition=effects.modules[module]}
@@ -30,6 +31,7 @@
         ondrop={(event)=>{event.preventDefault();if(position<effects.movable&&dragged>=0)move(dragged,position);dragged=-1;}}>
         <div class="patch-row"><h3>{position+1}. {definition.name}</h3>
           {#if position<effects.movable}
+            <button type="button" draggable={powered} disabled={!powered} aria-label={'Drag '+definition.name}>↕</button>
             <button aria-label={'Move '+definition.name+' earlier'} disabled={!powered||position===0} onclick={()=>move(position,position-1)}>←</button>
             <button aria-label={'Move '+definition.name+' later'} disabled={!powered||position===effects.movable-1} onclick={()=>move(position,position+1)}>→</button>
           {:else}<span class="badge">FIXED</span>{/if}

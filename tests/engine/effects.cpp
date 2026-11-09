@@ -108,5 +108,35 @@ TEST_CASE("Spring, Plate and Hall release stable decaying stereo energy", "[effe
 }
 TEST_CASE("FX fixtures remain deterministic across render block boundaries", "[effects][determinism]"){
   const auto render=[](unsigned fixture,unsigned block){Engine engine;CHECK(engine.prepare(48000));CHECK(engine.loadEffectFixture(fixture));engine.setSeed(123);engine.setPower(true);CHECK(engine.transport(Engine::Transport::Restart));std::vector<float> audio(96000);for(unsigned n=0;n<48000;){const auto count=std::min(block,48000-n);CHECK(engine.render(count));std::copy_n(engine.left(),count,audio.data()+n);std::copy_n(engine.right(),count,audio.data()+48000+n);n+=count;}CHECK(engine.eventErrors()==0);return audio;};
-  for(unsigned fixture=0;fixture<10;fixture++){const auto a=render(fixture,128);CHECK(render(fixture,17)==a);CHECK(render(fixture,4096)==a);}
+  for(unsigned fixture=0;fixture<10;fixture++){const auto a=render(fixture,128);for(const unsigned block:{1u,17u,64u,512u,4096u})CHECK(render(fixture,block)==a);}
+}
+TEST_CASE("Engine FX switching, panic and POWER meet the sine click limit", "[effects][engine-clicks]"){
+  for(const unsigned rate:{44100u,48000u,96000u,192000u}){
+    Engine engine;REQUIRE(engine.prepare(rate));engine.setParameter(index(Param::test_enabled),1);engine.setParameter(index(Param::test_frequency),1000);engine.setParameter(index(Param::master_volume),.02);engine.setPower(true);std::vector<double> audio(rate*3);
+    for(unsigned n=0;n<audio.size();n++){
+      if(n==rate/4)for(const auto p:fx::enabledParameters)engine.setParameter(p,1);
+      if(n==rate/2)engine.moveEffect(0,4);
+      if(n==rate*3/4)engine.setParameter(index(Param::fx_bypass),1);
+      if(n==rate)engine.setParameter(index(Param::fx_bypass),0);
+      if(n==rate*5/4)engine.setParameter(index(Param::fx_reverb_mode),2);
+      // Keep the diagnostic sine and its level constant: this isolates FX patch
+      // replacement from the unrelated factory patch master-volume change.
+      if(n==rate*3/2){engine.loadBasicPatch(0);engine.setParameter(index(Param::master_volume),.02);engine.setParameter(index(Param::test_enabled),1);engine.setParameter(index(Param::test_frequency),1000);}
+      if(n==rate*7/4)engine.allNotesOff();
+      if(n==rate*2)engine.setPower(false);
+      if(n==rate*5/2)engine.setPower(true);
+      REQUIRE(engine.render(1));audio[n]=engine.left()[0];
+    }
+    std::size_t at=0;const double residual=20*std::log10(measurement::highpassPeak(audio,8000,rate,&at));std::cout<<"FX_ENGINE_SWITCH rate="<<rate<<" peakSeconds="<<double(at)/rate<<" residualDb="<<residual<<"\n";CHECK(residual<-50);
+  }
+}
+TEST_CASE("Full FX extremes survive sixty seconds at every sample rate", "[effects][stability]"){
+  for(const unsigned rate:{44100u,48000u,96000u,192000u}){
+    Engine engine;REQUIRE(engine.prepare(rate));REQUIRE(engine.loadEffectFixture(9));engine.setSeed(123);engine.setPower(true);engine.transport(Engine::Transport::Restart);std::uint32_t seed=123;double peak=0,pre=0,sumL=0,sumR=0;unsigned count=0;
+    for(unsigned n=0,block=0;n<rate*60;block++){
+      if(block%97==0&&n<rate*58){for(unsigned i=fx::firstParameter+1;i<parameters.size();i++){bool enabled=false;for(const auto p:fx::enabledParameters)enabled|=p==i;if(enabled)continue;seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;const auto& p=parameters[i];engine.setParameter(i,static_cast<float>(seed%3==0?p.minimum:seed%3==1?p.maximum:p.initial));}if(block%194==0)engine.moveEffect((block/97)%5,(block/194+2)%5);}
+      const unsigned frames=std::min(128u,rate*60-n);REQUIRE(engine.render(frames));for(unsigned j=0;j<frames;j++){const double l=engine.left()[j],r=engine.right()[j];REQUIRE(std::isfinite(l));REQUIRE(std::isfinite(r));peak=std::max({peak,std::abs(l),std::abs(r)});if(n+j>=rate*59){sumL+=l;sumR+=r;count++;}}pre=std::max(pre,engine.preLimiterPeak());n+=frames;
+    }
+    const double dc=std::max(std::abs(sumL),std::abs(sumR))/count;std::cout<<"FX_STABILITY rate="<<rate<<" peak="<<peak<<" preLimiter="<<pre<<" dc="<<dc<<" errors="<<engine.eventErrors()<<"\n";CHECK(peak<=.966051);CHECK(pre<4);CHECK(dc<.01);CHECK(engine.eventErrors()==0);
+  }
 }

@@ -7,8 +7,8 @@
 namespace measurement {
 using Complex = std::complex<double>;
 // Fourth-order Butterworth high-pass, two independently derived bilinear sections.
-inline double highpassPeak(const std::vector<double>& audio,double cutoff=8000,double rate=48000) {
-  double peak=0;std::array<std::array<double,2>,2> state{};
+inline double highpassPeak(const std::vector<double>& audio,double cutoff=8000,double rate=48000,std::size_t* peakIndex=nullptr) {
+  std::size_t frame=0;double peak=0;std::array<std::array<double,2>,2> state{};
   const double w=2*3.14159265358979323846*cutoff/rate,c=std::cos(w),s=std::sin(w);
   const std::array<double,2> q {0.541196100146197,1.306562964876377};
   for(double sample:audio){
@@ -17,7 +17,7 @@ inline double highpassPeak(const std::vector<double>& audio,double cutoff=8000,d
       const double b0=(1+c)*0.5*reciprocal,b1=-(1+c)*reciprocal,b2=b0,a1=-2*c*reciprocal,a2=(1-a)*reciprocal;
       const double out=b0*sample+state[section][0];state[section][0]=b1*sample-a1*out+state[section][1];state[section][1]=b2*sample-a2*out;sample=out;
     }
-    peak=std::max(peak,std::abs(sample));
+    if(std::abs(sample)>peak){peak=std::abs(sample);if(peakIndex)*peakIndex=frame;}++frame;
   }
   return peak;
 }
