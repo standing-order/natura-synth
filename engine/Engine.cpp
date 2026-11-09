@@ -64,6 +64,7 @@ bool Engine::midiTimestamp(unsigned status,unsigned a,unsigned b,double stamp,do
   if(!std::isfinite(stamp)||!std::isfinite(perf)||!std::isfinite(context)){++eventErrors_;return false;}
   const double at=(context+(stamp-perf)*0.001)*sampleRate_-hostFrame_;
   const auto offset=static_cast<unsigned>(std::clamp(std::round(at-static_cast<double>(clock_)),0.0,sampleRate_*2));
+  if(status==0xf8&&a<=127&&b<=127)return enqueue({clock_+offset,Kind::Midi,status,a,b,stamp*sampleRate_*.001});
   return midi(status,a,b,offset);
 }
 bool Engine::keyboard(unsigned key,bool down) noexcept {
@@ -138,7 +139,7 @@ void Engine::dispatch(const Event& e) noexcept {
   if(e.kind==Kind::Tempo){if(targets_[index(Param::clock_source)]<.5){applyingTempo_=true;setParameter(index(Param::clock_tempo),e.one*.1f);applyingTempo_=false;}return;}
   if(e.kind==Kind::Transport){runTransport(static_cast<Transport>(e.status));return;}
   if(e.kind==Kind::Note){performNote(e.one,e.two,e.status);return;}
-  if(e.status>=0xf0){if(targets_[index(Param::clock_source)]>.5){if(e.status==0xf8){transportClock_.pulse(clock_);applyingTempo_=true;setParameter(index(Param::clock_tempo),static_cast<float>(transportClock_.lockedTempo()));applyingTempo_=false;}else if(e.status==0xfa)runTransport(Transport::Restart);else if(e.status==0xfb)runTransport(Transport::Continue);else if(e.status==0xfc)runTransport(Transport::Stop);else if(e.status==0xf2){transportClock_.seek(e.one+(e.two<<7));sequencer_.release([&](seq::Event event){sequenceEvent(event);});sequencer_.seek(transportClock_.beat());arp_.release([&](seq::Event event){arpEvent(event);});arp_.reset(transportClock_.beat());nextClick_=std::ceil(transportClock_.beat());nextClockPulse_=static_cast<std::uint64_t>(std::ceil(transportClock_.beat()*24));}}return;}
+  if(e.status>=0xf0){if(targets_[index(Param::clock_source)]>.5){if(e.status==0xf8){transportClock_.pulse(clock_,e.pulseTimestamp);applyingTempo_=true;setParameter(index(Param::clock_tempo),static_cast<float>(transportClock_.lockedTempo()));applyingTempo_=false;}else if(e.status==0xfa)runTransport(Transport::Restart);else if(e.status==0xfb)runTransport(Transport::Continue);else if(e.status==0xfc)runTransport(Transport::Stop);else if(e.status==0xf2){transportClock_.seek(e.one+(e.two<<7));sequencer_.release([&](seq::Event event){sequenceEvent(event);});sequencer_.seek(transportClock_.beat());arp_.release([&](seq::Event event){arpEvent(event);});arp_.reset(transportClock_.beat());nextClick_=std::ceil(transportClock_.beat());nextClockPulse_=static_cast<std::uint64_t>(std::ceil(transportClock_.beat()*24));}}return;}
   const unsigned c=e.status&15,type=e.status&0xf0;auto& ch=channels_[c];
   if(type==0x90&&e.two){performNote(e.one,e.two,c);return;}
   if(type==0x80||type==0x90){if(expressionDirty_)updateExpressions();bank_.latchExpression(c,e.one,expressions_[c]);performNote(e.one,0,c,type==0x80?e.two:0);return;}

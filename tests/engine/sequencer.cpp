@@ -187,3 +187,15 @@ TEST_CASE("Clearing one lock leaves other steps and the slot assignment intact",
   CHECK_FALSE(seq.patterns[0].steps[0].locked[0]);CHECK(seq.patterns[0].steps[1].locked[0]);CHECK(seq.patterns[0].steps[1].locks[0]==2000);CHECK(seq.patterns[0].lockParameters[0]==cutoff);
   CHECK_FALSE(seq.lock(0,0,0,natura::index(natura::Param::midi_mpe),1,true));
 }
+
+TEST_CASE("Late MIDI delivery keeps the device timestamp tempo", "[sequencer][midi-clock]"){
+  for(const double bpm:{60.,120.,174.,300.}){
+    natura::Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.setParameter(natura::index(natura::Param::clock_source),1));REQUIRE(engine.midi(0xfa,0,0));
+    unsigned pulse=0;double worst=0;const unsigned end=static_cast<unsigned>(48000*60/bpm*12);
+    for(unsigned frame=0;frame<end;frame+=128){
+      while(pulse*48000*60/(bpm*24)+(pulse%7)*64<=frame){const double stamp=pulse*60000/(bpm*24);REQUIRE(engine.midiTimestamp(0xf8,0,0,10000+stamp,10000+frame/48.,frame/48000.));++pulse;}
+      REQUIRE(engine.render(128));if(engine.transportClock().beat()>=8)worst=std::max(worst,std::abs(engine.transportClock().lockedTempo()/bpm-1)*100);
+    }
+    std::cout<<"MIDI_LATE bpm="<<bpm<<" maxReferenceErrorPercent="<<worst<<"\n";CHECK(worst<.000001);CHECK(engine.eventErrors()==0);
+  }
+}

@@ -353,7 +353,7 @@ export class WebEngineBridge implements EngineBridge {
     }
   }
   readTelemetry(into: Float64Array): boolean {
-    if(this.clockMapper&&this.context?.state==='running'){const stamp=this.context.getOutputTimestamp(),valid=Number.isFinite(stamp.performanceTime)&&stamp.performanceTime!>0&&Number.isFinite(stamp.contextTime);this.clockMapper.natura_clock_observe(valid?stamp.performanceTime!:performance.now(),valid?stamp.contextTime!:this.context.currentTime);}
+    if(this.clockMapper&&this.context?.state==='running'){const stamp=this.context.getOutputTimestamp(),valid=Number.isFinite(stamp.performanceTime)&&stamp.performanceTime!>0&&Number.isFinite(stamp.contextTime)&&stamp.contextTime!>0;this.clockMapper.natura_clock_observe(valid?stamp.performanceTime!:performance.now(),valid?stamp.contextTime!:this.context.currentTime);}
     if(this.midiRing)while(this.midiRing.read(this.midiEvent))this.sendMidiOutput(this.midiEvent);
     if (this.telemetryRing) {
       let received = false;

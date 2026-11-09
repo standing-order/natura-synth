@@ -87,7 +87,7 @@ public:
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
 private:
   enum class Kind {Note,Midi,Transport,Tempo};
-  struct Event {std::uint64_t frame;Kind kind;unsigned status,one,two;};
+  struct Event {std::uint64_t frame;Kind kind;unsigned status,one,two;double pulseTimestamp{-1};};
   struct Channel {
     unsigned bend{8192},pressure{},slide{64},volume{127},expression{127},pan{64},wheel{};
     unsigned rpnMsb{127},rpnLsb{127},dataMsb{},dataLsb{};double bendRange{-1};
