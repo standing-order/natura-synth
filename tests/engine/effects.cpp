@@ -140,3 +140,8 @@ TEST_CASE("Full FX extremes survive sixty seconds at every sample rate", "[effec
     const double dc=std::max(std::abs(sumL),std::abs(sumR))/count;std::cout<<"FX_STABILITY rate="<<rate<<" peak="<<peak<<" preLimiter="<<pre<<" dc="<<dc<<" errors="<<engine.eventErrors()<<"\n";CHECK(peak<=.966051);CHECK(pre<4);CHECK(dc<.01);CHECK(engine.eventErrors()==0);
   }
 }
+TEST_CASE("Safety headroom includes oversampled interpolation peaks", "[effects][headroom]"){
+  fx::Output output;output.prepare(48000);double peak=0;
+  for(unsigned n=0;n<48000;n++){const double x=std::sin(n*.63)>0?3.4:-3.4;const auto y=output.tick({x,-x},1,1);REQUIRE(std::isfinite(y.left));REQUIRE(std::isfinite(y.right));peak=std::max({peak,std::abs(y.left),std::abs(y.right)});}
+  std::cout<<"FX_INTERSAMPLE sourcePeak=3.4 measuredLimiterInput="<<output.peak()<<" outputPeak="<<peak<<"\n";CHECK(output.peak()>3.6);CHECK(output.peak()<=3.95);
+}

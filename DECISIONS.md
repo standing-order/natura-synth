@@ -157,3 +157,5 @@ Current owner-selected acceptance: SPEC 11.4 headless engine-clock gating, with 
 
 - The integrated FX click measurement keeps its 1 kHz diagnostic source and master level constant during patch replacement, isolating the effect transition. Ordinary preset/voice transition regressions remain separate. The original changing-stimulus probe also changed the factory master level and source; retain its raw observations separately from the constant-sine acceptance result.
 - The full-FX soak verifies all seven enabled targets and nonzero mixes in every snapshot, in addition to eight voices and the running sequencer. Keep the owner's engine-clock policy and all separate playback diagnostics unchanged.
+
+- The final numeric guard and pre-limiter meter run after 2x interpolation, at the actual safety-limiter input. Interpolation can exceed the base-rate sample peak. An adversarial 3.4 FS source now exercises and measures a 3.95 FS guarded intersample peak; retain this dedicated regression as well as full-engine four-rate stability.
