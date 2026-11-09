@@ -61,6 +61,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
       if (data.type === 'command') this.apply(data.values);
       // Fallback telemetry is requested at UI rate, outside process().
       if (data.type === 'read') {this.port.postMessage({ type: 'telemetry', values: this.snapshot,midi:this.fallbackMidi.slice(0,this.fallbackMidiCount*MIDI_WIDTH) });this.fallbackMidiCount=0;}
+      if(data.type==='midi-read'&&this.fallbackMidiCount){this.port.postMessage({type:'midi',values:this.fallbackMidi.slice(0,this.fallbackMidiCount*MIDI_WIDTH)});this.fallbackMidiCount=0;}
       if(data.type==='sequence-state')this.port.postMessage({type:'sequence-state',values:this.sequenceData(),sequence:this.ack});
       if (data.type === 'state') this.port.postMessage({type:'state',state:this.state(),mappingBytes:this.mappingBytes()});
       if (data.type === 'label') {

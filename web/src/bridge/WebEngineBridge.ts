@@ -23,6 +23,7 @@ export class WebEngineBridge implements EngineBridge {
   private midiAccess?: MIDIAccess;
   private midiInput?: MIDIInput;
   private midiOutput?:MIDIOutput;
+  private midiPoll?:ReturnType<typeof setInterval>;
   private lastMidiStartTime=0;
   private midiRing?:Ring;
   private readonly midiEvent=new Float64Array(MIDI_WIDTH);
@@ -124,6 +125,7 @@ export class WebEngineBridge implements EngineBridge {
             if(!data.restored)this.onError('Saved MIDI mappings could not be restored. The stored copy has been preserved; import a valid backup or learn a new mapping.');
           }
           if (data.type === 'telemetry') { this.latest.set(data.values); this.fresh = true;if(data.midi)for(let i=0;i<data.midi.length;i+=MIDI_WIDTH)this.sendMidiOutput(data.midi.subarray(i,i+MIDI_WIDTH)); }
+          if(data.type==='midi')for(let i=0;i<data.values.length;i+=MIDI_WIDTH)this.sendMidiOutput(data.values.subarray(i,i+MIDI_WIDTH));
           if(data.type==='sequence-state'){this.sequenceRequestPending=false;if(data.sequence>=this.lastSequenceCommand)this.acceptSequence(data.values,data.sequence);}
           if(data.type==='state'){
             this.stateRequestPending=false;this.acceptState(data.state);
@@ -229,10 +231,23 @@ export class WebEngineBridge implements EngineBridge {
   clearPattern(pattern:number):void{this.seq(11,pattern);}
   getMidiOutputs():readonly {id:string;name:string}[]{return Array.from(this.midiAccess?.outputs?.values()??[]).map(p=>({id:p.id,name:p.name||'MIDI output'}));}
   selectMidiOutput(id:string):void {
+    this.stopMidiPolling();
     this.stopMidiNow();this.lastMidiStartTime=0;this.clearMidiQueue();if(this.midiOutput)void this.midiOutput.close();this.midiOutput=undefined;
     if(!id)return;const output=this.midiAccess?.outputs?.get(id);if(!output)throw new Error('That MIDI output is no longer available.');
-    this.midiOutput=output;void output.open().catch(()=>{this.midiOutput=undefined;this.onError('The MIDI output could not be opened.');});
+    this.midiOutput=output;void output.open().then(()=>{if(this.midiOutput===output)this.startMidiPolling();}).catch(()=>{if(this.midiOutput===output){this.stopMidiPolling();this.midiOutput=undefined;this.onError('The MIDI output could not be opened.');}});
   }
+  private stopMidiPolling():void {if(this.midiPoll!==undefined){clearInterval(this.midiPoll);this.midiPoll=undefined;}}
+  private startMidiPolling():void {
+    this.stopMidiPolling();
+    // Deliver already timestamped C++ events independently of UI painting.
+    // This timer never generates pulses, tempo, notes or musical timestamps.
+    this.midiPoll=setInterval(()=>{
+      this.observeDeviceClock();
+      if(this.midiRing)this.drainMidiOutput();
+      else this.node?.port.postMessage({type:'midi-read'});
+    },8);
+  }
+  private drainMidiOutput():void {if(this.midiRing)while(this.midiRing.read(this.midiEvent))this.sendMidiOutput(this.midiEvent);}
   private clearMidiQueue():void {const output=this.midiOutput as (MIDIOutput&{clear?:()=>void})|undefined;try{output?.clear?.();}catch{/* A disconnected port has no usable queue. */}}
   private sendMidiOutput(event:ArrayLike<number>):void {
     if(!this.midiOutput||!this.context)return;
@@ -243,7 +258,7 @@ export class WebEngineBridge implements EngineBridge {
       this.midiBytes[0]=status;this.midiBytes[1]=event[2];this.midiBytes[2]=event[3];
       if(status===0xfa||status===0xfb)this.lastMidiStartTime=time;
       this.midiOutput.send(status>=0xf8?this.midiBytes.subarray(0,1):this.midiBytes,time);
-    }catch{this.midiOutput=undefined;this.onError('MIDI clock output stopped. Reconnect and select the output again.');}
+    }catch{this.stopMidiPolling();this.midiOutput=undefined;this.onError('MIDI clock output stopped. Reconnect and select the output again.');}
   }
   private validDeviceAnchor(stamp:AudioTimestamp):boolean {const context=this.context!;return !!this.clockMapper!.natura_clock_anchor_valid(stamp.performanceTime??0,stamp.contextTime??0,performance.now(),context.currentTime,context.baseLatency||0,context.outputLatency||0);}
   private async primeDeviceClock():Promise<void>{
@@ -320,7 +335,7 @@ export class WebEngineBridge implements EngineBridge {
     this.midiAccess = await navigator.requestMIDIAccess({ sysex: false });
     if (!this.powered) { this.midiAccess = undefined; throw new Error('POWER was turned off before MIDI connected.'); }
     this.midiAccess.onstatechange = () => {
-      if(this.midiOutput?.state==='disconnected'){this.clearMidiQueue();this.midiOutput=undefined;this.onError('The MIDI output disconnected. Select an output to send clock.');}
+      if(this.midiOutput?.state==='disconnected'){this.stopMidiPolling();this.clearMidiQueue();this.midiOutput=undefined;this.onError('The MIDI output disconnected. Select an output to send clock.');}
       if (this.midiInput?.state === 'disconnected') { this.panic(); this.onError('The MIDI input disconnected. Reconnect it to continue.'); }
     };
     const inputs = Array.from(this.midiAccess.inputs.values()).map(input => ({ id: input.id, name: input.name || 'MIDI input' }));
@@ -344,6 +359,7 @@ export class WebEngineBridge implements EngineBridge {
     void input.open().catch(() => { this.panic(); this.onError('The MIDI input could not be opened. Reconnect it and try again.'); });
   }
   disconnectMidi(): void {
+    this.stopMidiPolling();
     this.stopMidiNow();
     if (this.midiInput) { this.midiInput.onmidimessage = null; void this.midiInput.close(); }
     if(this.midiOutput){this.clearMidiQueue();void this.midiOutput.close();this.midiOutput=undefined;}
@@ -379,12 +395,14 @@ export class WebEngineBridge implements EngineBridge {
       this.lastStateRequest=performance.now();this.rangeDirty=false;this.stateRequestPending=true;this.node?.port.postMessage({type:'state'});
     }
   }
-  readTelemetry(into: Float64Array): boolean {
+  private observeDeviceClock():void {
     if(this.powered&&this.clockMapper&&this.context?.state==='running'){
       if(this.clockUsesOutputTimestamp){const stamp=this.context.getOutputTimestamp();if(this.validDeviceAnchor(stamp))this.clockMapper.natura_clock_observe(stamp.performanceTime!,stamp.contextTime!);}
       else this.clockMapper.natura_clock_observe(performance.now(),this.context.currentTime);
     }
-    if(this.midiRing)while(this.midiRing.read(this.midiEvent))this.sendMidiOutput(this.midiEvent);
+  }
+  readTelemetry(into: Float64Array): boolean {
+    this.observeDeviceClock();this.drainMidiOutput();
     if (this.telemetryRing) {
       let received = false;
       while (this.telemetryRing.read(into)) received = true;
