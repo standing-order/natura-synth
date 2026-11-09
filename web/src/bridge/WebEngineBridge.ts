@@ -8,6 +8,7 @@ import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkRepor
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private clockMapper?:WebAssembly.Exports&{_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_reset:()=>void;natura_clock_observe:(milliseconds:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number};
+  private clockUsesOutputTimestamp=false;
   private node?: AudioWorkletNode;
   private commandRing?: Ring;
   private telemetryRing?: Ring;
@@ -150,7 +151,7 @@ export class WebEngineBridge implements EngineBridge {
       await this.initialization;
     }
     if (enabled) {
-      const suspended=this.context!.state==='suspended';await this.context!.resume();if(suspended)this.clockMapper?.natura_clock_reset();
+      const suspended=this.context!.state==='suspended';await this.context!.resume();if(suspended||!this.powered)await this.primeDeviceClock();
       this.send(Op.Power, 0, 1);
     } else if (this.context && this.powered) {
       this.disconnectInput(); this.disconnectMidi(); this.send(Op.Power, 0, 0);
@@ -239,6 +240,17 @@ export class WebEngineBridge implements EngineBridge {
       if(status===0xfa||status===0xfb)this.lastMidiStartTime=time;
       this.midiOutput.send(status>=0xf8?this.midiBytes.subarray(0,1):this.midiBytes,time);
     }catch{this.midiOutput=undefined;this.onError('MIDI clock output stopped. Reconnect and select the output again.');}
+  }
+  private async primeDeviceClock():Promise<void>{
+    const context=this.context!,deadline=performance.now()+1000;this.clockMapper!.natura_clock_reset();
+    // Device startup only. An unconnected graph can report a running context
+    // with a stalled clock. Never mix that epoch with an output-device epoch.
+    do {
+      const stamp=context.getOutputTimestamp();
+      if(Number.isFinite(stamp.performanceTime)&&stamp.performanceTime!>0&&Number.isFinite(stamp.contextTime)&&stamp.contextTime!>0){this.clockUsesOutputTimestamp=true;this.clockMapper!.natura_clock_observe(stamp.performanceTime!,stamp.contextTime!);return;}
+      await new Promise(resolve=>setTimeout(resolve,10));
+    }while(context.state==='running'&&performance.now()<deadline);
+    this.clockUsesOutputTimestamp=false;this.clockMapper!.natura_clock_observe(performance.now(),context.currentTime);
   }
   private mod(op:number,a=0,b=0,c=0,d=0,e=0):number {if(!this.powered)throw new Error('Turn POWER on before configuring modulation.');this.rangeDirty=true;return this.send(Op.Modulation,op,a,b,c,d,e);}
   setRoute(slot:number,source:number,destination:number,via:number,curve:number):void {
@@ -353,7 +365,10 @@ export class WebEngineBridge implements EngineBridge {
     }
   }
   readTelemetry(into: Float64Array): boolean {
-    if(this.clockMapper&&this.context?.state==='running'){const stamp=this.context.getOutputTimestamp(),valid=Number.isFinite(stamp.performanceTime)&&stamp.performanceTime!>0&&Number.isFinite(stamp.contextTime)&&stamp.contextTime!>0;this.clockMapper.natura_clock_observe(valid?stamp.performanceTime!:performance.now(),valid?stamp.contextTime!:this.context.currentTime);}
+    if(this.powered&&this.clockMapper&&this.context?.state==='running'){
+      if(this.clockUsesOutputTimestamp){const stamp=this.context.getOutputTimestamp();if(Number.isFinite(stamp.performanceTime)&&stamp.performanceTime!>0&&Number.isFinite(stamp.contextTime)&&stamp.contextTime!>0)this.clockMapper.natura_clock_observe(stamp.performanceTime!,stamp.contextTime!);}
+      else this.clockMapper.natura_clock_observe(performance.now(),this.context.currentTime);
+    }
     if(this.midiRing)while(this.midiRing.read(this.midiEvent))this.sendMidiOutput(this.midiEvent);
     if (this.telemetryRing) {
       let received = false;
