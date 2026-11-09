@@ -1,15 +1,57 @@
 # Natura Synth progress
 
-## Milestone 4 · Transport and sequencer core · In progress
+## Milestone 4 · Transport and sequencer core · Ready for listening; reference checks open
 
-Owner authorized continuation with "continue". Branch codex/m4-transport-sequencer, based on completed M3. Phase 1 only.
+Phase 1 only. The owner authorized M4 with "continue" and explicitly chose locks, polymeter and MIDI-file round trips now, with advanced editing left for M7. Branch [codex/m4-transport-sequencer](https://github.com/standing-order/natura-synth/tree/codex/m4-transport-sequencer). Runtime source: `c06b3913edd2cf1445f984d87b974b5ab20dc085`. Subsequent report/evidence commits are documentation only.
 
-Plan: portable integer clock and fixed patterns; sequencer/arp/voice integration; EngineBridge transport and editing plus timestamped Web MIDI clock; native timing and parity measurements; original test-project renders; private Vercel preview; CI and final listening report. Stop after M4.
+- [Playable synth](https://natura-synth-92zv7gwgy-campus-chaos.vercel.app/) — Vercel sign-in required.
+- [Five original listening renders](https://natura-synth-92zv7gwgy-campus-chaos.vercel.app/renders/m4/index.html) and [render index](https://natura-synth-92zv7gwgy-campus-chaos.vercel.app/renders/m4/INDEX.md).
+- [Final implementation CI](https://github.com/standing-order/natura-synth/actions/runs/42566156188) — both jobs passed. The earlier pre-phase-fix green run remains separate evidence.
+- [Behavior and limits](docs/SEQUENCER.md), [DSP measurements](docs/DSP_NOTES.md), [raw final CI report](docs/measurements/m4-ci-2026-11-09.json).
 
-Initial native checks: eight new cases, 484,975 assertions pass. The subsequent complete local suite passes 81 cases in 370.46 seconds; additional focused checks cover step-entry cleanup, audible lane routing and host-clock mapping. Ten-minute onset tests at 60/120/174 BPM and 44.1/48/96/192 kHz report zero sample error. Swing, micro-timing, ratchets, ties, fixed-seed probability, tempo jumps/ramps, boundary switching, scales, conditions, locks, polymeter, six arp modes and jittered incoming-clock acquisition are covered. These standalone core results do not yet establish full engine/browser integration or milestone completion.
+### Built
 
-All M3 reference/device/CPU limitations remain open as recorded below. M1 remains unavailable by owner instruction. M4 is not deployed or complete yet.
+A portable integer clock provides tempo, tap, swing, five meters, metronome and count-in. Sixteen patterns expose all step fields, four-note Poly, five directions, ten scales/root, keyboard transpose/latch, entry, copy/clear and exact boundary switching. Eight lock slots preserve ordinary base edits and patch changes; two audible modulation lanes have independent lengths. The six-mode arp includes sustain, latch and captured six-note chord memory; sequencer notes feed it. Web MIDI clock leads/follows with Start/Stop/Continue/SPP. Both tempo estimation and phase detection use original device timestamps, compensating delayed delivery. Fixed-memory C++ MIDI-file primitives support exact raw round trips and bounded quantized pattern conversion. The UI is the working core editor; all musical logic stays behind EngineBridge in C++.
 
+### Verified results
+
+- Native CI: **87 cases / 110,867,128 assertions**, 594.44 test seconds. Zero render allocations with sequencer/clock output active. Generated metadata and all 119 locked permissive licences pass.
+- Web: **20 Vitest tests**, zero type errors/warnings, **75 Linux** checks and **125 hosted** checks across Chromium, installed Chrome, Edge, Firefox and WebKit. A deliberately slow module load and POWER-resume clock probe protect device initialization. Both deployed WASM files and five WAV hashes match local output. Authenticated 200 / anonymous 302, correct isolation/nosniff headers, no feedback script, no overflow at 390/720/1440 px.
+- Twelve 600-second onset scenarios at 60/120/174 BPM and four rates have **zero sample error**. Swing/micro, tempo changes, ties/slides and switches pass. Seeded probability is **5,109/10,000 (51.09%)**; 16/15/7 lanes realign after **1,680 steps**. Locks start on their sample and smooth normally.
+- **276/276** stereo native/WASM pairs are bit-identical across eighteen patches plus five sequencers, four rates and three qualities. All **216** legacy comparisons match final M3 PCM. Five MIDI exports also match byte for byte; raw MIDI note/velocity/gate round trips cover 1,024 notes.
+- Actual macOS virtual-port clock, 48 kHz: maximum observed output interval error **0.107184 ms**; reference-BPM error **0.305094%** and actual running-rate error **0.344828%** after two bars. Both pages have zero watchdog gaps. The phase-rate test now checks actual speed, not only the displayed estimate. This is virtual scheduling, not physical wire jitter.
+- Final CI soak: **600.320000 audio seconds / 225,120 quanta**, 48 kHz High, eight voices and River Chords running. **Zero missed quanta, host-clock divergence, event/control/page errors.** Playback diagnostic **failed**: 201 virtual-output underruns / 2.143865 seconds; available=True. Default virtual host buffer; final reported base/output latency 10.667/40.000 ms. Host: AMD EPYC 7763 64-Core Processor. Acceptance is the owner's selected engine-clock policy; strict playback remains the CLI default.
+
+Three alternating matched native trials on Apple M3/arm64, 48 kHz High, seed 123, warm-up ten and measurement sixty audio seconds; process CPU/audio:
+
+| Fixture | Final M3 reference | M4 | Relative change |
+| --- | ---: | ---: | ---: |
+| First Light, mono | 2.17897% | 2.24134% | +2.86236% |
+| Canopy Motion, eight voices | 16.88710% | 16.67190% | -1.27435% |
+| River Chords, sequencer and lanes | — | 16.99930% | New fixture |
+
+Both matched changes meet the ten-percent regression allowance. Unmatched CI probes on AMD EPYC 7763 64-Core Processor are 4.28130% mono and 33.72860% River Chords. Full FX are not present and these hosts do not establish M1 targets. Full trials: docs/measurements/m4-native-cpu-2026-11-09.json.
+
+### Known issues and Deferred
+
+- The final Linux virtual-output diagnostic reports **201 underruns / 2.143865 seconds** despite the clean engine clock. Preserve it as a failed output observation. The owner-selected headless clock gate passes; physical/default-device output acceptance remains open.
+- **M1 acceptance stays open at the owner's request.** Windows, Intel i5 Eco, physical MIDI/MPE/clock equipment, interfaces and producer listening remain unverified. Virtual-port success does not close those gates.
+- The latest short Mac UI diagnostic fails after 10.005333 measured seconds with **2 quantum discontinuities**, zero clock divergence and zero reported output underruns. Main-thread CPU is **13.05207%** in that partial observation. The earlier complete thirty-second profile is 11.81868%, with zero gaps/underruns. Both remain recorded; the five-percent UI/reference budget stays open for the designed panel/performance work. No cause is attributed and no failed observation is relabeled as a pass.
+- Preserve all six M3 Linux output failures and both M3 Mac watchdog failures below. M4 also retains its first clock startup failures, earlier two-page Mac gaps, the initial UI failure and the pre-fix 2.83334% running-rate failure. The corrected phase gate, current CI and earlier runs have separate reports.
+- M7 retains advanced editing, smoothed lanes, live recording, song chain, shared Undo/Redo, breeding/mutation, full browser MIDI workflows and audio/loop export. Current MIDI scratch is 64 KiB / 4,096 notes; pattern conversion takes the first 64 steps and rejects incompatible shared chord velocity/gate. CLI import does not apply file tempo/meter automatically.
+- M6 retains the designed panel and UI performance pass; M8 retains full project/preset persistence and the complete factory library. No M5 or Phase 2 work has started. No shipped M4 path contains a stub/TODO and no dependency was added.
+
+### Render index and producer listening gate
+
+Five original ten-second, 48 kHz Ultra stereo float32 WAVs, seed 123, no effects/normalization. Each ends at zero using the existing 10 ms POWER fade; the earlier hard-cut ending is corrected. The phase fix preserves all five WAV bytes. The listening room links players, downloads, exact metrics and INDEX.md.
+
+- **Clockwork Seed:** do the sixteenths sit solidly against the metronome, with clear gaps?
+- **Moss Pocket:** does 57% swing at 92 BPM feel right; do accents bite and slides connect?
+- **Seven Stones:** can you count seven eighths and hear the phrase land cleanly?
+- **River Chords:** do cutoff and stereo lanes evolve naturally around the chords? Full live 16/15/7 alignment takes 210 seconds at 120 BPM.
+- **Prism Ladder:** do the sequencer chords feed a clear, steady two-octave arp?
+
+On the owner's normal device, also check pattern switches, patch changes and POWER for clicks, then lead/follow the actual drum machine or DAW. Record observations in SOUND_REVIEW.md. **Stop at M4 and wait for "continue" before M5.**
 
 ## Milestone 3 · Modulation · Ready for listening; reference checks open
 

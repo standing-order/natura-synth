@@ -8,7 +8,7 @@ Tempo spans 20–300 BPM in 0.1 BPM steps. Swing spans 50–75%, on sixteenths o
 
 Connect MIDI explicitly. To lead, choose MIDI clock output, enable Send MIDI clock and Play. A separate C++ clock announces pulses 100 ms ahead. In this mode transport and tempo edits take effect 120 ms ahead; ordinary notes remain immediate. The lead avoids relying on unsupported browser queue cancellation. All notes off/POWER-off stops local voices immediately and stops the receiver both immediately and at any already-submitted future Start/Continue timestamp. Data already submitted to a browser may persist briefly after changing its output port.
 
-To follow, select the MIDI clock source. Tempo and clock-send controls become read-only. Incoming Clock, Start, Stop, Continue and Song Position Pointer pass through EngineBridge to the C++ engine. A 24-pulse tempo window and bounded smoothing acquire the reference without moving musical position backwards. Missing clock stops playback after two seconds. Device timestamps pass through a separate fixed-memory C++ clock-correlation adapter; JavaScript never computes beats or schedules notes. Browser support and physical output timing still require device QA.
+To follow, select the MIDI clock source. Tempo and clock-send controls become read-only. Incoming Clock, Start, Stop, Continue and Song Position Pointer pass through EngineBridge to the C++ engine. A 24-pulse tempo window and bounded phase correction acquire the reference without moving musical position backwards. Both use original device timestamps; phase detection compensates variable callback delivery. Missing clock stops playback after two seconds. Device timestamps pass through a separate fixed-memory C++ clock-correlation adapter; JavaScript never computes beats or schedules notes. Browser support and physical output timing still require device QA.
 
 ## Pattern core
 
@@ -41,5 +41,7 @@ build/native/natura-render --sequence 1 --seed 123 --quality ultra --out /tmp/mo
 build/native/natura-render --sequence 1 --seed 123 --midi-out /tmp/moss-pocket.mid
 build/native/natura-render --midi-in /tmp/moss-pocket.mid --out /tmp/imported-pattern.wav
 ```
+
+The CLI imports note data into the current clock; it does not automatically apply the file's tempo/meter. Supply the appropriate clock parameters when matching file playback. Browser file workflows will own those choices in M7.
 
 These original named fixtures are engineering projects, not the complete `.naturaproj` format or factory library. Full project persistence remains M8. Record Audio, Export Loop, live recording, song chain, pattern breeding/mutation, advanced selection and shared Undo/Redo remain later milestone work. No Phase 2 implementation is included.

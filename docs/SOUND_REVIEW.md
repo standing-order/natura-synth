@@ -1,5 +1,16 @@
 # Human listening review
 
+## Milestone 4 · Awaiting producer listening
+
+- Clockwork Seed: do the sixteenths sit solidly against the metronome, with clear gaps?
+- Moss Pocket: does 57% swing at 92 BPM feel right; do accents bite and slides connect naturally?
+- Seven Stones: can you count seven eighths and hear the phrase land cleanly on its downbeat?
+- River Chords: do the cutoff and stereo lanes evolve naturally around the chords? In live playback, the complete 16/15/7 alignment takes 210 seconds at 120 BPM.
+- Prism Ladder: do the sequencer chords feed a clear, steady two-octave arp?
+- On the owner's normal interface, check Play/Stop, pattern switches, patch changes and POWER for clicks, then try clock lead/follow with the actual drum machine or DAW.
+
+The five ten-second auditions use seed 123, Ultra quality, no FX/normalization and the engine's 10 ms ending fade. No M4 listening approval has been supplied. M1 and physical-device acceptance remain open.
+
 ## Milestone 3 · Awaiting producer listening
 
 - Canopy Motion: does the chord breathe gently while the stereo image remains stable?

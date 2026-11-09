@@ -32,6 +32,7 @@ After dependency changes, run node tools/check-licenses.mjs --write and review t
 build/native/natura-render --catalog
 build/native/natura-render --patch 1 --demo --sr 48000 --quality ultra --seed 123 --out /tmp/deep-current.wav
 build/native/natura-render --patch 0 --benchmark --seconds 60
+build/native/natura-render --sequence 1 --seed 123 --seconds 10 --fade-out --out /tmp/moss-pocket.wav
 node tools/render-sequencer.mjs
 ```
 
@@ -58,3 +59,5 @@ For a real-time acceptance run against built assets, use PREVIEW_URL=http://127.
 Native tests run in a separate CI job with BUILD_TESTING=ON. Browser/parity CI uses BUILD_TESTING=OFF for its renderer build; both jobs must pass. The virtual PulseAudio server and sink both use 48 kHz. The owner selected SOAK_ACCEPTANCE=engine-clock for CI, matching SPEC 11.4: full duration, zero missed quanta, zero host-clock divergence, no event/page errors. CI uses the ordinary virtual host buffer. Browser playback statistics are retained separately as true/false/unknown observations and do not establish M1/device acceptance.
 
 The CLI defaults to SOAK_ACCEPTANCE=playback, which also requires available zero-underrun observations. Use that mode for strict hardware playback testing; the M1 check remains open. SOAK_OUTPUT_BUFFER_FRAMES=512 or 1024 is an explicit diagnostic host-buffer option; worklet blocks remain 128 and actual base/output latencies are recorded. SOAK_PROFILE=1 records browser/process and main-thread CPU counters; SOAK_WARMUP_SECONDS is optional and defaults to zero. Short setup/profile runs are not ten-minute acceptance runs. Early watchdog failures save available observations before failing. Nine policy tests ensure clock failures, short durations, errors and unavailable strict-playback statistics never pass.
+
+The optional --fade-out flag ends an audition using the engine's existing ten-millisecond POWER fade. It keeps the requested file duration and finishes at zero, preventing a hard file cut. It is rejected for benchmarks; default raw/parity rendering is unchanged. The M4 render generator verifies both final samples are zero and records endingFadeMs in its metadata.

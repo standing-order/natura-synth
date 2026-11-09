@@ -1,5 +1,13 @@
 # Natura Synth QA
 
+## Milestone 4 validation
+
+Current source `c06b3913edd2cf1445f984d87b974b5ab20dc085` passes **87 native cases / 110,867,128 assertions**, **20 Vitest tests**, **75 Linux browser checks**, **125 hosted checks**, all **276 exact native/WASM stereo pairs** and five exact MIDI byte comparisons. Types/generation/licences pass. All 216 legacy pairs retain final M3 PCM. The ten-minute actual-sequencer headless gate completes **600.320000 seconds / 225,120 quanta** with zero missed quanta/divergence/event/page errors. The separate playback diagnostic **failed** under the owner's explicit reporting policy: 201 virtual-output underruns / 2.143865 seconds; available=True. [CI](https://github.com/standing-order/natura-synth/actions/runs/42566156188); full raw results: measurements/m4-ci-2026-11-09.json.
+
+Coverage includes integer timing, swing/micro, tempo ramps/jumps, seeded probability, conditions, all step fields, locks/base ownership/smoothing, 16/15/7 polymeter, queued boundaries, entry/transpose, six arp modes, captured chord memory, sustain, clock transport/SPP and bounded MIDI round trips. A slow module-load regression and POWER-resume probe protect device-clock startup. The delayed-input native case checks actual running clock rate. The earlier displayed-BPM-only measurement was insufficient; the real virtual-port gate now distinguishes reference and actual transport speed, both within 0.5% after two bars. See SEQUENCER.md for file and workflow limits.
+
+The exact private preview passes binary/WAV hashes, authenticated 200/anonymous 302, COOP/COEP/nosniff, no injected feedback script and no horizontal overflow at 390/720/1440 px. Desktop, phone and listening-room images were inspected. These core controls precede the M6 designed panel/visual baselines. Current-source Mac profile failures and all earlier clock/output failures remain in their measurement files; UI budget, M1, Windows, physical MIDI/MPE/clock, interface/Bluetooth, i5 Eco and producer-listening acceptance remain open. A virtual-port result never closes physical wire timing.
+
 ## Milestone 3 validation
 
 The final source passes all 85 hosted checks in Chromium, installed Chrome, Edge, Firefox and WebKit. Checks cover source drops and context menus, curve/via settings, four macro ranges and UTF-8 labels, MIDI capture and editable ranges, preference restore, opaque backup import/export, invalid-import preservation, MessagePort fallback and rapid edits before engine acknowledgment. Every mobile matrix selector meets the generated control-width token at 390 pixels; the earlier Via placement failure is covered by that regression. Layouts at 390, 720 and 1440 pixels have no horizontal overflow.
@@ -35,7 +43,9 @@ The exact protected preview in PROGRESS.md passes 25/25 hosted checks with no pa
 | Chrome / Edge / Firefox on Windows | Unverified |
 | Safari on macOS | Best effort; WebKit automation passes |
 | Apple M1, current Chrome, 48 kHz High | Reference CPU requirement unverified |
-| USB MIDI, MPE, clock loopback, Bluetooth, offline PWA | Later milestones |
+| macOS CoreMIDI virtual clock loopback, 48 kHz | Clock-out ≤0.108 ms; actual clock-in running-rate error ≤0.345% after two bars in the final repeat; virtual timestamps only |
+| Physical USB MIDI/MPE, drum-machine clock, interfaces and Bluetooth | Unverified; physical-device acceptance remains open |
+| Installed PWA offline | Later milestone |
 
 For this milestone, begin at a low interface level. Flip POWER, choose a basic patch and use Play phrase or hold an on-screen note. Check patch changes, glide and note releases for clicks; use All notes off. Check the eight listening-room examples in your everyday browser. Record feedback in SOUND_REVIEW.md.
 
