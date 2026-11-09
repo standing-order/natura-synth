@@ -112,7 +112,7 @@ TEST_CASE("FX fixtures remain deterministic across render block boundaries", "[e
   for(unsigned fixture=0;fixture<10;fixture++){const auto a=render(fixture,128);for(const unsigned block:{1u,17u,64u,512u,4096u})CHECK(render(fixture,block)==a);}
 }
 TEST_CASE("Engine FX switching, panic and POWER meet the sine click limit", "[effects][engine-clicks]"){
-  for(const unsigned rate:{44100u,48000u,96000u,192000u}){
+  for(const bool constantSource:{false,true})for(const unsigned rate:{44100u,48000u,96000u,192000u}){
     Engine engine;REQUIRE(engine.prepare(rate));engine.setParameter(index(Param::test_enabled),1);engine.setParameter(index(Param::test_frequency),1000);engine.setParameter(index(Param::master_volume),.02);engine.setPower(true);std::vector<double> audio(rate*3);
     for(unsigned n=0;n<audio.size();n++){
       if(n==rate/4)for(const auto p:fx::enabledParameters)engine.setParameter(p,1);
@@ -122,13 +122,13 @@ TEST_CASE("Engine FX switching, panic and POWER meet the sine click limit", "[ef
       if(n==rate*5/4)engine.setParameter(index(Param::fx_reverb_mode),2);
       // Keep the diagnostic sine and its level constant: this isolates FX patch
       // replacement from the unrelated factory patch master-volume change.
-      if(n==rate*3/2){engine.loadBasicPatch(0);engine.setParameter(index(Param::master_volume),.02);engine.setParameter(index(Param::test_enabled),1);engine.setParameter(index(Param::test_frequency),1000);}
+      if(n==rate*3/2){engine.loadBasicPatch(0);if(constantSource){engine.setParameter(index(Param::master_volume),.02);engine.setParameter(index(Param::test_enabled),1);engine.setParameter(index(Param::test_frequency),1000);}}
       if(n==rate*7/4)engine.allNotesOff();
       if(n==rate*2)engine.setPower(false);
       if(n==rate*5/2)engine.setPower(true);
       REQUIRE(engine.render(1));audio[n]=engine.left()[0];
     }
-    std::size_t at=0;const double residual=20*std::log10(measurement::highpassPeak(audio,8000,rate,&at));std::cout<<"FX_ENGINE_SWITCH rate="<<rate<<" peakSeconds="<<double(at)/rate<<" residualDb="<<residual<<"\n";CHECK(residual<-50);
+    std::size_t at=0;const double residual=20*std::log10(measurement::highpassPeak(audio,8000,rate,&at));std::cout<<"FX_ENGINE_SWITCH constantSource="<<constantSource<<" rate="<<rate<<" peakSeconds="<<double(at)/rate<<" residualDb="<<residual<<"\n";CHECK(residual<-50);
   }
 }
 TEST_CASE("Full FX extremes survive sixty seconds at every sample rate", "[effects][stability]"){
@@ -149,4 +149,19 @@ TEST_CASE("Safety headroom includes oversampled interpolation peaks", "[effects]
 
 TEST_CASE("Effects studies restore canonical order and reject invalid loads atomically", "[effects][fixtures]"){
   Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.moveEffect(0,4));const auto changed=engine.effects().order();REQUIRE_FALSE(engine.loadEffectFixture(10));CHECK(engine.effects().order()==changed);REQUIRE(engine.loadEffectFixture(9));CHECK(engine.effects().order()==std::array<unsigned,7>{0,1,2,3,4,5,6});for(const auto p:fx::enabledParameters)CHECK(engine.target(p)==1);
+}
+TEST_CASE("Entering Spring from Hall does not invent a hard transient", "[effects][spring]"){
+  auto memory=std::make_unique<fx::Storage>();auto p=defaults();fx::Reverb reverb;reverb.configure(p,48000,2,3);
+  for(unsigned n=0;n<48000;n++){const double x=std::sin(2*dsp::pi*1000*n/48000);reverb.tick({x,x},2,48000,*memory,{n,0,0,false});}
+  reverb.configure(p,48000,0,3);double invented=0;
+  for(unsigned n=48000;n<62400;n++){const double x=std::sin(2*dsp::pi*1000*n/48000);reverb.tick({x,x},0,48000,*memory,{n,0,0,false});invented=std::max(invented,reverb.kick);}
+  CHECK(invented==0);
+  fx::Reverb impulse;impulse.configure(p,48000,0,3);p[index(Param::fx_reverb_predelay)]=0;impulse.configure(p,48000,0,3);impulse.tick({.9,.9},0,48000,*memory,{100000,100000,0,false});CHECK(impulse.kick>.8);
+}
+TEST_CASE("Bypassed tails finish in their existing algorithm when a new mode is selected", "[effects][tails]"){
+  for(unsigned module:{3u,4u})for(bool global:{false,true}){
+    fx::Rack reference,changed;REQUIRE(reference.prepare(48000));REQUIRE(changed.prepare(48000));auto a=defaults(),b=a;const auto mode=module==3?Param::fx_delay_mode:Param::fx_reverb_mode;a[index(mode)]=b[index(mode)]=2;a[fx::enabledParameters[module]]=b[fx::enabledParameters[module]]=1;a[fx::mixParameters[module]]=b[fx::mixParameters[module]]=100;reference.invalidate();changed.invalidate();double difference=0;
+    for(unsigned n=0;n<96000;n++){if(n==7200){b[global?index(Param::fx_bypass):fx::enabledParameters[module]]=global?1:0;b[index(mode)]=0;changed.invalidate();}const double x=n<4800?.2*std::sin(2*dsp::pi*220*n/48000):0;const auto y=reference.frame({x,x},a,a,120),z=changed.frame({x,x},b,b,120);if(n>=7200)difference=std::max({difference,std::abs(y.left-z.left),std::abs(y.right-z.right)});}
+    std::cout<<"FX_TAIL_MODE module="<<module<<" global="<<global<<" maxDifference="<<difference<<"\n";CHECK(difference==0);
+  }
 }

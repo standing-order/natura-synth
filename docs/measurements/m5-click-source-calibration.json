@@ -17,5 +17,20 @@
     "stimulus": "Same diagnostic 1 kHz sine and master level retained across FX patch replacement."
   },
   "thresholdDbFS": -50,
-  "method": "Fourth-order 8 kHz Butterworth high-pass, entire three-second waveform, native C++ engine. Rack-only switching is a separate low-level sine measurement."
+  "method": "Fourth-order 8 kHz Butterworth high-pass, entire three-second waveform, native C++ engine. Rack-only switching is a separate low-level sine measurement.",
+  "finalFactoryReplacement": {
+    "residualDbAt44100": -83.9709,
+    "residualDbAt48000": -83.8011,
+    "residualDbAt96000": -90.9093,
+    "residualDbAt192000": -90.4094,
+    "passesAllRates": true
+  },
+  "finalConstantSine": {
+    "residualDbAt44100": -86.3443,
+    "residualDbAt48000": -87.0165,
+    "residualDbAt96000": -87.0542,
+    "residualDbAt192000": -88.7949,
+    "passesAllRates": true
+  },
+  "resolution": "Retain the initial failed probe. In addition to isolating the stimulus, fix bypassed tails being reinterpreted by a reset mode. Both the original factory replacement and the constant-sine probe now pass the unchanged -50 dBFS threshold."
 }

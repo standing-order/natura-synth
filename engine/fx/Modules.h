@@ -60,7 +60,10 @@ struct Reverb {
   Stereo tick(Stereo in,unsigned mode,double rate,Storage& memory,const Access& a)noexcept {
     const std::array<double,2> dry{in.left,in.right};std::array<double,2> input{};for(unsigned c=0;c<2;c++){predelay[c].configure(std::max(2.0,preSeconds*rate),static_cast<unsigned>(rate*.02));input[c]=preSeconds<=0?dry[c]:predelay[c].read(memory.predelay[c],a);memory.predelay[c].write(dry[c],a);}
     double left=0,right=0;
-    if(mode==0){const double level=std::max(std::abs(input[0]),std::abs(input[1]));if(level>envelope*3+.08&&level>previousLevel+.08)kick=std::max(kick,std::min(1.0,level));previousLevel=level;envelope+=(level-envelope)/(rate*.01);kick*=1-1/(rate*.025);kickPhase=dsp::wrap(kickPhase+(200+3800*kick*kick)/rate);const double crash=kick*(noise(random)*.08+dsp::sine(kickPhase)*.1);
+    // Keep the onset detector warm in every topology. Entering Spring from
+    // Plate/Hall must not turn a sustained signal into a synthetic crash.
+    const double level=std::max(std::abs(input[0]),std::abs(input[1]));const bool transient=level>envelope*3+.08&&level>previousLevel+.08;previousLevel=level;envelope+=(level-envelope)/(rate*.01);
+    if(mode==0){if(transient)kick=std::max(kick,std::min(1.0,level));kick*=1-1/(rate*.025);kickPhase=dsp::wrap(kickPhase+(200+3800*kick*kick)/rate);const double crash=kick*(noise(random)*.08+dsp::sine(kickPhase)*.1);
       for(unsigned arm=0;arm<3;arm++){tap[arm].configure(tap[arm].pending,static_cast<unsigned>(rate*.02));const double delayed=tap[arm].read(memory.tank[arm],a);double excitation=.5*(input[0]+input[1])+.2*(input[0]-input[1])*(arm==1?-1:1)+crash;
         for(unsigned section=0;section<4;section++)excitation=allpass(excitation,arm*4+section,(.0017+section*.0013)*(1+arm*.13)*(.7+size*.6),rate,memory,a);
         const double value=arm<springs?softLimit(excitation*.35+damp[arm].tick(delayed,coefficient)*gains[arm]):0;memory.tank[arm].write(value,a);if(arm<springs){const double pan=arm==0?-.7:arm==1?.7:0;left+=delayed*std::sqrt(1-pan)*.35;right+=delayed*std::sqrt(1+pan)*.35;}}

@@ -63,7 +63,10 @@ Stereo Rack::process(State& s,Stereo input,const Controls& p,const Controls& tar
 }
 Stereo Rack::frame(Stereo input,const Controls& p,const Controls& targets,double bpm)noexcept {
   if(!requiresAudio(targets)){++frame_;return input;}
-  const auto desiredModes=modes(targets);
+  auto desiredModes=modes(targets);
+  const bool bypass=get(targets,Param::fx_bypass)>.5;
+  if(state_.tail[3]&&(bypass||targets[enabledParameters[3]]<.5))desiredModes[3]=state_.modes[3];
+  if(state_.tail[4]&&(bypass||targets[enabledParameters[4]]<.5)){desiredModes[4]=state_.modes[4];desiredModes[5]=state_.modes[5];}
   if(!transition_&&(desiredOrder_!=state_.order||desiredModes!=state_.modes)){
     old_=state_;snapshot_=frame_;transition_=fadeFrames_;state_.order=desiredOrder_;state_.modes=desiredModes;state_.initialized=false;++revision_;
   }
