@@ -16,7 +16,10 @@ test('effects mix thumbs drag continuously without picking up their cards',async
   const original=await cards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-effect')));
   await rack.evaluate(node=>{Object.assign(window,{__fxCardDragStarts:0});node.addEventListener('dragstart',()=>{(window as any).__fxCardDragStarts++;});});
   for(const parameter of parameters.filter(p=>p.id.startsWith('fx.')&&p.id.endsWith('.mix'))){
-    const slider=page.getByRole('slider',{name:parameter.name,exact:true});await slider.fill('0.5');await slider.scrollIntoViewIfNeeded();await expect(slider).toHaveValue('0.5');const box=(await slider.boundingBox())!;
+    const slider=page.getByRole('slider',{name:parameter.name,exact:true});await slider.fill('0.5');await slider.scrollIntoViewIfNeeded();await expect(slider).toHaveValue('0.5');
+    // WebKit commits nested horizontal/vertical scrolling to hit testing asynchronously.
+    await expect.poll(()=>slider.evaluate(node=>{const r=node.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===node;})).toBe(true);
+    const box=(await slider.boundingBox())!;
     await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);await page.mouse.down();
     try{
       await page.mouse.move(box.x+box.width*.8,box.y+box.height*.5,{steps:12});await expect.poll(()=>slider.inputValue().then(Number)).toBeGreaterThan(.7);
