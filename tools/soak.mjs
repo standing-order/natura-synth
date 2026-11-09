@@ -29,7 +29,7 @@ try{
   const context=await browser.newContext({storageState:process.env.PREVIEW_STORAGE_STATE||undefined});
   await context.addInitScript(({requestedRate})=>{
     const NativeContext=AudioContext,NativeNode=AudioWorkletNode;
-    Object.assign(window,{AudioContext:class extends NativeContext {constructor(options){super(requestedRate?{...options,sampleRate:requestedRate}:options);window.__soakContext=this;}},AudioWorkletNode:class extends NativeNode{constructor(context,name,options){super(context,name,options);window.__soakTelemetry=options.processorOptions.telemetry;}}});
+    Object.assign(window,{AudioContext:class extends NativeContext {constructor(options){super(requestedRate?{...options,sampleRate:requestedRate}:options);window.__soakContext=this;}},AudioWorkletNode:class extends NativeNode{constructor(context,name,options){super(context,name,options);window.__soakTelemetry=options.processorOptions.telemetry;window.__soakNode=this;}}});
   },{requestedRate});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   let profile;
@@ -59,6 +59,14 @@ try{
     if(samples.length%3===1)console.log(JSON.stringify({type:'progress',audioSeconds:last.contextSeconds-first.contextSeconds,missedQuanta:last.missedQuanta}));
   }
   const report={date:new Date().toISOString(),revision,workingTreeDirty,engineSha256,patch:first.patch,requestedPatch:patch,sequence,effect,requestedRate,outputBufferFrames,hardware:os.cpus()[0].model,platform:os.platform(),userAgent:await page.evaluate(()=>navigator.userAgent),seconds:(last.frames-first.frames)/first.sampleRate,contextSeconds:last.contextSeconds-first.contextSeconds,wallSeconds:(Date.now()-started)/1000,renderedFrames:last.frames-first.frames,renderedQuanta:last.quanta-first.quanta,missedQuanta:last.missedQuanta,clockDifferenceFrames:(last.hostFrame-first.hostFrame)-(last.frames-first.frames),eventErrors:last.eventErrors+last.controlErrors,errors,methodology:'Headless browser, muted output; '+(effect>=0?'C++ full effects fixture '+effect:sequence>=0?'C++ sequencer test project '+sequence:'C++ looping audition')+', High 4x; fixture, requested rate, optional host output buffer and observed latency are recorded. The worklet remains 128 frames. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. All seven effects are active when effect fixture 9 is selected.',samples};
+  report.watchdog=await page.evaluate(()=>new Promise(resolve=>{
+    const node=window.__soakNode;
+    const listener=event=>{if(event.data.type==='watchdog')finish(event.data.values);};
+    const finish=value=>{clearTimeout(timeout);node.port.removeEventListener('message',listener);resolve(value);};
+    const timeout=setTimeout(()=>finish({unavailable:true}),1000);
+    node.port.addEventListener('message',listener);node.port.postMessage({type:'watchdog-read'});
+  }));
+  report.methodology+=' Host frames are sampled consistently at callback entry. A fixed eight-record history preserves between-callback discontinuities and separately records host-frame changes inside a callback; diagnostic objects are requested outside process().';
   const firstStats=first.playbackStats,lastStats=last.playbackStats;
   report.playbackStatsAvailable=Boolean(lastStats&&(lastStats.totalDuration||lastStats.totalFramesDuration)>0);
   if(report.playbackStatsAvailable){

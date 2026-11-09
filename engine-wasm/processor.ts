@@ -2,6 +2,7 @@ import { instantiate, type WasmEngine } from './abi';
 import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH, STATE_OFFSET, MIDI_WIDTH } from '../web/src/audio/ring';
 import { modulation } from '../web/src/generated/modulation';
 import type { BasicPatch, AuditionKey, ModulationState } from '../web/src/bridge/EngineBridge';
+import { QuantumWatchdog } from './quantum-watchdog';
 declare const sampleRate: number;
 declare const currentFrame: number;
 declare abstract class AudioWorkletProcessor {
@@ -27,9 +28,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
   private fallbackMidiCount=0;
   private readonly inputLeft: Float32Array;
   private readonly inputRight: Float32Array;
-  private lastFrame = -1;
-  private gaps = 0;
-  private monitoring = false;
+  private readonly watchdog=new QuantumWatchdog();
   private ack = 0;
   private controlErrors = 0;
   private readonly labelBytes=Array.from({length:modulation.macroCount},()=>new Uint8Array(modulation.labelBytes));
@@ -62,6 +61,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
       // Fallback telemetry is requested at UI rate, outside process().
       if (data.type === 'read') {this.port.postMessage({ type: 'telemetry', values: this.snapshot,midi:this.fallbackMidi.slice(0,this.fallbackMidiCount*MIDI_WIDTH) });this.fallbackMidiCount=0;}
       if(data.type==='midi-read'&&this.fallbackMidiCount){this.port.postMessage({type:'midi',values:this.fallbackMidi.slice(0,this.fallbackMidiCount*MIDI_WIDTH)});this.fallbackMidiCount=0;}
+      if(data.type==='watchdog-read')this.port.postMessage({type:'watchdog',values:this.watchdog.report()});
       if(data.type==='sequence-state')this.port.postMessage({type:'sequence-state',values:this.sequenceData(),sequence:this.ack});
       if (data.type === 'state') this.port.postMessage({type:'state',state:this.state(),mappingBytes:this.mappingBytes()});
       if (data.type === 'label') {
@@ -114,8 +114,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
   }
   private apply(command: ArrayLike<number>): void {
     if (command[0] === Op.Power) {
-      if (command[2] && !this.monitoring) { this.gaps = 0; this.lastFrame = -1; }
-      this.monitoring = command[2] !== 0; this.engine.natura_set_power(command[2]);
+      this.watchdog.power(command[2]!==0);this.engine.natura_set_power(command[2]);
     }
     if (command[0] === Op.Parameter) this.engine.natura_set_parameter(command[1], command[2]);
     if (command[0] === Op.NoteOn) this.engine.natura_screen(command[1], command[2]);
@@ -133,9 +132,9 @@ class NaturaProcessor extends AudioWorkletProcessor {
   process(inputs: Float32Array[][], outputs: Float32Array[][]): boolean {
     // Fixed 128-frame browser quantum, fixed WASM memory, no object creation,
     // subarray views, promises, logging, timers or postMessage in this callback.
-    this.engine.natura_host_frame(currentFrame);
-    if (this.monitoring && this.lastFrame >= 0 && currentFrame !== this.lastFrame + 128) this.gaps += Math.abs(currentFrame - this.lastFrame - 128) / 128;
-    this.lastFrame = currentFrame;
+    const hostFrame=currentFrame;
+    this.engine.natura_host_frame(hostFrame);
+    this.watchdog.observe(hostFrame,this.frames,this.quanta);
     if (inputs[0]?.[0]) {
       this.inputLeft.set(inputs[0][0]); this.inputRight.set(inputs[0][1] || inputs[0][0]);
     } else { this.inputLeft.fill(0); this.inputRight.fill(0); }
@@ -168,8 +167,9 @@ class NaturaProcessor extends AudioWorkletProcessor {
       this.snapshot[47]=this.ack;
     }
     this.snapshot[0]=this.frames;this.snapshot[3]=this.quanta;
-    this.snapshot[44]=this.gaps;this.snapshot[45]=currentFrame+128-this.frames;
-    this.snapshot[46]=currentFrame;
+    this.snapshot[44]=this.watchdog.gaps;this.snapshot[45]=hostFrame+128-this.frames;
+    this.snapshot[46]=hostFrame;
+    this.watchdog.end(hostFrame,currentFrame,this.frames,this.quanta);
     this.snapshot[STATE_OFFSET+3]=this.controlErrors;
     if(publish)this.telemetry?.write(this.snapshot);
     return true;

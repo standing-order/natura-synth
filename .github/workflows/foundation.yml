@@ -65,13 +65,6 @@ jobs:
         run: |
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m5/native-cpu.json
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --fx 9 | tee renders/m5/native-poly-cpu.json
-      - name: Ten-minute headless engine-clock acceptance and playback diagnostics
-        run: npm run test:soak
-        env:
-          PREVIEW_URL: http://127.0.0.1:5174
-          SOAK_SAMPLE_RATE: '48000'
-          SOAK_EFFECT: '9'
-          SOAK_ACCEPTANCE: engine-clock
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -81,6 +74,46 @@ jobs:
             renders/m5/midi-parity.json
             renders/m5/native-cpu.json
             renders/m5/native-poly-cpu.json
-            renders/m5/soak.json
             test-results/
             web/dist/
+  soak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build standalone SIMD WASM and web app
+        run: bash tools/build-preview.sh
+      - run: npx playwright install --with-deps chromium
+      - name: Provide a fresh 48 kHz virtual output
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio
+          mkdir -p ~/.config/pulse
+          printf 'default-sample-rate = 48000\nalternate-sample-rate = 48000\n' > ~/.config/pulse/daemon.conf
+          pulseaudio --start --exit-idle-time=-1
+          pactl info
+          pactl load-module module-null-sink sink_name=natura_ci rate=48000
+          pactl set-default-sink natura_ci
+      - name: Ten-minute headless engine-clock acceptance and playback diagnostics
+        run: |
+          npm exec vite preview -- --config web/vite.config.ts --port 5174 > /tmp/natura-vite.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:5174/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:soak
+        env:
+          PREVIEW_URL: http://127.0.0.1:5174
+          SOAK_SAMPLE_RATE: '48000'
+          SOAK_EFFECT: '9'
+          SOAK_ACCEPTANCE: engine-clock
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: effects-soak-results
+          path: renders/m5/soak.json
