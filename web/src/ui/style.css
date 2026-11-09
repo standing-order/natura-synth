@@ -99,3 +99,16 @@ input[type="text"], input[type="number"], .macro-knob input { background: var(--
 }
 
 dialog.control-menu { top: auto; left: auto; margin: 0; color: var(--color-text); background: var(--color-raised); padding: var(--space-xl); border: var(--size-rule) solid var(--color-active); border-radius: var(--radius-card); }
+
+.pattern-pads,.step-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--layout-key-min),1fr));gap:var(--space-xs);margin:var(--space-lg) 0;}
+.pattern-pads button,.step-cell button {padding:var(--space-xs);justify-content:center;flex-direction:column;gap:var(--space-xs);width:100%;}
+.pattern-pads button[data-status="current"] {border-color:var(--color-active);}
+.pattern-pads button[data-status="queued"] {border-color:var(--color-mod);color:var(--color-mod);}
+.step-cell {min-width:0;border:var(--size-rule) solid var(--color-line);padding:var(--space-xs);}
+.step-cell[data-playing="true"] {border-color:var(--color-active);background:var(--color-panel);}
+.step-cell button[aria-pressed="true"] {color:var(--color-active);}
+.step-cell .inline-label {font-size:var(--size-small);gap:var(--space-xs);justify-content:center;}
+.sequence-settings,.sequence-pages,.sequence-locks {margin-top:var(--space-lg);}
+.sequence-fieldset {border:0;padding:0;margin:0;min-width:0;}
+.sequence-settings label,.sequence-locks label {min-width:0;}
+.sequence-settings select,.sequence-locks select {min-width:0;max-width:100%;width:100%;}

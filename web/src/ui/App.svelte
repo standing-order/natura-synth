@@ -1,16 +1,20 @@
 <script lang="ts">
   import { onMount,tick } from 'svelte';
   import { WebEngineBridge } from '../bridge/WebEngineBridge';
-  import type { BasicPatch, AuditionKey, ModulationState } from '../bridge/EngineBridge';
+  import type { BasicPatch, AuditionKey, ModulationState,SequenceState } from '../bridge/EngineBridge';
   import { parameters, parameterGroups as groups } from '../generated/parameters';
   import { version } from '../generated/version';
-  import { TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET } from '../audio/ring';
+  import { TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,TIMING_OFFSET } from '../audio/ring';
   import ParameterControl from './ParameterControl.svelte';
   import ModulationPanel from './ModulationPanel.svelte';
+  import SequencerPanel from './SequencerPanel.svelte';
   import {modulation} from '../generated/modulation';
   // Bridge snapshots are immutable; a deep proxy would break the identity check.
   let modState=$state.raw<ModulationState>();
+  let sequenceState=$state.raw<SequenceState>();let sequencePanel:{paint(data:Float64Array):void}|undefined;let transportRunning=false;
+  let midiOutputs=$state<readonly {id:string;name:string}[]>([]),midiOutputId=$state('');
   let contextIndex=$state<number|null>(null),contextSource=$state(1),learnLow=$state(0),learnHigh=$state(100),learnPerPatch=$state(false),learnOmni=$state(true);
+  const clockSourceIndex=parameters.findIndex(p=>p.id==='clock.source');
   const modulationControls=new Map<number,{range:SVGPathElement;dot:SVGCircleElement;low?:number;high?:number;active?:boolean;position?:number}>();
   function registerMod(node:HTMLElement,index:number){const range=node.querySelector<SVGPathElement>('.mod-range'),dot=node.querySelector<SVGCircleElement>('.mod-live');if(range&&dot)modulationControls.set(index,{range,dot});return {destroy(){modulationControls.delete(index);}};}
   function configure(index:number){contextIndex=index;void tick().then(()=>document.querySelector<HTMLElement>('.control-menu button')?.focus());}
@@ -34,7 +38,7 @@
   let activeText: HTMLElement, stealsText: HTMLElement, keyboardText: HTMLElement, gapsText: HTMLElement;
   const voiceLeds = new Map<number,HTMLElement>();
   function registerLed(node: HTMLElement,index: number) { voiceLeds.set(index,node); return {destroy(){voiceLeds.delete(index);}}; }
-  async function connectMidi(){devicePending=true;try{midiInputs=await bridge.connectMidi();midiId=midiInputs[0].id;midiStatus='MIDI connected';error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
+  async function connectMidi(){devicePending=true;try{midiInputs=await bridge.connectMidi();midiId=midiInputs[0]?.id??'';midiOutputs=bridge.getMidiOutputs();midiStatus='MIDI connected';error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   async function connectInput(){devicePending=true;try{inputStatus=await bridge.connectInput();inputConnected=true;error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   const keyButtons = new Map<number,HTMLButtonElement>();
   function registerKey(node: HTMLButtonElement, note: number) { keyButtons.set(note,node);return {destroy(){keyButtons.delete(note);}}; }
@@ -45,7 +49,7 @@
       const audio=await bridge.setPower(!powered);powered=audio.powered;
       patches=bridge.getPatches();keys=bridge.getAuditionKeys();
       status=powered?'Ready. Hold keys A–K, use MIDI, or play the engine phrase.':'Audio is off';
-      if(!powered){midiInputs=[];midiId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}
+      if(!powered){midiInputs=[];midiId='';midiOutputs=[];midiOutputId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}
       details=audio.sampleRate.toLocaleString()+' Hz · '+audio.latencyMs.toFixed(1)+' ms reported output latency';
     }catch(cause){error=cause instanceof Error?cause.message:'Audio could not start. Reload and try again.';}
     finally{pending=false;}
@@ -57,6 +61,7 @@
     const telemetry=new Float64Array(TELEMETRY_WIDTH);let raf=0,lastErrorCount=0;
     function paint(){
       if(bridge.readTelemetry(telemetry)){
+        const nextSequenceState=bridge.getSequenceState();if(nextSequenceState!==sequenceState)sequenceState=nextSequenceState;sequencePanel?.paint(telemetry);transportRunning=telemetry[TIMING_OFFSET]===1;
         const currentState=bridge.getModulationState();if(currentState!==modState)modState=currentState;
         if(modState)for(const [index,nodes] of modulationControls){
           const range=modState.ranges[index],active=!!range&&range.low!==range.high;
@@ -85,6 +90,7 @@
       if(event.code==='Escape'&&contextIndex!==null){contextIndex=null;return;}
       const target=event.target as HTMLElement;
       if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||target.isContentEditable||target.closest('textarea,select,input:not([type="range"]):not([type="checkbox"])'))return;
+      if(event.code==='Space'&&powered&&!target.closest('button,input,select,textarea')){event.preventDefault();safe(()=>bridge.transport(event.shiftKey?'restart':transportRunning?'stop':'play'));return;}
       if(bridge.keyboard(event.code,true))event.preventDefault();
     };
     const keyUp=(event:KeyboardEvent)=>{if(bridge.keyboard(event.code,false))event.preventDefault();};
@@ -98,10 +104,10 @@
 <main>
   <header>
     <div><p class="eyebrow">DJ NATURAL SELECTION</p><h1>NATURA</h1><p>Survival of the Fattest.</p></div>
-    <span class="badge">EMBRYO · MILESTONE 3</span>
+    <span class="badge">EMBRYO · MILESTONE 4</span>
   </header>
   <section aria-labelledby="voice-title">
-    <p class="eyebrow">LFOs · MATRIX · MACROS</p><h2 id="voice-title">Set the sound in motion.</h2>
+    <p class="eyebrow">CLOCK · SEQUENCER · ARP</p><h2 id="voice-title">Set the groove in motion.</h2>
     <p>Start quietly. Flip POWER, choose a sound, then hold a note below.</p>
     <div class="power-row">
       <button class:active={powered} role="switch" aria-checked={powered} aria-label="POWER" disabled={pending} onclick={togglePower}>
@@ -132,12 +138,14 @@
       {/each}
     </div>
   </section>
+  <SequencerPanel {bridge} patternState={sequenceState} {powered} {safe} bind:this={sequencePanel} />
   <ModulationPanel {bridge} state={modState} {powered} {values} {change} {safe} {configure} macrosOnly />
   <section aria-label="Performance inputs">
     <h2>Play your way</h2>
     <p>Computer keys A W S E D F T G Y H U J K play an octave. Z / X move octaves; C / V change velocity. Hold several notes in Poly mode.</p>
     <div class="patch-row">
       <button disabled={!powered||devicePending} onclick={connectMidi}>Connect MIDI</button>
+      {#if midiOutputs.length}<label>MIDI clock output<select aria-label="MIDI clock output" bind:value={midiOutputId} onchange={()=>safe(()=>bridge.selectMidiOutput(midiOutputId))}><option value="">None</option>{#each midiOutputs as output}<option value={output.id}>{output.name}</option>{/each}</select></label>{/if}
       {#if midiInputs.length}<label>MIDI input<select aria-label="MIDI input" bind:value={midiId} onchange={()=>safe(()=>bridge.selectMidi(midiId))}>{#each midiInputs as input}<option value={input.id}>{input.name}</option>{/each}</select></label><button onclick={()=>{bridge.disconnectMidi();midiInputs=[];midiStatus='MIDI disconnected';}}>Disconnect MIDI</button>{/if}
       <button disabled={!powered||devicePending||inputConnected} onclick={connectInput}>Connect audio input</button>
       {#if inputConnected}<button onclick={()=>{bridge.disconnectInput();inputConnected=false;inputStatus='Audio input disconnected';}}>Disconnect audio input</button>{/if}
@@ -195,15 +203,15 @@
         <div class="controls">
           {#each parameters as parameter,index}
             {#if parameter.group===group}
-              <div use:registerMod={index}><ParameterControl {parameter} value={values[index]}
+              <div use:registerMod={index}><ParameterControl {parameter} value={values[index]} disabled={(parameter.id==='clock.tempo'||parameter.id==='clock.send')&&values[clockSourceIndex]>.5}
                 change={(value)=>safe(()=>{values[index]=value;bridge.setParameter(parameter.id,value);})}
                 begin={()=>bridge.beginGesture(parameter.id)} end={()=>bridge.endGesture(parameter.id)}
-                configure={parameter.automatable?()=>configure(index):undefined} assign={parameter.modulatable?(source)=>safe(()=>bridge.assignModulation(source,index)):undefined} /></div>
+                configure={parameter.learnable?()=>configure(index):undefined} assign={parameter.modulatable?(source)=>safe(()=>bridge.assignModulation(source,index)):undefined} /></div>
             {/if}
           {/each}
         </div>
       </details>
     {/each}
   </div>
-  <footer><p>{version} · Modulation preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m3/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>The sequencer, effects, full library and designed panel arrive in later milestones.</p></footer>
+  <footer><p>{version} · Transport and sequencer preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m4/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>Advanced sequencer editing, effects, the full library and designed panel arrive in later milestones.</p></footer>
 </main>
