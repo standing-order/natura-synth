@@ -242,7 +242,6 @@ export class WebEngineBridge implements EngineBridge {
     // Deliver already timestamped C++ events independently of UI painting.
     // This timer never generates pulses, tempo, notes or musical timestamps.
     this.midiPoll=setInterval(()=>{
-      this.observeDeviceClock();
       if(this.midiRing)this.drainMidiOutput();
       else this.node?.port.postMessage({type:'midi-read'});
     },8);
