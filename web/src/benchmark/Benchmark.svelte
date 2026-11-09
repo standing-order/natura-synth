@@ -39,7 +39,7 @@
   {#if report}
     <section aria-label="Benchmark results"><h2>Results</h2><div class="benchmark-table"><table><thead><tr><th>Sound</th><th>Median elapsed/audio</th><th>Trial seconds</th></tr></thead><tbody>
       {#each report.results as result}<tr><td>{result.name}</td><td>{result.medianWallAudioPercent.toFixed(3)}%</td><td>{result.wallSeconds.map(value=>value.toFixed(4)).join(' / ')}</td></tr>{/each}
-    </tbody></table></div><p>Memory stayed fixed at 16 MiB. Every fixture produced a non-silent output.</p><details><summary>Report data</summary><pre id="benchmark-report">{reportText}</pre></details></section>
+    </tbody></table></div><p>Memory stayed fixed at {report.results[0].memoryBytes / (1024 * 1024)} MiB. Every fixture produced a non-silent output.</p><details><summary>Report data</summary><pre id="benchmark-report">{reportText}</pre></details></section>
   {/if}
   <section><h2>What this measures</h2><p>Elapsed time includes browser scheduling pauses. This is an offline engine-speed proxy, not AudioWorklet CPU or a hardware underrun test. The spec's 2% acceptance requirement still needs current Chrome on an actual Apple M1; this page does not infer your processor or award a pass.</p></section>
 </main>
