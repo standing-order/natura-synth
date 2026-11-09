@@ -10,7 +10,8 @@ inline constexpr std::array<Fixture,5> fixtures {{
   {"Prism Ladder","Four-note sequencer chords feed a two-octave up/down arpeggiator.",15,124,54,4,4,true}
 }};
 inline bool loadFixture(Sequencer& seq,unsigned which)noexcept {
-  if(which>=fixtures.size())return false;seq.prepare();auto& p=seq.patterns[0];
+  if(which>=fixtures.size())return false;
+  seq.prepare();auto& p=seq.patterns[0];
   const auto setting=[&](PatternField f,double v){p.set(static_cast<unsigned>(f),v);};
   const auto step=[&](unsigned s,StepField f,double v){p.steps[s].set(static_cast<unsigned>(f),v);};
   const std::array<unsigned,16> phrase{48,55,60,63,55,48,58,55,48,60,63,67,65,63,55,58};

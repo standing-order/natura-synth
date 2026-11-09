@@ -97,6 +97,7 @@ void Engine::configureZones() noexcept {
   bank_.allNotesOff();oldBank_.allNotesOff();channels_.fill({});lowerMembers_=low;upperMembers_=high;expressionDirty_=true;
 }
 void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
+  if(c>=channels_.size()){++eventErrors_;return;}
   auto& ch=channels_[c];const int zone=manager(c);
   const unsigned revision=learn_.revision();if(!learn_.captured(c,cc)){++eventErrors_;return;}if(revision!=learn_.revision())++stateRevision_;
   if(learn_.apply(c,cc,v,patch_+1,[&](unsigned p,double value){setParameter(p,static_cast<float>(value));}))return;
@@ -157,7 +158,8 @@ void Engine::updateExpressions() noexcept {
     const auto& wheel=channels_[z>=0?static_cast<unsigned>(z):c];expressions_[c].wheel=wheel.wheelSeen?wheel.wheel/127.0:values_[index(Param::controllers_wheel)];
     expressions_[c].global=z>=0?controls(static_cast<unsigned>(z),true):Expression{};
   }
-  for(unsigned c=16;c<expressions_.size();c++)expressions_[c]=expressions_[0];expressionDirty_=false;
+  for(unsigned c=16;c<expressions_.size();c++)expressions_[c]=expressions_[0];
+  expressionDirty_=false;
 }
 void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,values_);crossfade_=crossfadeLength_;}
 bool Engine::loadBasicPatch(unsigned patch) noexcept {
@@ -344,7 +346,8 @@ bool Engine::sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double
     case 13:sequencer_.fill(a!=0);ok=true;break;
     default:break;
   }
-  if(ok)++sequenceRevision_;return ok;
+  if(ok)++sequenceRevision_;
+  return ok;
 }
 
 bool Engine::enqueueClock(Event event)noexcept {
