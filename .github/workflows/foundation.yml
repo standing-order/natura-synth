@@ -1,4 +1,4 @@
-name: Effects
+name: Panel
 on:
   push:
   pull_request:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: effects-native-results
+          name: panel-native-results
           path: build/native/Testing/Temporary/LastTest.log
   verify:
     runs-on: ubuntu-latest
@@ -61,19 +61,19 @@ jobs:
             sleep 1
           done
           PREVIEW_URL=http://127.0.0.1:5174 npm run test:parity
-      - name: Effects CPU measurement
+      - name: Panel engine CPU observation
         run: |
-          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m5/native-cpu.json
-          build/native/natura-render --benchmark --seconds 60 --warmup 10 --fx 9 | tee renders/m5/native-poly-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m6/native-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --fx 9 | tee renders/m6/native-poly-cpu.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: effects-results
+          name: panel-results
           path: |
-            renders/m5/parity.json
-            renders/m5/midi-parity.json
-            renders/m5/native-cpu.json
-            renders/m5/native-poly-cpu.json
+            renders/m6/parity.json
+            renders/m6/midi-parity.json
+            renders/m6/native-cpu.json
+            renders/m6/native-poly-cpu.json
             test-results/
             web/dist/
   soak:
@@ -115,5 +115,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: effects-soak-results
-          path: renders/m5/soak.json
+          name: panel-soak-results
+          path: renders/m6/soak.json

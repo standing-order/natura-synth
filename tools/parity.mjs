@@ -4,14 +4,14 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const browser=await chromium.launch();
 const count=JSON.parse(execFileSync('build/native/natura-render',['--catalog'],{encoding:'utf8'})).length;
-mkdirSync('renders/m5',{recursive:true});
+mkdirSync('renders/m6',{recursive:true});
 const results=[];
 try{
   const page=await browser.newPage();
   await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:5173');
   const sequenceCount=await page.evaluate(async()=>{const e=(await WebAssembly.instantiate(await(await fetch('/engine/natura-wasm.wasm')).arrayBuffer(),{})).instance.exports;return e.natura_seq_fixture_count();});
   for(const kind of ['patch','sequence','fx']) for(const factor of [2,4,8]) for(let patch=0;patch<(kind==='patch'?count:kind==='fx'?10:sequenceCount);patch++) for(const rate of [44100,48000,96000,192000]){
-    const path='renders/m5/native-'+kind+'-'+factor+'-'+patch+'-'+rate+'.f32';
+    const path='renders/m6/native-'+kind+'-'+factor+'-'+patch+'-'+rate+'.f32';
     execFileSync('build/native/natura-render',['--raw',path,'--raw-right',path+'.right','--sr',String(rate),'--seconds','1.5','--block','17',kind==='patch'?'--patch':kind==='fx'?'--fx':'--sequence',String(patch),'--quality',factor===2?'eco':factor===4?'high':'ultra','--seed','123',...(kind==='patch'?['--demo']:[])]);
     const binary=Buffer.concat([readFileSync(path),readFileSync(path+'.right')]);const native=new Float32Array(binary.buffer,binary.byteOffset,binary.length/4);
     const wasm=await page.evaluate(async({rate,factor,patch,kind})=>{
@@ -37,12 +37,12 @@ try{
   }
   const midi=[];
   for(let index=0;index<sequenceCount;index++){
-    const file='renders/m5/project-'+index+'.mid';execFileSync('build/native/natura-render',['--sequence',String(index),'--seed','123','--seconds','.01','--midi-out',file]);
+    const file='renders/m6/project-'+index+'.mid';execFileSync('build/native/natura-render',['--sequence',String(index),'--seed','123','--seconds','.01','--midi-out',file]);
     const nativeHash=createHash('sha256').update(readFileSync(file)).digest('hex');
     const wasm=await page.evaluate(async index=>{const e=(await WebAssembly.instantiate(await(await fetch('/engine/natura-wasm.wasm')).arrayBuffer(),{})).instance.exports;e._initialize?.();e.natura_init_quality(48000,8);e.natura_seq_command(12,index,0,0,0,0,0);e.natura_set_seed(123);const length=e.natura_pattern_midi_export(0,123);const bytes=new Uint8Array(e.memory.buffer,e.natura_midi_file_buffer(),length);return {length,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')};},index);
     if(!wasm.length||wasm.hash!==nativeHash)throw Error('Native/WASM MIDI bytes differ for project '+index);midi.push({project:index,bytes:wasm.length,bitIdentical:true,sha256:nativeHash});
   }
-  writeFileSync('renders/m5/midi-parity.json',JSON.stringify(midi,null,2)+'\n');
+  writeFileSync('renders/m6/midi-parity.json',JSON.stringify(midi,null,2)+'\n');
 }finally{await browser.close();}
-writeFileSync('renders/m5/parity.json',JSON.stringify(results,null,2)+'\n');
+writeFileSync('renders/m6/parity.json',JSON.stringify(results,null,2)+'\n');
 console.log(JSON.stringify({cases:results.length,bitIdentical:results.filter(r=>r.bitIdentical).length,worstNullDb:Math.max(...results.map(r=>r.nullDb??-Infinity)),maxDifference:Math.max(...results.map(r=>r.maxDifference))}));

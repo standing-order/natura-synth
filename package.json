@@ -8,16 +8,17 @@
   },
   "scripts": {
     "generate": "node tools/gen-params/index.mjs && node tools/gen-tokens/index.mjs",
-    "generate:check": "npm run generate && git diff --exit-code -- engine/generated web/src/generated docs/PARAMETERS.md",
+    "generate:check": "npm run generate && git diff --exit-code -- engine/generated web/src/generated docs/PARAMETERS.md brand/logo web/public/brand web/public/favicon.svg",
     "dev": "vite --config web/vite.config.ts",
-    "build": "npm run generate && vite build --config web/vite.config.ts",
+    "build": "npm run generate && vite build --config web/vite.config.ts && node tools/package-ui-review.mjs",
     "check": "svelte-check --workspace web --tsconfig ./tsconfig.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:parity": "node tools/parity.mjs",
     "licenses": "node tools/check-licenses.mjs",
     "benchmark:core": "node tools/benchmark-core.mjs",
-    "test:soak": "node tools/soak.mjs"
+    "test:soak": "node tools/soak.mjs",
+    "capture:panel": "node tools/capture-panel.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",

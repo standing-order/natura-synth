@@ -1,8 +1,10 @@
+import {preparePanel,flipPower,settings,deck,editor,closeOverlays,focusPanel} from './panel-helpers';
 import {test,expect,type Page} from '@playwright/test';
 import {parameters} from '../../web/src/generated/parameters';
 import {readFile} from 'node:fs/promises';
 const index=(id:string)=>String(parameters.findIndex(p=>p.id===id));
-async function power(page:Page){await page.goto('/');await page.getByRole('switch',{name:'POWER'}).click();await expect(page.getByRole('switch',{name:'POWER'})).toHaveAttribute('aria-checked','true');}
+test.beforeEach(async({page})=>preparePanel(page));
+async function power(page:Page){await page.goto('/');await flipPower(page);await expect(page.getByRole('switch',{name:'POWER'})).toHaveAttribute('aria-checked','true');await deck(page,'MOD');}
 async function configure(page:Page,name:string){await page.getByRole('button',{name:'Configure '+name,exact:true}).click();await expect(page.getByRole('dialog')).toBeVisible();}
 async function mockMidi(page:Page){await page.addInitScript(()=>{
   const input={id:'fixture',name:'MIDI fixture',state:'connected',onmidimessage:null,open:async()=>{},close:async()=>{}};Object.assign(window,{__modMidi:input});
@@ -22,8 +24,8 @@ test('source drop context menu curves via and live modulation travel through C++
   await expect(page.getByRole('group',{name:'OSC 1 pulse width control',exact:true}).locator('.mod-live')).toHaveAttribute('visibility','visible');
   await page.getByRole('button',{name:'Clear slot 1',exact:true}).click();await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('0');
   await expect(page.getByRole('slider',{name:'Slot 1 amount',exact:true})).toHaveValue('0.5');
-  await page.getByRole('switch',{name:'POWER'}).click();
-  await page.setViewportSize({width:390,height:1000});
+  await flipPower(page);
+  await page.setViewportSize({width:960,height:600});
   const controlWidth=await page.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--size-control')));
   for(const field of ['source','destination','via','curve'])expect(await page.getByRole('combobox',{name:'Slot 1 '+field,exact:true}).evaluate(n=>n.getBoundingClientRect().width)).toBeGreaterThanOrEqual(controlWidth);
   expect(errors).toEqual([]);
@@ -38,25 +40,25 @@ test('four macros retain UTF-8 labels and useful target ranges',async({page})=>{
   const high=page.getByRole('spinbutton',{name:'Macro 1 target 1 high',exact:true});await high.fill('1000');await high.press('Tab');await expect(high).toHaveValue('1000');
   await page.getByRole('slider',{name:'Macro 1',exact:true}).fill('1');
   await page.getByRole('combobox',{name:'Basic patch'}).selectOption('12');await expect(page.getByRole('textbox',{name:'Macro 1 label',exact:true})).toHaveValue('GROWL');
-  await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');await page.getByRole('switch',{name:'POWER'}).click();
+  await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');await flipPower(page);
 });
 test('MIDI learn edits ranges persists across reload and imports an opaque backup',async({page})=>{
-  await mockMidi(page);await power(page);await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();
+  await mockMidi(page);await power(page);await settings(page);await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();await closeOverlays(page);
   await configure(page,'Cutoff');await page.getByRole('spinbutton',{name:'MIDI learn low range',exact:true}).fill('20');await page.getByRole('spinbutton',{name:'MIDI learn high range',exact:true}).fill('80');await page.getByRole('button',{name:'MIDI Learn',exact:true}).click();
   await expect(page.getByRole('button',{name:'Cancel MIDI learn',exact:true})).toBeVisible();await cc(page,20,127);
   await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();
   const high=page.getByRole('spinbutton',{name:'Mapping 0 high',exact:true});await high.fill('60');await page.getByRole('button',{name:'Save range',exact:true}).click();await expect(high).toHaveValue('60');
   await expect.poll(()=>page.evaluate(()=>localStorage.getItem('natura.midi.v1'))).toContain('filter.cutoff');
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export MIDI mappings',exact:true}).click()]);const text=await readFile((await download.path())!,'utf8');expect(text).toMatch(/^NATURA-MIDI-1\n/);
-  await page.getByRole('switch',{name:'POWER'}).click();await page.reload();await page.getByRole('switch',{name:'POWER'}).click();await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();await expect(page.getByRole('spinbutton',{name:'Mapping 0 high',exact:true})).toHaveValue('60');
+  await flipPower(page);await page.reload();await flipPower(page);await settings(page);await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();await expect(page.getByRole('spinbutton',{name:'Mapping 0 high',exact:true})).toHaveValue('60');
   await page.getByRole('button',{name:'Remove mapping 0',exact:true}).click();await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toHaveCount(0);
   await page.getByLabel('Import MIDI mappings',{exact:true}).setInputFiles({name:'backup.naturamidi',mimeType:'text/plain',buffer:Buffer.from(text)});await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();
-  await page.getByLabel('Import MIDI mappings',{exact:true}).setInputFiles({name:'invalid.naturamidi',mimeType:'text/plain',buffer:Buffer.from('NATURA-MIDI-9\n')});await expect(page.getByRole('alert')).toContainText('Existing mappings were preserved');await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();await page.getByRole('switch',{name:'POWER'}).click();
+  await page.getByLabel('Import MIDI mappings',{exact:true}).setInputFiles({name:'invalid.naturamidi',mimeType:'text/plain',buffer:Buffer.from('NATURA-MIDI-9\n')});await expect(page.getByRole('alert')).toContainText('Existing mappings were preserved');await expect(page.getByRole('button',{name:'Remove mapping 0',exact:true})).toBeVisible();await flipPower(page);
 });
 test('MessagePort fallback applies routing and macro labels',async({page})=>{
   await page.addInitScript(()=>Object.defineProperty(globalThis,'crossOriginIsolated',{value:false}));await power(page);
   await configure(page,'Cutoff');await page.getByRole('button',{name:'Add modulation',exact:true}).click();await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');
-  await page.getByRole('textbox',{name:'Macro 2 label',exact:true}).fill('MOTION');await page.getByRole('textbox',{name:'Macro 2 label',exact:true}).press('Tab');await expect(page.getByRole('textbox',{name:'Macro 2 label',exact:true})).toHaveValue('MOTION');await page.getByRole('switch',{name:'POWER'}).click();
+  await page.getByText('Macro target ranges',{exact:true}).click();await page.getByRole('textbox',{name:'Macro 2 label',exact:true}).fill('MOTION');await page.getByRole('textbox',{name:'Macro 2 label',exact:true}).press('Tab');await expect(page.getByRole('textbox',{name:'Macro 2 label',exact:true})).toHaveValue('MOTION');await flipPower(page);
 });
 test('six modulation renders decode and their downloads retain measured stereo bytes',async({page})=>{
   await page.goto('/renders/m3/index.html');await expect(page.getByRole('heading',{name:'Modulation listening room',exact:true})).toBeVisible();const players=page.locator('audio');await expect(players).toHaveCount(6);await expect.poll(()=>players.evaluateAll(nodes=>nodes.filter(n=>n.duration===6&&n.readyState>=1).length)).toBe(6);
@@ -71,7 +73,7 @@ test('rapid matrix edits retain every field until the C++ acknowledgment',async(
   },{destination:index('filter.cutoff')});
   await page.waitForTimeout(150);
   await expect(page.getByRole('combobox',{name:'Slot 1 source',exact:true})).toHaveValue('1');await expect(page.getByRole('combobox',{name:'Slot 1 destination',exact:true})).toHaveValue(index('filter.cutoff'));await expect(page.getByRole('combobox',{name:'Slot 1 via',exact:true})).toHaveValue('11');await expect(page.getByRole('combobox',{name:'Slot 1 curve',exact:true})).toHaveValue('3');
-  await page.getByRole('switch',{name:'POWER'}).click();
+  await flipPower(page);
 });
 test('steady telemetry leaves static indicators unchanged and active graphics keep moving',async({page})=>{
   await power(page);const control=page.getByRole('group',{name:'Cutoff control',exact:true});
@@ -82,5 +84,5 @@ test('steady telemetry leaves static indicators unchanged and active graphics ke
   expect(mutations).toBe(0);
   await configure(page,'Cutoff');await page.getByRole('button',{name:'Add modulation',exact:true}).click();
   const dot=control.locator('.mod-live');await expect(dot).toHaveAttribute('visibility','visible');await control.scrollIntoViewIfNeeded();const initial=await dot.getAttribute('cx');await expect.poll(()=>dot.getAttribute('cx')).not.toBe(initial);
-  const scope=page.getByRole('img',{name:'Live voice waveform',exact:true});await scope.scrollIntoViewIfNeeded();await expect(scope.locator('polyline')).toHaveAttribute('points',/[0-9]/);await page.getByRole('switch',{name:'POWER'}).click();
+  const scope=page.getByRole('img',{name:'Live voice waveform',exact:true});await scope.scrollIntoViewIfNeeded();await expect(scope.locator('polyline')).toHaveAttribute('points',/[0-9]/);await flipPower(page);
 });
