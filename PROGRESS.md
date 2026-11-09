@@ -1,10 +1,67 @@
 # Natura Synth progress
 
-## Milestone 5 · Effects · In progress
+## Milestone 5 · Effects · Hosted verification awaiting access approval
 
-Owner authorized continuation on 2026-11-09. Branch codex/m5-effects, based on completed M4. Phase 1 only. Plan: seven original portable effects; fixed startup storage and constant-time transition snapshots; master insertion and modulation; EngineBridge rack controls; click/tail/stability/parity/CPU measurements; original renders; private Vercel preview and CI. Stop after M5.
+Owner authorized M5 with "ok, continue". Phase 1 only. Branch [codex/m5-effects](https://github.com/standing-order/natura-synth/tree/codex/m5-effects). Verified implementation source: `b8640d55b146a6aaf406e844bc7ae5ea838d01da`. Subsequent report/evidence commits are documentation only.
 
-The M1, physical-device and UI-budget gates remain open. Preserve all prior Linux output and Mac clock diagnostics. CI retains the owner's engine-clock acceptance policy; strict playback stays the CLI default. No effect is marked complete yet.
+- [Playable synth](https://natura-synth-odn7nnwmb-campus-chaos.vercel.app/) — Vercel sign-in required.
+- [Ten original listening studies](https://natura-synth-odn7nnwmb-campus-chaos.vercel.app/renders/m5/index.html) and [render index](https://natura-synth-odn7nnwmb-campus-chaos.vercel.app/renders/m5/INDEX.md).
+- [Implementation CI — passed](https://github.com/standing-order/natura-synth/actions/runs/42611943047).
+- [Effects behavior](docs/EFFECTS.md), [DSP measurements](docs/DSP_NOTES.md), [raw CI report](docs/measurements/m5-ci-2026-11-09.json).
+
+### Built
+
+Seven original portable C++ modules: four-character 4x Drive with autogain; two chorus characters and three-phase Strings; 4/8/12-stage Phaser; Tape/BBD/Digital Delay with sync, loop filters, ducking and safe above-unity feedback; dispersive 2/3-arm Spring, eight-line Plate and sixteen-line Hall; six-control EQ plus Mix; stereo-linked soft-knee Comp. The first five reorder, with EQ/Comp fixed last. Every module has On/Mix and whole-rack bypass. Ten-millisecond transitions and retained tails use fixed shared histories and a small old-write overlay. Bypassed tails retain their existing algorithm while a new mode is prepared. Spring topology changes do not invent transient excitation.
+
+FX sit after Master Drive and before master volume, oversampled safety limiting/DC and the final ceiling. The numerical guard/meter cover actual intersample peaks. The inactive rack retains exact M4 audio. Schema 6 appends 58 controls while preserving every field of all 170 M4 definitions. Continuous FX destinations use the existing reference-voice policy; MIDI learn, macros and locks reach the C++ audio path. EngineBridge owns all UI communication. Canonical study loading restores order through the ordinary transition path.
+
+Device I/O rejects stale positive timestamp epochs, waits for actual worklet progress and never rebases already-announced MIDI timestamps on a large outlier. A connected input can be reselected without closing its receiver. MIDI delivery polls prepared events independently of UI painting in shared and MIDI-only MessagePort transports, while selected outputs retain their established anchor cadence. Audio-only meters no longer query device timestamps. Bounded watchdog records preserve the first events and latest overflow, with unchanged duplicate/catch-up error counting. CI runs the full gate in its own fresh job. No dependency or Phase 2 work is added. The audio heap is fixed at 64 MiB, clock adapter at 64 KiB; prepare allocates/touches histories before POWER, and rendering/transitions/fixture loads allocate zero memory.
+
+### Verified results
+
+- Native CI: **108 cases / 189,253,682 assertions**, 822.11 test seconds. Generated metadata and all 119 locked permissive licences pass. No shipped stub/TODO.
+- Web: **25 Vitest tests**, zero type errors/warnings, **96 Linux** checks and **160 local** checks across Chromium, Chrome, Edge, Firefox and WebKit. Current-source hosted verification awaits access approval. The private Vercel preview is READY at this exact source. The earlier 150-check hosted run and matching binary/WAV/header/layout proof use source `4a92fcce39241f8c7915bf0b29a1015d6716762b`, before the MIDI delivery changes, and remain separate evidence. No final-source hosted pass is claimed.
+- **396/396** stereo native/WASM pairs are bit-identical across eighteen dry patches, five sequencers, ten effects studies, four rates and three qualities. **276** legacy pairs match the saved final M4 PCM; five MIDI exports match byte for byte. All ten FX studies are deterministic at 1/17/64/128/512/4,096-frame blocks.
+- Four-rate rack switching residuals are **−80.36 to −90.45 dBFS**. Integrated constant-sine switching/panic/POWER is **−86.34 to −88.79 dBFS**; the original factory-replacement variant now measures **−83.80 dBFS or lower**, with the unchanged −50 dBFS limit. Delay retiming is −95.67 dBFS. Tail comparisons, including bypass plus a new mode selection, have **zero sample difference**.
+- Sixty seconds of full-rack extreme changes at every rate: no NaN/Inf or event errors, actual pre-limiter maximum **3.95 FS**, final peak **0.966051 FS**, DC below −40 dBFS. Delay at 115% feedback remains finite and self-oscillates; largest wet peak 1.46545 FS. EQ transfer, linked compression, Drive autogain and stereo reverb decay measurements are in DSP_NOTES.
+- Real macOS CoreMIDI virtual ports: outgoing interval error at most **0.107184 ms**, reference/running errors at most **0.305599% / 0.344828%** after two bars; frame-derived rate error at most 0.318287%. Both pages have zero watchdog gaps and the follower stops. The redundant-selection sequence retains reception after the fix. This does not establish physical wire jitter.
+- Final CI full-rack soak: **600.362667 audio seconds / 225,136 quanta**, 48 kHz High, the eight-voice polyphonic patch, sequencer and all seven enabled nonzero mixes. The musical sequence samples contain 6–8 active voices; this is not a constant held-eight-voice stress measurement. **Zero missed quanta, clock divergence, event/control/page errors.** Separate playback diagnostic **failed: 244 virtual-output underruns / 2.602505 seconds**. Host: AMD EPYC 9V74 80-Core Processor. The owner's engine-clock acceptance policy is unchanged; strict playback remains the CLI default.
+
+The independent final Mac run of the same musical fixture completes **600.277333 audio seconds / 225,104 quanta**, with zero missed quanta, divergence, event/page errors or reported playback underruns and an empty clock-event history. This is muted headless M3 output, not physical or M1 acceptance.
+
+Three alternating matched native trials on Apple M3/arm64, 48 kHz High, seed 123, warm-up ten and measurement sixty audio seconds; process CPU/audio:
+
+| Fixture | Final M4 reference | M5 | Relative change |
+| --- | ---: | ---: | ---: |
+| First Light, mono | 2.24141% | 2.27553% | +1.52226% |
+| Canopy Motion, eight voices | 16.54380% | 16.52160% | -0.13419% |
+| Living Canopy, full FX + sequencer | — | 21.09470% | New workload |
+
+Both unchanged-workload regressions meet ten percent. Raw trials and earlier development measurements are retained in docs/measurements. These M3 measurements do not establish M1's mono/full-rack budgets.
+
+The latest short Mac profile completes **30.016000 seconds / 11,256 quanta**, with zero gaps, divergence, event errors or reported output underruns. Main-thread CPU is **6.23890%** and RAF cadence **59.99933/s**. The five-percent UI budget is **not met** on this M3 observation; the designed-panel performance pass remains M6. This short profile does not replace the 600-second or physical-reference gates.
+
+### Known issues and Deferred
+
+- **Hosted verification is pending.** Automatic approval review rejected extracting the existing Vercel preview-bypass credential and saving temporary browser authentication without mechanism-specific authorization. The owner has been asked to allow temporary test access or use normal sign-in. No site access settings have changed. M5 is not complete until the hosted gate is checked.
+- **M1 acceptance remains open at the owner's request.** Full-rack CPU on M3 is not a substitute for the required reference. UI CPU remains above five percent. Windows, Intel i5 Eco, physical MIDI/MPE/clock, USB/Bluetooth/interface behavior and producer listening remain unverified.
+- Preserve the current playback result above and all prior output/clock failures. The M4 CI diagnostic had 201 underruns / 2.143865 seconds; all six M3 Linux failures and both Mac watchdog failures remain recorded. Successful short or virtual observations never erase those failures or close physical acceptance.
+- The M5 initial hosted 139/140 startup failure, Linux WebKit stale-epoch failure, native receiver reselection failure and original factory-replacement click failure remain in separate measurement files. The earlier M5 CI soak at source 4a92fcc failed at 20.032 seconds with two missed quanta, zero total frame divergence and zero output underruns; its complete timeline is retained. Its unchanged-code confirmation stopped on late initial MIDI packets, which then received the independent-delivery fix. A separate Mac full-FX soak at that earlier source failed at 260.138667 seconds with two watchdog discontinuities, zero total divergence and zero reported output underruns. Its full timeline is also retained, and the short clean profile above does not supersede it. The over-frequent anchor-correlation probe and first corrected-run follower watchdog failure are also retained; the unchanged final loopback confirmation passes.  The later 64554fd CI run failed at 60.010667 seconds with two discontinuities and 30 underruns / 0.319980 seconds. Detailed 5d2a29d runs failed at 90.026667 seconds on M3 and 40.021333 seconds on fresh Intel CI; each recorded a repeated host frame followed by a 256-frame catch-up, with no within-callback change. All full timelines remain separate evidence. The owner-selected clock policy was not weakened.
+- The current panel is the working core UI. M6 retains designed controls and UI performance; M7 retains advanced sequencer editing/recording/song/file workflows; M8 retains complete project/preset persistence, factory library and loudness fitness. No Phase 2 work.
+
+### Render index and producer listening gate
+
+Ten original twelve-second, 48 kHz Ultra stereo float32 WAVs, seed 123, no normalization. Sequencer input stops at eight seconds; the remaining four seconds reveal releases/tails. The final ten milliseconds use POWER fade and end at zero. These are engineering studies, not factory loudness-fitness claims. [Listening room](https://natura-synth-odn7nnwmb-campus-chaos.vercel.app/renders/m5/index.html).
+
+- **Four Embers:** compare the four drive characters and usable autogain.
+- **Fern Choir / Turning Fronds:** check stereo motion and smooth chorus/stage changes.
+- **Echo Species:** compare Tape/BBD/Digital repeats and listen after Stop.
+- **Coiled Rain / Copper Pool / Canopy Hall:** check Spring drip, Plate density and Hall decay.
+- **Carved Bark / Soft Gravity:** check tone shaping and linked dynamics without harshness or pumping.
+- **Living Canopy:** check clarity and timing with eight voices, lanes and the full rack.
+- Live: check reorder, On/Off, FX Bypass, patch changes and POWER. A bypassed tail should finish in its existing space, even if the next mode is prepared.
+
+Record browser, device, study/settings and observations in SOUND_REVIEW.md. **M5 remains open pending hosted verification. Do not start M6 or Phase 2.**
 
 ## Milestone 4 · Transport and sequencer core · Ready for listening; reference checks open
 

@@ -1,5 +1,13 @@
 # Natura Synth QA
 
+## Milestone 5 validation
+
+Source `b8640d55b146a6aaf406e844bc7ae5ea838d01da` passes 108 native cases / 189,253,682 assertions, 25 Vitest tests, 96 Linux checks, 160 local checks, 396 exact stereo pairs and five exact MIDI byte comparisons. All 276 legacy PCM pairs retain final M4 output. The full-FX sequencer clock gate completes 600.362667 seconds / 225,136 quanta with zero gaps/divergence/event/page errors. Its separate playback result is failed: 244 virtual-output underruns / 2.602505 seconds. [CI](https://github.com/standing-order/natura-synth/actions/runs/42611943047).
+
+FX-specific coverage includes all characters/rates, finite above-unity feedback, real intersample headroom, tail identity including mode selection while bypassed, cold snapshots, six block sizes, macro audibility, static/dynamic response and constant-sine plus original factory-replacement clicks. Device regressions reject stale positive epochs and retain announced MIDI timing; real CoreMIDI loopback and input reselection are measured. Initial failures remain in their own files.
+
+The final private preview is READY at the exact source above. Its authenticated verification awaits access approval after automatic review rejected the existing bypass credential and temporary browser state. The prior 150-check hosted proof at source 4a92fcc retains matching binaries/WAVs, required headers and responsive layouts; it is not a final-source hosted pass. The latest short M3 profile reports 6.23890% main-thread CPU at 59.99933 RAF/s; the five-percent budget is open. M1, physical devices, Windows, i5 Eco and owner listening remain unverified. Older Linux/Mac failures are not superseded by these observations. Full details and listening checks are in PROGRESS.md.
+
 ## Milestone 4 validation
 
 Current source `c06b3913edd2cf1445f984d87b974b5ab20dc085` passes **87 native cases / 110,867,128 assertions**, **20 Vitest tests**, **75 Linux browser checks**, **125 hosted checks**, all **276 exact native/WASM stereo pairs** and five exact MIDI byte comparisons. Types/generation/licences pass. All 216 legacy pairs retain final M3 PCM. The ten-minute actual-sequencer headless gate completes **600.320000 seconds / 225,120 quanta** with zero missed quanta/divergence/event/page errors. The separate playback diagnostic **failed** under the owner's explicit reporting policy: 201 virtual-output underruns / 2.143865 seconds; available=True. [CI](https://github.com/standing-order/natura-synth/actions/runs/42566156188); full raw results: measurements/m4-ci-2026-11-09.json.
