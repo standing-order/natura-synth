@@ -8,6 +8,7 @@ const browser=await chromium.launch();
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const dirty=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0;
 const captures=[];
+const engineSha256=createHash('sha256').update(readFileSync('web/public/engine/natura-wasm.wasm')).digest('hex');
 try{
   for(const theme of ['classic','night','highContrast'])for(const zoom of [1,2]){
     const page=await browser.newPage({viewport:{width:1280*zoom,height:800*zoom},deviceScaleFactor:1});
@@ -44,5 +45,5 @@ try{
   }
   await page.close();
 }finally{await browser.close();}
-writeFileSync(directory+'/index.json',JSON.stringify({date:new Date().toISOString(),revision,workingTreeDirty:dirty,method:'Chromium, DPR 1. Full-FX fixture 9 loaded, stopped, panic, POWER on; reduced motion; fonts ready; all three themes and eight tabs at 100% / 200%. Visual approval remains with the owner.',captures},null,2)+'\n');
+writeFileSync(directory+'/index.json',JSON.stringify({date:new Date().toISOString(),revision,workingTreeDirty:dirty,engineSha256,method:'Chromium, DPR 1. Full-FX fixture 9 loaded, stopped, panic, POWER on; reduced motion; fonts ready; all three themes and eight tabs at 100% / 200%. Visual approval remains with the owner.',captures},null,2)+'\n');
 console.log(JSON.stringify({captures:captures.length,directory}));

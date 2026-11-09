@@ -1,0 +1,633 @@
+{
+  "date": "2026-11-09T22:56:47.943Z",
+  "revision": "f0ce356886bf56e9c96313219319a94db24bf9a3",
+  "workingTreeDirty": false,
+  "method": "Chromium, DPR 1. Full-FX fixture 9 loaded, stopped, panic, POWER on; reduced motion; fonts ready; all three themes and eight tabs at 100% / 200%. Visual approval remains with the owner.",
+  "captures": [
+    {
+      "theme": "classic",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-mod-100.png",
+      "sha256": "8b153705f0e1db563ff9c4ee0c9c2c513cf3af0dc02fd4e22a8a8e4ff7bbdde4"
+    },
+    {
+      "theme": "classic",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-lfo-100.png",
+      "sha256": "5e01d8665ac8540f23e32eb779f7525f86bfe5aa95c8d7184fd81aeae4ddc229"
+    },
+    {
+      "theme": "classic",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-seq-100.png",
+      "sha256": "383717e7b05cad543ed449bc9d0485ee9b2761239f82dc32d9c39f5eb5fad34e"
+    },
+    {
+      "theme": "classic",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-arp-100.png",
+      "sha256": "029c92c0afaf0eee33e9edf0d2a0b4ca105eb0da35312483fd1681db9738983b"
+    },
+    {
+      "theme": "classic",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-voice-100.png",
+      "sha256": "df1db11d0d98339ee2084c5133e053965976a44586028f36296f035cfb4e4be2"
+    },
+    {
+      "theme": "classic",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-fx-100.png",
+      "sha256": "854f1bb2c34003d47cc4d87635285f213cce16221c93826374cf0f6aa0f1db0a"
+    },
+    {
+      "theme": "classic",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-tune-100.png",
+      "sha256": "18ee8ac831580f5fe40fe666654baccd29fa1ccfa739869a627d8cbb31dcdd92"
+    },
+    {
+      "theme": "classic",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-browser-100.png",
+      "sha256": "91b5cee4506670397f638b2c484824633ec6b341c3c9261f16180a5f06f57dcd"
+    },
+    {
+      "theme": "classic",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-mod-200.png",
+      "sha256": "8333652ac8735c7e4cba2b462d2e687f7b2ea38ff7c57aa217c3b14ba4f1b6ed"
+    },
+    {
+      "theme": "classic",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-lfo-200.png",
+      "sha256": "ab88a6ec1ef9a2cda92ed3c63f369bf24785232300d1a78401512f3a14dd52de"
+    },
+    {
+      "theme": "classic",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-seq-200.png",
+      "sha256": "2a20e59e17a90e59b03dc025601f3b0f08ac13f5e1da0886ded0a536725a7571"
+    },
+    {
+      "theme": "classic",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-arp-200.png",
+      "sha256": "92a4701c96eb4e45199c5d8255635b06ecbd54b2e72c74bf4ece79001a7c2a61"
+    },
+    {
+      "theme": "classic",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-voice-200.png",
+      "sha256": "94ed762f336968989fc6615c4ea140dcb5273ab5310c255c6dff68ea7e804268"
+    },
+    {
+      "theme": "classic",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-fx-200.png",
+      "sha256": "bcf437cb44e801816fafc3dd30fa0075222d56a43cb264a4030aceaf0506fdcb"
+    },
+    {
+      "theme": "classic",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-tune-200.png",
+      "sha256": "c27d82451ac63e496d6efef1ed84ba4d0e6b99c3917493099f9bcbe4dddf58f0"
+    },
+    {
+      "theme": "classic",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-browser-200.png",
+      "sha256": "36465f26def9977c8a20024ffd6c9e48336f2b6481fe9d9301b01a3ed6f1bfa8"
+    },
+    {
+      "theme": "night",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-mod-100.png",
+      "sha256": "7ae0340d978bcf56fd983789e381e75509966166a2bed90621483fdec481e158"
+    },
+    {
+      "theme": "night",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-lfo-100.png",
+      "sha256": "2832cc3dbfbce6ff205ca4c83d21393780fbda0faa45519a8724404b8605590f"
+    },
+    {
+      "theme": "night",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-seq-100.png",
+      "sha256": "11463324f4ee8b52b524d729acf86ecbb5b9e1ca9de6cd30dcc25892380dcdca"
+    },
+    {
+      "theme": "night",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-arp-100.png",
+      "sha256": "86e0b7deea972d6d5ead07c01f88cc95c7e621ce27bbda3795b898a7457e8a6b"
+    },
+    {
+      "theme": "night",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-voice-100.png",
+      "sha256": "201bc75da29ea6bf580906389172e8c7f4324bd16a612114fc15c2ebb603b846"
+    },
+    {
+      "theme": "night",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-fx-100.png",
+      "sha256": "bf421100d40cdb660bebf4f89018482647cd1d80bbc3117ee7ea349d86276ce3"
+    },
+    {
+      "theme": "night",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-tune-100.png",
+      "sha256": "76fd706977afa84c77dd90f3613d792e0116344a3966053071c1418b02f0d204"
+    },
+    {
+      "theme": "night",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-browser-100.png",
+      "sha256": "2a377412e13c84a64efb343591aec8bdbf307b47c671b3d2bac5933db9e3a0e4"
+    },
+    {
+      "theme": "night",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-mod-200.png",
+      "sha256": "ee63dea7e3f7569d1ab338b96312d696a1dea794ddfb89e9c2d96116bb353736"
+    },
+    {
+      "theme": "night",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-lfo-200.png",
+      "sha256": "035fe6973952150bbe7c55eb4e4b7a4d42fe6ae62bf01494f3ed4486082e523a"
+    },
+    {
+      "theme": "night",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-seq-200.png",
+      "sha256": "24dbea05062cc793fed99c624284a1361af7636088647e1919908f1ba81f6079"
+    },
+    {
+      "theme": "night",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-arp-200.png",
+      "sha256": "fa379676b5f56b3ab1ede61d25540f06688f5818cdea8a7dc05b30da5e055134"
+    },
+    {
+      "theme": "night",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-voice-200.png",
+      "sha256": "37c11bb9910060623572d9283900efb214159f3de0d52e9288031d10bd457885"
+    },
+    {
+      "theme": "night",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-fx-200.png",
+      "sha256": "6234f300e8b5d0b9e4fac5fee22e1e013e285c9550fd356ce22797236a054a22"
+    },
+    {
+      "theme": "night",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-tune-200.png",
+      "sha256": "e2a2b86fb0d2951db1ab17e8db4fa8a43d7864fe87c29741b70f2a7d45712388"
+    },
+    {
+      "theme": "night",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-browser-200.png",
+      "sha256": "c8a28cb25d4412b693b25108529900a05538ef3f7678c7ac7bde8c234e24ecee"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-mod-100.png",
+      "sha256": "6be3d15fc17702c68cb7108a1b5fb1ec6de6a89f26ad924f1c187f18eeed4f44"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-lfo-100.png",
+      "sha256": "e38db996cb9521f69966f688963a7ebce3d7ed259929b15bf042d7a7f906e958"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-seq-100.png",
+      "sha256": "e67412214f7060cfd08952579f3e8f6abf871fc42d885f94c313abffaa7f93be"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-arp-100.png",
+      "sha256": "00f740546273e859e6e616f45f2787099c0fe34c4ef7e9cc941a506b3be7befc"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-voice-100.png",
+      "sha256": "479669c0e3742e004c01e7050d3ae6c5b83874c193554204b4a29b9493607004"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-fx-100.png",
+      "sha256": "4b0cc45e7843e8599503acbbcc8e1312b7a4498fbfdd47fe8a1f37eea324372e"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-tune-100.png",
+      "sha256": "175164fe7c9cf70f14129605e2dd2e3617964aaf818a932442ef0bb4b9d40f73"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-browser-100.png",
+      "sha256": "47e3f80995b4233fb94c8e0534a5ea35c5b66b5e169d3d62eb58cd68c3dbcee9"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-mod-200.png",
+      "sha256": "4a4fa53ca136065d88ed28a7ac4381f1f2779c2f37c4e04ac4555ee9bb9ff567"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-lfo-200.png",
+      "sha256": "2faf3897cd0007ad9e6df8ee0719b89abcf842abf12812712b2ef39679d95102"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-seq-200.png",
+      "sha256": "2ebf93bf83b23d35548842b7e5293cf4693f78f5bb814eb2c738f6a5b9c33bf9"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-arp-200.png",
+      "sha256": "081b7fe6859169739a98a3a8ad5728cf5d0d59322e1123e6ed5593ede07b7629"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-voice-200.png",
+      "sha256": "683b552401316ee12588fd6ed30a69367fbfc2a2471e4fc1e8b752d181a6977b"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-fx-200.png",
+      "sha256": "8821cb899407d0deba9e59a866d29104524f107205085dc1ca2ed9d4f3345f0b"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-tune-200.png",
+      "sha256": "4cc1525095c1228306beb9d330087e3e0484088b62b64edcda1635eca20f504d"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-browser-200.png",
+      "sha256": "087f41950e36f316d780064314e1dedfae1b19635827ca01a26a2f74bf4d1e40"
+    }
+  ],
+  "engineSha256": "d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1"
+}

@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { assessSoak,soakAcceptanceModes } from './soak-acceptance.mjs';
+const uiTokens=JSON.parse(readFileSync('brand/tokens.json','utf8'));
 const definitions=JSON.parse(readFileSync('params/parameters.json','utf8'));
 const fxIndices=['fx.bypass',...definitions.effects.modules.flatMap(m=>[m.parameters[0],m.parameters.find(id=>id.endsWith('.mix'))])].map(id=>definitions.parameters.findIndex(p=>p.id===id));
 const fullEffects=s=>s.fxTargets[0]<.5&&s.fxTargets.slice(1).every(value=>value>0);
@@ -28,7 +29,7 @@ if(!Number.isFinite(warmupSeconds)||warmupSeconds<0||warmupSeconds>60)throw Erro
 if(!soakAcceptanceModes.includes(acceptanceMode))throw Error('Invalid soak acceptance mode');
 const browser=await chromium.launch({channel:process.env.SOAK_CHROME?'chrome':undefined,args:outputBufferFrames?['--audio-buffer-size='+outputBufferFrames]:[]});
 try{
-  const context=await browser.newContext({storageState:process.env.PREVIEW_STORAGE_STATE||undefined});
+  const context=await browser.newContext({viewport:{width:parseFloat(uiTokens.layout['panel-width']),height:parseFloat(uiTokens.layout['panel-height'])},storageState:process.env.PREVIEW_STORAGE_STATE||undefined});
   await context.addInitScript(({requestedRate})=>{
     const NativeContext=AudioContext,NativeNode=AudioWorkletNode;
     Object.assign(window,{AudioContext:class extends NativeContext {constructor(options){super(requestedRate?{...options,sampleRate:requestedRate}:options);window.__soakContext=this;}},AudioWorkletNode:class extends NativeNode{constructor(context,name,options){super(context,name,options);window.__soakTelemetry=options.processorOptions.telemetry;window.__soakNode=this;}}});
