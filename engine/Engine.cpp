@@ -11,7 +11,7 @@ bool Engine::prepare(double rate,unsigned factor) noexcept {
   crossfade_=0;phase_=power_=powerStep_=powerTarget_=0;powerFrames_=0;crossfadeLength_=static_cast<unsigned>(rate*0.01);peak_=rms_=0;
   for(unsigned i=0;i<parameters.size();i++){values_[i]=targets_[i]=parameters[i].initial;remaining_[i]=0;steps_[i]=0;}
   values_[index(Param::quality_mode)]=targets_[index(Param::quality_mode)]=factor==2?0:factor==8?2:1;
-  oldValues_=values_;channels_.fill({});expressions_.fill({});oldExpressions_=expressions_;keys_.fill(-1);
+  baseTargets_=values_;oldValues_=values_;channels_.fill({});expressions_.fill({});oldExpressions_=expressions_;keys_.fill(-1);
   lowerMembers_=upperMembers_=0;keyboardOctave_=3;keyboardVelocity_=100;expressionDirty_=topologyDirty_=zoneDirty_=priorityDirty_=true;hostFrameSet_=looping_=false;hostFrame_=0;
   bank_.prepare(rate,factor);oldBank_.prepare(rate,factor);pendingPlan_=mod::Plan{};planDirty_=false;stateRevision_=0;learn_=mod::MidiLearn{};queuedOverrides_.fill(false);
   transportClock_.prepare(rate);sequencer_.prepare();arp_.prepare();midiOutputRead_=midiOutputWrite_=0;
@@ -27,7 +27,14 @@ bool Engine::setParameter(unsigned i,float value) noexcept {
   if(i==index(Param::clock_tempo)&&targets_[index(Param::clock_source)]>.5&&!applyingTempo_)return true;
   if(i==index(Param::clock_source)&&value>.5)for(unsigned j=0;j<eventCount_;){if(events_[j].kind==Kind::Tempo){for(unsigned k=j+1;k<eventCount_;k++)events_[k-1]=events_[k];--eventCount_;}else ++j;}
   if(i==index(Param::clock_tempo)&&!applyingTempo_&&targets_[index(Param::clock_send)]>.5&&targets_[index(Param::clock_source)]<.5){const auto& p=parameters[i];const auto tenths=static_cast<unsigned>(std::llround(std::clamp(value,p.minimum,p.maximum)*10));return enqueueClock({clock_+static_cast<std::uint64_t>(sampleRate_*.12),Kind::Tempo,0,tenths,0});}
+  baseTargets_[i]=std::clamp(value,parameters[i].minimum,parameters[i].maximum);
   if(pendingPatch_!=~0u&&!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq.")){queuedValues_[i]=std::clamp(static_cast<double>(value),static_cast<double>(parameters[i].minimum),static_cast<double>(parameters[i].maximum));queuedOverrides_[i]=true;return true;}
+  for(unsigned slot=0;slot<activeLockCount_;slot++)if(activeLocks_[slot]==i)return true;
+  return setEffectiveParameter(i,value);
+}
+bool Engine::setEffectiveParameter(unsigned i,float value)noexcept {
+  if(i>=parameters.size()||!std::isfinite(value))return false;
+  if(parameters[i].quantum>0)value=static_cast<float>(std::round(value/parameters[i].quantum)*parameters[i].quantum);
   if(i==index(Param::voice_mode)||i==index(Param::voice_polyphony)||i==index(Param::unison_enabled)||i==index(Param::unison_count)||i==index(Param::quality_mode))topologyDirty_=true;
   if(i==index(Param::midi_mpe)||i==index(Param::midi_members)||i==index(Param::midi_uppermembers)){zoneDirty_=true;if(i!=index(Param::midi_mpe))zoneLastUpper_=i==index(Param::midi_uppermembers);}
   if(i==index(Param::voice_priority))priorityDirty_=true;
@@ -69,7 +76,7 @@ bool Engine::keyboard(unsigned key,bool down) noexcept {
   if(!down&&keys_[key]>=0){const auto note=static_cast<unsigned>(keys_[key]);keys_[key]=-1;return noteOff(note);}
   return true;
 }
-void Engine::allNotesOff(bool hard) noexcept {if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setParameter(activeLocks_[i],static_cast<float>(lockBases_[i]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
+void Engine::allNotesOff(bool hard) noexcept {if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
 unsigned Engine::velocity(unsigned value)const noexcept {
   const auto mode=static_cast<unsigned>(std::round(values_[index(Param::midi_velocitycurve)]));const double v=value/127.0;
   return static_cast<unsigned>(std::clamp(std::round(mode==0?std::sqrt(v)*127:mode==2?v*v*127:mode==3?values_[index(Param::midi_fixedvelocity)]:value),1.0,127.0));
@@ -85,7 +92,7 @@ void Engine::configureZones() noexcept {
   unsigned low=targets_[index(Param::midi_mpe)]>0.5?static_cast<unsigned>(std::round(targets_[index(Param::midi_members)])):0;
   unsigned high=targets_[index(Param::midi_mpe)]>0.5?static_cast<unsigned>(std::round(targets_[index(Param::midi_uppermembers)])):0;
   if(low&&high&&low+high>14){if(zoneLastUpper_)low=high>=15?0:14-high;else high=low>=15?0:14-low;}
-  if(targets_[index(Param::midi_mpe)]>0.5){targets_[index(Param::midi_members)]=low;targets_[index(Param::midi_uppermembers)]=high;}
+  if(targets_[index(Param::midi_mpe)]>0.5){targets_[index(Param::midi_members)]=low;targets_[index(Param::midi_uppermembers)]=high;baseTargets_[index(Param::midi_members)]=low;baseTargets_[index(Param::midi_uppermembers)]=high;}
   if(low==lowerMembers_&&high==upperMembers_)return;
   bank_.allNotesOff();oldBank_.allNotesOff();channels_.fill({});lowerMembers_=low;upperMembers_=high;expressionDirty_=true;
 }
@@ -159,8 +166,13 @@ bool Engine::loadBasicPatch(unsigned patch) noexcept {
   applyPatch(patch,false);return true;
 }
 void Engine::applyPatch(unsigned patch,bool queued)noexcept {
-  oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;patch_=patch;activeLockCount_=0;
-  for(unsigned i=0;i<parameters.size();i++){const bool retained=i==index(Param::quality_mode)||parameters[i].id.starts_with("clock.")||parameters[i].id.starts_with("seq.");values_[i]=targets_[i]=queued&&queuedOverrides_[i]?queuedValues_[i]:retained?targets_[i]:basicValue(patch,i);remaining_[i]=0;steps_[i]=0;}
+  oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;patch_=patch;
+  for(unsigned i=0;i<parameters.size();i++){
+    const bool retained=i==index(Param::quality_mode)||parameters[i].id.starts_with("clock.")||parameters[i].id.starts_with("seq.");
+    const double current=targets_[i];baseTargets_[i]=queued&&queuedOverrides_[i]?queuedValues_[i]:retained?baseTargets_[i]:basicValue(patch,i);
+    double effective=retained?current:baseTargets_[i];for(unsigned slot=0;slot<activeLockCount_;slot++)if(activeLocks_[slot]==i)effective=activeLockValues_[slot];
+    values_[i]=targets_[i]=effective;remaining_[i]=0;steps_[i]=0;
+  }
   ++valueEpoch_;
   if(!queued)pendingPlan_=basicPlan(patch);
   bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;
@@ -264,7 +276,7 @@ void Engine::midiOut(unsigned status,unsigned one,unsigned two,std::uint64_t fra
 bool Engine::popMidiOut(MidiOut& event)noexcept {if(midiOutputRead_==midiOutputWrite_)return false;event=midiOutput_[midiOutputRead_++%midiOutput_.size()];return true;}
 void Engine::runTransport(Transport command)noexcept {
   if(command==Transport::Tap){if(lastTap_!=~std::uint64_t{}&&clock_>lastTap_){const auto elapsed=clock_-lastTap_;if(elapsed<=sampleRate_*3){taps_[tapCount_++%taps_.size()]=elapsed;double sum=0;const unsigned count=std::min<unsigned>(tapCount_,taps_.size());for(unsigned i=0;i<count;i++)sum+=taps_[i];setParameter(index(Param::clock_tempo),static_cast<float>(std::round(sampleRate_*60*count/sum*10)*.1));}else tapCount_=0;}lastTap_=clock_;return;}
-  const auto release=[&]{sequencer_.release([&](seq::Event e){sequenceEvent(e);});arp_.release([&](seq::Event e){arpEvent(e);});for(unsigned i=0;i<activeLockCount_;i++)setParameter(activeLocks_[i],static_cast<float>(lockBases_[i]));activeLockCount_=0;};
+  const auto release=[&]{sequencer_.release([&](seq::Event e){sequenceEvent(e);});arp_.release([&](seq::Event e){arpEvent(e);});for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;};
   if(command==Transport::Stop){transportClock_.stop();release();sequencer_.seek(transportClock_.beat(),false);looping_=false;if(!forecasting_){midiOut(0);midiOut(0xfc);}return;}
   if(command==Transport::Restart||command==Transport::Play){release();transportClock_.play(true);if(targets_[index(Param::clock_source)]<.5){transportClock_.tempo(targets_[index(Param::clock_tempo)]);transportTempo_=targets_[index(Param::clock_tempo)];}sequenceStartBeat_=command==Transport::Play&&targets_[index(Param::clock_countin)]>.5?transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])):0;sequencer_.reset(sequenceStartBeat_);arp_.reset(sequenceStartBeat_);nextClick_=0;nextClockPulse_=0;if(!forecasting_)midiOut(0xfa);}
   else {transportClock_.play();arp_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));if(!forecasting_)midiOut(0xfb);}
@@ -282,8 +294,8 @@ void Engine::sequenceEvent(seq::Event event)noexcept {
   switch(event.kind){
     case seq::Kind::On:if(arpEnabled_)arp_.note(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,false,event.accent,event.slide);else bank_.noteOn(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,values_,event.slide?targets_[index(Param::seq_slidetime)]*.001:0,event.accent?targets_[index(Param::seq_accent)]:0,event.legato);break;
     case seq::Kind::Off:if(arpEnabled_)arp_.note(event.a,0,18,false);else bank_.noteOff(event.a,18,values_);break;
-    case seq::Kind::Step:for(unsigned i=0;i<activeLockCount_;i++)setParameter(activeLocks_[i],static_cast<float>(lockBases_[i]));activeLockCount_=0;break;
-    case seq::Kind::Lock:if(activeLockCount_<seq::lockCount){activeLocks_[activeLockCount_]=event.a;lockBases_[activeLockCount_++]=target(event.a);setParameter(event.a,static_cast<float>(event.value));}break;
+    case seq::Kind::Step:for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;break;
+    case seq::Kind::Lock:if(activeLockCount_<seq::lockCount){activeLocks_[activeLockCount_]=event.a;activeLockValues_[activeLockCount_++]=event.value;setEffectiveParameter(event.a,static_cast<float>(event.value));}break;
     case seq::Kind::Lane:laneValues_[event.a]=event.value;bank_.setSequenceLane(event.a,event.value);break;
     case seq::Kind::Pattern:oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.channelPanic(18);crossfade_=crossfadeLength_;break;
   }

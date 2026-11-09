@@ -2225,7 +2225,7 @@
       "unit": "",
       "skew": 1,
       "displayFormat": "0.00",
-      "automatable": true,
+      "automatable": false,
       "smoothingMs": 10,
       "mutation": {
         "enabled": false
@@ -2248,7 +2248,7 @@
       "unit": "",
       "skew": 1,
       "displayFormat": "0.00",
-      "automatable": true,
+      "automatable": false,
       "smoothingMs": 10,
       "mutation": {
         "enabled": false
@@ -2539,7 +2539,7 @@
       "unit": "",
       "skew": 1,
       "displayFormat": "0.00",
-      "automatable": true,
+      "automatable": false,
       "smoothingMs": 10,
       "mutation": {
         "enabled": false

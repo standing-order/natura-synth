@@ -11,9 +11,9 @@ it("preserves every shipped M2 parameter ID range default and index",()=>{
   for(let index=0;index<previous.length;index++)for(const key of ["id","min","max","default"] as const)expect(parameters[index][key]).toEqual(previous[index][key]);
 });
 
-it('preserves M3 identities and makes the schema-5 clock metadata transition explicit',()=>{
+it('preserves M3 identities and makes the schema-5 configuration metadata transition explicit',()=>{
   const previous=JSON.parse(readFileSync('tests/fixtures/m3-parameter-ids.json','utf8'));
-  const changed=['clock.tempo','clock.numerator','clock.denominator'];
+  const changed=['clock.tempo','clock.numerator','clock.denominator','midi.mpe','midi.members','midi.uppermembers'];
   for(let index=0;index<previous.length;index++){
     for(const key of ['id','min','max','default','name','shortName'] as const)expect(parameters[index][key]).toEqual(previous[index][key]);
     expect(parameters[index].learnable).toBe(previous[index].automatable);

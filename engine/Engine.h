@@ -13,6 +13,7 @@ public:
   bool prepare(double sampleRate,unsigned oversampling=4) noexcept;
   bool setParameter(unsigned index,float value) noexcept;
   double parameter(unsigned i)const noexcept {return i<parameters.size()?values_[i]:0;}
+  double baseTarget(unsigned i)const noexcept {return i<parameters.size()?baseTargets_[i]:0;}
   double target(unsigned i)const noexcept {
     if(i>=parameters.size())return 0;
     if(i==index(Param::clock_tempo)&&targets_[index(Param::clock_source)]<.5)for(unsigned j=eventCount_;j;j--)if(events_[j-1].kind==Kind::Tempo)return events_[j-1].one*.1;
@@ -102,6 +103,7 @@ private:
   void updateExpressions() noexcept;
   unsigned velocity(unsigned value)const noexcept;
   void tickParameters() noexcept;
+  bool setEffectiveParameter(unsigned index,float value)noexcept;
   void transition(const Topology& topology) noexcept;
   bool scheduleDemo() noexcept;
   void applyPatch(unsigned patch,bool queued)noexcept;
@@ -111,7 +113,7 @@ private:
   void arpEvent(seq::Event event)noexcept;
   void runTransport(Transport command)noexcept;
   void midiOut(unsigned status,unsigned one=0,unsigned two=0,std::uint64_t frame=~std::uint64_t{})noexcept;
-  Values values_{},targets_{},steps_{},oldValues_{};
+  Values values_{},targets_{},baseTargets_{},steps_{},oldValues_{};
   std::uint64_t valueEpoch_{1},oldValueEpoch_{1};
   std::array<std::uint32_t,parameters.size()> remaining_{};
   std::array<unsigned,parameters.size()> changing_{};
@@ -140,7 +142,7 @@ private:
   double transportTempo_{-1},sequenceStartBeat_{},nextClick_{},clickPhase_{},clickEnvelope_{},clickFrequency_{1000};
   std::uint64_t nextClockPulse_{},lastTap_{~std::uint64_t{}};std::array<std::uint64_t,4> taps_{};unsigned tapCount_{},entryStep_{};
   bool sequenceEnabled_{},arpEnabled_{},stepEntry_{},clockSend_{};
-  std::array<unsigned,seq::lockCount> activeLocks_{};std::array<double,seq::lockCount> lockBases_{};unsigned activeLockCount_{};
+  std::array<unsigned,seq::lockCount> activeLocks_{};std::array<double,seq::lockCount> activeLockValues_{};unsigned activeLockCount_{};
   unsigned sequenceRevision_{},lastInputRoute_{};
   seq::Clock forecastClock_{};std::uint64_t forecastFrame_{},forecastPulse_{},lastScheduledStart_{};
   std::array<Event,256> forecastEvents_{};unsigned forecastEventCount_{};bool forecasting_{},applyingTempo_{};

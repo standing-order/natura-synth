@@ -2,6 +2,7 @@
 #include "Engine.h"
 #include "seq/MidiFile.h"
 #include "seq/ClockMapper.h"
+#include "patch/BasicPatches.h"
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
 #include <vector>
@@ -164,4 +165,25 @@ TEST_CASE("Block quantized host anchors do not jitter MIDI pulse timestamps", "[
 TEST_CASE("Pending clock tempo stays visible and external clock owns its reference", "[sequencer][midi-clock]"){
   natura::Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.setParameter(natura::index(natura::Param::clock_send),1));REQUIRE(engine.setParameter(natura::index(natura::Param::clock_tempo),174));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==174);REQUIRE(engine.render(128));CHECK(engine.transportClock().tempo()==120);CHECK(engine.target(natura::index(natura::Param::clock_tempo))==174);
   REQUIRE(engine.setParameter(natura::index(natura::Param::clock_source),1));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==120);REQUIRE(engine.setParameter(natura::index(natura::Param::clock_tempo),200));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==120);for(unsigned i=0;i<50;i++)REQUIRE(engine.render(128));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==120);CHECK(engine.eventErrors()==0);
+}
+TEST_CASE("Locks keep manual and patch base edits and smooth at the step boundary", "[sequencer][integration]"){
+  natura::Engine engine;REQUIRE(engine.prepare(48000));const auto cutoff=natura::index(natura::Param::filter_cutoff);
+  active(engine.sequencer().patterns[0],2);REQUIRE(engine.sequencer().lock(0,0,0,cutoff,1000,true));
+  REQUIRE(engine.setParameter(cutoff,6000));REQUIRE(engine.setParameter(natura::index(natura::Param::seq_enabled),1));engine.setPower(true);
+  REQUIRE(engine.transport(natura::Engine::Transport::Restart));REQUIRE(engine.render(1));CHECK(engine.target(cutoff)==1000);CHECK(engine.baseTarget(cutoff)==6000);
+  CHECK(engine.parameter(cutoff)>1000);REQUIRE(engine.render(1000));CHECK(engine.parameter(cutoff)==1000);
+  REQUIRE(engine.setParameter(cutoff,2000));CHECK(engine.baseTarget(cutoff)==2000);CHECK(engine.target(cutoff)==1000);
+  for(unsigned i=1001;i<6001;){const auto n=std::min(128u,6001-i);REQUIRE(engine.render(n));i+=n;}
+  CHECK(engine.target(cutoff)==2000);CHECK(engine.parameter(cutoff)<2000);
+  REQUIRE(engine.render(1000));CHECK(engine.parameter(cutoff)==2000);
+  REQUIRE(engine.transport(natura::Engine::Transport::Restart));REQUIRE(engine.render(1));CHECK(engine.target(cutoff)==1000);
+  REQUIRE(engine.loadBasicPatch(1));CHECK(engine.target(cutoff)==1000);CHECK(engine.baseTarget(cutoff)==natura::basicValue(1,cutoff));
+  for(unsigned i=1;i<6001;){const auto n=std::min(128u,6001-i);REQUIRE(engine.render(n));i+=n;}
+  CHECK(engine.target(cutoff)==natura::basicValue(1,cutoff));CHECK(engine.eventErrors()==0);
+}
+TEST_CASE("Clearing one lock leaves other steps and the slot assignment intact", "[sequencer]"){
+  Sequencer seq;seq.prepare();const auto cutoff=natura::index(natura::Param::filter_cutoff),pan=natura::index(natura::Param::voice_pan);
+  REQUIRE(seq.lock(0,0,0,cutoff,1000,true));REQUIRE(seq.lock(0,1,0,cutoff,2000,true));REQUIRE(seq.lock(0,0,0,pan,0,false));
+  CHECK_FALSE(seq.patterns[0].steps[0].locked[0]);CHECK(seq.patterns[0].steps[1].locked[0]);CHECK(seq.patterns[0].steps[1].locks[0]==2000);CHECK(seq.patterns[0].lockParameters[0]==cutoff);
+  CHECK_FALSE(seq.lock(0,0,0,natura::index(natura::Param::midi_mpe),1,true));
 }
