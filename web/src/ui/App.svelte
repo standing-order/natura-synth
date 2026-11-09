@@ -8,6 +8,7 @@
   import ParameterControl from './ParameterControl.svelte';
   import ModulationPanel from './ModulationPanel.svelte';
   import SequencerPanel from './SequencerPanel.svelte';
+  import EffectsPanel from './EffectsPanel.svelte';
   import {modulation} from '../generated/modulation';
   // Bridge snapshots are immutable; a deep proxy would break the identity check.
   let modState=$state.raw<ModulationState>();
@@ -104,10 +105,10 @@
 <main>
   <header>
     <div><p class="eyebrow">DJ NATURAL SELECTION</p><h1>NATURA</h1><p>Survival of the Fattest.</p></div>
-    <span class="badge">EMBRYO · MILESTONE 4</span>
+    <span class="badge">EMBRYO · MILESTONE 5</span>
   </header>
   <section aria-labelledby="voice-title">
-    <p class="eyebrow">CLOCK · SEQUENCER · ARP</p><h2 id="voice-title">Set the groove in motion.</h2>
+    <p class="eyebrow">SEVEN EFFECTS · LIVING TAILS</p><h2 id="voice-title">Give the sound its habitat.</h2>
     <p>Start quietly. Flip POWER, choose a sound, then hold a note below.</p>
     <div class="power-row">
       <button class:active={powered} role="switch" aria-checked={powered} aria-label="POWER" disabled={pending} onclick={togglePower}>
@@ -138,6 +139,7 @@
       {/each}
     </div>
   </section>
+  <EffectsPanel {bridge} rackState={modState} {powered} {values} {change} {safe} {configure} {registerMod} />
   <SequencerPanel {bridge} patternState={sequenceState} {powered} {safe} bind:this={sequencePanel} />
   <ModulationPanel {bridge} state={modState} {powered} {values} {change} {safe} {configure} macrosOnly />
   <section aria-label="Performance inputs">
@@ -197,7 +199,7 @@
     </dialog>
   {/if}
   <div class="control-groups">
-    {#each groups.filter(g=>g!=='Macros'&&g!=='Matrix') as group}
+    {#each groups.filter(g=>g!=='Macros'&&g!=='Matrix'&&!g.startsWith('FX')) as group}
       <details open={group!=='Diagnostics' && group!=='DNA' && group!=='MIDI'}>
         <summary>{group}</summary>
         <div class="controls">
@@ -213,5 +215,5 @@
       </details>
     {/each}
   </div>
-  <footer><p>{version} · Transport and sequencer preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m4/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>Advanced sequencer editing, effects, the full library and designed panel arrive in later milestones.</p></footer>
+  <footer><p>{version} · Effects preview · C++20 → WebAssembly → AudioWorklet</p><a href="/renders/m5/index.html">About this preview and listening renders</a> · <a href="/benchmark.html">Engine speed check</a><p>Advanced sequencer editing, the full library and designed panel arrive in later milestones.</p></footer>
 </main>

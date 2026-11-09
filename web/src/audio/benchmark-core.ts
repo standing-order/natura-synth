@@ -10,25 +10,25 @@ export function measureCore(module: WebAssembly.Module, trials: number, progress
   // Offline measurements only. No AudioContext and no musical browser timers.
   const e = new WebAssembly.Instance(module, {}).exports as WasmEngine;
   e._initialize?.();
-  const count = e.natura_patch_count();
+  const count = e.natura_patch_count()+1;
   for (let patch = 0; patch < count; patch++) {
     const wallSeconds: number[] = [];
     let peak = 0;
     for (let trial = 0; trial < trials; trial++) {
-      if (!e.natura_init_quality(48000, 4) || !e.natura_load_patch(patch)) throw new Error('Benchmark setup failed.');
+      if (!e.natura_init_quality(48000, 4) || !(patch===count-1?e.natura_fx_command(1,9,0):e.natura_load_patch(patch))) throw new Error('Benchmark setup failed.');
       e.natura_set_seed(123); e.natura_set_power(1);
       // C++ supplies one held note or an eight-note polyphonic fixture.
-      if (!e.natura_hold_fixture()) throw new Error('Benchmark note was rejected.');
+      if (!(patch===count-1?e.natura_seq_command(0,2,0,0,0,0,0):e.natura_hold_fixture())) throw new Error('Benchmark note was rejected.');
       for (let frame = 0; frame < 48000*warmupSeconds; frame += 128) e.natura_render(128);
       const start = performance.now();
       for (let frame = 0; frame < 48000*audioSeconds; frame += 128) e.natura_render(128);
       wallSeconds.push((performance.now() - start) / 1000);
       peak = e.natura_peak();
-      if (!(peak > 0.001) || e.memory.buffer.byteLength !== 16777216) throw new Error('Silent fixture or changed heap size.');
+      if (!(peak > 0.001) || e.memory.buffer.byteLength !== 67108864) throw new Error('Silent fixture or changed heap size.');
       progress(++completed, count * trials);
     }
     const bytes = new Uint8Array(e.memory.buffer); let name = '';
-    for (let p = e.natura_patch_name(patch); bytes[p]; p++) name += String.fromCharCode(bytes[p]);
+    for (let p = patch===count-1?e.natura_fx_fixture(9,0):e.natura_patch_name(patch); bytes[p]; p++) name += String.fromCharCode(bytes[p]);
     const sorted = [...wallSeconds].sort((a, b) => a - b), middle = Math.floor(sorted.length / 2);
     const median = sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
     results.push({ patch, name, wallSeconds, medianWallAudioPercent: median / audioSeconds * 100, memoryBytes: e.memory.buffer.byteLength, peak });

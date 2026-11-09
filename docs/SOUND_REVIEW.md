@@ -1,5 +1,19 @@
 # Human listening review
 
+## Milestone 5 · Listening pending
+
+The owner authorized M5 with "ok, continue" on 2026-11-09. No listening approval is inferred. The M5 room has ten original twelve-second studies; sequencer input stops at eight seconds, then tails release. Start quietly on the usual interface or wired headphones.
+
+- Four Embers: compare Tube, Transistor, Tape and Fuzz four-step blocks; does autogain keep their level usable?
+- Fern Choir / Turning Fronds: are the chorus and stage changes smooth, with a clear stereo centre?
+- Echo Species: can Tape, BBD and Digital repeats be distinguished; do echoes continue after Stop?
+- Coiled Rain / Copper Pool / Canopy Hall: do spring drip, Plate density and Hall decay sound natural?
+- Carved Bark / Soft Gravity: do tone shaping and linked compression help without harshness or stereo pumping?
+- Living Canopy: do eight voices, lanes and the full rack stay clear and steady?
+- Live: check reorder, on/off, FX Bypass, tempo changes and POWER for clicks; compare dry/wet levels.
+
+Record browser, device, study/settings and exact observation. M1, physical output/MIDI and UI CPU acceptance stay open.
+
 ## Milestone 4 · Awaiting producer listening
 
 - Clockwork Seed: do the sixteenths sit solidly against the metronome, with clear gaps?

@@ -39,4 +39,4 @@ export const STATE_OFFSET = SOURCE_OFFSET + modulation.sources.length;
 export const TIMING_OFFSET = STATE_OFFSET + 4;
 export const TELEMETRY_WIDTH = TIMING_OFFSET + 12;
 export const MIDI_WIDTH = 4;
-export const Op = { Power: 1, Parameter: 2, NoteOn: 3, NoteOff: 4, Panic: 5, Demo: 6, Patch: 7, Midi: 8, Keyboard: 9, Modulation: 10, Sequencer: 11 } as const;
+export const Op = { Power: 1, Parameter: 2, NoteOn: 3, NoteOff: 4, Panic: 5, Demo: 6, Patch: 7, Midi: 8, Keyboard: 9, Modulation: 10, Sequencer: 11, Effects: 12 } as const;

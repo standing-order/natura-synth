@@ -21,7 +21,7 @@ try {
   const results = [];
   for (const patch of report.results) {
     const native = [];
-    for (let trial = 0; trial < trials; trial++) native.push(JSON.parse(execFileSync('build/native/natura-render', ['--benchmark', '--seconds', '60', '--warmup', '10', '--patch', String(patch.patch), '--seed', '123'], { encoding: 'utf8' })));
+    for (let trial = 0; trial < trials; trial++) native.push(JSON.parse(execFileSync('build/native/natura-render', ['--benchmark', '--seconds', '60', '--warmup', '10', ...(patch.patch===18?['--fx','9']:['--patch',String(patch.patch)]), '--seed', '123'], { encoding: 'utf8' })));
     const cpu = native.map(n => n.oneCorePercent).sort((a, b) => a - b);
     const result = { ...patch, native, nativeOneCorePercent: cpu[Math.floor(cpu.length / 2)] };
     results.push(result);

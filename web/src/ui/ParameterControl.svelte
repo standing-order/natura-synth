@@ -1,13 +1,14 @@
 <script lang="ts">
+  import EngineNumber from './EngineNumber.svelte';
   import type { ParameterId } from '../generated/parameters';
   type Definition = { id: ParameterId; name: string; min: number; max: number; default:number;kind: string; step?:number; unit: string; skew: number; scale?: string; description: string; tip: string; options?: readonly {value: number; label: string}[]; marks?: readonly string[] };
-  let { parameter, value, change, begin, end,configure,assign,disabled=false }: { parameter: Definition; value: number; change: (value: number) => void; begin: () => void; end: () => void;configure?:()=>void;assign?:(source:number)=>void;disabled?:boolean } = $props();
+  let { parameter, value, change, begin, end,configure,assign,numeric=false,revision=0,disabled=false }: { parameter: Definition; value: number; change: (value: number) => void; begin: () => void; end: () => void;configure?:()=>void;assign?:(source:number)=>void;numeric?:boolean;revision?:number;disabled?:boolean } = $props();
   let normalized = $derived(parameter.scale==='log'?Math.log(value/parameter.min)/Math.log(parameter.max/parameter.min):((value-parameter.min)/(parameter.max-parameter.min))**parameter.skew);
   let position = $derived(normalized*100);
   function fromPosition(position: number) {const value=parameter.scale==='log'?parameter.min*(parameter.max/parameter.min)**position:parameter.min+position**(1/parameter.skew)*(parameter.max-parameter.min);return parameter.step?Math.round(value/parameter.step)*parameter.step:parameter.kind==='integer'?Math.round(value):value;}
   let display = $derived(parameter.marks ? parameter.marks[Math.round(value)] : value.toLocaleString(undefined,{maximumFractionDigits: value<1?4:2})+(parameter.unit?' '+parameter.unit:''));
 </script>
-<div class="parameter" role="group" aria-label={parameter.name+' control'}
+<div class="parameter" onfocusin={()=>{if(numeric)begin();}} onfocusout={()=>{if(numeric)end();}} role="group" aria-label={parameter.name+' control'}
   oncontextmenu={(event)=>{if(configure){event.preventDefault();configure();}}}
   ondragover={(event)=>{if(assign&&event.dataTransfer?.types.includes('application/x-natura-source'))event.preventDefault();}}
   ondrop={(event)=>{const text=event.dataTransfer?.getData('application/x-natura-source');if(assign&&text){event.preventDefault();assign(Number(text));}}}>
@@ -24,6 +25,8 @@
         {#each parameter.options as option}<option value={option.value}>{option.label}</option>{/each}
       </select>
     </label>
+  {:else if numeric}
+    <label><span>{parameter.name}</span><EngineNumber label={parameter.name} min={parameter.min} max={parameter.max} step={parameter.step??'any'} {value} {revision} {change} {disabled} /></label>
   {:else}
     <label><span>{parameter.name}</span><output>{display}</output>
       <div class="slider-control">

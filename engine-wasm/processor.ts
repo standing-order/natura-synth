@@ -89,7 +89,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
     for (let i = 0; i < this.engine.natura_keyboard_count(); i++) keyboardCodes.push(string(this.engine.natura_keyboard_code(i)));
     const restored=!setup.mappingBytes||this.restoreMappings(setup.mappingBytes);
     const fixtures=Array.from({length:this.engine.natura_seq_fixture_count()},(_,i)=>({name:string(this.engine.natura_seq_fixture(i,0)),description:string(this.engine.natura_seq_fixture(i,1))}));
-    this.port.postMessage({ type: 'ready', keyboardCodes, patches: this.patches, keys: this.keys, parameterCount: this.engine.natura_parameter_count(),restored,state:this.state(),sequenceData:this.sequenceData(),fixtures,noteNames:Array.from({length:128},(_,n)=>string(this.engine.natura_seq_note_name(n))) });
+    this.port.postMessage({ type: 'ready', keyboardCodes, patches: this.patches, keys: this.keys, effectFixtures:Array.from({length:this.engine.natura_fx_fixture_count()},(_,i)=>({name:string(this.engine.natura_fx_fixture(i,0)),description:string(this.engine.natura_fx_fixture(i,1))})), parameterCount: this.engine.natura_parameter_count(),restored,state:this.state(),sequenceData:this.sequenceData(),fixtures,noteNames:Array.from({length:128},(_,n)=>string(this.engine.natura_seq_note_name(n))) });
   }
   private sequenceData():Float64Array {return new Float64Array(this.engine.memory.buffer,this.engine.natura_seq_state(),this.engine.natura_seq_state_count()).slice();}
   private restoreMappings(bytes:Uint8Array):boolean {
@@ -106,7 +106,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
       const label=Array.from(memory.slice(at,end)).map(b=>String.fromCharCode(b)).join('');
       return {label,targets:Array.from({length:modulation.macroTargets},(_,t)=>({destination:get(4,m,t),low:get(5,m,t),high:get(6,m,t)}))};
     });
-    return {revision:get(12),sequence:this.ack,mappingRevision:get(13),armed:get(14)!==0,macros,
+    return {fxOrder:Array.from({length:7},(_,p)=>e.natura_fx_order(p)),revision:get(12),sequence:this.ack,mappingRevision:get(13),armed:get(14)!==0,macros,
       routes:Array.from({length:modulation.slots},(_,r)=>({source:get(0,r),destination:get(1,r),via:get(2,r),curve:get(3,r)})),
       ranges:Array.from({length:e.natura_parameter_count()},(_,p)=>({low:get(9,p),high:get(10,p)})),
       mappings:Array.from({length:modulation.learnMappings},(_,slot)=>({slot,parameter:get(15,slot),cc:get(16,slot),channel:get(17,slot),scope:get(18,slot),low:get(19,slot),high:get(20,slot)})).filter(m=>m.parameter<e.natura_parameter_count())};
@@ -126,6 +126,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
     if (command[0] === Op.Keyboard) this.engine.natura_keyboard(command[1], command[2]);
     if(command[0]===Op.Modulation&&!this.engine.natura_mod_command(command[1],command[2],command[3],command[4],command[5],command[6],command[8]))this.controlErrors++;
     if(command[0]===Op.Sequencer&&!this.engine.natura_seq_command(command[1],command[2],command[3],command[4],command[5],command[6],command[8]))this.controlErrors++;
+    if(command[0]===Op.Effects&&!this.engine.natura_fx_command(command[1],command[2],command[3]))this.controlErrors++;
     this.ack = command[7];
   }
   process(inputs: Float32Array[][], outputs: Float32Array[][]): boolean {

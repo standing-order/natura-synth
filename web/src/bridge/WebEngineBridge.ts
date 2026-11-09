@@ -29,6 +29,7 @@ export class WebEngineBridge implements EngineBridge {
   private readonly midiBytes=new Uint8Array(3);
   private sequenceState?:SequenceState;
   private noteNames:string[]=[];
+  private effectFixtures:{name:string;description:string}[]=[];
   private sequenceFixtures:{name:string;description:string}[]=[];
   private lastSequenceCommand=0;
   private sequenceRequestPending=false;
@@ -118,7 +119,7 @@ export class WebEngineBridge implements EngineBridge {
             clearTimeout(timeout);
             if (data.parameterCount !== parameters.length) { reject(new Error('The engine and controls have different versions. Reload the page.')); return; }
             this.patches = data.patches; this.keys = data.keys; this.keyboardCodes = data.keyboardCodes; resolve();
-            this.acceptState(data.state);this.acceptSequence(data.sequenceData,0);this.sequenceFixtures=data.fixtures;this.noteNames=data.noteNames;
+            this.acceptState(data.state);this.acceptSequence(data.sequenceData,0);this.sequenceFixtures=data.fixtures;this.effectFixtures=data.effectFixtures;this.noteNames=data.noteNames;
             this.storedMappingRevision=data.state.mappingRevision;
             if(!data.restored)this.onError('Saved MIDI mappings could not be restored. The stored copy has been preserved; import a valid backup or learn a new mapping.');
           }
@@ -201,6 +202,9 @@ export class WebEngineBridge implements EngineBridge {
     if(at!==data.length){this.onError('The pattern and engine have different versions. Reload the page.');return;}
     this.sequenceState={revision,sequence,pattern,queued,entryEnabled:!!entryEnabled,entryStep,chord,filled,settings,lockParameters,steps};
   }
+  getEffectFixtures():readonly {name:string;description:string}[]{return this.effectFixtures;}
+  moveEffect(from:number,to:number):void {if(!this.powered)throw new Error('Turn POWER on before moving effects.');this.send(Op.Effects,0,from,to);this.rangeDirty=true;}
+  loadEffectFixture(index:number):void {if(!this.powered)throw new Error('Turn POWER on before loading effects.');this.send(Op.Effects,1,index);this.rangeDirty=true;}
   getSequenceState():SequenceState|undefined{return this.sequenceState;}
   getSequenceFixtures():readonly {name:string;description:string}[]{return this.sequenceFixtures;}
   private seq(op:number,a=0,b=0,c=0,d=0,e=0,f=0):void {

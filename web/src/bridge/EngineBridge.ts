@@ -16,6 +16,7 @@ export interface ModulationState {
   revision:number;
   sequence:number;
   mappingRevision:number;
+  fxOrder:number[];
   routes:{source:number;destination:number;via:number;curve:number}[];
   macros:{label:string;targets:{destination:number;low:number;high:number}[]}[];
   mappings:{slot:number;parameter:number;cc:number;channel:number;scope:number;low:number;high:number}[];
@@ -63,6 +64,9 @@ export interface EngineBridge {
   setMappingRange(slot:number,low:number,high:number):void;
   exportMappings():Promise<string>;
   importMappings(text:string):Promise<void>;
+  moveEffect(from:number,to:number):void;
+  getEffectFixtures():readonly {name:string;description:string}[];
+  loadEffectFixture(index:number):void;
   transport(command:'play'|'stop'|'restart'|'continue'|'tap'):void;
   getSequenceState():SequenceState|undefined;
   getSequenceFixtures():readonly {name:string;description:string}[];
