@@ -98,3 +98,9 @@ test('Pre-POWER edits survive telemetry arriving before the engine is ready', as
   await expect(diagnostic).toBeChecked();await expect.poll(()=>number(page,'peak')).toBeGreaterThan(.1);
   await page.getByRole('switch',{name:'POWER'}).click();
 });
+
+test('reselecting the connected MIDI input preserves its receiver',async({page})=>{
+  await page.addInitScript(()=>{const input={id:'same-input',name:'Same input',state:'connected',opens:0,closes:0,onmidimessage:null as any,open:async()=>{input.opens++;},close:async()=>{input.closes++;}};Object.assign(window,{__sameInput:input});Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map([['same-input',input]]),outputs:new Map(),onstatechange:null})});});
+  await page.goto('/');await page.getByRole('switch',{name:'POWER',exact:true}).click();await expect(page.getByRole('switch',{name:'POWER',exact:true})).toHaveAttribute('aria-checked','true');await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();await page.getByRole('combobox',{name:'MIDI input',exact:true}).selectOption('same-input');
+  expect(await page.evaluate(()=>(window as any).__sameInput.closes)).toBe(0);await page.evaluate(()=>(window as any).__sameInput.onmidimessage({data:new Uint8Array([0x90,60,100]),timeStamp:performance.now()}));await expect(page.getByTestId('note')).toHaveText('60');await expect.poll(async()=>Number(await page.getByTestId('active-voices').textContent())).toBeGreaterThan(0);
+});

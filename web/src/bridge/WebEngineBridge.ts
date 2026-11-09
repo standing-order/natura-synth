@@ -328,9 +328,12 @@ export class WebEngineBridge implements EngineBridge {
     if(inputs.length)this.selectMidi(inputs[0].id);return inputs;
   }
   selectMidi(id: string): void {
-    if (this.midiInput) { this.midiInput.onmidimessage = null; void this.midiInput.close(); this.panic(); }
     const input = this.midiAccess?.inputs.get(id);
     if (!input) throw new Error('That MIDI input is no longer available.');
+    if(this.midiInput?.id===id&&this.midiInput.state==='connected'){
+      void this.midiInput.open().catch(()=>{this.panic();this.onError('The MIDI input could not be opened. Reconnect it and try again.');});return;
+    }
+    if (this.midiInput) { this.midiInput.onmidimessage = null; void this.midiInput.close(); this.panic(); }
     this.midiInput = input;
     input.onmidimessage = event => {
       if (!this.powered || !event.data?.length) return;
