@@ -3,8 +3,8 @@
   import {modulation} from '../generated/modulation';
   import type {EngineBridge,ModulationState} from '../bridge/EngineBridge';
   import ParameterControl from './ParameterControl.svelte';
-  let {bridge,state,powered,values,change,safe,macrosOnly=false,configure,registerSource}: {bridge:EngineBridge;state?:ModulationState;powered:boolean;values:number[];change:(index:number,value:number)=>void;safe:(action:()=>void)=>void;macrosOnly?:boolean;configure?:(index:number)=>void;registerSource?:(node:HTMLMeterElement,index:number)=>{destroy:()=>void}}=$props();
-  function meter(node:HTMLMeterElement,index:number){return registerSource?.(node,index);}
+  let {bridge,state,powered,values,change,safe,macrosOnly=false,configure,registerSource}: {bridge:EngineBridge;state?:ModulationState;powered:boolean;values:number[];change:(index:number,value:number)=>void;safe:(action:()=>void)=>void;macrosOnly?:boolean;configure?:(index:number)=>void;registerSource?:(node:HTMLSpanElement,index:number)=>{destroy:()=>void}}=$props();
+  function meter(node:HTMLSpanElement,index:number){return registerSource?.(node,index);}
   const destinations=parameters.map((p,index)=>({...p,index})).filter(p=>p.modulatable);
   const macroIndices=parameters.map((p,index)=>p.group==='Macros'?index:-1).filter(i=>i>=0);
   const amountIndices=parameters.map((p,index)=>p.group==='Matrix'?index:-1).filter(i=>i>=0);
@@ -30,7 +30,7 @@
       {#each modulation.sources.filter(s=>s.id!==0) as source}
         <button class="source-jack" draggable={powered} disabled={!powered} aria-label={source.name+' source jack'}
           ondragstart={(e)=>{e.dataTransfer?.setData('application/x-natura-source',String(source.id));if(e.dataTransfer)e.dataTransfer.effectAllowed='copy';}}
-          onclick={()=>{document.querySelector<HTMLElement>('[data-matrix]')?.scrollIntoView({block:'nearest'});}}><span aria-hidden="true">⊙</span>{source.name}{#if state?.routes.some(r=>r.source===source.id||r.via===source.id)}<meter use:meter={source.id} data-source={source.id} min={source.min} max={source.max===source.min?source.max+1:source.max} value="0" aria-label={source.name+' live source'}></meter>{/if}</button>
+          onclick={()=>{document.querySelector<HTMLElement>('[data-matrix]')?.scrollIntoView({block:'nearest'});}}><span aria-hidden="true">⊙</span>{source.name}{#if state?.routes.some(r=>r.source===source.id||r.via===source.id)}<span class="source-meter" role="meter" use:meter={source.id} data-source={source.id} aria-valuemin={source.min} aria-valuemax={source.max===source.min?source.max+1:source.max} aria-valuenow="0" aria-label={source.name+' live source'}><i></i></span>{/if}</button>
       {/each}
     </div>
     <div class="matrix" data-matrix aria-label="16-slot modulation matrix">

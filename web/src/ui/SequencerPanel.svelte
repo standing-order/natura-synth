@@ -42,7 +42,7 @@
     <button disabled={!powered} onclick={()=>safe(()=>bridge.transport('tap'))}>Tap tempo</button>
   </div>
   <p>{projects[fixture]?.description??'Test projects become available with POWER on.'}</p>
-  <p><output aria-label="Transport position" bind:this={playbackText}>Stopped</output></p>
+  <p><output aria-live="off" aria-label="Transport position" bind:this={playbackText}>Stopped</output></p>
   <p class="patch-description">Tempo, swing, meter, count-in and arp controls are in the Transport and Arpeggiator groups below. Clock output schedules transport and tempo edits 120 ms ahead. Internal playback without clock output starts immediately.</p>
   {#if patternState}
     <div class="pattern-pads" aria-label="Pattern slots">

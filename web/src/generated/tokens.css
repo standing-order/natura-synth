@@ -100,6 +100,8 @@
   --motion-lamp: 80ms;
   --motion-breed-stagger: 30ms;
   --motion-queued: 500ms;
+  --motion-visual-hz: 60;
+  --motion-telemetry-hz: 20;
   --interaction-tooltip-ms: 600;
   --interaction-drag-pixels: 160;
   --interaction-fine: 0.1;
@@ -108,6 +110,7 @@
   --material-panel-opacity: 0.02;
   --material-scanline-opacity: 0.04;
   --material-lamp-opacity: 0.4;
+  --material-knob-shadow-inset: 12.5%;
 }
 [data-theme="night"] {
   --color-panel: #0B0A09;

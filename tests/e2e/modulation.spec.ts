@@ -83,6 +83,6 @@ test('steady telemetry leaves static indicators unchanged and active graphics ke
   const mutations=await control.evaluate(node=>new Promise<number>(resolve=>{let count=0;const observer=new MutationObserver(records=>{count+=records.filter(r=>(r.target as Element).matches('.mod-range,.mod-live')).length;});observer.observe(node,{subtree:true,attributes:true,attributeFilter:['d','visibility']});setTimeout(()=>{observer.disconnect();resolve(count);},250);}));
   expect(mutations).toBe(0);
   await configure(page,'Cutoff');await page.getByRole('button',{name:'Add modulation',exact:true}).click();
-  const dot=control.locator('.mod-live');await expect(dot).toHaveAttribute('visibility','visible');await control.scrollIntoViewIfNeeded();const initial=await dot.getAttribute('cx');await expect.poll(()=>dot.getAttribute('cx')).not.toBe(initial);
+  const dot=control.locator('.mod-live');await expect(dot).toHaveAttribute('visibility','visible');await control.scrollIntoViewIfNeeded();const initial=await dot.evaluate(node=>(node as SVGElement).style.transform);await expect.poll(()=>dot.evaluate(node=>(node as SVGElement).style.transform)).not.toBe(initial);
   const scope=page.getByRole('img',{name:'Live voice waveform',exact:true});await scope.scrollIntoViewIfNeeded();await expect(scope.locator('polyline')).toHaveAttribute('points',/[0-9]/);await flipPower(page);
 });

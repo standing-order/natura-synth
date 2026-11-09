@@ -57,20 +57,20 @@
         {#if presentation==='knob'}<svg class="knob-art stepped" viewBox="0 0 64 64" aria-hidden="true"><circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-cap" cx="32" cy="32" r="18"/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+(-135+normalized*270)+' 32 32)'}/><path class="detent-track" d={knobArc(0,1)}/></svg>{/if}
         <select {disabled} aria-label={parameter.name} value={value} onchange={(e)=>{begin();change(Number(e.currentTarget.value));end();}}>{#each parameter.options as option}<option value={option.value}>{option.label}</option>{/each}</select>
       </div>
-      {#if presentation==='knob'}<output class="detent-value">{display}</output>{/if}
+      {#if presentation==='knob'}<output class="detent-value" aria-hidden="true">{display}</output>{/if}
     </label>
   {:else if numeric}
     <label><span>{legend}</span><EngineNumber label={parameter.name} min={parameter.min} max={parameter.max} step={parameter.step??'any'} {value} {revision} {change} {disabled} /></label>
   {:else}
-    <label><span>{legend}</span><output class="control-value">{display}</output>
+    <label><span>{legend}</span><output class="control-value" aria-hidden="true">{display}</output>
       <div class={presentation==='knob'?'knob-control':'slider-control'}>
         {#if presentation==='knob'}
           <svg class="knob-art" viewBox="0 0 64 64" aria-hidden="true" data-mod-kind="knob">
             <circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-knurl" cx="32" cy="32" r="22"/><circle class="knob-cap" cx="32" cy="32" r="18"/>
             <path class="detent-track" d={knobArc(0,1)}/><path class="value-arc" d={knobArc(0,normalized)}/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+(-135+normalized*270)+' 32 32)'}/>
-            <path class="mod-range" d=""/><circle class="mod-live" cx="32" cy="5" r="2" visibility="hidden"/>
           </svg>
-        {:else}<svg viewBox="0 0 112 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H106"/><path class="fill" d={'M6 12H'+(6+position)}/><path class="mod-range" d=""/><circle cx={6+position} cy="12" r="5"/><circle class="mod-live" cx="6" cy="6" r="3" visibility="hidden"/></svg>{/if}
+          <svg class="knob-overlay" viewBox="0 0 64 64" aria-hidden="true"><path class="mod-range" d=""/><circle class="mod-live" cx="0" cy="0" r="2" visibility="hidden"/></svg>
+        {:else}<svg viewBox="0 0 112 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H106"/><path class="fill" d={'M6 12H'+(6+position)}/><path class="mod-range" d=""/><circle cx={6+position} cy="12" r="5"/><circle class="mod-live" cx="0" cy="0" r="3" visibility="hidden"/></svg>{/if}
         <input bind:this={rangeInput} type="range" {disabled} aria-label={parameter.name} aria-valuetext={display} min="0" max="1" step="any" value={normalized}
           onpointerdown={start} onmousedown={mouseStart} onpointermove={move} onpointerup={stop} onpointercancel={finish} onlostpointercapture={finish}
           onkeydown={(event)=>{if(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10'){event.preventDefault();configure?.();}else begin();}} onkeyup={end} onblur={()=>{finish();end();}} onwheel={wheel}

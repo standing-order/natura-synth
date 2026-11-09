@@ -121,7 +121,7 @@
 .hardware[data-size="l"] .knob-control {width:var(--size-knob-l);height:var(--size-knob-l);}
 .knob-control input,.rotary-select select {position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:ns-resize;margin:0;touch-action:none;}
 .rotary-select select {cursor:pointer;}
-.knob-art {width:100%;height:100%;overflow:visible;filter:drop-shadow(var(--layout-knob-shadow-x) var(--layout-knob-shadow-y) var(--layout-knob-shadow-blur) var(--color-skirt));}
+.knob-art {width:100%;height:100%;overflow:visible;pointer-events:none;}
 .knob-skirt {fill:var(--color-skirt);stroke:var(--color-line);stroke-width:var(--size-rule);}
 .knob-knurl {stroke:var(--color-muted);stroke-dasharray:1 3;stroke-width:var(--size-rule);fill:none;}
 .knob-cap {fill:var(--color-metal);stroke:var(--color-line);stroke-width:var(--size-rule);}
@@ -130,8 +130,8 @@
 .detent-track {fill:none;stroke:var(--color-line);stroke-width:var(--size-rule);}
 .value-arc {fill:none;stroke:var(--color-active);stroke-width:var(--size-rule);}
 .knob-control:focus-within,.rotary-select:focus-within {outline:var(--size-focus) solid var(--color-active);border-radius:50%;outline-offset:var(--size-rule);}
-.knob-art .mod-range {fill:none;stroke:var(--color-mod);stroke-width:var(--size-focus);}
-.knob-art .mod-live {fill:var(--color-mod);}
+.knob-overlay .mod-range {fill:none;stroke:var(--color-mod);stroke-width:var(--size-focus);}
+.knob-overlay .mod-live {fill:var(--color-mod);}
 .hardware .detent-value {font:var(--size-scale) var(--font-mono);color:var(--color-muted);line-height:1;}
 .hardware .switch-label {height:var(--size-control);justify-content:center;flex-direction:column;}
 .hardware .switch-art {width:var(--size-rocker-width);height:var(--size-rocker-height);}
@@ -292,3 +292,19 @@
 .piano-key[data-playing="true"] {box-shadow:inset 0 var(--size-focus) var(--space-xs) var(--color-skirt);}
 .value-editor>form {display:flex;gap:var(--space-xs);align-items:end;width:100%;}
 [data-theme="highContrast"] .main-panel:before {display:none;}
+
+/* Cache the static hardware separately from live telemetry graphics. */
+
+.knob-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;contain:strict;}
+.panel-scope {contain:strict;will-change:transform;}
+.keyboard-strip,.panel-voice-leds {contain:layout paint;}
+.pilot-lamp {will-change:opacity;}
+.source-meter {display:inline-block;overflow:hidden;width:var(--size-control);height:var(--space-sm);background:var(--color-line);border-radius:var(--radius-button);}
+.source-meter i {display:block;width:100%;height:100%;background:var(--color-mod);transform-origin:left;will-change:transform;}
+
+.knob-control:before,.rotary-select:before {content:'';position:absolute;inset:var(--material-knob-shadow-inset);border-radius:50%;box-shadow:var(--layout-knob-shadow-x) var(--layout-knob-shadow-y) var(--layout-knob-shadow-blur) var(--color-skirt);pointer-events:none;}
+.mod-live[visibility="visible"] {will-change:transform;}
+.panel-scope,.panel-voice-leds,.pilot-row,.walnut,.hex-screw,.metal-trim {pointer-events:none;}
+
+.hardware-section,.top-bar,.transport-bar,.keyboard-strip,.deck {contain:layout paint;will-change:transform;}
+.main-panel:before {will-change:transform;}

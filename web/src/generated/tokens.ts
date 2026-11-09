@@ -134,7 +134,9 @@ export const tokens = {
     "tab": "150ms",
     "lamp": "80ms",
     "breed-stagger": "30ms",
-    "queued": "500ms"
+    "queued": "500ms",
+    "visual-hz": 60,
+    "telemetry-hz": 20
   },
   "interaction": {
     "tooltip-ms": 600,
@@ -146,6 +148,7 @@ export const tokens = {
     "grain-opacity": 0.12,
     "panel-opacity": 0.02,
     "scanline-opacity": 0.04,
-    "lamp-opacity": 0.4
+    "lamp-opacity": 0.4,
+    "knob-shadow-inset": "12.5%"
   }
 } as const;
