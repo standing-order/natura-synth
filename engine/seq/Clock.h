@@ -38,8 +38,13 @@ private:
   std::uint64_t position_{},denominator_{28800000},lastPulse_{~std::uint64_t{}},pulseCount_{};
   unsigned increment_{1200},intervalCount_{},intervalAt_{};double rate_{48000},filtered_{120};bool running_{};std::array<double,24> intervals_{};
 };
-inline double swingBeat(double beat,double amount,bool eighth=false)noexcept {
-  const double grid=eighth?.5:.25,pair=grid*2;const double start=std::floor((beat+1e-10)/pair)*pair;const double local=beat-start;const double first=pair*amount*.01;
+inline double swingBeat(double beat,double amount,bool eighth=false,double bar=0)noexcept {
+  const double grid=eighth?.5:.25,pair=grid*2,barStart=bar>0?std::floor((beat+1e-10)/bar)*bar:0;
+  const double start=barStart+std::floor((beat-barStart+1e-10)/pair)*pair,local=beat-start;
+  // A lone final subdivision in an odd meter stays straight. Downbeats and
+  // the duration of every complete pair remain fixed.
+  if(bar>0&&barStart+bar-start<pair-1e-9)return beat;
+  const double first=pair*amount*.01;
   return start+(local<=grid?local*first/grid:first+(local-grid)*(pair-first)/grid);
 }
 }

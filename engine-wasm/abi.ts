@@ -54,6 +54,22 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_telemetry:()=>number;
   natura_telemetry_count:()=>number;
   natura_update_telemetry:()=>void;
+  natura_midi_file_buffer:()=>number;
+  natura_midi_file_capacity:()=>number;
+  natura_midi_file_read:(bytes:number)=>number;
+  natura_midi_file_write:()=>number;
+  natura_midi_file_config:(count:number,bpm:number,numerator:number,denominator:number)=>number;
+  natura_midi_file_set:(index:number,tick:number,duration:number,note:number,velocity:number,channel:number)=>number;
+  natura_midi_file_value:(kind:number,index:number)=>number;
+  natura_pattern_midi_export:(pattern:number,seed:number)=>number;
+  natura_seq_command:(op:number,a:number,b:number,c:number,d:number,e:number,f:number)=>number;
+  natura_seq_state_count:()=>number;
+  natura_seq_state:()=>number;
+  natura_seq_note_name:(note:number)=>number;
+  natura_seq_fixture_count:()=>number;
+  natura_seq_fixture:(index:number,kind:number)=>number;
+  natura_midi_output:()=>number;
+  natura_midi_output_update:()=>number;
 }
 export function instantiate(module: WebAssembly.Module, rate: number): WasmEngine {
   const instance = new WebAssembly.Instance(module, {

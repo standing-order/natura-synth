@@ -12,7 +12,7 @@ struct Step {
   std::array<double,lockCount> locks{};std::array<bool,lockCount> locked{};
   Step()noexcept {for(unsigned i=0;i<values.size();i++)values[i]=stepFields[i].initial;notes.fill(static_cast<unsigned>(get(StepField::note)));}
   double get(StepField f)const noexcept{return values[static_cast<unsigned>(f)];}
-  bool set(unsigned f,double value)noexcept {if(f>=stepFields.size()||!std::isfinite(value)||value<stepFields[f].minimum||value>stepFields[f].maximum)return false;values[f]=value;if(f==static_cast<unsigned>(StepField::note))notes[0]=static_cast<unsigned>(std::round(value));return true;}
+  bool set(unsigned f,double value)noexcept {if(f>=stepFields.size()||!std::isfinite(value)||value<stepFields[f].minimum||value>stepFields[f].maximum)return false;values[f]=stepFields[f].integer?std::round(value):value;if(f==static_cast<unsigned>(StepField::note))notes[0]=static_cast<unsigned>(std::round(value));return true;}
 };
 struct Pattern {
   std::array<double,patternFields.size()> values{};std::array<Step,stepCount> steps{};
@@ -20,8 +20,9 @@ struct Pattern {
   Pattern()noexcept {for(unsigned i=0;i<values.size();i++)values[i]=patternFields[i].initial;lockParameters.fill(~0u);}
   double get(PatternField f)const noexcept{return values[static_cast<unsigned>(f)];}
   unsigned length()const noexcept{return static_cast<unsigned>(get(PatternField::length));}
+  unsigned cycle()const noexcept{return get(PatternField::direction)==2&&length()>1?length()*2-2:length();}
   double division()const noexcept{return divisions[static_cast<unsigned>(get(PatternField::division))];}
-  bool set(unsigned f,double value)noexcept {if(f>=values.size()||!std::isfinite(value)||value<patternFields[f].minimum||value>patternFields[f].maximum)return false;values[f]=value;return true;}
+  bool set(unsigned f,double value)noexcept {if(f>=values.size()||!std::isfinite(value)||value<patternFields[f].minimum||value>patternFields[f].maximum)return false;values[f]=patternFields[f].integer?std::round(value):value;return true;}
 };
 inline unsigned snap(int note,unsigned scale,unsigned root)noexcept {
   note=std::clamp(note,0,127);const auto mask=scaleMasks[std::min(scale,scaleCount-1)];

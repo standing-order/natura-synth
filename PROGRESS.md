@@ -6,7 +6,7 @@ Owner authorized continuation with "continue". Branch codex/m4-transport-sequenc
 
 Plan: portable integer clock and fixed patterns; sequencer/arp/voice integration; EngineBridge transport and editing plus timestamped Web MIDI clock; native timing and parity measurements; original test-project renders; private Vercel preview; CI and final listening report. Stop after M4.
 
-Initial native checks: eight new cases, 484,975 assertions pass. Ten-minute onset tests at 60/120/174 BPM and 44.1/48/96/192 kHz report zero sample error. Swing, micro-timing, ratchets, ties, fixed-seed probability, tempo jumps/ramps, boundary switching, scales, conditions, locks, polymeter, six arp modes and jittered incoming-clock acquisition are covered. These standalone core results do not yet establish full engine/browser integration or milestone completion.
+Initial native checks: eight new cases, 484,975 assertions pass. The subsequent complete local suite passes 81 cases in 370.46 seconds; additional focused checks cover step-entry cleanup, audible lane routing and host-clock mapping. Ten-minute onset tests at 60/120/174 BPM and 44.1/48/96/192 kHz report zero sample error. Swing, micro-timing, ratchets, ties, fixed-seed probability, tempo jumps/ramps, boundary switching, scales, conditions, locks, polymeter, six arp modes and jittered incoming-clock acquisition are covered. These standalone core results do not yet establish full engine/browser integration or milestone completion.
 
 All M3 reference/device/CPU limitations remain open as recorded below. M1 remains unavailable by owner instruction. M4 is not deployed or complete yet.
 

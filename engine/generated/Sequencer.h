@@ -4,11 +4,13 @@
 namespace natura::seq {
 inline constexpr unsigned patternCount=16,stepCount=64,polyphony=4,lockCount=8,laneCount=2,chordNotes=6,maxMidiBytes=65536;
 inline constexpr std::array<double,9> divisions {0.125,0.08333333333333333,0.25,0.16666666666666666,0.5,0.3333333333333333,1,0.6666666666666666,2};
-struct Field {double minimum,maximum,initial;};
+inline constexpr double laneMinimum=0,laneMaximum=1;
+inline constexpr std::array<const char*,12> rootNames {"C","C#","D","D#","E","F","F#","G","G#","A","A#","B"};
+struct Field {double minimum,maximum,initial;bool integer;};
 enum class StepField : unsigned {on,note,velocity,gate,tie,slide,accent,ratchet,probability,condition,micro};
-inline constexpr std::array<Field,11> stepFields {{{0,1,0},{0,127,48},{1,127,100},{0,100,65},{0,1,0},{0,1,0},{0,1,0},{1,4,1},{0,100,100},{0,8,0},{-50,50,0}}};
+inline constexpr std::array<Field,11> stepFields {{{0,1,0,true},{0,127,48,true},{1,127,100,true},{0,100,65,false},{0,1,0,true},{0,1,0,true},{0,1,0,true},{1,4,1,true},{0,100,100,false},{0,8,0,true},{-50,50,0,false}}};
 enum class PatternField : unsigned {length,division,direction,scale,root,poly,swing,swingOverride,lane1Length,lane2Length};
-inline constexpr std::array<Field,10> patternFields {{{1,64,16},{0,8,2},{0,4,0},{0,9,0},{0,11,0},{0,1,0},{50,75,50},{0,1,0},{1,64,16},{1,64,16}}};
+inline constexpr std::array<Field,10> patternFields {{{1,64,16,true},{0,8,2,true},{0,4,0,true},{0,9,0,true},{0,11,0,true},{0,1,0,true},{50,75,50,false},{0,1,0,true},{1,64,16,true},{1,64,16,true}}};
 inline constexpr unsigned directionCount=5,conditionCount=9,scaleCount=10;
 inline constexpr std::array<unsigned,scaleCount> scaleMasks {4095,2741,1453,1709,1451,1717,2477,661,1193,1257};
 }

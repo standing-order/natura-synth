@@ -247,5 +247,56 @@ export const sequencer = {
       64,
       16
     ]
-  }
+  },
+  "laneRange": [
+    0,
+    1
+  ],
+  "stepLabels": {
+    "on": "On",
+    "note": "Note and octave",
+    "velocity": "Velocity",
+    "gate": "Gate %",
+    "tie": "Tie",
+    "slide": "Slide",
+    "accent": "Accent",
+    "ratchet": "Ratchet",
+    "probability": "Probability %",
+    "condition": "Condition",
+    "micro": "Micro-timing %"
+  },
+  "patternLabels": {
+    "length": "Pattern length",
+    "division": "Step length",
+    "direction": "Play direction",
+    "scale": "Scale",
+    "root": "Root",
+    "poly": "Pattern mode",
+    "swing": "Pattern swing %",
+    "swingOverride": "Override global swing",
+    "lane1Length": "Lane 1 length",
+    "lane2Length": "Lane 2 length"
+  },
+  "continuousFields": [
+    "gate",
+    "probability",
+    "micro"
+  ],
+  "continuousPatternFields": [
+    "swing"
+  ],
+  "roots": [
+    "C",
+    "C#",
+    "D",
+    "D#",
+    "E",
+    "F",
+    "F#",
+    "G",
+    "G#",
+    "A",
+    "A#",
+    "B"
+  ]
 } as const;

@@ -29,7 +29,7 @@ void VoiceBank::start(unsigned group,unsigned note,unsigned velocity,unsigned ch
     auto& voice=voices_[group*topology_.stack+u];
     if(fresh)voice.clearEnvelopes();
     if(topology_.stack>1&&!legato)voice.randomizePhase();
-    voice.noteOn(note,velocity,legato,voice.effective(p));
+    voice.noteOn(note,velocity,legato,voice.effective(p),held_[channel][note].slide,held_[channel][note].accent,held_[channel][note].tied);
   }
 }
 void VoiceBank::monoSelect(const Values& p,bool retrigger,bool legato) noexcept {
@@ -42,10 +42,10 @@ void VoiceBank::monoSelect(const Values& p,bool retrigger,bool legato) noexcept 
   const auto& g=groups_[0];
   if(!g.active||g.note!=note||g.channel!=channel||retrigger||groupLevel(0)==0)start(0,note,held_[channel][note].velocity,channel,p,legato,false);
 }
-void VoiceBank::noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& p) noexcept {
+void VoiceBank::noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& p,double slideSeconds,double accent,bool tied) noexcept {
   if(note>=128||channel>=channels||!velocity)return;
   bool legato=false;for(const auto& row:held_)for(const auto& h:row)legato|=h.velocity>0;
-  held_[channel][note]={++serial_,velocity,true,static_cast<double>(randomStep(modRandom_))/4294967296.0,64};pressure_[channel][note]=-1;latestNote_=note;
+  held_[channel][note]={++serial_,velocity,true,static_cast<double>(randomStep(modRandom_))/4294967296.0,64,slideSeconds,accent,tied};pressure_[channel][note]=-1;latestNote_=note;
   if(topology_.mode!=2){monoSelect(p,groups_[0].note==note&&groups_[0].channel==channel,legato);return;}
   unsigned chosen=0;bool found=false;
   for(unsigned i=0;i<topology_.capacity;i++)if(groups_[i].active&&groups_[i].note==note&&groups_[i].channel==channel){chosen=i;found=true;break;}
@@ -107,7 +107,7 @@ void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Val
     for(unsigned g=0;g<count;g++){
       const auto& candidate=candidates[g];const MonoVoice* tone=&source.voices_[0];bool matched=false;
       for(unsigned old=0;old<source.topology_.capacity;old++)if(source.groups_[old].active&&source.groups_[old].note==candidate.note&&source.groups_[old].channel==candidate.channel){tone=&source.voices_[old*source.topology_.stack];matched=true;break;}
-      for(unsigned u=0;u<topology.stack;u++){auto& voice=voices_[g*topology.stack+u];voice.copyTone(*tone,seed_,g*topology.stack+u,topology.factor);if(!matched)voice.noteOn(candidate.note,candidate.velocity,true,p);if(topology.stack>1&&u)voice.randomizePhase();}
+      for(unsigned u=0;u<topology.stack;u++){auto& voice=voices_[g*topology.stack+u];voice.copyTone(*tone,seed_,g*topology.stack+u,topology.factor);if(!matched)voice.noteOn(candidate.note,candidate.velocity,true,p,held_[candidate.channel][candidate.note].slide,held_[candidate.channel][candidate.note].accent,held_[candidate.channel][candidate.note].tied);if(topology.stack>1&&u)voice.randomizePhase();}
       groups_[g]={candidate.note,candidate.channel,0,0,true,true,candidate.order,0,{}};
     }
     // Preserve released contours when the expanded topology has spare groups.

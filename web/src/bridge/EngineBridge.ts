@@ -22,6 +22,11 @@ export interface ModulationState {
   ranges:{low:number;high:number}[];
   armed:boolean;
 }
+export interface SequenceState {
+  revision:number;sequence:number;pattern:number;queued:number;entryEnabled:boolean;entryStep:number;
+  chord:number[];filled:boolean[];settings:number[];lockParameters:number[];
+  steps:{values:number[];notes:number[];count:number;lanes:number[];locks:number[];locked:boolean[]}[];
+}
 // This interface grows with implemented milestones. There are no fake note,
 // pattern, patch or selection methods before their C++ implementations exist.
 export interface EngineBridge {
@@ -58,6 +63,25 @@ export interface EngineBridge {
   setMappingRange(slot:number,low:number,high:number):void;
   exportMappings():Promise<string>;
   importMappings(text:string):Promise<void>;
+  transport(command:'play'|'stop'|'restart'|'continue'|'tap'):void;
+  getSequenceState():SequenceState|undefined;
+  getSequenceFixtures():readonly {name:string;description:string}[];
+  loadSequence(index:number):void;
+  selectPattern(index:number,boundary:number):void;
+  setPatternSetting(pattern:number,field:number,value:number):void;
+  editStep(pattern:number,step:number,field:number,value:number):void;
+  setStepNote(pattern:number,step:number,slot:number,note:number):void;
+  setStepNoteCount(pattern:number,step:number,count:number):void;
+  setStepEntry(step:number,enabled:boolean):void;
+  setStepLock(pattern:number,step:number,slot:number,parameter:number,value:number,enabled:boolean):void;
+  setStepLane(pattern:number,step:number,lane:number,value:number):void;
+  copyPattern(source:number,destination:number):void;
+  clearPattern(pattern:number):void;
+  captureChord():void;
+  fill(enabled:boolean):void;
+  getNoteNames():readonly string[];
+  getMidiOutputs():readonly {id:string;name:string}[];
+  selectMidiOutput(id:string):void;
 }
 export interface BenchmarkPatch {
   patch: number;

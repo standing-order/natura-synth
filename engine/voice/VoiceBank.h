@@ -10,12 +10,12 @@ struct Topology {
 struct Stereo { double left{},right{}; };
 class VoiceBank {
 public:
-  static constexpr unsigned maxVoices=32,channels=18;
+  static constexpr unsigned maxVoices=32,channels=20;
   static constexpr unsigned maxPolyphony=static_cast<unsigned>(definition(Param::voice_polyphony).maximum);
   void prepare(double rate,unsigned factor) noexcept;
   void setSeed(std::uint32_t seed) noexcept;
   void remap(const VoiceBank& source,const Topology& topology,const Values& values) noexcept;
-  void noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& values) noexcept;
+  void noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& values,double slideSeconds=0,double accent=0,bool tied=false) noexcept;
   void noteOff(unsigned note,unsigned channel,const Values& values,unsigned releaseVelocity=64) noexcept;
   void pedal(unsigned channel,bool down,const Values& values) noexcept;
   void allNotesOff(bool panic=true) noexcept;
@@ -34,12 +34,13 @@ public:
   double voiceLevel(unsigned index)const noexcept { return index<maxVoices?voices_[index].level():0; }
   std::uint64_t steals()const noexcept { return steals_; }
   double preLimiterPeak()const noexcept { return preLimiterPeak_; }
+  void setSequenceLane(unsigned lane,double value)noexcept {for(auto& voice:voices_)voice.setSequenceLane(lane,value);}
   void setPlan(const mod::Plan& plan)noexcept {plan_=plan;for(auto& voice:voices_)voice.invalidateModulation();}
   const mod::Plan& plan()const noexcept{return plan_;}
   double modulationValue(unsigned i,const Values& base)const noexcept {return voices_[referenceVoice_].modulationValue(i,base);}
   double modulationSource(unsigned i)const noexcept{return i<mod::sourceCount?voices_[referenceVoice_].sources()[i]:0;}
 private:
-  struct Held { std::uint64_t order{};unsigned velocity{};bool down{};double random{};unsigned releaseVelocity{64}; };
+  struct Held { std::uint64_t order{};unsigned velocity{};bool down{};double random{};unsigned releaseVelocity{64};double slide{},accent{};bool tied{}; };
   struct Pending { unsigned note{},channel{},velocity{};bool valid{}; };
   struct Group {
     unsigned note{},channel{},fade{},rise{};bool active{},held{};

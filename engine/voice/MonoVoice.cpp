@@ -29,15 +29,16 @@ void MonoVoice::configure(const Values& p) noexcept {
   amp_.configure(get(p,Param::ampenv_attack)*a,get(p,Param::ampenv_decay)*d,get(p,Param::ampenv_sustain),ampRelease*r,curve);
   contour_.configure(get(p,Param::filterenv_attack)*a,get(p,Param::filterenv_decay)*d,get(p,Param::filterenv_sustain),filterRelease*r,curve);
 }
-void MonoVoice::noteOn(unsigned note,unsigned velocity,bool legato,const Values& p) noexcept {
-  configure(p);note_=note;velocity_=velocity;glideFrom_=pitch_;glideTo_=note;glideFrame_=0;
-  double time=get(p,Param::voice_glide);
+void MonoVoice::noteOn(unsigned note,unsigned velocity,bool legato,const Values& p,double slideSeconds,double accent,bool tied) noexcept {
+  configure(p);accent_=accent;note_=note;velocity_=velocity;glideFrom_=pitch_;glideTo_=note;glideFrame_=0;
+  double time=slideSeconds>0?slideSeconds:get(p,Param::voice_glide);
+  if(slideSeconds>0||tied)legato=true;
   if(get(p,Param::voice_glidelegato)>0.5&&!legato)time=0;
-  if(get(p,Param::voice_glidemode)>0.5)time*=std::abs(glideTo_-glideFrom_)/12;
+  if(slideSeconds==0&&get(p,Param::voice_glidemode)>0.5)time*=std::abs(glideTo_-glideFrom_)/12;
   glideFrames_=static_cast<std::uint64_t>(time*rate_);
   if(!hasPitch_||!glideFrames_){pitch_=note;glideFrames_=0;}hasPitch_=true;
   if(get(p,Param::osc_reset)>0.5&&!legato)for(auto& osc:oscillators_)osc.reset();
-  const bool retrigger=!legato||(get(p,Param::voice_mode)!=1&&get(p,Param::voice_retrigger)<0.5);
+  const bool retrigger=slideSeconds==0&&!tied&&(!legato||(get(p,Param::voice_mode)!=1&&get(p,Param::voice_retrigger)<0.5));
   amp_.noteOn(retrigger);contour_.noteOn(retrigger);mod_.noteOn(p,retrigger);
   mod_.sources[static_cast<unsigned>(mod::Source::ReleaseVelocity)]=0;
 }
@@ -110,11 +111,11 @@ void MonoVoice::beginFrame(const Values& p) noexcept {
   if(shapeInputs!=shapeInputs_){shapeInputs_=shapeInputs;for(unsigned i=0;i<3;i++){shapes_[i]=dsp::Oscillator::Shape::from(get(p,shapes[i]),get(p,widths[i]),definition(widths[i]).minimum,definition(widths[i]).maximum);shapes_[i].analog(asymmetry,curvature);}}
   levels_={get(p,Param::mixer_osc1)*get(p,Param::mixer_osc1_enabled)*0.25,get(p,Param::mixer_osc2)*get(p,Param::mixer_osc2_enabled)*0.25,get(p,Param::mixer_osc3)*get(p,Param::mixer_osc3_enabled)*0.25,get(p,Param::mixer_noise)*get(p,Param::mixer_noise_enabled)*0.25,get(p,Param::mixer_fifth)*get(p,Param::mixer_fifth_enabled)*0.25};
   const double offset=genes_.filter*dna*get(p,Param::dna_filter)*0.08+expression_.slide*get(p,Param::midi_slide);
-  const std::array<double,10> filterInputs{played,master,get(p,Param::master_reference),get(p,Param::filter_cutoff),get(p,Param::filter_contour),get(p,Param::filter_keytrack),contour,offset,get(p,Param::filter2_cutoff),get(p,Param::filter2_keytrack)};
+  const std::array<double,10> filterInputs{played,master,get(p,Param::master_reference),get(p,Param::filter_cutoff),get(p,Param::filter_contour)+accent_,get(p,Param::filter_keytrack),contour,offset,get(p,Param::filter2_cutoff),get(p,Param::filter2_keytrack)};
   if(filterInputs!=filterInputs_){filterInputs_=filterInputs;
   const double ref=get(p,Param::master_reference)/definition(Param::master_reference).initial;
   const double key=(played-69+master)/12+(ref==1?0:std::log2(ref));
-  cutoff_=std::clamp(get(p,Param::filter_cutoff)*dsp::exp2(get(p,Param::filter_contour)*contour+get(p,Param::filter_keytrack)*key+offset),static_cast<double>(definition(Param::filter_cutoff).minimum),static_cast<double>(definition(Param::filter_cutoff).maximum));
+  cutoff_=std::clamp(get(p,Param::filter_cutoff)*dsp::exp2((get(p,Param::filter_contour)+accent_)*contour+get(p,Param::filter_keytrack)*key+offset),static_cast<double>(definition(Param::filter_cutoff).minimum),static_cast<double>(definition(Param::filter_cutoff).maximum));
   secondCutoff_=std::clamp(get(p,Param::filter2_cutoff)*dsp::exp2(get(p,Param::filter2_keytrack)*key+offset),static_cast<double>(definition(Param::filter2_cutoff).minimum),static_cast<double>(definition(Param::filter2_cutoff).maximum));
   }
   framePitch1_=get(p,Param::osc1_pitch);framePitch2_=get(p,Param::osc2_pitch);framePitch3_=get(p,Param::osc3_pitch);frameCutoff_=get(p,Param::filter_cutoff);frameSecondCutoff_=get(p,Param::filter2_cutoff);

@@ -183,6 +183,20 @@ export const modulation = {
       "name": "Constant",
       "min": 1,
       "max": 1
+    },
+    {
+      "id": 25,
+      "key": "SeqLane1",
+      "name": "Seq Lane 1",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": 26,
+      "key": "SeqLane2",
+      "name": "Seq Lane 2",
+      "min": 0,
+      "max": 1
     }
   ],
   "curves": [

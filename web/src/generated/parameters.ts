@@ -22,7 +22,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": false
   },
   {
     "id": "master.volume",
@@ -44,7 +45,8 @@ export const parameters = [
     "group": "Output",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "global"
+    "modScope": "global",
+    "learnable": true
   },
   {
     "id": "test.enabled",
@@ -66,7 +68,8 @@ export const parameters = [
     "tip": "Turn this off to hear the mono voice.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc1.range",
@@ -110,7 +113,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc1.shape",
@@ -140,7 +144,8 @@ export const parameters = [
       "Narrow pulse"
     ],
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc1.width",
@@ -162,7 +167,8 @@ export const parameters = [
     "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc2.range",
@@ -206,7 +212,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc2.shape",
@@ -236,7 +243,8 @@ export const parameters = [
       "Narrow pulse"
     ],
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc2.width",
@@ -258,7 +266,8 @@ export const parameters = [
     "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc2.tune",
@@ -280,7 +289,8 @@ export const parameters = [
     "tip": "Small fractional offsets add beating between oscillators.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc3.range",
@@ -328,7 +338,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc3.shape",
@@ -358,7 +369,8 @@ export const parameters = [
       "Narrow pulse"
     ],
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc3.width",
@@ -380,7 +392,8 @@ export const parameters = [
     "tip": "Both ends reach 5% and 95% duty in every pulse shape.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc3.tune",
@@ -402,7 +415,8 @@ export const parameters = [
     "tip": "Small fractional offsets add beating between oscillators.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc2.sync",
@@ -424,7 +438,8 @@ export const parameters = [
     "tip": "Raise OSC 2 frequency while holding a note for sync harmonics.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc1.fm",
@@ -446,7 +461,8 @@ export const parameters = [
     "tip": "An index above one crosses through zero frequency.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc3.keyboard",
@@ -468,7 +484,8 @@ export const parameters = [
     "tip": "Turn it off for a fixed-pitch modulation source.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc3.lowrate",
@@ -491,7 +508,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc.reset",
@@ -513,7 +531,8 @@ export const parameters = [
     "tip": "Leave off for free-running phase relationships.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.osc1",
@@ -535,7 +554,8 @@ export const parameters = [
     "tip": "Levels around four are restrained; higher settings add drive.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.osc1.enabled",
@@ -557,7 +577,8 @@ export const parameters = [
     "tip": "Its level is smoothed to keep switching quiet.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.osc2",
@@ -579,7 +600,8 @@ export const parameters = [
     "tip": "Levels around four are restrained; higher settings add drive.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.osc2.enabled",
@@ -601,7 +623,8 @@ export const parameters = [
     "tip": "Its level is smoothed to keep switching quiet.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.osc3",
@@ -623,7 +646,8 @@ export const parameters = [
     "tip": "Levels around four are restrained; higher settings add drive.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.osc3.enabled",
@@ -645,7 +669,8 @@ export const parameters = [
     "tip": "Its level is smoothed to keep switching quiet.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.noise",
@@ -667,7 +692,8 @@ export const parameters = [
     "tip": "Levels around four are restrained; higher settings add drive.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.noise.enabled",
@@ -689,7 +715,8 @@ export const parameters = [
     "tip": "Its level is smoothed to keep switching quiet.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "noise.color",
@@ -721,7 +748,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter.cutoff",
@@ -744,7 +772,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter.emphasis",
@@ -766,7 +795,8 @@ export const parameters = [
     "tip": "Bass compensation restores weight as resonance rises.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter.contour",
@@ -788,7 +818,8 @@ export const parameters = [
     "tip": "Negative values close the filter during the attack.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter.keytrack",
@@ -828,7 +859,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter.drive",
@@ -850,7 +882,8 @@ export const parameters = [
     "tip": "Higher settings add compression and harmonics.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter.basscomp",
@@ -872,7 +905,8 @@ export const parameters = [
     "tip": "Raise it for a heavier resonant bass.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter.mode",
@@ -912,7 +946,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filterenv.attack",
@@ -935,7 +970,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filterenv.decay",
@@ -958,7 +994,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filterenv.release",
@@ -981,7 +1018,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filterenv.sustain",
@@ -1003,7 +1041,8 @@ export const parameters = [
     "tip": "Set zero for a one-shot pluck.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filterenv.releasetie",
@@ -1025,7 +1064,8 @@ export const parameters = [
     "tip": "Useful for a simple pluck with matching decay and tail.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filterenv.velocity",
@@ -1047,7 +1087,8 @@ export const parameters = [
     "tip": "Shapes cutoff through Filter contour amount.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "ampenv.attack",
@@ -1070,7 +1111,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "ampenv.decay",
@@ -1093,7 +1135,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "ampenv.release",
@@ -1116,7 +1159,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "ampenv.sustain",
@@ -1138,7 +1182,8 @@ export const parameters = [
     "tip": "Set zero for a one-shot pluck.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "ampenv.releasetie",
@@ -1160,7 +1205,8 @@ export const parameters = [
     "tip": "Useful for a simple pluck with matching decay and tail.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "ampenv.velocity",
@@ -1182,7 +1228,8 @@ export const parameters = [
     "tip": "Shapes the note loudness.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.priority",
@@ -1218,7 +1265,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.glide",
@@ -1240,7 +1288,8 @@ export const parameters = [
     "tip": "At zero the note changes immediately.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.glidemode",
@@ -1272,7 +1321,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.glidelegato",
@@ -1294,7 +1344,8 @@ export const parameters = [
     "tip": "Use overlapping notes for connected lines.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.retrigger",
@@ -1326,7 +1377,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "master.tune",
@@ -1348,7 +1400,8 @@ export const parameters = [
     "tip": "One hundred cents is one semitone.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "master.reference",
@@ -1371,7 +1424,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "master.drive",
@@ -1393,7 +1447,8 @@ export const parameters = [
     "tip": "Use it to thicken the complete voice.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "global"
+    "modScope": "global",
+    "learnable": true
   },
   {
     "id": "master.limiter",
@@ -1415,7 +1470,8 @@ export const parameters = [
     "tip": "Leave it enabled for normal listening.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.curve",
@@ -1451,7 +1507,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.mode",
@@ -1491,7 +1548,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.polyphony",
@@ -1579,7 +1637,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "unison.enabled",
@@ -1601,7 +1660,8 @@ export const parameters = [
     "tip": "Adds a unison stack to every Poly note. Unison mode always uses the stack.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "unison.count",
@@ -1657,7 +1717,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "unison.detune",
@@ -1679,7 +1740,8 @@ export const parameters = [
     "tip": "Spreads stacked pitches around the played note with a curved distribution.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.spread",
@@ -1701,7 +1763,8 @@ export const parameters = [
     "tip": "Spreads poly and unison voices across the stereo field.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.dna",
@@ -1723,7 +1786,8 @@ export const parameters = [
     "tip": "Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "dna.tuning",
@@ -1745,7 +1809,8 @@ export const parameters = [
     "tip": "Scales this part of the global DNA amount.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "dna.drift",
@@ -1767,7 +1832,8 @@ export const parameters = [
     "tip": "Scales this part of the global DNA amount.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "dna.filter",
@@ -1789,7 +1855,8 @@ export const parameters = [
     "tip": "Scales this part of the global DNA amount.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "dna.envelope",
@@ -1811,7 +1878,8 @@ export const parameters = [
     "tip": "Scales this part of the global DNA amount.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "dna.vca",
@@ -1833,7 +1901,8 @@ export const parameters = [
     "tip": "Scales this part of the global DNA amount.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "dna.asymmetry",
@@ -1855,7 +1924,8 @@ export const parameters = [
     "tip": "Adds a slight waveform asymmetry, scaled by DNA.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "dna.curvature",
@@ -1877,7 +1947,8 @@ export const parameters = [
     "tip": "Adds capacitor-like saw droop, scaled by DNA.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "quality.mode",
@@ -1913,7 +1984,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.fifth",
@@ -1935,7 +2007,8 @@ export const parameters = [
     "tip": "Sets the fifth mixer channel level before saturation.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "mixer.fifth.enabled",
@@ -1957,7 +2030,8 @@ export const parameters = [
     "tip": "Enables the fifth mixer channel.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "input.source",
@@ -1989,7 +2063,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter2.cutoff",
@@ -2012,7 +2087,8 @@ export const parameters = [
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter2.resonance",
@@ -2034,7 +2110,8 @@ export const parameters = [
     "tip": "Raises the secondary filter resonance.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter2.keytrack",
@@ -2056,7 +2133,8 @@ export const parameters = [
     "tip": "Sets secondary filter keyboard tracking, anchored at A4.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter2.mode",
@@ -2096,7 +2174,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "filter2.routing",
@@ -2132,7 +2211,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.mpe",
@@ -2154,7 +2234,8 @@ export const parameters = [
     "tip": "Uses channel 1 as the zone master and following channels for independent note expression.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.members",
@@ -2242,7 +2323,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.bendup",
@@ -2264,7 +2346,8 @@ export const parameters = [
     "tip": "Sets the global pitch-wheel range.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.benddown",
@@ -2286,7 +2369,8 @@ export const parameters = [
     "tip": "Sets the global pitch-wheel range.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.mpebend",
@@ -2308,7 +2392,8 @@ export const parameters = [
     "tip": "Sets the default per-member pitch range; MIDI RPN 0 can override it.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.pressure",
@@ -2330,7 +2415,8 @@ export const parameters = [
     "tip": "Scales pressure-driven amplifier expression for each note.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.slide",
@@ -2352,7 +2438,8 @@ export const parameters = [
     "tip": "Sets per-note CC74 cutoff movement around its neutral centre.",
     "kind": "continuous",
     "modulatable": true,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.velocitycurve",
@@ -2392,7 +2479,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "midi.fixedvelocity",
@@ -2414,7 +2502,8 @@ export const parameters = [
     "tip": "Sets the Fixed velocity curve value.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "audition.loop",
@@ -2436,7 +2525,8 @@ export const parameters = [
     "tip": "Repeats the fixed C++ audition phrase; All notes off stops it.",
     "kind": "switch",
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": false
   },
   {
     "id": "midi.uppermembers",
@@ -2524,7 +2614,8 @@ export const parameters = [
       }
     ],
     "modulatable": false,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc1.pitch",
@@ -2547,7 +2638,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 0.125,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc2.pitch",
@@ -2570,7 +2662,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 0.125,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "osc3.pitch",
@@ -2593,7 +2686,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 0.125,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "amp.level",
@@ -2616,7 +2710,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "voice.pan",
@@ -2639,7 +2734,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "lfo1.rate",
@@ -2663,7 +2759,8 @@ export const parameters = [
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
-    "scale": "log"
+    "scale": "log",
+    "learnable": true
   },
   {
     "id": "lfo1.shape",
@@ -2716,7 +2813,8 @@ export const parameters = [
         "value": 6,
         "label": "Smooth Random"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "lfo1.sync",
@@ -2739,7 +2837,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "lfo1.division",
@@ -2884,7 +2983,8 @@ export const parameters = [
         "value": 29,
         "label": "1/64 triplet"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "lfo1.fade",
@@ -2907,7 +3007,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "lfo"
+    "modScope": "lfo",
+    "learnable": true
   },
   {
     "id": "lfo1.phase",
@@ -2930,7 +3031,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "lfo"
+    "modScope": "lfo",
+    "learnable": true
   },
   {
     "id": "lfo1.bipolar",
@@ -2953,7 +3055,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "lfo1.trigger",
@@ -2990,7 +3093,8 @@ export const parameters = [
         "value": 2,
         "label": "Global"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "lfo1.depth",
@@ -3013,7 +3117,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "lfo"
+    "modScope": "lfo",
+    "learnable": true
   },
   {
     "id": "lfo2.rate",
@@ -3037,7 +3142,8 @@ export const parameters = [
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
-    "scale": "log"
+    "scale": "log",
+    "learnable": true
   },
   {
     "id": "lfo2.shape",
@@ -3090,7 +3196,8 @@ export const parameters = [
         "value": 6,
         "label": "Smooth Random"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "lfo2.sync",
@@ -3113,7 +3220,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "lfo2.division",
@@ -3258,7 +3366,8 @@ export const parameters = [
         "value": 29,
         "label": "1/64 triplet"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "lfo2.fade",
@@ -3281,7 +3390,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "lfo"
+    "modScope": "lfo",
+    "learnable": true
   },
   {
     "id": "lfo2.phase",
@@ -3304,7 +3414,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "lfo"
+    "modScope": "lfo",
+    "learnable": true
   },
   {
     "id": "lfo2.bipolar",
@@ -3327,7 +3438,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "lfo2.trigger",
@@ -3364,7 +3476,8 @@ export const parameters = [
         "value": 2,
         "label": "Global"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "lfo2.depth",
@@ -3387,7 +3500,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "lfo"
+    "modScope": "lfo",
+    "learnable": true
   },
   {
     "id": "modenv.attack",
@@ -3411,7 +3525,8 @@ export const parameters = [
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
-    "scale": "log"
+    "scale": "log",
+    "learnable": true
   },
   {
     "id": "modenv.decay",
@@ -3435,7 +3550,8 @@ export const parameters = [
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
-    "scale": "log"
+    "scale": "log",
+    "learnable": true
   },
   {
     "id": "modenv.sustain",
@@ -3458,7 +3574,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "modenv.release",
@@ -3482,7 +3599,8 @@ export const parameters = [
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
-    "scale": "log"
+    "scale": "log",
+    "learnable": true
   },
   {
     "id": "modenv.loop",
@@ -3505,7 +3623,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "modenv.curve",
@@ -3542,7 +3661,8 @@ export const parameters = [
         "value": 2,
         "label": "Snappy"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "controllers.mix",
@@ -3565,7 +3685,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "controllers.osc",
@@ -3588,7 +3709,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "controllers.filter",
@@ -3611,7 +3733,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "controllers.pitchdepth",
@@ -3634,7 +3757,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "controllers.filterdepth",
@@ -3657,7 +3781,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": true,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "controllers.wheel",
@@ -3680,7 +3805,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "macro1.value",
@@ -3703,7 +3829,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "macro2.value",
@@ -3726,7 +3853,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "macro3.value",
@@ -3749,7 +3877,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "macro4.value",
@@ -3772,7 +3901,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix1.amount",
@@ -3795,7 +3925,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix2.amount",
@@ -3818,7 +3949,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix3.amount",
@@ -3841,7 +3973,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix4.amount",
@@ -3864,7 +3997,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix5.amount",
@@ -3887,7 +4021,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix6.amount",
@@ -3910,7 +4045,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix7.amount",
@@ -3933,7 +4069,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix8.amount",
@@ -3956,7 +4093,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix9.amount",
@@ -3979,7 +4117,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix10.amount",
@@ -4002,7 +4141,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix11.amount",
@@ -4025,7 +4165,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix12.amount",
@@ -4048,7 +4189,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix13.amount",
@@ -4071,7 +4213,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix14.amount",
@@ -4094,7 +4237,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix15.amount",
@@ -4117,7 +4261,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "matrix16.amount",
@@ -4140,7 +4285,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "clock.tempo",
@@ -4154,7 +4300,7 @@ export const parameters = [
     "kind": "continuous",
     "skew": 1,
     "displayFormat": "0.00 BPM",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 10,
     "mutation": {
       "enabled": false
@@ -4163,7 +4309,9 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true,
+    "step": 0.1
   },
   {
     "id": "clock.numerator",
@@ -4177,7 +4325,7 @@ export const parameters = [
     "kind": "integer",
     "skew": 1,
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 10,
     "mutation": {
       "enabled": false
@@ -4186,7 +4334,8 @@ export const parameters = [
     "tip": "Double-click to restore the default.",
     "modulatable": false,
     "modSpan": 1,
-    "modScope": "voice"
+    "modScope": "voice",
+    "learnable": true
   },
   {
     "id": "clock.denominator",
@@ -4200,7 +4349,7 @@ export const parameters = [
     "kind": "choice",
     "skew": 1,
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 10,
     "mutation": {
       "enabled": false
@@ -4227,7 +4376,8 @@ export const parameters = [
         "value": 3,
         "label": "16"
       }
-    ]
+    ],
+    "learnable": true
   },
   {
     "id": "clock.swing",
@@ -4240,7 +4390,7 @@ export const parameters = [
     "default": 50,
     "unit": "",
     "displayFormat": "0.0",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
@@ -4250,7 +4400,8 @@ export const parameters = [
     "kind": "continuous",
     "modulatable": false,
     "modScope": "global",
-    "step": 0.1
+    "step": 0.1,
+    "learnable": true
   },
   {
     "id": "clock.swingdivision",
@@ -4263,7 +4414,7 @@ export const parameters = [
     "default": 0,
     "unit": "",
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
@@ -4274,9 +4425,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Sixteenths",
-      "Eighths"
-    ]
+      {
+        "value": 0,
+        "label": "Sixteenths"
+      },
+      {
+        "value": 1,
+        "label": "Eighths"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "clock.metronome",
@@ -4300,9 +4458,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "clock.clicklevel",
@@ -4324,7 +4489,8 @@ export const parameters = [
     "tip": "Adjust while the transport plays to hear the result.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "global"
+    "modScope": "global",
+    "learnable": true
   },
   {
     "id": "clock.countin",
@@ -4337,20 +4503,27 @@ export const parameters = [
     "default": 0,
     "unit": "",
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
     },
-    "description": "Waits one metrical bar before starting a recording.",
+    "description": "Previews one bar of count-in clicks before the pattern starts.",
     "tip": "Adjust while the transport plays to hear the result.",
     "kind": "enum",
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "One bar"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "One bar"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "clock.source",
@@ -4363,7 +4536,7 @@ export const parameters = [
     "default": 0,
     "unit": "",
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
@@ -4374,9 +4547,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Internal",
-      "MIDI"
-    ]
+      {
+        "value": 0,
+        "label": "Internal"
+      },
+      {
+        "value": 1,
+        "label": "MIDI"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "clock.send",
@@ -4389,7 +4569,7 @@ export const parameters = [
     "default": 0,
     "unit": "",
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
@@ -4400,9 +4580,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "seq.enabled",
@@ -4415,7 +4602,7 @@ export const parameters = [
     "default": 0,
     "unit": "",
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
@@ -4426,9 +4613,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "seq.accent",
@@ -4450,7 +4644,8 @@ export const parameters = [
     "tip": "Adjust while the transport plays to hear the result.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "global"
+    "modScope": "global",
+    "learnable": true
   },
   {
     "id": "seq.transpose",
@@ -4463,7 +4658,7 @@ export const parameters = [
     "default": 0,
     "unit": "",
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
@@ -4474,9 +4669,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "seq.latch",
@@ -4489,7 +4691,7 @@ export const parameters = [
     "default": 0,
     "unit": "",
     "displayFormat": "0.00",
-    "automatable": true,
+    "automatable": false,
     "smoothingMs": 5,
     "mutation": {
       "enabled": false
@@ -4500,9 +4702,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "arp.enabled",
@@ -4526,9 +4735,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "arp.mode",
@@ -4552,13 +4768,32 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Up",
-      "Down",
-      "Up/Down",
-      "As Played",
-      "Random",
-      "Chord"
-    ]
+      {
+        "value": 0,
+        "label": "Up"
+      },
+      {
+        "value": 1,
+        "label": "Down"
+      },
+      {
+        "value": 2,
+        "label": "Up/Down"
+      },
+      {
+        "value": 3,
+        "label": "As Played"
+      },
+      {
+        "value": 4,
+        "label": "Random"
+      },
+      {
+        "value": 5,
+        "label": "Chord"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "arp.octaves",
@@ -4578,10 +4813,11 @@ export const parameters = [
     },
     "description": "Repeats the held notes across octaves.",
     "tip": "Adjust while the transport plays to hear the result.",
-    "kind": "continuous",
+    "kind": "integer",
     "modulatable": false,
     "modScope": "global",
-    "step": 1
+    "step": 1,
+    "learnable": true
   },
   {
     "id": "arp.division",
@@ -4605,16 +4841,44 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "1/32",
-      "1/32 T",
-      "1/16",
-      "1/16 T",
-      "1/8",
-      "1/8 T",
-      "1/4",
-      "1/4 T",
-      "1/2"
-    ]
+      {
+        "value": 0,
+        "label": "1/32"
+      },
+      {
+        "value": 1,
+        "label": "1/32 T"
+      },
+      {
+        "value": 2,
+        "label": "1/16"
+      },
+      {
+        "value": 3,
+        "label": "1/16 T"
+      },
+      {
+        "value": 4,
+        "label": "1/8"
+      },
+      {
+        "value": 5,
+        "label": "1/8 T"
+      },
+      {
+        "value": 6,
+        "label": "1/4"
+      },
+      {
+        "value": 7,
+        "label": "1/4 T"
+      },
+      {
+        "value": 8,
+        "label": "1/2"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "arp.gate",
@@ -4636,7 +4900,8 @@ export const parameters = [
     "tip": "Adjust while the transport plays to hear the result.",
     "kind": "continuous",
     "modulatable": false,
-    "modScope": "global"
+    "modScope": "global",
+    "learnable": true
   },
   {
     "id": "arp.latch",
@@ -4660,9 +4925,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "arp.swing",
@@ -4685,7 +4957,8 @@ export const parameters = [
     "kind": "continuous",
     "modulatable": false,
     "modScope": "global",
-    "step": 0.1
+    "step": 0.1,
+    "learnable": true
   },
   {
     "id": "arp.globalswing",
@@ -4709,9 +4982,16 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
   },
   {
     "id": "arp.chordmemory",
@@ -4735,9 +5015,39 @@ export const parameters = [
     "modulatable": false,
     "modScope": "global",
     "options": [
-      "Off",
-      "On"
-    ]
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ],
+    "learnable": true
+  },
+  {
+    "id": "seq.slidetime",
+    "name": "Sequencer slide time",
+    "shortName": "SLIDE MS",
+    "group": "Transport",
+    "min": 5,
+    "max": 500,
+    "skew": 1,
+    "default": 80,
+    "unit": "ms",
+    "displayFormat": "0.00",
+    "automatable": true,
+    "smoothingMs": 5,
+    "mutation": {
+      "enabled": false
+    },
+    "description": "Sets per-step slide duration without changing the voice glide control.",
+    "tip": "Adjust while the transport plays to hear the result.",
+    "kind": "continuous",
+    "modulatable": false,
+    "modScope": "global",
+    "learnable": true
   }
 ] as const;
 export type ParameterId = (typeof parameters)[number]["id"];

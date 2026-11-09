@@ -1,8 +1,11 @@
 #include "seq/Arpeggiator.h"
-#include "voice/MonoVoice.h"
+#include "Engine.h"
+#include "seq/MidiFile.h"
+#include "seq/ClockMapper.h"
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
 #include <vector>
+#include <iostream>
 using namespace natura::seq;
 namespace {
 struct Hit {std::uint64_t frame;Event event;};
@@ -15,7 +18,7 @@ TEST_CASE("Integer sequencer clock has zero onset drift for ten minutes", "[sequ
     std::uint64_t onset=0,worst=0;for(std::uint64_t frame=0;frame<rate*600ull;frame++){
       seq.tick(clock,50,false,[&](Event e){if(e.kind!=Kind::On)return;const auto ideal=static_cast<std::uint64_t>(std::llround(onset*.25*rate*60/bpm));worst=std::max(worst,frame>ideal?frame-ideal:ideal-frame);++onset;});clock.tick();
     }
-    INFO(rate<<" Hz "<<bpm<<" BPM; "<<onset<<" onsets; max error "<<worst);CHECK(worst==0);CHECK(onset==static_cast<unsigned>(bpm*10*4));CHECK(seq.errors()==0);
+    std::cout<<"CLOCK rate="<<rate<<" bpm="<<bpm<<" seconds=600 onsets="<<onset<<" maxSampleError="<<worst<<"\n";INFO(rate<<" Hz "<<bpm<<" BPM; "<<onset<<" onsets; max error "<<worst);CHECK(worst==0);CHECK(onset==static_cast<unsigned>(bpm*10*4));CHECK(seq.errors()==0);
   }
 }
 TEST_CASE("Swing micro timing ratchets gates and ties land on their samples", "[sequencer][timing]"){
@@ -31,6 +34,7 @@ TEST_CASE("Probability and ratchets are seeded over ten thousand steps", "[seque
   for(unsigned trial=0;trial<2;trial++){Clock clock;clock.prepare(44100);clock.tempo(300);clock.play(true);Sequencer seq;seq.prepare();seq.seed(42);active(seq.patterns[0],1);seq.patterns[0].set(static_cast<unsigned>(PatternField::division),0);seq.patterns[0].steps[0].set(static_cast<unsigned>(StepField::probability),50);seq.patterns[0].steps[0].set(static_cast<unsigned>(StepField::ratchet),4);
     for(unsigned frame=0;frame<11025000;frame++){seq.tick(clock,50,false,[&](Event e){if(e.kind==Kind::On){++counts[trial];hashes[trial]=hashes[trial]*1099511628211ull+frame;}});clock.tick();}CHECK(seq.errors()==0);
   }
+  std::cout<<"PROBABILITY steps=10000 played="<<counts[0]/4<<" percent="<<counts[0]/400.0<<" hash="<<hashes[0]<<"\n";
   CHECK(counts[0]>=19200);CHECK(counts[0]<=20800);CHECK(counts[0]%4==0);CHECK(counts[0]==counts[1]);CHECK(hashes[0]==hashes[1]);
 }
 TEST_CASE("Tempo jumps and ramps preserve continuous musical position", "[sequencer][timing]"){
@@ -74,7 +78,86 @@ TEST_CASE("Incoming MIDI clock acquires within two bars despite timestamp jitter
       if(clock.beat()>=8)worst=std::max(worst,std::abs(clock.tempo()-bpm)/bpm*100);
       clock.tick();
     }
-    INFO(bpm<<" BPM maximum error after two bars "<<worst<<" percent");CHECK(worst<=.5);CHECK(clock.lockedTempo()==Catch::Approx(bpm).epsilon(.005));
+    std::cout<<"MIDI_IN bpm="<<bpm<<" jitterMs=0.5 maxErrorAfterTwoBarsPercent="<<worst<<"\n";INFO(bpm<<" BPM maximum error after two bars "<<worst<<" percent");CHECK(worst<=.5);CHECK(clock.lockedTempo()==Catch::Approx(bpm).epsilon(.005));
     clock.seek(32);CHECK(clock.beat()==8);clock.stop();auto beat=clock.beat();clock.tick();CHECK(clock.beat()==beat);clock.play();clock.tick();CHECK(clock.beat()>beat);
   }
+}
+TEST_CASE("MIDI song primitives round trip notes velocities and gates exactly", "[sequencer][midi-file]"){
+  MidiFile file;file.count=1024;file.bpm=174;file.numerator=7;file.denominator=8;
+  for(unsigned i=0;i<file.count;i++)file.notes[i]={i*6000,(i%5)*1200,48+i%36,32+i%96,i%16};
+  REQUIRE(file.write());MidiFile imported;REQUIRE(imported.read({file.bytes.data(),file.size}));REQUIRE(imported.count==file.count);for(unsigned i=0;i<file.count;i++)CHECK(imported.notes[i]==file.notes[i]);CHECK(imported.bpm==Catch::Approx(174).epsilon(.00001));CHECK(imported.numerator==7);CHECK(imported.denominator==8);
+  Pattern p;p.set(static_cast<unsigned>(PatternField::length),64);REQUIRE(imported.toPattern(p));for(unsigned i=0;i<64;i++){CHECK(p.steps[i].notes[0]==file.notes[i].note);CHECK(p.steps[i].get(StepField::velocity)==file.notes[i].velocity);CHECK(p.steps[i].get(StepField::gate)==Catch::Approx((i%5)*20));}
+  for(unsigned size:{0u,3u,13u,21u,file.size-1})CHECK_FALSE(imported.read({file.bytes.data(),size}));
+  auto original=file.bytes[12];file.bytes[12]=0x80;CHECK_FALSE(imported.read({file.bytes.data(),file.size}));file.bytes[12]=original;file.bytes[12]=0;file.bytes[13]=1;CHECK_FALSE(imported.read({file.bytes.data(),file.size}));
+}
+TEST_CASE("Transport drives the voice engine and preserves timestamped MIDI messages", "[sequencer][integration]"){
+  natura::Engine engine;REQUIRE(engine.prepare(48000));engine.setParameter(natura::index(natura::Param::seq_enabled),1);engine.setParameter(natura::index(natura::Param::clock_send),1);engine.setPower(true);active(engine.sequencer().patterns[0]);
+  REQUIRE(engine.transport(natura::Engine::Transport::Restart));std::vector<natura::Engine::MidiOut> messages;for(unsigned i=0;i<48000/128+1;i++){REQUIRE(engine.render(128));natura::Engine::MidiOut event;while(engine.popMidiOut(event))if(event.status)messages.push_back(event);}
+  REQUIRE(messages.size()>40);CHECK(messages[0].status==0xfa);for(unsigned i=1;i<messages.size();i++){CHECK(messages[i].status==0xf8);CHECK(messages[i].frame==5760+(i-1)*1000);}CHECK(engine.activeVoices()>0);CHECK(engine.eventErrors()==0);
+  engine.setParameter(natura::index(natura::Param::clock_send),0);REQUIRE(engine.transport(natura::Engine::Transport::Stop));REQUIRE(engine.render(128));auto beat=engine.transportClock().beat();REQUIRE(engine.render(128));CHECK(engine.transportClock().beat()==beat);
+  engine.setParameter(natura::index(natura::Param::clock_source),1);REQUIRE(engine.midi(0xf2,32,0));REQUIRE(engine.midi(0xfb,0,0));REQUIRE(engine.render(1));CHECK(engine.transportClock().beat()>8);REQUIRE(engine.midi(0xfc,0,0));REQUIRE(engine.render(1));CHECK_FALSE(engine.transportClock().running());
+  REQUIRE(engine.setStepEntry(5,true));REQUIRE(engine.noteOn(67,91));REQUIRE(engine.render(1));CHECK(engine.sequencer().patterns[0].steps[5].notes[0]==67);CHECK(engine.sequencer().patterns[0].steps[5].get(StepField::velocity)==91);
+}
+TEST_CASE("Per-step slide glides without changing the base glide parameter", "[sequencer][integration]"){
+  natura::Values values;for(unsigned i=0;i<values.size();i++)values[i]=natura::parameters[i].initial;values[natura::index(natura::Param::voice_glide)]=0;
+  natura::MonoVoice voice;voice.prepare(48000,4);voice.noteOn(48,100,false,values);for(unsigned i=0;i<500;i++)voice.beginFrame(values);CHECK(voice.pitch()==48);
+  voice.noteOn(60,100,true,values,.08);for(unsigned i=0;i<1000;i++)voice.beginFrame(values);CHECK(voice.pitch()>48);CHECK(voice.pitch()<60);for(unsigned i=0;i<3000;i++)voice.beginFrame(values);CHECK(voice.pitch()==60);CHECK(values[natura::index(natura::Param::voice_glide)]==0);
+}
+TEST_CASE("Forecast MIDI timestamps follow real tempo edits without cancellation", "[sequencer][midi-clock]"){
+  natura::Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.setParameter(natura::index(natura::Param::clock_send),1));REQUIRE(engine.transport(natura::Engine::Transport::Restart));
+  std::vector<natura::Engine::MidiOut> events;std::vector<double> beats(60000),tempos(60000);std::vector<bool> running(60000);
+  for(unsigned frame=0;frame<60000;frame++){
+    if(frame==10000)REQUIRE(engine.setParameter(natura::index(natura::Param::clock_tempo),174));
+    if(frame==16000)REQUIRE(engine.setParameter(natura::index(natura::Param::clock_tempo),60));
+    if(frame==45000)REQUIRE(engine.transport(natura::Engine::Transport::Stop));
+    REQUIRE(engine.render(1));const auto& clock=engine.transportClock();running[frame]=clock.running();beats[frame]=clock.beat()-(clock.running()?clock.tempo()/(60*48000):0);tempos[frame]=clock.tempo();natura::Engine::MidiOut event;while(engine.popMidiOut(event))if(event.status)events.push_back(event);
+  }
+  unsigned pulses=0,starts=0,stops=0;std::uint64_t last=0;double worst=0;
+  for(const auto& event:events){if(event.status==0xfa){CHECK(event.frame==5760);++starts;}if(event.status==0xfc){CHECK(event.frame==50760);++stops;}if(event.status==0xf8){REQUIRE(event.frame<beats.size());CHECK(running[event.frame]);CHECK(event.frame>last);last=event.frame;const double beat=beats[event.frame];worst=std::max(worst,std::abs(beat-std::round(beat*24)/24)*48000*60/tempos[event.frame]);++pulses;}}
+  std::cout<<"MIDI_OUT pulses="<<pulses<<" maxSampleError="<<worst<<" tempoEdits=2\n";INFO("Maximum clock pulse error in samples: "<<worst);CHECK(worst<=.500001);CHECK(pulses>30);CHECK(starts==1);CHECK(stops==1);CHECK(engine.eventErrors()==0);
+}
+TEST_CASE("Count in lasts exactly one metrical bar", "[sequencer][integration]"){
+  for(auto meter:std::array<std::array<unsigned,2>,5>{{{4,4},{3,4},{5,4},{6,8},{7,8}}}){
+    natura::Engine engine;REQUIRE(engine.prepare(48000));active(engine.sequencer().patterns[0]);engine.setParameter(natura::index(natura::Param::seq_enabled),1);engine.setParameter(natura::index(natura::Param::clock_tempo),300);engine.setParameter(natura::index(natura::Param::clock_numerator),meter[0]);engine.setParameter(natura::index(natura::Param::clock_denominator),meter[1]==8?2:1);engine.setParameter(natura::index(natura::Param::clock_countin),1);engine.setPower(true);REQUIRE(engine.transport(natura::Engine::Transport::Play));
+    const unsigned start=static_cast<unsigned>(48000*60/300.*meter[0]*4/meter[1]);for(unsigned i=0;i<start;i++){REQUIRE(engine.render(1));CHECK(engine.activeVoices()==0);}REQUIRE(engine.render(1));CHECK(engine.activeVoices()>0);CHECK_FALSE(engine.countingIn());CHECK(engine.eventErrors()==0);
+  }
+}
+TEST_CASE("Switching live routing cannot strand a held keyboard note", "[sequencer][integration]"){
+  natura::Engine engine;REQUIRE(engine.prepare(48000));engine.setParameter(natura::index(natura::Param::ampenv_release),.005f);engine.setPower(true);REQUIRE(engine.noteOn(48,100));REQUIRE(engine.render(1024));engine.setParameter(natura::index(natura::Param::arp_enabled),1);REQUIRE(engine.render(128));REQUIRE(engine.noteOff(48));REQUIRE(engine.render(128));engine.setParameter(natura::index(natura::Param::arp_enabled),0);for(unsigned i=0;i<30;i++)REQUIRE(engine.render(4096));CHECK(engine.activeVoices()==0);CHECK(engine.eventErrors()==0);
+  REQUIRE(engine.learn(natura::index(natura::Param::clock_tempo),false,true));REQUIRE(engine.midi(0xb0,22,64));REQUIRE(engine.render(128));CHECK(engine.midiLearn().mappings[0].parameter==natura::index(natura::Param::clock_tempo));CHECK_FALSE(engine.sequencer().lock(0,0,0,natura::index(natura::Param::clock_tempo),120,true));
+}
+TEST_CASE("Live division edits and song position do not catch up stale steps", "[sequencer][timing]"){
+  Clock clock;clock.prepare(48000);clock.play(true);Sequencer seq;seq.prepare();active(seq.patterns[0]);for(unsigned i=0;i<25000;i++){seq.tick(clock,50,false,[](Event){});clock.tick();}seq.settings(0,static_cast<unsigned>(PatternField::division),0);unsigned on=0;seq.tick(clock,50,false,[&](Event e){if(e.kind==Kind::On)++on;});CHECK(on==1);CHECK(seq.errors()==0);
+  seq.release([](Event){});clock.seek(9);seq.seek(clock.beat());unsigned first=~0u;seq.tick(clock,50,false,[&](Event e){if(e.kind==Kind::Step)first=e.a;});CHECK(first==2);CHECK(seq.errors()==0);
+}
+TEST_CASE("Arpeggiator sustain retains released keys until the pedal rises", "[sequencer][arp]"){
+  Arpeggiator arp;arp.prepare();arp.note(60,100,0,false);arp.sustain(0,true,false);arp.note(60,0,0,false);CHECK(arp.hasNotes());arp.sustain(0,false,false);CHECK_FALSE(arp.hasNotes());arp.note(64,100,1,false);arp.sustain(1,true,false);arp.note(64,0,1,false);CHECK(arp.hasNotes());arp.clearChannel(1);CHECK_FALSE(arp.hasNotes());
+}
+TEST_CASE("Accent adds a measured contour octave even with zero base contour", "[sequencer][integration]"){
+  natura::Values p;for(unsigned i=0;i<p.size();i++)p[i]=natura::parameters[i].initial;p[natura::index(natura::Param::filter_contour)]=0;p[natura::index(natura::Param::filter_cutoff)]=500;p[natura::index(natura::Param::filter_keytrack)]=0;p[natura::index(natura::Param::filterenv_sustain)]=1;p[natura::index(natura::Param::filterenv_attack)]=.001;
+  natura::MonoVoice plain,accent;plain.prepare(48000,4);accent.prepare(48000,4);plain.noteOn(48,100,false,p);accent.noteOn(48,100,false,p,0,1);for(unsigned i=0;i<480;i++){plain.beginFrame(p);accent.beginFrame(p);}const double ratio=accent.cutoff()/plain.cutoff();std::cout<<"ACCENT fullAmountCutoffRatio="<<ratio<<"\n";CHECK(ratio==Catch::Approx(2).margin(.00001));
+}
+TEST_CASE("Tempo entry uses the generated tenth BPM quantum", "[sequencer][timing]"){
+  natura::Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.setParameter(natura::index(natura::Param::clock_tempo),121.24f));REQUIRE(engine.render(1));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==Catch::Approx(121.2).margin(.00001));CHECK(engine.transportClock().tempo()==Catch::Approx(121.2));
+}
+TEST_CASE("Slide belongs to the outgoing step and Tie preserves mono envelopes", "[sequencer][integration]"){
+  Clock clock;clock.prepare(48000);clock.play(true);Sequencer seq;seq.prepare();active(seq.patterns[0],2);seq.edit(0,0,static_cast<unsigned>(StepField::note),48);seq.edit(0,1,static_cast<unsigned>(StepField::note),55);seq.edit(0,0,static_cast<unsigned>(StepField::slide),1);auto events=run(seq,clock,6001);std::vector<Hit> on,off;for(auto hit:events){if(hit.event.kind==Kind::On)on.push_back(hit);if(hit.event.kind==Kind::Off)off.push_back(hit);}REQUIRE(on.size()==2);CHECK_FALSE(on[0].event.slide);CHECK(on[1].event.slide);CHECK(on[1].event.legato);REQUIRE(off.size()==1);CHECK(off[0].frame==6000);CHECK(off[0].event.a==48);
+  natura::Values p;for(unsigned i=0;i<p.size();i++)p[i]=natura::parameters[i].initial;natura::MonoVoice voice;voice.prepare(48000,4);voice.noteOn(48,100,false,p);for(unsigned i=0;i<48000;i++)voice.beginFrame(p);const auto level=voice.level();voice.noteOn(55,100,true,p,0,0,true);voice.beginFrame(p);CHECK(voice.pitch()==55);CHECK(voice.level()==Catch::Approx(level).margin(1e-10));
+}
+TEST_CASE("Eighth swing in seven eight keeps the downbeat fixed", "[sequencer][timing]"){
+  Clock clock;clock.prepare(48000);clock.play(true);Sequencer seq;seq.prepare();active(seq.patterns[0],7);seq.settings(0,static_cast<unsigned>(PatternField::division),4);std::vector<unsigned> on;
+  for(unsigned frame=0;frame<84001;frame++){seq.tick(clock,75,true,[&](Event e){if(e.kind==Kind::On)on.push_back(frame);},3.5);clock.tick();}CHECK(on==std::vector<unsigned>{0,18000,24000,42000,48000,66000,72000,84000});CHECK(seq.errors()==0);
+}
+TEST_CASE("MIDI import preserves long ties and rejects incompatible chords atomically", "[sequencer][midi-file]"){
+  MidiFile file;file.count=1;file.notes[0]={0,15000,60,91,0};Pattern p;REQUIRE(file.toPattern(p));CHECK(p.length()==3);CHECK(p.steps[0].get(StepField::tie)==1);CHECK(p.steps[1].get(StepField::tie)==1);CHECK(p.steps[2].get(StepField::gate)==50);CHECK(p.steps[2].get(StepField::tie)==0);
+  file.count=2;file.notes[1]={0,3000,64,100,0};CHECK_FALSE(file.toPattern(p));CHECK(p.length()==3);CHECK(p.steps[0].notes[0]==60);CHECK(p.steps[0].noteCount==1);
+}
+TEST_CASE("Step entry releases live keys and the polymeter project has real lane routes", "[sequencer][integration]"){
+  natura::Engine engine;REQUIRE(engine.prepare(48000));engine.setParameter(natura::index(natura::Param::ampenv_release),.005f);engine.setPower(true);REQUIRE(engine.noteOn(48,100));REQUIRE(engine.render(1024));REQUIRE(engine.setStepEntry(3,true));REQUIRE(engine.noteOff(48));for(unsigned i=0;i<30;i++)REQUIRE(engine.render(4096));CHECK(engine.activeVoices()==0);
+  REQUIRE(engine.loadSequence(3));unsigned lanes=0;for(const auto& route:engine.modulation().routes)if(route.source==static_cast<unsigned>(natura::mod::Source::SeqLane1)||route.source==static_cast<unsigned>(natura::mod::Source::SeqLane2))++lanes;CHECK(lanes==2);REQUIRE(engine.transport(natura::Engine::Transport::Restart));REQUIRE(engine.render(4096));CHECK(engine.modulationSource(static_cast<unsigned>(natura::mod::Source::SeqLane2))==1);CHECK(engine.eventErrors()==0);
+}
+TEST_CASE("Block quantized host anchors do not jitter MIDI pulse timestamps", "[sequencer][midi-clock]"){
+  natura::seq::ClockMapper mapper;REQUIRE(mapper.prepare(48000));for(unsigned i=0;i<100;i++)mapper.observe(i*20.+(i%2?8:-8),i*.02);
+  double last=0,worst=0;for(unsigned i=0;i<10000;i++){const double truth=i*.001;mapper.observe(i*(1000./48)+truth+(i%2?8:-8),i/48.);const double stamp=mapper.timestamp(i*1000.);if(i)worst=std::max(worst,std::abs(stamp-last-1000./48));last=stamp;}std::cout<<"HOST_MAP maxIntervalJitterMs="<<worst<<" offsetErrorMs="<<last-(9999*(1000./48)+9.999)<<"\n";CHECK(worst<=.050001);CHECK(std::abs(last-(9999*(1000./48)+9.999))<1);
+  mapper.reset();mapper.observe(100000,1);CHECK(mapper.timestamp(48000)==100000);
 }

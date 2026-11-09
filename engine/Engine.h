@@ -1,6 +1,7 @@
 #pragma once
 #include "voice/VoiceBank.h"
 #include "mod/MidiLearn.h"
+#include "seq/Arpeggiator.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -23,7 +24,7 @@ public:
   bool keyboard(unsigned key,bool down) noexcept;
   int keyboardOctave()const noexcept {return keyboardOctave_;}
   unsigned keyboardVelocity()const noexcept {return keyboardVelocity_;}
-  void allNotesOff() noexcept;
+  void allNotesOff(bool hard=true) noexcept;
   bool loadBasicPatch(unsigned patch) noexcept;
   bool holdFixture() noexcept;
   bool playDemo() noexcept;
@@ -62,8 +63,25 @@ public:
   const mod::MidiLearn& midiLearn()const noexcept{return learn_;}
   unsigned exportMappings(char* output,unsigned capacity)const noexcept{return learn_.write(output,capacity);}
   bool importMappings(std::string_view text)noexcept;
+  enum class Transport {Play,Stop,Restart,Continue,Tap};
+  bool transport(Transport command,unsigned offset=0)noexcept;
+  const seq::Clock& transportClock()const noexcept{return transportClock_;}
+  seq::Sequencer& sequencer()noexcept{return sequencer_;}
+  const seq::Sequencer& sequencer()const noexcept{return sequencer_;}
+  bool selectPattern(unsigned pattern,unsigned boundary)noexcept;
+  bool loadSequence(unsigned fixture)noexcept;
+  bool captureChord()noexcept{const bool ok=arp_.capture();if(ok)++sequenceRevision_;return ok;}
+  const seq::Arpeggiator& arpeggiator()const noexcept{return arp_;}
+  bool countingIn()const noexcept{return transportClock_.running()&&!transportClock_.reached(sequenceStartBeat_);}
+  bool setStepEntry(unsigned step,bool enabled)noexcept {if(step>=seq::stepCount)return false;entryStep_=step;stepEntry_=enabled;return true;}
+  struct MidiOut {std::uint64_t frame{};unsigned status{},one{},two{};};
+  bool popMidiOut(MidiOut& event)noexcept;
+  double midiHostOffset()const noexcept{return hostFrame_;}
+  bool sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f)noexcept;
+  unsigned sequenceRevision()const noexcept{return sequenceRevision_+sequencer_.revision();}
+  bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
 private:
-  enum class Kind {Note,Midi};
+  enum class Kind {Note,Midi,Transport,Tempo};
   struct Event {std::uint64_t frame;Kind kind;unsigned status,one,two;};
   struct Channel {
     unsigned bend{8192},pressure{},slide{64},volume{127},expression{127},pan{64},wheel{};
@@ -71,6 +89,8 @@ private:
     bool pedal{},wheelSeen{};
   };
   bool enqueue(Event event) noexcept;
+  bool enqueueClock(Event event)noexcept;
+  void forecastMidi()noexcept;
   void dispatch(const Event& event) noexcept;
   void controller(unsigned channel,unsigned cc,unsigned value) noexcept;
   void configureZones() noexcept;
@@ -81,6 +101,12 @@ private:
   void transition(const Topology& topology) noexcept;
   bool scheduleDemo() noexcept;
   void applyPatch(unsigned patch,bool queued)noexcept;
+  void performNote(unsigned note,unsigned velocity,unsigned channel,unsigned releaseVelocity=64)noexcept;
+  void timing()noexcept;
+  void sequenceEvent(seq::Event event)noexcept;
+  void arpEvent(seq::Event event)noexcept;
+  void runTransport(Transport command)noexcept;
+  void midiOut(unsigned status,unsigned one=0,unsigned two=0,std::uint64_t frame=~std::uint64_t{})noexcept;
   Values values_{},targets_{},steps_{},oldValues_{};
   std::uint64_t valueEpoch_{1},oldValueEpoch_{1};
   std::array<std::uint32_t,parameters.size()> remaining_{};
@@ -103,5 +129,16 @@ private:
   unsigned stateRevision_{};
   mod::MidiLearn learn_{},learnStaging_{};
   Values queuedValues_{};std::array<bool,parameters.size()> queuedOverrides_{};
+  seq::Clock transportClock_{};seq::Sequencer sequencer_{};seq::Arpeggiator arp_{};
+  std::array<MidiOut,256> midiOutput_{};unsigned midiOutputRead_{},midiOutputWrite_{};
+  std::array<std::array<bool,128>,VoiceBank::channels> transposeHeld_{};
+  std::array<double,seq::laneCount> laneValues_{};
+  double transportTempo_{-1},sequenceStartBeat_{},nextClick_{},clickPhase_{},clickEnvelope_{},clickFrequency_{1000};
+  std::uint64_t nextClockPulse_{},lastTap_{~std::uint64_t{}};std::array<std::uint64_t,4> taps_{};unsigned tapCount_{},entryStep_{};
+  bool sequenceEnabled_{},arpEnabled_{},stepEntry_{},clockSend_{};
+  std::array<unsigned,seq::lockCount> activeLocks_{};std::array<double,seq::lockCount> lockBases_{};unsigned activeLockCount_{};
+  unsigned sequenceRevision_{},lastInputRoute_{};
+  seq::Clock forecastClock_{};std::uint64_t forecastFrame_{},forecastPulse_{},lastScheduledStart_{};
+  std::array<Event,256> forecastEvents_{};unsigned forecastEventCount_{};bool forecasting_{},applyingTempo_{};
 };
 }

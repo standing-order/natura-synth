@@ -157,7 +157,7 @@ Generated from params/parameters.json. Only implemented controls are exposed. Gr
 | clock.swingdivision | Swing subdivision | 0 to 1  | 0 | Chooses sixteenth or eighth swing. Adjust while the transport plays to hear the result. |
 | clock.metronome | Metronome | 0 to 1  | 0 | Enables the synthesized beat click. Adjust while the transport plays to hear the result. |
 | clock.clicklevel | Metronome level | 0 to 1  | 0.2 | Sets the synthesized metronome level. Adjust while the transport plays to hear the result. |
-| clock.countin | Count-in | 0 to 1  | 0 | Waits one metrical bar before starting a recording. Adjust while the transport plays to hear the result. |
+| clock.countin | Count-in | 0 to 1  | 0 | Previews one bar of count-in clicks before the pattern starts. Adjust while the transport plays to hear the result. |
 | clock.source | Clock source | 0 to 1  | 0 | Selects the internal clock or incoming MIDI clock. Adjust while the transport plays to hear the result. |
 | clock.send | Send MIDI clock | 0 to 1  | 0 | Sends 24 clock pulses per quarter and transport messages. Adjust while the transport plays to hear the result. |
 | seq.enabled | Sequencer | 0 to 1  | 0 | Routes the playing pattern to the voices or arpeggiator. Adjust while the transport plays to hear the result. |
@@ -173,3 +173,4 @@ Generated from params/parameters.json. Only implemented controls are exposed. Gr
 | arp.swing | Arpeggiator swing | 50 to 75  | 50 | Sets the arp swing when global following is disabled. Adjust while the transport plays to hear the result. |
 | arp.globalswing | Follow global swing | 0 to 1  | 1 | Uses the transport swing for the arpeggiator. Adjust while the transport plays to hear the result. |
 | arp.chordmemory | Chord memory | 0 to 1  | 0 | Transposes the captured chord from a single key. Adjust while the transport plays to hear the result. |
+| seq.slidetime | Sequencer slide time | 5 to 500 ms | 80 | Sets per-step slide duration without changing the voice glide control. Adjust while the transport plays to hear the result. |

@@ -1,9 +1,17 @@
 #include "Engine.h"
 #include "patch/BasicPatches.h"
+#include "seq/Fixtures.h"
+#include "seq/MidiPattern.h"
 namespace {
 natura::Engine engine;std::array<char,natura::mod::stateBytes> state;
 constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
-std::array<double,stateOffset+4> telemetry{};
+constexpr unsigned timingOffset=stateOffset+4;
+std::array<double,timingOffset+12> telemetry{};
+constexpr unsigned seqWidth=6+natura::seq::chordNotes+natura::seq::patternCount+natura::seq::patternFields.size()+natura::seq::lockCount+natura::seq::stepCount*(natura::seq::stepFields.size()+natura::seq::polyphony+1+natura::seq::laneCount+natura::seq::lockCount*2);
+std::array<double,seqWidth> seqState{};
+std::array<double,256*4> midiOutput{};
+natura::seq::MidiFile midiFile; natura::seq::Sequencer midiScratch;
+constexpr auto noteNames=[] {std::array<std::array<char,8>,128> names{};constexpr auto pitch=natura::seq::rootNames;for(unsigned n=0;n<128;n++){unsigned at=0;for(unsigned i=0;pitch[n%12][i];i++)names[n][at++]=pitch[n%12][i];if(n<12){names[n][at++]='-';names[n][at++]='1';}else names[n][at++]=static_cast<char>('0'+n/12-1);}return names;}();
 }
 extern "C" {
 int natura_init(double rate) { return engine.prepare(rate); }
@@ -80,6 +88,30 @@ unsigned natura_state_capacity(){return state.size();}
 int natura_macro_label_set(unsigned m,unsigned bytes){return bytes<=state.size()&&engine.setMacroLabel(m,state.data(),bytes);}
 unsigned natura_mappings_export(){return engine.exportMappings(state.data(),state.size());}
 int natura_mappings_import(unsigned bytes){return bytes<=state.size()&&engine.importMappings({state.data(),bytes});}
+int natura_seq_command(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f){return engine.sequenceCommand(op,a,b,c,d,e,f);}
+unsigned natura_seq_state_count(){return seqState.size();}
+const double* natura_seq_state(){
+  unsigned at=0;const auto put=[&](double v){seqState[at++]=v;};const auto& seq=engine.sequencer();const auto& pattern=seq.patterns[seq.selected()];
+  put(engine.sequenceRevision());put(seq.selected());put(seq.queued());put(engine.stepEntry());put(engine.entryStep());put(engine.arpeggiator().chordCount());
+  for(unsigned i=0;i<natura::seq::chordNotes;i++)put(engine.arpeggiator().chord(i));
+  for(const auto& p:seq.patterns){bool filled=false;for(const auto& step:p.steps)filled|=step.get(natura::seq::StepField::on)>.5;put(filled);}
+  for(auto value:pattern.values)put(value);for(auto p:pattern.lockParameters)put(p);
+  for(const auto& step:pattern.steps){for(auto v:step.values)put(v);for(auto n:step.notes)put(n);put(step.noteCount);for(auto v:step.lanes)put(v);for(auto v:step.locks)put(v);for(bool b:step.locked)put(b);}
+  return seqState.data();
+}
+const char* natura_seq_note_name(unsigned note){return note<128?noteNames[note].data():"";}
+unsigned natura_seq_fixture_count(){return natura::seq::fixtures.size();}
+const char* natura_seq_fixture(unsigned index,unsigned kind){if(index>=natura::seq::fixtures.size())return "";return kind?natura::seq::fixtures[index].description:natura::seq::fixtures[index].name;}
+const double* natura_midi_output(){return midiOutput.data();}
+unsigned natura_midi_output_update(){unsigned count=0;natura::Engine::MidiOut event;while(count<256&&engine.popMidiOut(event)){const unsigned at=count++*4;midiOutput[at]=event.frame+engine.midiHostOffset();midiOutput[at+1]=event.status;midiOutput[at+2]=event.one;midiOutput[at+3]=event.two;}return count;}
+std::uint8_t* natura_midi_file_buffer(){return midiFile.bytes.data();}
+unsigned natura_midi_file_capacity(){return midiFile.bytes.size();}
+int natura_midi_file_read(unsigned bytes){return bytes<=midiFile.bytes.size()&&midiFile.read({midiFile.bytes.data(),bytes});}
+unsigned natura_midi_file_write(){return midiFile.write()?midiFile.size:0;}
+int natura_midi_file_config(unsigned count,double bpm,unsigned numerator,unsigned denominator){if(count>midiFile.notes.size()||!std::isfinite(bpm))return 0;midiFile.count=count;midiFile.bpm=bpm;midiFile.numerator=numerator;midiFile.denominator=denominator;return 1;}
+int natura_midi_file_set(unsigned i,unsigned tick,unsigned duration,unsigned note,unsigned velocity,unsigned channel){if(i>=midiFile.notes.size()||note>127||velocity<1||velocity>127||channel>15)return 0;midiFile.notes[i]={tick,duration,note,velocity,channel};return 1;}
+double natura_midi_file_value(unsigned kind,unsigned i){if(kind==0)return midiFile.count;if(kind==1)return midiFile.bpm;if(kind==2)return midiFile.numerator;if(kind==3)return midiFile.denominator;if(i>=midiFile.count)return 0;const auto& note=midiFile.notes[i];return kind==4?note.tick:kind==5?note.duration:kind==6?note.note:kind==7?note.velocity:note.channel;}
+unsigned natura_pattern_midi_export(unsigned pattern,unsigned seed){if(pattern>=natura::seq::patternCount)return 0;return natura::seq::exportPatternMidi(engine.sequencer().patterns[pattern],midiFile,midiScratch,engine.target(natura::index(natura::Param::clock_tempo)),engine.target(natura::index(natura::Param::clock_swing)),engine.target(natura::index(natura::Param::clock_swingdivision))>.5,engine.target(natura::index(natura::Param::seq_accent)),seed,static_cast<unsigned>(engine.target(natura::index(natura::Param::clock_numerator))),2u<<static_cast<unsigned>(engine.target(natura::index(natura::Param::clock_denominator))))?midiFile.size:0;}
 const double* natura_telemetry(){return telemetry.data();}
 unsigned natura_telemetry_count(){return telemetry.size();}
 void natura_update_telemetry(){
@@ -90,5 +122,7 @@ void natura_update_telemetry(){
   for(unsigned i=0;i<natura::parameters.size();i++){telemetry[80+i]=engine.target(i);telemetry[liveOffset+i]=engine.modulationValue(i);}
   for(unsigned i=0;i<natura::mod::sourceCount;i++)telemetry[sourceOffset+i]=engine.modulationSource(i);
   telemetry[stateOffset]=engine.stateRevision();telemetry[stateOffset+1]=engine.midiLearn().revision();telemetry[stateOffset+2]=engine.midiLearn().armed();
+  const auto& clock=engine.transportClock();const auto& seq=engine.sequencer();
+  telemetry[timingOffset]=clock.running();telemetry[timingOffset+1]=clock.beat();telemetry[timingOffset+2]=seq.selected();telemetry[timingOffset+3]=seq.queued();telemetry[timingOffset+4]=seq.step();telemetry[timingOffset+5]=engine.sequenceRevision();telemetry[timingOffset+6]=seq.lanePosition(0);telemetry[timingOffset+7]=seq.lanePosition(1);telemetry[timingOffset+8]=clock.tempo();telemetry[timingOffset+9]=clock.lockedTempo();telemetry[timingOffset+10]=engine.countingIn();telemetry[timingOffset+11]=engine.arpeggiator().chordCount();
 }
 }

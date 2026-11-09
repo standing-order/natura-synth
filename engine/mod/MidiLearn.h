@@ -8,7 +8,7 @@ class MidiLearn {
 public:
   std::array<Mapping,learnMappings> mappings{};
   bool arm(unsigned parameter,unsigned scope,bool omni,double low,double high)noexcept {
-    if(parameter>=parameters.size()||!parameters[parameter].automatable||!std::isfinite(low)||!std::isfinite(high))return false;
+    if(parameter>=parameters.size()||!parameters[parameter].learnable||!std::isfinite(low)||!std::isfinite(high))return false;
     pending_={parameter,0,omni?16u:0u,scope,std::clamp(low,0.0,1.0),std::clamp(high,0.0,1.0)};armed_=true;return true;
   }
   void cancel()noexcept {armed_=false;}
@@ -52,7 +52,7 @@ public:
       if(count==learnMappings)return false;
       const auto end=text.find('\n');if(end==std::string_view::npos)return false;
       auto row=text.substr(0,end);text.remove_prefix(end+1);const auto id=token(row);unsigned p=0;while(p<parameters.size()&&parameters[p].id!=id)++p;
-      if(p==parameters.size()||!parameters[p].automatable)return false;
+      if(p==parameters.size()||!parameters[p].learnable)return false;
       std::array<std::uint64_t,5> numbers{};
       for(auto& n:numbers){const auto t=token(row);const auto r=std::from_chars(t.data(),t.data()+t.size(),n,16);if(t.empty()||r.ec!=std::errc{}||r.ptr!=t.data()+t.size())return false;}
       const double lo=std::bit_cast<double>(numbers[3]),hi=std::bit_cast<double>(numbers[4]);

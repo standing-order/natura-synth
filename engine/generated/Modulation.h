@@ -4,9 +4,9 @@
 namespace natura::mod {
 inline constexpr unsigned slots=16,macroCount=4,macroTargets=8,labelCodepoints=16,labelBytes=64,learnMappings=64,stateBytes=16384;
 inline constexpr double assignmentAmount=0.25;
-enum class Source : unsigned { None, Lfo1, Lfo2, Osc3, Noise, FilterEnv, AmpEnv, ModEnv, Velocity, ReleaseVelocity, Note, Wheel, Bend, Aftertouch, PolyPressure, MpePressure, MpeSlide, Macro1, Macro2, Macro3, Macro4, RandomNote, VoiceIndex, UnisonSpread, Constant };
-inline constexpr unsigned sourceCount=25,curveCount=4;
+enum class Source : unsigned { None, Lfo1, Lfo2, Osc3, Noise, FilterEnv, AmpEnv, ModEnv, Velocity, ReleaseVelocity, Note, Wheel, Bend, Aftertouch, PolyPressure, MpePressure, MpeSlide, Macro1, Macro2, Macro3, Macro4, RandomNote, VoiceIndex, UnisonSpread, Constant, SeqLane1, SeqLane2 };
+inline constexpr unsigned sourceCount=27,curveCount=4;
 inline constexpr std::array<double,10> divisionQuarters {0,0,0,0,2,1,0.5,0.25,0.125,0.0625};
 struct Bounds {double low,high;};
-inline constexpr std::array<Bounds,sourceCount> sourceBounds {{{0.0,0.0},{-1.0,1.0},{-1.0,1.0},{-3.0,3.0},{-3.0,3.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{1.0,1.0}}};
+inline constexpr std::array<Bounds,sourceCount> sourceBounds {{{0.0,0.0},{-1.0,1.0},{-1.0,1.0},{-3.0,3.0},{-3.0,3.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{0.0,1.0},{-1.0,1.0},{1.0,1.0},{0.0,1.0},{0.0,1.0}}};
 }

@@ -10,3 +10,13 @@ it("preserves every shipped M2 parameter ID range default and index",()=>{
   const previous=JSON.parse(readFileSync("tests/fixtures/m2-parameter-ids.json","utf8"));
   for(let index=0;index<previous.length;index++)for(const key of ["id","min","max","default"] as const)expect(parameters[index][key]).toEqual(previous[index][key]);
 });
+
+it('preserves M3 identities and makes the schema-5 clock metadata transition explicit',()=>{
+  const previous=JSON.parse(readFileSync('tests/fixtures/m3-parameter-ids.json','utf8'));
+  const changed=['clock.tempo','clock.numerator','clock.denominator'];
+  for(let index=0;index<previous.length;index++){
+    for(const key of ['id','min','max','default','name','shortName'] as const)expect(parameters[index][key]).toEqual(previous[index][key]);
+    expect(parameters[index].learnable).toBe(previous[index].automatable);
+    expect(parameters[index].automatable).toBe(changed.includes(previous[index].id)?false:previous[index].automatable);
+  }
+});

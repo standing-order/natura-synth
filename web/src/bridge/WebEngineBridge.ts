@@ -1,11 +1,13 @@
 import workletUrl from '../../../engine-wasm/processor.ts?worker&url';
 import benchmarkWorkerUrl from '../audio/benchmark.worker.ts?worker&url';
 import { parameters, type ParameterId } from '../generated/parameters';
-import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH,STATE_OFFSET } from '../audio/ring';
+import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH,STATE_OFFSET,TIMING_OFFSET,MIDI_WIDTH } from '../audio/ring';
 import { modulation } from '../generated/modulation';
-import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport,ModulationState } from './EngineBridge';
+import { sequencer } from '../generated/sequencer';
+import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
+  private clockMapper?:WebAssembly.Exports&{_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_reset:()=>void;natura_clock_observe:(milliseconds:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number};
   private node?: AudioWorkletNode;
   private commandRing?: Ring;
   private telemetryRing?: Ring;
@@ -19,6 +21,17 @@ export class WebEngineBridge implements EngineBridge {
   private keyboardCodes: string[] = [];
   private midiAccess?: MIDIAccess;
   private midiInput?: MIDIInput;
+  private midiOutput?:MIDIOutput;
+  private lastMidiStartTime=0;
+  private midiRing?:Ring;
+  private readonly midiEvent=new Float64Array(MIDI_WIDTH);
+  private readonly midiBytes=new Uint8Array(3);
+  private sequenceState?:SequenceState;
+  private noteNames:string[]=[];
+  private sequenceFixtures:{name:string;description:string}[]=[];
+  private lastSequenceCommand=0;
+  private sequenceRequestPending=false;
+  private sequenceRequestTime=0;
   private stream?: MediaStream;
   private source?: MediaStreamAudioSourceNode;
   private sequence = 0;
@@ -78,19 +91,22 @@ export class WebEngineBridge implements EngineBridge {
         const timeout = setTimeout(() => reject(new Error('The audio device did not start. Check your output device and try again.')), 10000);
         context.resume().then(() => { clearTimeout(timeout); resolve(); }, cause => { clearTimeout(timeout); reject(cause); });
       });
-      const response = await fetch('/engine/natura-wasm.wasm');
-      if (!response.ok) throw new Error('The audio engine could not be downloaded. Reload and try again.');
-      const module = await WebAssembly.compile(await response.arrayBuffer());
+      const [response,clockResponse]=await Promise.all([fetch('/engine/natura-wasm.wasm'),fetch('/engine/natura-clock.wasm')]);
+      if (!response.ok||!clockResponse.ok) throw new Error('The audio engine could not be downloaded. Reload and try again.');
+      const [module,clockModule]=await Promise.all([WebAssembly.compile(await response.arrayBuffer()),WebAssembly.compile(await clockResponse.arrayBuffer())]);
+      this.clockMapper=new WebAssembly.Instance(clockModule,{}).exports as NonNullable<WebEngineBridge['clockMapper']>;this.clockMapper._initialize?.();if(!this.clockMapper.natura_clock_init(context.sampleRate))throw new Error('The device clock could not be initialized.');
       await context.audioWorklet.addModule(workletUrl);
       const commands = this.shared ? createRing(COMMAND_WIDTH) : undefined;
       const telemetry = this.shared ? createRing(TELEMETRY_WIDTH) : undefined;
+      const midi = this.shared ? createRing(MIDI_WIDTH) : undefined;
       if (commands && telemetry) {
         this.commandRing = new Ring(commands, COMMAND_WIDTH);
         this.telemetryRing = new Ring(telemetry, TELEMETRY_WIDTH);
+        this.midiRing=new Ring(midi!,MIDI_WIDTH);
       }
       const node = new AudioWorkletNode(context, 'natura-engine', {
         numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
-        processorOptions: { module, commands, telemetry,mappingBytes:this.savedMappings() },
+        processorOptions: { module, commands, telemetry,midi,mappingBytes:this.savedMappings() },
       });
       this.node = node;
       await new Promise<void>((resolve, reject) => {
@@ -101,11 +117,12 @@ export class WebEngineBridge implements EngineBridge {
             clearTimeout(timeout);
             if (data.parameterCount !== parameters.length) { reject(new Error('The engine and controls have different versions. Reload the page.')); return; }
             this.patches = data.patches; this.keys = data.keys; this.keyboardCodes = data.keyboardCodes; resolve();
-            this.acceptState(data.state);
+            this.acceptState(data.state);this.acceptSequence(data.sequenceData,0);this.sequenceFixtures=data.fixtures;this.noteNames=data.noteNames;
             this.storedMappingRevision=data.state.mappingRevision;
             if(!data.restored)this.onError('Saved MIDI mappings could not be restored. The stored copy has been preserved; import a valid backup or learn a new mapping.');
           }
-          if (data.type === 'telemetry') { this.latest.set(data.values); this.fresh = true; }
+          if (data.type === 'telemetry') { this.latest.set(data.values); this.fresh = true;if(data.midi)for(let i=0;i<data.midi.length;i+=MIDI_WIDTH)this.sendMidiOutput(data.midi.subarray(i,i+MIDI_WIDTH)); }
+          if(data.type==='sequence-state'){this.sequenceRequestPending=false;if(data.sequence>=this.lastSequenceCommand)this.acceptSequence(data.values,data.sequence);}
           if(data.type==='state'){
             this.stateRequestPending=false;this.acceptState(data.state);
             if(data.state.mappingRevision!==this.storedMappingRevision){this.storeMappings(new TextDecoder().decode(data.mappingBytes));this.storedMappingRevision=data.state.mappingRevision;}
@@ -121,7 +138,7 @@ export class WebEngineBridge implements EngineBridge {
       node.connect(context.destination);
     } catch (error) {
       await context.close();
-      this.context = undefined; this.node = undefined;
+      this.context = undefined;this.clockMapper=undefined; this.node = undefined;
       this.commandRing = this.telemetryRing = undefined;
       throw error;
     }
@@ -133,7 +150,7 @@ export class WebEngineBridge implements EngineBridge {
       await this.initialization;
     }
     if (enabled) {
-      await this.context!.resume();
+      const suspended=this.context!.state==='suspended';await this.context!.resume();if(suspended)this.clockMapper?.natura_clock_reset();
       this.send(Op.Power, 0, 1);
     } else if (this.context && this.powered) {
       this.disconnectInput(); this.disconnectMidi(); this.send(Op.Power, 0, 0);
@@ -148,11 +165,11 @@ export class WebEngineBridge implements EngineBridge {
       transport: this.shared ? 'SharedArrayBuffer' : 'MessagePort',
     };
   }
-  private send(op: number, index: number, value: number, two = 0, stamp = 0, perf = 0, context = 0): number {
+  private send(op: number, index: number, value: number, two = 0, stamp = 0, perf = 0, context = 0,extra=0): number {
     if (!this.node) return 0;
     this.command.fill(0);
     this.command[0] = op; this.command[1] = index; this.command[2] = value; this.command[3] = two;
-    this.command[4] = stamp; this.command[5] = perf; this.command[6] = context; this.command[7] = ++this.sequence;
+    this.command[4] = stamp; this.command[5] = perf; this.command[6] = context; this.command[7] = ++this.sequence;this.command[8]=extra;
     if (this.commandRing) {
       if (!this.commandRing.write(this.command)) { this.commandRing.requestPanic(); throw new Error('Control queue was full. Notes were stopped; wait a moment and try again.'); }
     } else this.node.port.postMessage({ type: 'command', values: this.command });
@@ -162,6 +179,7 @@ export class WebEngineBridge implements EngineBridge {
     const index = parameters.findIndex(p => p.id === id);
     if (index < 0 || !Number.isFinite(value)) throw new Error('Invalid parameter');
     // The engine validates and clamps. The UI never computes musical data.
+    if((id==='clock.send'&&value<.5)||(id==='clock.source'&&value>.5))this.stopMidiNow();
     this.values.set(id, value); this.pending[index] = this.send(Op.Parameter, index, value) || Infinity;
     this.rangeDirty=true;
   }
@@ -175,6 +193,53 @@ export class WebEngineBridge implements EngineBridge {
     this.modulationState=state;
   }
   getModulationState():ModulationState|undefined{return this.modulationState;}
+  private acceptSequence(data:Float64Array,sequence:number):void {
+    let at=0;const take=(count:number)=>{const values=Array.from(data.slice(at,at+count));at+=count;return values;};
+    const [revision,pattern,queued,entryEnabled,entryStep,chordCount]=take(6),chord=take(sequencer.chordNotes).slice(0,chordCount),filled=take(sequencer.patterns).map(Boolean),settings=take(Object.keys(sequencer.patternFields).length),lockParameters=take(sequencer.locks);
+    const steps=Array.from({length:sequencer.steps},()=>({values:take(Object.keys(sequencer.fields).length),notes:take(sequencer.polyphony),count:take(1)[0],lanes:take(sequencer.modLanes),locks:take(sequencer.locks),locked:take(sequencer.locks).map(Boolean)}));
+    if(at!==data.length){this.onError('The pattern and engine have different versions. Reload the page.');return;}
+    this.sequenceState={revision,sequence,pattern,queued,entryEnabled:!!entryEnabled,entryStep,chord,filled,settings,lockParameters,steps};
+  }
+  getSequenceState():SequenceState|undefined{return this.sequenceState;}
+  getSequenceFixtures():readonly {name:string;description:string}[]{return this.sequenceFixtures;}
+  private seq(op:number,a=0,b=0,c=0,d=0,e=0,f=0):void {
+    if(!this.powered)throw new Error('Turn POWER on before editing or playing patterns.');
+    if(![op,a,b,c,d,e,f].every(Number.isFinite))throw new Error('Invalid pattern edit.');
+    this.lastSequenceCommand=this.send(Op.Sequencer,op,a,b,c,d,e,f);
+  }
+  transport(command:'play'|'stop'|'restart'|'continue'|'tap'):void{this.seq(0,{play:0,stop:1,restart:2,continue:3,tap:4}[command]);}
+  loadSequence(index:number):void{this.stopMidiNow();this.seq(12,index);}
+  selectPattern(index:number,boundary:number):void{this.seq(1,index,boundary);}
+  setPatternSetting(pattern:number,field:number,value:number):void{this.seq(2,pattern,field,0,value);}
+  editStep(pattern:number,step:number,field:number,value:number):void{this.seq(3,pattern,step,field,value);}
+  setStepNote(pattern:number,step:number,slot:number,note:number):void{this.seq(4,pattern,step,slot,note);}
+  setStepNoteCount(pattern:number,step:number,count:number):void{this.seq(5,pattern,step,count);}
+  captureChord():void{this.seq(6);}
+  fill(enabled:boolean):void{this.seq(13,Number(enabled));}
+  getNoteNames():readonly string[]{return this.noteNames;}
+  setStepEntry(step:number,enabled:boolean):void{this.seq(7,step,Number(enabled));}
+  setStepLock(pattern:number,step:number,slot:number,parameter:number,value:number,enabled:boolean):void{this.seq(8,pattern,step,slot,parameter,value,Number(enabled));}
+  setStepLane(pattern:number,step:number,lane:number,value:number):void{this.seq(9,pattern,step,lane,value);}
+  copyPattern(source:number,destination:number):void{this.seq(10,source,destination);}
+  clearPattern(pattern:number):void{this.seq(11,pattern);}
+  getMidiOutputs():readonly {id:string;name:string}[]{return Array.from(this.midiAccess?.outputs?.values()??[]).map(p=>({id:p.id,name:p.name||'MIDI output'}));}
+  selectMidiOutput(id:string):void {
+    this.stopMidiNow();this.lastMidiStartTime=0;this.clearMidiQueue();if(this.midiOutput)void this.midiOutput.close();this.midiOutput=undefined;
+    if(!id)return;const output=this.midiAccess?.outputs?.get(id);if(!output)throw new Error('That MIDI output is no longer available.');
+    this.midiOutput=output;void output.open().catch(()=>{this.midiOutput=undefined;this.onError('The MIDI output could not be opened.');});
+  }
+  private clearMidiQueue():void {const output=this.midiOutput as (MIDIOutput&{clear?:()=>void})|undefined;try{output?.clear?.();}catch{/* A disconnected port has no usable queue. */}}
+  private sendMidiOutput(event:ArrayLike<number>):void {
+    if(!this.midiOutput||!this.context)return;
+    try {
+      const status=event[1];if(status===0){this.clearMidiQueue();return;}
+      // Device-I/O conversion only: the C++ engine supplied the absolute frame.
+      const time=this.clockMapper!.natura_clock_timestamp(event[0]);
+      this.midiBytes[0]=status;this.midiBytes[1]=event[2];this.midiBytes[2]=event[3];
+      if(status===0xfa||status===0xfb)this.lastMidiStartTime=time;
+      this.midiOutput.send(status>=0xf8?this.midiBytes.subarray(0,1):this.midiBytes,time);
+    }catch{this.midiOutput=undefined;this.onError('MIDI clock output stopped. Reconnect and select the output again.');}
+  }
   private mod(op:number,a=0,b=0,c=0,d=0,e=0):number {if(!this.powered)throw new Error('Turn POWER on before configuring modulation.');this.rangeDirty=true;return this.send(Op.Modulation,op,a,b,c,d,e);}
   setRoute(slot:number,source:number,destination:number,via:number,curve:number):void {
     const sequence=this.mod(0,slot,source,destination,via,curve),route={source,destination,via,curve};
@@ -205,15 +270,21 @@ export class WebEngineBridge implements EngineBridge {
   loadPatch(index: number): readonly number[] {
     const patch = this.patches.find(p => p.index === index);
     if (!patch || !this.powered) throw new Error('Turn POWER on before loading a basic patch.');
-    const quality = this.values.get('quality.mode')!;
     const sequence = this.send(Op.Patch, index, 0);
-    for (let i = 0; i < parameters.length; i++) { this.values.set(parameters[i].id, parameters[i].id === 'quality.mode' ? quality : patch.values[i]); this.pending[i] = sequence; }
+    // Patch values and retained transport settings come from C++ telemetry.
+    for(let i=0;i<parameters.length;i++)this.pending[i]=sequence;
     return parameters.map(p => this.values.get(p.id)!);
   }
   noteOn(note: number, velocity = 100): void { if (this.powered) this.send(Op.NoteOn, note, velocity); }
   noteOff(note: number): void { this.send(Op.NoteOff, note, 0); }
   playDemo(): void { if (this.powered) this.send(Op.Demo, 0, 0); }
-  panic(): void { this.send(Op.Panic, 0, 0); }
+  private stopMidiNow():void {
+    if(!this.midiOutput||!(this.values.get('clock.send')!>.5&&this.values.get('clock.source')!<.5||this.lastMidiStartTime>performance.now()))return;
+    this.clearMidiQueue();
+    try{this.midiBytes[0]=0xfc;const stop=this.midiBytes.subarray(0,1);this.midiOutput.send(stop);if(this.lastMidiStartTime>performance.now())this.midiOutput.send(stop,this.lastMidiStartTime);}catch{/* Disconnect handling reports the unavailable device. */}
+    if(this.midiRing)while(this.midiRing.read(this.midiEvent)){/* Discard data superseded by the lifecycle stop. */}
+  }
+  panic(): void {this.stopMidiNow();this.send(Op.Panic, 0, 0); }
   keyboard(code: string, down: boolean): boolean {
     const index = this.keyboardCodes.indexOf(code);
     if (!this.powered || index < 0) return false;
@@ -225,11 +296,12 @@ export class WebEngineBridge implements EngineBridge {
     this.midiAccess = await navigator.requestMIDIAccess({ sysex: false });
     if (!this.powered) { this.midiAccess = undefined; throw new Error('POWER was turned off before MIDI connected.'); }
     this.midiAccess.onstatechange = () => {
+      if(this.midiOutput?.state==='disconnected'){this.clearMidiQueue();this.midiOutput=undefined;this.onError('The MIDI output disconnected. Select an output to send clock.');}
       if (this.midiInput?.state === 'disconnected') { this.panic(); this.onError('The MIDI input disconnected. Reconnect it to continue.'); }
     };
     const inputs = Array.from(this.midiAccess.inputs.values()).map(input => ({ id: input.id, name: input.name || 'MIDI input' }));
-    if (!inputs.length) throw new Error('No MIDI input found. Connect a controller and try again.');
-    this.selectMidi(inputs[0].id); return inputs;
+    if(!inputs.length&&!this.midiAccess.outputs?.size)throw new Error('No MIDI ports found. Connect a device and try again.');
+    if(inputs.length)this.selectMidi(inputs[0].id);return inputs;
   }
   selectMidi(id: string): void {
     if (this.midiInput) { this.midiInput.onmidimessage = null; void this.midiInput.close(); this.panic(); }
@@ -245,9 +317,11 @@ export class WebEngineBridge implements EngineBridge {
     void input.open().catch(() => { this.panic(); this.onError('The MIDI input could not be opened. Reconnect it and try again.'); });
   }
   disconnectMidi(): void {
+    this.stopMidiNow();
     if (this.midiInput) { this.midiInput.onmidimessage = null; void this.midiInput.close(); }
+    if(this.midiOutput){this.clearMidiQueue();void this.midiOutput.close();this.midiOutput=undefined;}
     if (this.midiAccess) this.midiAccess.onstatechange = null;
-    this.midiInput = undefined; this.midiAccess = undefined; this.panic();
+    this.midiInput = undefined; this.midiAccess = undefined;this.lastMidiStartTime=0; this.panic();
   }
   async connectInput(): Promise<string> {
     if (!this.powered || !this.node || !this.context) throw new Error('Turn POWER on before connecting audio input.');
@@ -266,16 +340,21 @@ export class WebEngineBridge implements EngineBridge {
     this.stream?.getTracks().forEach(track => { track.onended = null; track.stop(); }); this.stream = undefined;
   }
   private acceptTelemetry(into: Float64Array): void {
+    if(!this.sequenceRequestPending&&performance.now()-this.sequenceRequestTime>100&&(this.sequenceState?.revision!==into[TIMING_OFFSET+5]||this.sequenceState.sequence<this.lastSequenceCommand)){
+      this.sequenceRequestPending=true;this.sequenceRequestTime=performance.now();this.node?.port.postMessage({type:'sequence-state'});
+    }
     for (let i = 0; i < parameters.length; i++) {
       if (this.pending[i] > into[47]) into[80 + i] = this.values.get(parameters[i].id)!;
       else {if(this.values.get(parameters[i].id)!==into[80+i])this.rangeDirty=true;this.values.set(parameters[i].id, into[80 + i]);}
     }
-    if(into[STATE_OFFSET+3]>this.controlErrors){this.controlErrors=into[STATE_OFFSET+3];this.rangeDirty=true;this.onError('That routing, macro label or MIDI mapping could not be applied. Check the destination, range, label length and available slots.');}
+    if(into[STATE_OFFSET+3]>this.controlErrors){this.controlErrors=into[STATE_OFFSET+3];this.rangeDirty=true;this.onError('An engine edit or MIDI-output event could not be applied. Check the selected field, range and available slots.');}
     if(!this.stateRequestPending&&performance.now()-this.lastStateRequest>50&&(this.rangeDirty||this.modulationState?.revision!==into[STATE_OFFSET]||this.modulationState?.mappingRevision!==into[STATE_OFFSET+1])){
       this.lastStateRequest=performance.now();this.rangeDirty=false;this.stateRequestPending=true;this.node?.port.postMessage({type:'state'});
     }
   }
   readTelemetry(into: Float64Array): boolean {
+    if(this.clockMapper&&this.context?.state==='running'){const stamp=this.context.getOutputTimestamp(),valid=Number.isFinite(stamp.performanceTime)&&stamp.performanceTime!>0&&Number.isFinite(stamp.contextTime);this.clockMapper.natura_clock_observe(valid?stamp.performanceTime!:performance.now(),valid?stamp.contextTime!:this.context.currentTime);}
+    if(this.midiRing)while(this.midiRing.read(this.midiEvent))this.sendMidiOutput(this.midiEvent);
     if (this.telemetryRing) {
       let received = false;
       while (this.telemetryRing.read(into)) received = true;
@@ -291,7 +370,7 @@ export class WebEngineBridge implements EngineBridge {
   async dispose(): Promise<void> {
     this.cancelBenchmark(); this.disconnectInput(); this.disconnectMidi();
     this.node?.disconnect(); await this.context?.close();
-    this.context = undefined; this.node = undefined; this.initialization = undefined; this.powered = false;
+    this.context = undefined;this.clockMapper=undefined; this.node = undefined; this.initialization = undefined; this.powered = false;
     for(const request of this.requests.values()){clearTimeout(request.timeout);request.reject(new Error('The audio engine closed.'));}this.requests.clear();
   }
 }

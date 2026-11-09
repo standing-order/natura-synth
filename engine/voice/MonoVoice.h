@@ -16,12 +16,13 @@ class MonoVoice {
 public:
   void prepare(double rate,unsigned factor=4,unsigned index=0) noexcept;
   void setQuality(unsigned factor) noexcept;
-  void noteOn(unsigned note,unsigned velocity,bool legato,const Values& values) noexcept;
+  void noteOn(unsigned note,unsigned velocity,bool legato,const Values& values,double slideSeconds=0,double accent=0,bool tied=false) noexcept;
   void setReleaseVelocity(unsigned velocity)noexcept {mod_.sources[static_cast<unsigned>(mod::Source::ReleaseVelocity)]=velocity/127.0;}
   void noteOff(unsigned releaseVelocity=64) noexcept { amp_.noteOff();contour_.noteOff();mod_.noteOff();setReleaseVelocity(releaseVelocity); }
   void panic() noexcept { amp_.panic();contour_.panic();mod_.panic(); }
   void setSeed(std::uint32_t seed,unsigned index) noexcept;
   void setExpression(const Expression& expression) noexcept;
+  void setSequenceLane(unsigned lane,double value)noexcept {if(lane<2)mod_.sources[static_cast<unsigned>(mod::Source::SeqLane1)+lane]=value;}
   void setDetune(double cents) noexcept { detune_=cents; }
   void randomizePhase() noexcept;
   void clearEnvelopes() noexcept { amp_.prepare(rate_);contour_.prepare(rate_); }
@@ -36,6 +37,7 @@ public:
   void copyTone(const MonoVoice& source,std::uint32_t seed,unsigned index,unsigned factor) noexcept;
   double loudness() const noexcept { return std::abs(ampLevel_); }
   double level() const noexcept { return amp_.value(); }
+  double cutoff()const noexcept{return cutoff_;}
   double pitch() const noexcept { return pitch_; }
   double frequency() const noexcept { return frequencies_[0]*driftMultiplier_; }
   double oscillatorFrequency(unsigned i)const noexcept{return i<frequencies_.size()?frequencies_[i]*driftMultiplier_:0;}
@@ -64,6 +66,7 @@ private:
   std::array<double,3> frequencies_{};
   std::array<dsp::Oscillator::Shape,3> shapes_{};
   std::array<double,5> levels_{};
+  double accent_{};
   double cutoff_{},secondCutoff_{},ampLevel_{},feedback_{};
   mod::VoiceMod mod_{};bool modulating_{};double oscillatorSource_{},framePitch1_{},framePitch2_{},framePitch3_{},frameCutoff_{},frameSecondCutoff_{};
   double wheel_{},wheelTarget_{},wheelStep_{};unsigned wheelFrames_{};

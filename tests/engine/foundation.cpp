@@ -45,7 +45,9 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   natura::Engine engine; REQUIRE(engine.prepare(192000));
   trackAllocation = true;
   engine.setPower(true);
-  bool accepted = engine.setParameter(0, 880);
+  bool accepted = engine.loadSequence(3);
+  accepted &= engine.setParameter(natura::index(natura::Param::clock_send),1);accepted &= engine.transport(natura::Engine::Transport::Restart);
+  accepted &= engine.setParameter(0, 880);
   accepted &= engine.noteOn(48,100);
   accepted &= engine.loadBasicPatch(3);
   engine.setParameter(natura::index(natura::Param::voice_mode),2);
@@ -60,7 +62,7 @@ TEST_CASE("No allocation in parameter, power or render operations") {
     if(i==512){accepted &= engine.noteOff(48);engine.midi(0xb0,64,0);engine.keyboard(0,false);}
     if(i==768)engine.setParameter(natura::index(natura::Param::voice_mode),3); }
   trackAllocation = false;
-  REQUIRE(accepted); REQUIRE(allocations == 0);
+  REQUIRE(accepted); REQUIRE(allocations == 0);REQUIRE(engine.eventErrors()==0);
 }
 TEST_CASE("Invalid inputs cannot contaminate the output") {
   natura::Engine engine;
