@@ -1,0 +1,21 @@
+{
+  "initialProbe": {
+    "peakTimeSeconds": 1.5292,
+    "residualDbAt44100": -51.6605,
+    "residualDbAt48000": -50.9438,
+    "residualDbAt96000": -46.8439,
+    "residualDbAt192000": -47.464,
+    "passesAllRates": false,
+    "stimulus": "Patch replacement also changes diagnostic enable and factory master volume."
+  },
+  "constantSineProbe": {
+    "residualDbAt44100": -71.0685,
+    "residualDbAt48000": -70.3511,
+    "residualDbAt96000": -66.4229,
+    "residualDbAt192000": -66.8614,
+    "passesAllRates": true,
+    "stimulus": "Same diagnostic 1 kHz sine and master level retained across FX patch replacement."
+  },
+  "thresholdDbFS": -50,
+  "method": "Fourth-order 8 kHz Butterworth high-pass, entire three-second waveform, native C++ engine. Rack-only switching is a separate low-level sine measurement."
+}

@@ -1,10 +1,13 @@
 import { chromium } from '@playwright/test';
-import { mkdirSync,writeFileSync } from 'node:fs';
+import { mkdirSync,writeFileSync,readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { assessSoak,soakAcceptanceModes } from './soak-acceptance.mjs';
+const definitions=JSON.parse(readFileSync('params/parameters.json','utf8'));
+const fxIndices=['fx.bypass',...definitions.effects.modules.flatMap(m=>[m.parameters[0],m.parameters.find(id=>id.endsWith('.mix'))])].map(id=>definitions.parameters.findIndex(p=>p.id===id));
+const fullEffects=s=>s.fxTargets[0]<.5&&s.fxTargets.slice(1).every(value=>value>0);
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const workingTreeDirty=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0;
 const seconds=Number(process.env.SOAK_SECONDS||600);
@@ -38,18 +41,19 @@ try{
   else if(sequence>=0){await page.getByRole('combobox',{name:'Test project',exact:true}).selectOption(String(sequence));await page.getByRole('button',{name:'Load test project',exact:true}).click();await page.getByRole('button',{name:'Play',exact:true}).click();}
   else {await page.getByText('Diagnostics',{exact:true}).click();await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Play phrase',exact:true}).click();}
   await page.waitForFunction(expected=>document.querySelector('[data-testid="active-voices"]')?.textContent===String(expected),expectedVoices);
-  const read=()=>page.evaluate(()=>{
+  const read=()=>page.evaluate(fxIndices=>{
     const context=window.__soakContext,buffer=window.__soakTelemetry,indices=new Int32Array(buffer,0,4),width=(buffer.byteLength-16)/(256*8),head=Atomics.load(indices,0),slot=(head+255)%256,data=new Float64Array(buffer,16+slot*width*8,width);
     const stats=context.playbackStats||context.playoutStats;
-    return {contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],patch:data[39],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],controlErrors:data[width-13],sequencerRunning:data[width-12]===1,pattern:data[width-10],step:data[width-8],playbackStats:stats?.toJSON?.()||null};
-  });
+    return {fxTargets:fxIndices.map(i=>data[80+i]),contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],patch:data[39],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],controlErrors:data[width-13],sequencerRunning:data[width-12]===1,pattern:data[width-10],step:data[width-8],playbackStats:stats?.toJSON?.()||null};
+  },fxIndices);
   if(warmupSeconds)await page.waitForTimeout(warmupSeconds*1000);
   const firstProfile=profile?await profile():undefined;
-  const first=await read(),started=Date.now(),samples=[first];let last=first,failure='';
+  const first=await read(),started=Date.now(),samples=[first];let last=first,failure=effect===9&&!fullEffects(first)?'Full FX fixture is not active':'';
   console.log(JSON.stringify({type:'started',seconds,sampleRate:first.sampleRate,activeVoices:first.activeVoices}));
   while((last.frames-first.frames)/first.sampleRate<seconds){
     await new Promise(resolve=>setTimeout(resolve,Math.min(10000,seconds*1000)));
     last=await read();samples.push(last);
+    if(effect===9&&!fullEffects(last)){failure='Full FX fixture is not active';break;}
     if(last.missedQuanta||last.eventErrors||last.controlErrors||((sequence>=0||effect>=0)&&!last.sequencerRunning)||errors.length){failure='Engine watchdog or event/page error';break;}
     if(Date.now()-started>(seconds+60)*1000){failure='Audio clock stopped advancing';break;}
     if(samples.length%3===1)console.log(JSON.stringify({type:'progress',audioSeconds:last.contextSeconds-first.contextSeconds,missedQuanta:last.missedQuanta}));
@@ -62,6 +66,7 @@ try{
     report.underrunDuration=(lastStats.underrunDuration??lastStats.fallbackFramesDuration)-(firstStats?.underrunDuration??firstStats?.fallbackFramesDuration??0);
   }
   report.warmupSeconds=warmupSeconds;
+  report.fullEffectsObserved=effect===9?samples.every(fullEffects):null;
   if(failure)report.failure=failure;
   report.acceptance=assessSoak(report,acceptanceMode,seconds);
   if(profile){report.cpuProfile={timeDomain:'timeTicks',first:firstProfile,last:await profile()};const metric=(p,name)=>p.main.find(m=>m.name===name).value;report.uiTaskWallPercent=100*(metric(report.cpuProfile.last,'TaskDuration')-metric(firstProfile,'TaskDuration'))/report.wallSeconds;report.uiThreadOneCorePercent=100*(metric(report.cpuProfile.last,'ThreadTime')-metric(firstProfile,'ThreadTime'))/report.wallSeconds;}

@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
+import {parameters} from '../../web/src/generated/parameters';
 async function power(page:Page){await page.goto('/');await page.getByRole('switch',{name:'POWER',exact:true}).click();await expect(page.getByRole('combobox',{name:'Effects study',exact:true}).locator('option')).toHaveCount(10);}
 test('effects order is authoritative, keyboard accessible and fixed after space',async({page})=>{
   await page.setViewportSize({width:1440,height:3000});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await power(page);const rack=page.getByRole('list',{name:'Effects signal flow'}),cards=rack.locator(':scope > li');
@@ -8,7 +9,7 @@ test('effects order is authoritative, keyboard accessible and fixed after space'
   const frequency=page.getByRole('spinbutton',{name:'EQ mid frequency',exact:true});await frequency.fill('1234');await frequency.press('Tab');await expect(frequency).toHaveValue('1234');expect(errors).toEqual([]);
 });
 test('full effects study plays eight voices and retains tails after Stop and bypass',async({page})=>{
-  await power(page);await page.getByRole('combobox',{name:'Effects study',exact:true}).selectOption('9');await page.getByRole('button',{name:'Load effects study',exact:true}).click();await page.getByRole('button',{name:'Play effects study',exact:true}).click();await expect.poll(()=>page.getByTestId('active-voices').textContent()).toBe('8');await expect.poll(async()=>Number(await page.getByTestId('peak').textContent())).toBeGreaterThan(.001);
+  await power(page);await page.getByRole('combobox',{name:'Effects study',exact:true}).selectOption('9');await page.getByRole('button',{name:'Load effects study',exact:true}).click();await page.getByRole('button',{name:'Play effects study',exact:true}).click();for(const p of parameters.filter(p=>p.id.startsWith('fx.')&&p.id.endsWith('.enabled')))await expect(page.getByRole('checkbox',{name:p.name,exact:true})).toBeChecked();await expect.poll(()=>page.getByTestId('active-voices').textContent()).toBe('8');await expect.poll(async()=>Number(await page.getByTestId('peak').textContent())).toBeGreaterThan(.001);
   await page.waitForTimeout(700);await page.getByRole('button',{name:'Stop and hear tails',exact:true}).click();await page.waitForTimeout(500);await expect.poll(async()=>Number(await page.getByTestId('peak').textContent())).toBeGreaterThan(.00001);
   await page.getByRole('checkbox',{name:'FX Bypass',exact:true}).check();await expect(page.getByRole('checkbox',{name:'FX Bypass',exact:true})).toBeChecked();await expect.poll(async()=>Number(await page.getByTestId('peak').textContent())).toBeGreaterThan(0);
   await page.getByRole('switch',{name:'POWER',exact:true}).click();await expect(page.getByRole('switch',{name:'POWER',exact:true})).toHaveAttribute('aria-checked','false');
