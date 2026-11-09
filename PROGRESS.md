@@ -1,5 +1,16 @@
 # Natura Synth progress
 
+## Milestone 4 · Transport and sequencer core · In progress
+
+Owner authorized continuation with "continue". Branch codex/m4-transport-sequencer, based on completed M3. Phase 1 only.
+
+Plan: portable integer clock and fixed patterns; sequencer/arp/voice integration; EngineBridge transport and editing plus timestamped Web MIDI clock; native timing and parity measurements; original test-project renders; private Vercel preview; CI and final listening report. Stop after M4.
+
+Initial native checks: eight new cases, 484,975 assertions pass. Ten-minute onset tests at 60/120/174 BPM and 44.1/48/96/192 kHz report zero sample error. Swing, micro-timing, ratchets, ties, fixed-seed probability, tempo jumps/ramps, boundary switching, scales, conditions, locks, polymeter, six arp modes and jittered incoming-clock acquisition are covered. These standalone core results do not yet establish full engine/browser integration or milestone completion.
+
+All M3 reference/device/CPU limitations remain open as recorded below. M1 remains unavailable by owner instruction. M4 is not deployed or complete yet.
+
+
 ## Milestone 3 · Modulation · Ready for listening; reference checks open
 
 Owner authorized continuation with "sounds good! continue" on 2026-11-08. Phase 1 only, branch [codex/m3-modulation](https://github.com/standing-order/natura-synth/tree/codex/m3-modulation). Application implementation: 32796a346497afa353ee38bf727bcf120fd1cc68; adopted acceptance harness: c0b647260f2ef4bb60f42b9866a0a6d75566be52. The UI preserves snapshot identity and caches static SVG attributes; the engine bytes remain unchanged. The C++ cache optimization is baa3b1c88581e9c4ba4ef99d39a11173f74750c5; packed telemetry remains in place. Cache/native-WASM comparisons preserve exact PCM.

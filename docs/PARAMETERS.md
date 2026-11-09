@@ -153,3 +153,23 @@ Generated from params/parameters.json. Only implemented controls are exposed. Gr
 | clock.tempo | Tempo reference | 20 to 300 BPM | 120 | Tempo reference. Double-click to restore the default. |
 | clock.numerator | Meter numerator | 1 to 16  | 4 | Meter numerator. Double-click to restore the default. |
 | clock.denominator | Meter denominator | 0 to 3  | 1 | Meter denominator. Double-click to restore the default. |
+| clock.swing | Swing | 50 to 75  | 50 | Delays alternate swing subdivisions, preserving each pair. Adjust while the transport plays to hear the result. |
+| clock.swingdivision | Swing subdivision | 0 to 1  | 0 | Chooses sixteenth or eighth swing. Adjust while the transport plays to hear the result. |
+| clock.metronome | Metronome | 0 to 1  | 0 | Enables the synthesized beat click. Adjust while the transport plays to hear the result. |
+| clock.clicklevel | Metronome level | 0 to 1  | 0.2 | Sets the synthesized metronome level. Adjust while the transport plays to hear the result. |
+| clock.countin | Count-in | 0 to 1  | 0 | Waits one metrical bar before starting a recording. Adjust while the transport plays to hear the result. |
+| clock.source | Clock source | 0 to 1  | 0 | Selects the internal clock or incoming MIDI clock. Adjust while the transport plays to hear the result. |
+| clock.send | Send MIDI clock | 0 to 1  | 0 | Sends 24 clock pulses per quarter and transport messages. Adjust while the transport plays to hear the result. |
+| seq.enabled | Sequencer | 0 to 1  | 0 | Routes the playing pattern to the voices or arpeggiator. Adjust while the transport plays to hear the result. |
+| seq.accent | Accent amount | 0 to 1  | 0.3 | Raises accented velocity and filter contour. Adjust while the transport plays to hear the result. |
+| seq.transpose | Keyboard transpose | 0 to 1  | 0 | Uses held keys to transpose relative to C3. Adjust while the transport plays to hear the result. |
+| seq.latch | Transpose latch | 0 to 1  | 0 | Retains keyboard transposition after release. Adjust while the transport plays to hear the result. |
+| arp.enabled | Arpeggiator | 0 to 1  | 0 | Arpeggiates held notes or sequencer chords. Adjust while the transport plays to hear the result. |
+| arp.mode | Arpeggiator mode | 0 to 5  | 0 | Selects note traversal. Adjust while the transport plays to hear the result. |
+| arp.octaves | Arpeggiator octaves | 1 to 4  | 1 | Repeats the held notes across octaves. Adjust while the transport plays to hear the result. |
+| arp.division | Arpeggiator rate | 0 to 8  | 2 | Selects a synchronized note division. Adjust while the transport plays to hear the result. |
+| arp.gate | Arpeggiator gate | 0 to 100  | 65 | Sets the note duration as a percentage of the arp step. Adjust while the transport plays to hear the result. |
+| arp.latch | Arpeggiator latch | 0 to 1  | 0 | Keeps the last chord after releasing its keys. Adjust while the transport plays to hear the result. |
+| arp.swing | Arpeggiator swing | 50 to 75  | 50 | Sets the arp swing when global following is disabled. Adjust while the transport plays to hear the result. |
+| arp.globalswing | Follow global swing | 0 to 1  | 1 | Uses the transport swing for the arpeggiator. Adjust while the transport plays to hear the result. |
+| arp.chordmemory | Chord memory | 0 to 1  | 0 | Transposes the captured chord from a single key. Adjust while the transport plays to hear the result. |

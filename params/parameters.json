@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "parameters": [
     {
       "id": "test.frequency",
@@ -4228,6 +4228,516 @@
           "label": "16"
         }
       ]
+    },
+    {
+      "id": "clock.swing",
+      "name": "Swing",
+      "shortName": "SWING",
+      "group": "Transport",
+      "min": 50,
+      "max": 75,
+      "skew": 1,
+      "default": 50,
+      "unit": "",
+      "displayFormat": "0.0",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Delays alternate swing subdivisions, preserving each pair.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "global",
+      "step": 0.1
+    },
+    {
+      "id": "clock.swingdivision",
+      "name": "Swing subdivision",
+      "shortName": "SW DIV",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Chooses sixteenth or eighth swing.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Sixteenths",
+        "Eighths"
+      ]
+    },
+    {
+      "id": "clock.metronome",
+      "name": "Metronome",
+      "shortName": "CLICK",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Enables the synthesized beat click.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "clock.clicklevel",
+      "name": "Metronome level",
+      "shortName": "CLICK LV",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0.2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Sets the synthesized metronome level.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "global"
+    },
+    {
+      "id": "clock.countin",
+      "name": "Count-in",
+      "shortName": "COUNT IN",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Waits one metrical bar before starting a recording.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "One bar"
+      ]
+    },
+    {
+      "id": "clock.source",
+      "name": "Clock source",
+      "shortName": "CLOCK",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Selects the internal clock or incoming MIDI clock.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Internal",
+        "MIDI"
+      ]
+    },
+    {
+      "id": "clock.send",
+      "name": "Send MIDI clock",
+      "shortName": "CLK OUT",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Sends 24 clock pulses per quarter and transport messages.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "seq.enabled",
+      "name": "Sequencer",
+      "shortName": "SEQ ON",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Routes the playing pattern to the voices or arpeggiator.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "seq.accent",
+      "name": "Accent amount",
+      "shortName": "ACCENT",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0.3,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Raises accented velocity and filter contour.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "global"
+    },
+    {
+      "id": "seq.transpose",
+      "name": "Keyboard transpose",
+      "shortName": "TRANSPS",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Uses held keys to transpose relative to C3.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "seq.latch",
+      "name": "Transpose latch",
+      "shortName": "TR LATCH",
+      "group": "Transport",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Retains keyboard transposition after release.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "arp.enabled",
+      "name": "Arpeggiator",
+      "shortName": "ARP ON",
+      "group": "Arpeggiator",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Arpeggiates held notes or sequencer chords.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "arp.mode",
+      "name": "Arpeggiator mode",
+      "shortName": "ARP MODE",
+      "group": "Arpeggiator",
+      "min": 0,
+      "max": 5,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Selects note traversal.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Up",
+        "Down",
+        "Up/Down",
+        "As Played",
+        "Random",
+        "Chord"
+      ]
+    },
+    {
+      "id": "arp.octaves",
+      "name": "Arpeggiator octaves",
+      "shortName": "ARP OCT",
+      "group": "Arpeggiator",
+      "min": 1,
+      "max": 4,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Repeats the held notes across octaves.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "global",
+      "step": 1
+    },
+    {
+      "id": "arp.division",
+      "name": "Arpeggiator rate",
+      "shortName": "ARP RATE",
+      "group": "Arpeggiator",
+      "min": 0,
+      "max": 8,
+      "skew": 1,
+      "default": 2,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Selects a synchronized note division.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "1/32",
+        "1/32 T",
+        "1/16",
+        "1/16 T",
+        "1/8",
+        "1/8 T",
+        "1/4",
+        "1/4 T",
+        "1/2"
+      ]
+    },
+    {
+      "id": "arp.gate",
+      "name": "Arpeggiator gate",
+      "shortName": "ARP GATE",
+      "group": "Arpeggiator",
+      "min": 0,
+      "max": 100,
+      "skew": 1,
+      "default": 65,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Sets the note duration as a percentage of the arp step.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "global"
+    },
+    {
+      "id": "arp.latch",
+      "name": "Arpeggiator latch",
+      "shortName": "ARP HOLD",
+      "group": "Arpeggiator",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Keeps the last chord after releasing its keys.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "arp.swing",
+      "name": "Arpeggiator swing",
+      "shortName": "ARP SWNG",
+      "group": "Arpeggiator",
+      "min": 50,
+      "max": 75,
+      "skew": 1,
+      "default": 50,
+      "unit": "",
+      "displayFormat": "0.0",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Sets the arp swing when global following is disabled.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "continuous",
+      "modulatable": false,
+      "modScope": "global",
+      "step": 0.1
+    },
+    {
+      "id": "arp.globalswing",
+      "name": "Follow global swing",
+      "shortName": "SW LINK",
+      "group": "Arpeggiator",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 1,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Uses the transport swing for the arpeggiator.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "id": "arp.chordmemory",
+      "name": "Chord memory",
+      "shortName": "CHORD",
+      "group": "Arpeggiator",
+      "min": 0,
+      "max": 1,
+      "skew": 1,
+      "default": 0,
+      "unit": "",
+      "displayFormat": "0.00",
+      "automatable": true,
+      "smoothingMs": 5,
+      "mutation": {
+        "enabled": false
+      },
+      "description": "Transposes the captured chord from a single key.",
+      "tip": "Adjust while the transport plays to hear the result.",
+      "kind": "enum",
+      "modulatable": false,
+      "modScope": "global",
+      "options": [
+        "Off",
+        "On"
+      ]
     }
   ],
   "groupOrder": [
@@ -4252,7 +4762,9 @@
     "Macros",
     "Matrix",
     "Clock Reference",
-    "Oscillators"
+    "Oscillators",
+    "Transport",
+    "Arpeggiator"
   ],
   "modulation": {
     "slots": 16,
@@ -4458,5 +4970,255 @@
       0.125,
       0.0625
     ]
+  },
+  "sequencer": {
+    "patterns": 16,
+    "steps": 64,
+    "polyphony": 4,
+    "locks": 8,
+    "modLanes": 2,
+    "chordNotes": 6,
+    "maxMidiBytes": 65536,
+    "divisions": [
+      0.125,
+      0.08333333333333333,
+      0.25,
+      0.16666666666666666,
+      0.5,
+      0.3333333333333333,
+      1,
+      0.6666666666666666,
+      2
+    ],
+    "divisionNames": [
+      "1/32",
+      "1/32 T",
+      "1/16",
+      "1/16 T",
+      "1/8",
+      "1/8 T",
+      "1/4",
+      "1/4 T",
+      "1/2"
+    ],
+    "directions": [
+      "Forward",
+      "Reverse",
+      "Ping-Pong",
+      "Random",
+      "Brownian"
+    ],
+    "scales": {
+      "Chromatic": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "Major": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+      ],
+      "Minor": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "Dorian": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "Phrygian": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "Mixolydian": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "Harmonic Minor": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        11
+      ],
+      "Major Pentatonic": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "Minor Pentatonic": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "Blues": [
+        0,
+        3,
+        5,
+        6,
+        7,
+        10
+      ]
+    },
+    "conditions": [
+      "Always",
+      "1 of 2",
+      "2 of 2",
+      "1 of 4",
+      "2 of 4",
+      "3 of 4",
+      "4 of 4",
+      "Fill",
+      "Not Fill"
+    ],
+    "fields": {
+      "on": [
+        0,
+        1,
+        0
+      ],
+      "note": [
+        0,
+        127,
+        48
+      ],
+      "velocity": [
+        1,
+        127,
+        100
+      ],
+      "gate": [
+        0,
+        100,
+        65
+      ],
+      "tie": [
+        0,
+        1,
+        0
+      ],
+      "slide": [
+        0,
+        1,
+        0
+      ],
+      "accent": [
+        0,
+        1,
+        0
+      ],
+      "ratchet": [
+        1,
+        4,
+        1
+      ],
+      "probability": [
+        0,
+        100,
+        100
+      ],
+      "condition": [
+        0,
+        8,
+        0
+      ],
+      "micro": [
+        -50,
+        50,
+        0
+      ]
+    },
+    "patternFields": {
+      "length": [
+        1,
+        64,
+        16
+      ],
+      "division": [
+        0,
+        8,
+        2
+      ],
+      "direction": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0,
+        9,
+        0
+      ],
+      "root": [
+        0,
+        11,
+        0
+      ],
+      "poly": [
+        0,
+        1,
+        0
+      ],
+      "swing": [
+        50,
+        75,
+        50
+      ],
+      "swingOverride": [
+        0,
+        1,
+        0
+      ],
+      "lane1Length": [
+        1,
+        64,
+        16
+      ],
+      "lane2Length": [
+        1,
+        64,
+        16
+      ]
+    }
   }
 }

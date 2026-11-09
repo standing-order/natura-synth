@@ -4,7 +4,7 @@
 #include <string_view>
 namespace natura {
 struct Parameter { std::string_view id; float minimum, maximum, initial, smoothingMs, skew; bool logarithmic,modulatable,automatable; unsigned scope; float modSpan; };
-inline constexpr std::array<Parameter, 149> parameters {{
+inline constexpr std::array<Parameter, 169> parameters {{
   {"test.frequency", 20.0f, 2000.0f, 220.0f, 10.0f, 0.35f, true, false, false, 0, 1.0f},
   {"master.volume", 0.0f, 1.0f, 0.2f, 10.0f, 1.0f, false, true, true, 1, 1.0f},
   {"test.enabled", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 0, 1.0f},
@@ -153,9 +153,29 @@ inline constexpr std::array<Parameter, 149> parameters {{
   {"matrix16.amount", -1.0f, 1.0f, 0.0f, 10.0f, 1.0f, false, false, true, 0, 1.0f},
   {"clock.tempo", 20.0f, 300.0f, 120.0f, 10.0f, 1.0f, false, false, true, 0, 1.0f},
   {"clock.numerator", 1.0f, 16.0f, 4.0f, 10.0f, 1.0f, false, false, true, 0, 1.0f},
-  {"clock.denominator", 0.0f, 3.0f, 1.0f, 10.0f, 1.0f, false, false, true, 0, 1.0f}
+  {"clock.denominator", 0.0f, 3.0f, 1.0f, 10.0f, 1.0f, false, false, true, 0, 1.0f},
+  {"clock.swing", 50.0f, 75.0f, 50.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"clock.swingdivision", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"clock.metronome", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"clock.clicklevel", 0.0f, 1.0f, 0.2f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"clock.countin", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"clock.source", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"clock.send", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"seq.enabled", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"seq.accent", 0.0f, 1.0f, 0.3f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"seq.transpose", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"seq.latch", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.enabled", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.mode", 0.0f, 5.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.octaves", 1.0f, 4.0f, 1.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.division", 0.0f, 8.0f, 2.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.gate", 0.0f, 100.0f, 65.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.latch", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.swing", 50.0f, 75.0f, 50.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.globalswing", 0.0f, 1.0f, 1.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f},
+  {"arp.chordmemory", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, 1, 1.0f}
 }};
-enum class Param : unsigned { test_frequency, master_volume, test_enabled, osc1_range, osc1_shape, osc1_width, osc2_range, osc2_shape, osc2_width, osc2_tune, osc3_range, osc3_shape, osc3_width, osc3_tune, osc2_sync, osc1_fm, osc3_keyboard, osc3_lowrate, osc_reset, mixer_osc1, mixer_osc1_enabled, mixer_osc2, mixer_osc2_enabled, mixer_osc3, mixer_osc3_enabled, mixer_noise, mixer_noise_enabled, noise_color, filter_cutoff, filter_emphasis, filter_contour, filter_keytrack, filter_drive, filter_basscomp, filter_mode, filterenv_attack, filterenv_decay, filterenv_release, filterenv_sustain, filterenv_releasetie, filterenv_velocity, ampenv_attack, ampenv_decay, ampenv_release, ampenv_sustain, ampenv_releasetie, ampenv_velocity, voice_priority, voice_glide, voice_glidemode, voice_glidelegato, voice_retrigger, master_tune, master_reference, master_drive, master_limiter, voice_curve, voice_mode, voice_polyphony, unison_enabled, unison_count, unison_detune, voice_spread, voice_dna, dna_tuning, dna_drift, dna_filter, dna_envelope, dna_vca, dna_asymmetry, dna_curvature, quality_mode, mixer_fifth, mixer_fifth_enabled, input_source, filter2_cutoff, filter2_resonance, filter2_keytrack, filter2_mode, filter2_routing, midi_mpe, midi_members, midi_bendup, midi_benddown, midi_mpebend, midi_pressure, midi_slide, midi_velocitycurve, midi_fixedvelocity, audition_loop, midi_uppermembers, osc1_pitch, osc2_pitch, osc3_pitch, amp_level, voice_pan, lfo1_rate, lfo1_shape, lfo1_sync, lfo1_division, lfo1_fade, lfo1_phase, lfo1_bipolar, lfo1_trigger, lfo1_depth, lfo2_rate, lfo2_shape, lfo2_sync, lfo2_division, lfo2_fade, lfo2_phase, lfo2_bipolar, lfo2_trigger, lfo2_depth, modenv_attack, modenv_decay, modenv_sustain, modenv_release, modenv_loop, modenv_curve, controllers_mix, controllers_osc, controllers_filter, controllers_pitchdepth, controllers_filterdepth, controllers_wheel, macro1_value, macro2_value, macro3_value, macro4_value, matrix1_amount, matrix2_amount, matrix3_amount, matrix4_amount, matrix5_amount, matrix6_amount, matrix7_amount, matrix8_amount, matrix9_amount, matrix10_amount, matrix11_amount, matrix12_amount, matrix13_amount, matrix14_amount, matrix15_amount, matrix16_amount, clock_tempo, clock_numerator, clock_denominator };
+enum class Param : unsigned { test_frequency, master_volume, test_enabled, osc1_range, osc1_shape, osc1_width, osc2_range, osc2_shape, osc2_width, osc2_tune, osc3_range, osc3_shape, osc3_width, osc3_tune, osc2_sync, osc1_fm, osc3_keyboard, osc3_lowrate, osc_reset, mixer_osc1, mixer_osc1_enabled, mixer_osc2, mixer_osc2_enabled, mixer_osc3, mixer_osc3_enabled, mixer_noise, mixer_noise_enabled, noise_color, filter_cutoff, filter_emphasis, filter_contour, filter_keytrack, filter_drive, filter_basscomp, filter_mode, filterenv_attack, filterenv_decay, filterenv_release, filterenv_sustain, filterenv_releasetie, filterenv_velocity, ampenv_attack, ampenv_decay, ampenv_release, ampenv_sustain, ampenv_releasetie, ampenv_velocity, voice_priority, voice_glide, voice_glidemode, voice_glidelegato, voice_retrigger, master_tune, master_reference, master_drive, master_limiter, voice_curve, voice_mode, voice_polyphony, unison_enabled, unison_count, unison_detune, voice_spread, voice_dna, dna_tuning, dna_drift, dna_filter, dna_envelope, dna_vca, dna_asymmetry, dna_curvature, quality_mode, mixer_fifth, mixer_fifth_enabled, input_source, filter2_cutoff, filter2_resonance, filter2_keytrack, filter2_mode, filter2_routing, midi_mpe, midi_members, midi_bendup, midi_benddown, midi_mpebend, midi_pressure, midi_slide, midi_velocitycurve, midi_fixedvelocity, audition_loop, midi_uppermembers, osc1_pitch, osc2_pitch, osc3_pitch, amp_level, voice_pan, lfo1_rate, lfo1_shape, lfo1_sync, lfo1_division, lfo1_fade, lfo1_phase, lfo1_bipolar, lfo1_trigger, lfo1_depth, lfo2_rate, lfo2_shape, lfo2_sync, lfo2_division, lfo2_fade, lfo2_phase, lfo2_bipolar, lfo2_trigger, lfo2_depth, modenv_attack, modenv_decay, modenv_sustain, modenv_release, modenv_loop, modenv_curve, controllers_mix, controllers_osc, controllers_filter, controllers_pitchdepth, controllers_filterdepth, controllers_wheel, macro1_value, macro2_value, macro3_value, macro4_value, matrix1_amount, matrix2_amount, matrix3_amount, matrix4_amount, matrix5_amount, matrix6_amount, matrix7_amount, matrix8_amount, matrix9_amount, matrix10_amount, matrix11_amount, matrix12_amount, matrix13_amount, matrix14_amount, matrix15_amount, matrix16_amount, clock_tempo, clock_numerator, clock_denominator, clock_swing, clock_swingdivision, clock_metronome, clock_clicklevel, clock_countin, clock_source, clock_send, seq_enabled, seq_accent, seq_transpose, seq_latch, arp_enabled, arp_mode, arp_octaves, arp_division, arp_gate, arp_latch, arp_swing, arp_globalswing, arp_chordmemory };
 inline constexpr unsigned index(Param p) { return static_cast<unsigned>(p); }
 inline constexpr const Parameter& definition(Param p) { return parameters[index(p)]; }
 }
