@@ -1,6 +1,6 @@
 # Milestone 4 listening renders
 
-Five original C++ sequencer test projects. 48 kHz, Ultra 8x, stereo float32 WAV, ten seconds, seed 123. No effects or normalization.
+Five original C++ sequencer test projects. 48 kHz, Ultra 8x, stereo float32 WAV, ten seconds, seed 123. No effects or normalization. Each audition ends with the engine’s 10 ms POWER fade.
 
 | Project | Peak dBFS | RMS dBFS | Listen for |
 | --- | ---: | ---: | --- |

@@ -1,13 +1,14 @@
 {
-  "engineRevision": "5acdda49049d358bb3ec49f78dc30d5a8025ed21",
+  "engineRevision": "73f57b99b31c8dfa45946faafc93e979ccef0d2d",
   "engineSha256": "c5d9250a125e061e91c440b0ac0acfd2a2dec52e0992eb5e9aa388f892961f9a",
-  "nativeRendererSha256": "a8d3a4e5207b64920f669f7198fe6cf6605064db4a6182fbf1d32ae7becd0317",
+  "nativeRendererSha256": "d432cbdaffd233c2b7397fe8f5b9688bbb7f033f07ab6f5c38b5285f8ca9241d",
   "sampleRate": 48000,
   "format": "stereo float32 WAV",
   "oversampling": 8,
   "seed": 123,
   "normalization": false,
   "effects": false,
+  "endingFadeMs": 10,
   "results": [
     {
       "index": 0,
@@ -16,9 +17,9 @@
       "file": "clockwork-seed.wav",
       "seconds": 10,
       "peakDbFS": -14.417679637957656,
-      "rmsDbFS": -21.504252317830428,
-      "dc": 0.000007195128385057447,
-      "sha256": "e3e76fd811ac8634a3a3ac768721e318ac8e2240d5317ba4f2a7f287da43fc34",
+      "rmsDbFS": -21.504613003364142,
+      "dc": 0.000005611077661132758,
+      "sha256": "eb0d9a27fc136e0741765224c887cbd6fb94412077764f97101d591cbf08e955",
       "listen": "Steady straight sixteenths. Check the downbeat against the metronome and listen for clean note gaps."
     },
     {
@@ -28,9 +29,9 @@
       "file": "moss-pocket.wav",
       "seconds": 10,
       "peakDbFS": -9.52195737850295,
-      "rmsDbFS": -16.74629456504071,
-      "dc": 0.00005068965367942188,
-      "sha256": "aa4c42e6f6f72e65d8bb9a1e85e87c7183c42fa5ff1a5d01eabcf07974b54a04",
+      "rmsDbFS": -16.75092277271226,
+      "dc": 0.00006536863460049019,
+      "sha256": "818f33df286145ab88e0541a232ebc1aa63e6159f4634f57f5fe0c55d3466b83",
       "listen": "At 92 BPM and 57% swing, listen for the pocket, accents, ties, outgoing slides and ratchets."
     },
     {
@@ -40,9 +41,9 @@
       "file": "seven-stones.wav",
       "seconds": 10,
       "peakDbFS": -11.368248211635358,
-      "rmsDbFS": -21.196128422775892,
-      "dc": 0.00002652659026762021,
-      "sha256": "93038e07d94f9b6e4924551808045fa2c33b9081dc49e7544b32b741e1446443",
+      "rmsDbFS": -21.19897590005383,
+      "dc": 0.00002749399908388471,
+      "sha256": "e042a3e7c9ce1b42267fb55459e642458b7bcda8b364bec59df648893fdf6382",
       "listen": "Count seven eighths. Does the minor phrase return cleanly to its downbeat?"
     },
     {
@@ -52,9 +53,9 @@
       "file": "river-chords.wav",
       "seconds": 10,
       "peakDbFS": -9.725930977514704,
-      "rmsDbFS": -24.737983192959074,
-      "dc": 0.0000049102374277094404,
-      "sha256": "9c93317512ebc55b4d94095d63931c4d47eb3dd478107551b5adacfbab5c9656",
+      "rmsDbFS": -24.73813961791121,
+      "dc": 0.000006682421408368715,
+      "sha256": "f37a5c5babb0e56a6e6c545864a035115624f19220fa494af406443442f58ec9",
       "listen": "Four-note chords and probability, with 15-step cutoff and seven-step stereo lanes against sixteen notes."
     },
     {
@@ -64,9 +65,9 @@
       "file": "prism-ladder.wav",
       "seconds": 10,
       "peakDbFS": -10.271479447450702,
-      "rmsDbFS": -20.62922670569003,
-      "dc": -0.00001422517128000876,
-      "sha256": "b1a12fddf8df475769114ae155e2b300f068d8881e4a7b28c9c52ea80387d221",
+      "rmsDbFS": -20.634633764175213,
+      "dc": -0.00001784469521301147,
+      "sha256": "b1903f6acdbc31ed14eb09cc7682b699539e4a2e83a4cacafaf1ff91b547dfba",
       "listen": "Hear the sequencer chords feed the two-octave up/down arp. Check clear attacks and steady gate lengths."
     }
   ]
