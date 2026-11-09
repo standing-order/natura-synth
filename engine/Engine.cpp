@@ -24,6 +24,8 @@ bool Engine::prepare(double rate,unsigned factor) noexcept {
 bool Engine::setParameter(unsigned i,float value) noexcept {
   if(i>=parameters.size()||!std::isfinite(value))return false;
   if(parameters[i].quantum>0)value=static_cast<float>(std::round(value/parameters[i].quantum)*parameters[i].quantum);
+  if(i==index(Param::clock_tempo)&&targets_[index(Param::clock_source)]>.5&&!applyingTempo_)return true;
+  if(i==index(Param::clock_source)&&value>.5)for(unsigned j=0;j<eventCount_;){if(events_[j].kind==Kind::Tempo){for(unsigned k=j+1;k<eventCount_;k++)events_[k-1]=events_[k];--eventCount_;}else ++j;}
   if(i==index(Param::clock_tempo)&&!applyingTempo_&&targets_[index(Param::clock_send)]>.5&&targets_[index(Param::clock_source)]<.5){const auto& p=parameters[i];const auto tenths=static_cast<unsigned>(std::llround(std::clamp(value,p.minimum,p.maximum)*10));return enqueueClock({clock_+static_cast<std::uint64_t>(sampleRate_*.12),Kind::Tempo,0,tenths,0});}
   if(pendingPatch_!=~0u&&!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq.")){queuedValues_[i]=std::clamp(static_cast<double>(value),static_cast<double>(parameters[i].minimum),static_cast<double>(parameters[i].maximum));queuedOverrides_[i]=true;return true;}
   if(i==index(Param::voice_mode)||i==index(Param::voice_polyphony)||i==index(Param::unison_enabled)||i==index(Param::unison_count)||i==index(Param::quality_mode))topologyDirty_=true;
@@ -125,7 +127,7 @@ void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
   expressionDirty_=true;
 }
 void Engine::dispatch(const Event& e) noexcept {
-  if(e.kind==Kind::Tempo){applyingTempo_=true;setParameter(index(Param::clock_tempo),e.one*.1f);applyingTempo_=false;return;}
+  if(e.kind==Kind::Tempo){if(targets_[index(Param::clock_source)]<.5){applyingTempo_=true;setParameter(index(Param::clock_tempo),e.one*.1f);applyingTempo_=false;}return;}
   if(e.kind==Kind::Transport){runTransport(static_cast<Transport>(e.status));return;}
   if(e.kind==Kind::Note){performNote(e.one,e.two,e.status);return;}
   if(e.status>=0xf0){if(targets_[index(Param::clock_source)]>.5){if(e.status==0xf8){transportClock_.pulse(clock_);applyingTempo_=true;setParameter(index(Param::clock_tempo),static_cast<float>(transportClock_.lockedTempo()));applyingTempo_=false;}else if(e.status==0xfa)runTransport(Transport::Restart);else if(e.status==0xfb)runTransport(Transport::Continue);else if(e.status==0xfc)runTransport(Transport::Stop);else if(e.status==0xf2){transportClock_.seek(e.one+(e.two<<7));sequencer_.release([&](seq::Event event){sequenceEvent(event);});sequencer_.seek(transportClock_.beat());arp_.release([&](seq::Event event){arpEvent(event);});arp_.reset(transportClock_.beat());nextClick_=std::ceil(transportClock_.beat());nextClockPulse_=static_cast<std::uint64_t>(std::ceil(transportClock_.beat()*24));}}return;}

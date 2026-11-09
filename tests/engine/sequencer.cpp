@@ -161,3 +161,7 @@ TEST_CASE("Block quantized host anchors do not jitter MIDI pulse timestamps", "[
   double last=0,worst=0;for(unsigned i=0;i<10000;i++){const double truth=i*.001;mapper.observe(i*(1000./48)+truth+(i%2?8:-8),i/48.);const double stamp=mapper.timestamp(i*1000.);if(i)worst=std::max(worst,std::abs(stamp-last-1000./48));last=stamp;}std::cout<<"HOST_MAP maxIntervalJitterMs="<<worst<<" offsetErrorMs="<<last-(9999*(1000./48)+9.999)<<"\n";CHECK(worst<=.050001);CHECK(std::abs(last-(9999*(1000./48)+9.999))<1);
   mapper.reset();mapper.observe(100000,1);CHECK(mapper.timestamp(48000)==100000);
 }
+TEST_CASE("Pending clock tempo stays visible and external clock owns its reference", "[sequencer][midi-clock]"){
+  natura::Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.setParameter(natura::index(natura::Param::clock_send),1));REQUIRE(engine.setParameter(natura::index(natura::Param::clock_tempo),174));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==174);REQUIRE(engine.render(128));CHECK(engine.transportClock().tempo()==120);CHECK(engine.target(natura::index(natura::Param::clock_tempo))==174);
+  REQUIRE(engine.setParameter(natura::index(natura::Param::clock_source),1));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==120);REQUIRE(engine.setParameter(natura::index(natura::Param::clock_tempo),200));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==120);for(unsigned i=0;i<50;i++)REQUIRE(engine.render(128));CHECK(engine.target(natura::index(natura::Param::clock_tempo))==120);CHECK(engine.eventErrors()==0);
+}

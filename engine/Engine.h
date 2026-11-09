@@ -13,7 +13,11 @@ public:
   bool prepare(double sampleRate,unsigned oversampling=4) noexcept;
   bool setParameter(unsigned index,float value) noexcept;
   double parameter(unsigned i)const noexcept {return i<parameters.size()?values_[i]:0;}
-  double target(unsigned i)const noexcept {return i<parameters.size()?(pendingPatch_!=~0u&&queuedOverrides_[i]?queuedValues_[i]:targets_[i]):0;}
+  double target(unsigned i)const noexcept {
+    if(i>=parameters.size())return 0;
+    if(i==index(Param::clock_tempo)&&targets_[index(Param::clock_source)]<.5)for(unsigned j=eventCount_;j;j--)if(events_[j-1].kind==Kind::Tempo)return events_[j-1].one*.1;
+    return pendingPatch_!=~0u&&queuedOverrides_[i]?queuedValues_[i]:targets_[i];
+  }
   void setPower(bool enabled) noexcept;
   void setSeed(std::uint32_t seed) noexcept;
   bool noteOn(unsigned note,unsigned velocity,unsigned offset=0,unsigned channel=16) noexcept;
