@@ -86,11 +86,12 @@ class NaturaProcessor extends AudioWorkletProcessor {
     }
     for (let i = 0; i < this.engine.natura_audition_count(); i++)
       this.keys.push({ note: this.engine.natura_audition_note(i), label: string(this.engine.natura_audition_name(i)) });
+    const keyboardBanks=Array.from({length:9},(_,octave)=>Array.from({length:this.engine.natura_panel_key_count(octave)},(_,key)=>{const note=this.engine.natura_panel_key_note(octave,key);return {note,label:string(this.engine.natura_seq_note_name(note))};}));
     const keyboardCodes: string[] = [];
     for (let i = 0; i < this.engine.natura_keyboard_count(); i++) keyboardCodes.push(string(this.engine.natura_keyboard_code(i)));
     const restored=!setup.mappingBytes||this.restoreMappings(setup.mappingBytes);
     const fixtures=Array.from({length:this.engine.natura_seq_fixture_count()},(_,i)=>({name:string(this.engine.natura_seq_fixture(i,0)),description:string(this.engine.natura_seq_fixture(i,1))}));
-    this.port.postMessage({ type: 'ready', keyboardCodes, patches: this.patches, keys: this.keys, effectFixtures:Array.from({length:this.engine.natura_fx_fixture_count()},(_,i)=>({name:string(this.engine.natura_fx_fixture(i,0)),description:string(this.engine.natura_fx_fixture(i,1))})), parameterCount: this.engine.natura_parameter_count(),restored,state:this.state(),sequenceData:this.sequenceData(),fixtures,noteNames:Array.from({length:128},(_,n)=>string(this.engine.natura_seq_note_name(n))) });
+    this.port.postMessage({ type: 'ready',keyboardBanks, keyboardCodes, patches: this.patches, keys: this.keys, effectFixtures:Array.from({length:this.engine.natura_fx_fixture_count()},(_,i)=>({name:string(this.engine.natura_fx_fixture(i,0)),description:string(this.engine.natura_fx_fixture(i,1))})), parameterCount: this.engine.natura_parameter_count(),restored,state:this.state(),sequenceData:this.sequenceData(),fixtures,noteNames:Array.from({length:128},(_,n)=>string(this.engine.natura_seq_note_name(n))) });
   }
   private sequenceData():Float64Array {return new Float64Array(this.engine.memory.buffer,this.engine.natura_seq_state(),this.engine.natura_seq_state_count()).slice();}
   private restoreMappings(bytes:Uint8Array):boolean {

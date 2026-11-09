@@ -43,6 +43,8 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_audition_count: () => number;
   natura_audition_note: (key: number) => number;
   natura_audition_name: (key: number) => number;
+  natura_panel_key_count: (octave:number)=>number;
+  natura_panel_key_note: (octave:number,key:number)=>number;
   natura_fx_command:(op:number,a:number,b:number)=>number;
   natura_fx_order:(position:number)=>number;
   natura_fx_fixture_count:()=>number;

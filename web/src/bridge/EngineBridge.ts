@@ -39,6 +39,9 @@ export interface EngineBridge {
   endGesture(id: ParameterId): void;
   getPatches(): readonly BasicPatch[];
   getAuditionKeys(): readonly AuditionKey[];
+  getKeyboardBank(octave:number):readonly AuditionKey[];
+  hold(enabled:boolean):void;
+  pitchBend(value:number):void;
   loadPatch(index: number): readonly number[];
   noteOn(note: number, velocity?: number): void;
   noteOff(note: number): void;

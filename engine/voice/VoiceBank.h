@@ -33,6 +33,13 @@ public:
   double voiceFrequency(unsigned index)const noexcept { return index<maxVoices?voices_[index].frequency():0; }
   void channelPanic(unsigned channel) noexcept;
   double voiceLevel(unsigned index)const noexcept { return index<maxVoices?voices_[index].level():0; }
+  std::uint32_t heldMask(unsigned bank)const noexcept {
+    if(bank>=4)return 0;
+    std::uint32_t mask=0;
+    for(unsigned bit=0;bit<32;bit++)for(unsigned channel=0;channel<channels;channel++)
+      if(held_[channel][bank*32+bit].velocity){mask|=std::uint32_t{1}<<bit;break;}
+    return mask;
+  }
   std::uint64_t steals()const noexcept { return steals_; }
   double preLimiterPeak()const noexcept { return preLimiterPeak_; }
   void setSequenceLane(unsigned lane,double value)noexcept {for(auto& voice:voices_)voice.setSequenceLane(lane,value);}

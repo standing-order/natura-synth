@@ -19,6 +19,7 @@ export class WebEngineBridge implements EngineBridge {
   private powered = false;
   private patches: BasicPatch[] = [];
   private keys: AuditionKey[] = [];
+  private keyboardBanks:AuditionKey[][]=[];
   private keyboardCodes: string[] = [];
   private midiAccess?: MIDIAccess;
   private midiInput?: MIDIInput;
@@ -119,7 +120,7 @@ export class WebEngineBridge implements EngineBridge {
           if (data.type === 'ready') {
             clearTimeout(timeout);
             if (data.parameterCount !== parameters.length) { reject(new Error('The engine and controls have different versions. Reload the page.')); return; }
-            this.patches = data.patches; this.keys = data.keys; this.keyboardCodes = data.keyboardCodes; resolve();
+            this.patches = data.patches; this.keys = data.keys; this.keyboardBanks=data.keyboardBanks;this.keyboardCodes = data.keyboardCodes; resolve();
             this.acceptState(data.state);this.acceptSequence(data.sequenceData,0);this.sequenceFixtures=data.fixtures;this.effectFixtures=data.effectFixtures;this.noteNames=data.noteNames;
             this.storedMappingRevision=data.state.mappingRevision;
             if(!data.restored)this.onError('Saved MIDI mappings could not be restored. The stored copy has been preserved; import a valid backup or learn a new mapping.');
@@ -305,6 +306,9 @@ export class WebEngineBridge implements EngineBridge {
   endGesture(id: ParameterId): void { this.gestures.delete(id); }
   getPatches(): readonly BasicPatch[] { return this.patches; }
   getAuditionKeys(): readonly AuditionKey[] { return this.keys; }
+  getKeyboardBank(octave:number):readonly AuditionKey[]{return this.keyboardBanks[octave]??[];}
+  hold(enabled:boolean):void{if(this.powered)this.send(Op.Midi,0xb0,64,enabled?127:0);}
+  pitchBend(value:number):void{if(this.powered){const raw=Math.max(0,Math.min(16383,Math.round(value)));this.send(Op.Midi,0xe0,raw&127,raw>>>7);}}
   loadPatch(index: number): readonly number[] {
     const patch = this.patches.find(p => p.index === index);
     if (!patch || !this.powered) throw new Error('Turn POWER on before loading a basic patch.');

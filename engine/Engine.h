@@ -48,6 +48,7 @@ public:
   double voiceFrequency(unsigned i)const noexcept { return bank_.voiceFrequency(i); }
   unsigned activeVoices()const noexcept {return bank_.activeVoices();}
   float voiceLevel(unsigned i)const noexcept {return static_cast<float>(bank_.voiceLevel(i));}
+  std::uint32_t heldMask(unsigned bank)const noexcept {return bank_.heldMask(bank);}
   std::uint64_t steals()const noexcept {return bank_.steals();}
   double preLimiterPeak()const noexcept {return std::max(bank_.preLimiterPeak(),fxOutput_.peak());}
   unsigned patch()const noexcept {return patch_;}

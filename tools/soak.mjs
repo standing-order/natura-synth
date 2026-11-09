@@ -44,7 +44,7 @@ try{
   const read=()=>page.evaluate(fxIndices=>{
     const context=window.__soakContext,buffer=window.__soakTelemetry,indices=new Int32Array(buffer,0,4),width=(buffer.byteLength-16)/(256*8),head=Atomics.load(indices,0),slot=(head+255)%256,data=new Float64Array(buffer,16+slot*width*8,width);
     const stats=context.playbackStats||context.playoutStats;
-    return {fxTargets:fxIndices.map(i=>data[80+i]),contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],patch:data[39],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],controlErrors:data[width-13],sequencerRunning:data[width-12]===1,pattern:data[width-10],step:data[width-8],playbackStats:stats?.toJSON?.()||null};
+    return {fxTargets:fxIndices.map(i=>data[80+i]),contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],patch:data[39],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],controlErrors:data[width-17],sequencerRunning:data[width-16]===1,pattern:data[width-14],step:data[width-12],playbackStats:stats?.toJSON?.()||null};
   },fxIndices);
   if(warmupSeconds)await page.waitForTimeout(warmupSeconds*1000);
   const firstProfile=profile?await profile():undefined;

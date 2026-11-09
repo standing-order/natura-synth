@@ -7,7 +7,7 @@ namespace {
 natura::Engine engine;std::array<char,natura::mod::stateBytes> state;
 constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
 constexpr unsigned timingOffset=stateOffset+4;
-std::array<double,timingOffset+12> telemetry{};
+std::array<double,timingOffset+16> telemetry{};
 constexpr unsigned seqWidth=6+natura::seq::chordNotes+natura::seq::patternCount+natura::seq::patternFields.size()+natura::seq::lockCount+natura::seq::stepCount*(natura::seq::stepFields.size()+natura::seq::polyphony+1+natura::seq::laneCount+natura::seq::lockCount*2);
 std::array<double,seqWidth> seqState{};
 std::array<double,256*4> midiOutput{};
@@ -57,6 +57,8 @@ double natura_patch_value(unsigned p,unsigned parameter) { return natura::basicV
 unsigned natura_audition_count() { return natura::auditionNotes.size(); }
 unsigned natura_audition_note(unsigned n) { return n<natura::auditionNotes.size()?natura::auditionNotes[n]:0; }
 const char* natura_audition_name(unsigned n) { return n<natura::auditionNames.size()?natura::auditionNames[n]:""; }
+unsigned natura_panel_key_count(unsigned octave) { const auto start=(std::min(octave,8u)+1)*12;return std::min(48u,128u-start); }
+unsigned natura_panel_key_note(unsigned octave,unsigned key) {return key<natura_panel_key_count(octave)?(std::min(octave,8u)+1)*12+key:0;}
 int natura_fx_command(unsigned op,unsigned a,unsigned b){return op==0?engine.moveEffect(a,b):op==1?engine.loadEffectFixture(a):0;}
 unsigned natura_fx_order(unsigned position){return position<natura::fx::moduleCount?engine.effects().order()[position]:~0u;}
 unsigned natura_fx_fixture_count(){return natura::fx::fixtures.size();}
@@ -120,6 +122,7 @@ unsigned natura_pattern_midi_export(unsigned pattern,unsigned seed){if(pattern>=
 const double* natura_telemetry(){return telemetry.data();}
 unsigned natura_telemetry_count(){return telemetry.size();}
 void natura_update_telemetry(){
+  for(unsigned bank=0;bank<4;bank++)telemetry[timingOffset+12+bank]=engine.heldMask(bank);
   telemetry[1]=engine.peak();telemetry[2]=engine.rms();
   for(unsigned i=0;i<32;i++){telemetry[4+i]=engine.left()[i*4];telemetry[48+i]=engine.voiceLevel(i);}
   telemetry[36]=engine.note();telemetry[37]=engine.voiceLevel();telemetry[38]=engine.eventErrors();telemetry[39]=engine.patch();

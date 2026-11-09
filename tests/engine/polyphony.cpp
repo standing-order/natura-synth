@@ -162,3 +162,20 @@ TEST_CASE("Live mono priority changes apply before notes on the next sample"){
   set(e,Param::voice_priority,1);e.noteOn(60,100);advance(e,1);REQUIRE(e.note()==48);
   set(e,Param::voice_priority,2);e.noteOn(55,100);advance(e,1);REQUIRE(e.note()==67);
 }
+
+TEST_CASE("Panel held-note masks follow chords, sustain, channel release and panic") {
+  natura::Engine e;REQUIRE(e.prepare(48000));e.setPower(true);
+  set(e,Param::voice_mode,2);set(e,Param::voice_polyphony,8);advance(e,512);
+  for(unsigned note:{0u,31u,32u,63u,64u,95u,96u,127u})REQUIRE(e.noteOn(note,100,0,17));
+  advance(e,128);
+  for(unsigned bank=0;bank<4;bank++)REQUIRE(e.heldMask(bank)==0x80000001u);
+  REQUIRE(e.heldMask(4)==0);REQUIRE(e.midi(0xb0,64,127));advance(e,128);
+  for(unsigned note:{0u,31u,32u,63u,64u,95u,96u,127u})REQUIRE(e.noteOff(note,0,17));
+  advance(e,128);for(unsigned bank=0;bank<4;bank++)REQUIRE(e.heldMask(bank)==0x80000001u);
+  REQUIRE(e.midi(0xb0,64,0));advance(e,128);for(unsigned bank=0;bank<4;bank++)REQUIRE(e.heldMask(bank)==0);
+  REQUIRE(e.noteOn(60,100,0,0));REQUIRE(e.noteOn(64,100,0,1));advance(e,128);
+  REQUIRE(e.heldMask(1)==(std::uint32_t{1}<<28));REQUIRE(e.heldMask(2)==1);
+  REQUIRE(e.midi(0xb0,123,0));advance(e,128);REQUIRE(e.heldMask(1)==0);REQUIRE(e.heldMask(2)==1);
+  e.allNotesOff();for(unsigned bank=0;bank<4;bank++)REQUIRE(e.heldMask(bank)==0);
+  REQUIRE(e.eventErrors()==0);
+}
