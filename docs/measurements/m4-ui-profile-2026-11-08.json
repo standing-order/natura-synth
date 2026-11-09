@@ -1,0 +1,485 @@
+{
+  "date": "2026-11-09T04:31:21.457Z",
+  "revision": "47c9b5b7ecb1fb2fb5cda396070f379cffec6063",
+  "workingTreeDirty": false,
+  "engineSha256": "c5d9250a125e061e91c440b0ac0acfd2a2dec52e0992eb5e9aa388f892961f9a",
+  "patch": 12,
+  "requestedPatch": 12,
+  "sequence": 3,
+  "requestedRate": 48000,
+  "outputBufferFrames": 0,
+  "hardware": "Apple M3",
+  "platform": "darwin",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "seconds": 10.026666666666667,
+  "contextSeconds": 10.021333333333333,
+  "wallSeconds": 10.008,
+  "renderedFrames": 481280,
+  "renderedQuanta": 3760,
+  "missedQuanta": 2,
+  "clockDifferenceFrames": 0,
+  "eventErrors": 0,
+  "errors": [],
+  "methodology": "Headless browser, muted output; C++ sequencer test project 3, High 4x; fixture, requested rate, optional host output buffer and observed latency are recorded. The worklet remains 128 frames. Watchdog compares consecutive AudioWorklet currentFrame values while POWER is on. Independent host-clock/frame accounting is checked. This is not physical-device or Apple M1 validation. Full effects are a later milestone.",
+  "samples": [
+    {
+      "contextSeconds": 10.701333333333332,
+      "sampleRate": 48000,
+      "baseLatency": 0.0058125,
+      "outputLatency": 0.28800000000000003,
+      "frames": 510976,
+      "quanta": 3992,
+      "patch": 12,
+      "activeVoices": 8,
+      "missedQuanta": 0,
+      "hostOffset": 1792,
+      "hostFrame": 512640,
+      "eventErrors": 0,
+      "controlErrors": 0,
+      "sequencerRunning": true,
+      "pattern": 0,
+      "step": 4,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 9.9975,
+        "averageLatency": 0.28566,
+        "minimumLatency": 0,
+        "maximumLatency": 0.29159500000000005
+      }
+    },
+    {
+      "contextSeconds": 20.722666666666665,
+      "sampleRate": 48000,
+      "baseLatency": 0.0058125,
+      "outputLatency": 0.28800000000000003,
+      "frames": 992256,
+      "quanta": 7752,
+      "patch": 12,
+      "activeVoices": 8,
+      "missedQuanta": 2,
+      "hostOffset": 1792,
+      "hostFrame": 993920,
+      "eventErrors": 0,
+      "controlErrors": 0,
+      "sequencerRunning": true,
+      "pattern": 0,
+      "step": 4,
+      "playbackStats": {
+        "underrunDuration": 0,
+        "underrunEvents": 0,
+        "totalDuration": 20.016330000000004,
+        "averageLatency": 0.285845,
+        "minimumLatency": 0,
+        "maximumLatency": 0.29159500000000005
+      }
+    }
+  ],
+  "playbackStatsAvailable": true,
+  "underrunEvents": 0,
+  "underrunDuration": 0,
+  "warmupSeconds": 10,
+  "failure": "Engine watchdog or event/page error",
+  "acceptance": {
+    "mode": "engine-clock",
+    "minimumSeconds": 30,
+    "clockPassed": false,
+    "playbackPassed": true,
+    "passed": false
+  },
+  "cpuProfile": {
+    "timeDomain": "timeTicks",
+    "first": {
+      "browser": [
+        {
+          "type": "browser",
+          "id": 59075,
+          "cpuTime": 1.100455
+        },
+        {
+          "type": "renderer",
+          "id": 59089,
+          "cpuTime": 0.062523
+        },
+        {
+          "type": "renderer",
+          "id": 59086,
+          "cpuTime": 5.355604
+        },
+        {
+          "type": "renderer",
+          "id": 59085,
+          "cpuTime": 0.193781
+        },
+        {
+          "type": "GPU",
+          "id": 59081,
+          "cpuTime": 0.66265
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "id": 59082,
+          "cpuTime": 0.082084
+        },
+        {
+          "type": "storage.mojom.StorageService",
+          "id": 59083,
+          "cpuTime": 0.032643
+        },
+        {
+          "type": "proxy_resolver.mojom.ProxyResolverFactory",
+          "id": 59088,
+          "cpuTime": 0.038491
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "id": 59108,
+          "cpuTime": 0.1444
+        }
+      ],
+      "main": [
+        {
+          "name": "Timestamp",
+          "value": 2173947.287149
+        },
+        {
+          "name": "AudioHandlers",
+          "value": 2
+        },
+        {
+          "name": "AudioWorkletProcessors",
+          "value": 1
+        },
+        {
+          "name": "Documents",
+          "value": 2
+        },
+        {
+          "name": "Frames",
+          "value": 1
+        },
+        {
+          "name": "JSEventListeners",
+          "value": 699
+        },
+        {
+          "name": "LayoutObjects",
+          "value": 5977
+        },
+        {
+          "name": "MediaKeySessions",
+          "value": 0
+        },
+        {
+          "name": "MediaKeys",
+          "value": 0
+        },
+        {
+          "name": "Nodes",
+          "value": 48081
+        },
+        {
+          "name": "Resources",
+          "value": 29
+        },
+        {
+          "name": "ContextLifecycleStateObservers",
+          "value": 210
+        },
+        {
+          "name": "V8PerContextDatas",
+          "value": 2
+        },
+        {
+          "name": "WorkerGlobalScopes",
+          "value": 0
+        },
+        {
+          "name": "UACSSResources",
+          "value": 0
+        },
+        {
+          "name": "RTCPeerConnections",
+          "value": 0
+        },
+        {
+          "name": "ResourceFetchers",
+          "value": 3
+        },
+        {
+          "name": "AdSubframes",
+          "value": 0
+        },
+        {
+          "name": "DetachedScriptStates",
+          "value": 0
+        },
+        {
+          "name": "ArrayBufferContents",
+          "value": 53
+        },
+        {
+          "name": "LayoutCount",
+          "value": 518
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 529
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.293773
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.092705
+        },
+        {
+          "name": "DevToolsCommandDuration",
+          "value": 0.055022
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.383722
+        },
+        {
+          "name": "V8CompileDuration",
+          "value": 0
+        },
+        {
+          "name": "TaskDuration",
+          "value": 1.8703
+        },
+        {
+          "name": "TaskOtherDuration",
+          "value": 1.045078
+        },
+        {
+          "name": "ThreadTime",
+          "value": 1.62449
+        },
+        {
+          "name": "ProcessTime",
+          "value": 5.355748
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 16469984
+        },
+        {
+          "name": "JSHeapTotalSize",
+          "value": 33718272
+        },
+        {
+          "name": "FirstMeaningfulPaint",
+          "value": 2173936.264597
+        },
+        {
+          "name": "DomContentLoaded",
+          "value": 2173936.177953
+        },
+        {
+          "name": "NavigationStart",
+          "value": 2173936.060185
+        }
+      ]
+    },
+    "last": {
+      "browser": [
+        {
+          "type": "browser",
+          "id": 59075,
+          "cpuTime": 1.144984
+        },
+        {
+          "type": "renderer",
+          "id": 59089,
+          "cpuTime": 0.062615
+        },
+        {
+          "type": "renderer",
+          "id": 59086,
+          "cpuTime": 10.336835
+        },
+        {
+          "type": "renderer",
+          "id": 59085,
+          "cpuTime": 0.194239
+        },
+        {
+          "type": "GPU",
+          "id": 59081,
+          "cpuTime": 1.013261
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "id": 59082,
+          "cpuTime": 0.082152
+        },
+        {
+          "type": "storage.mojom.StorageService",
+          "id": 59083,
+          "cpuTime": 0.032669
+        },
+        {
+          "type": "proxy_resolver.mojom.ProxyResolverFactory",
+          "id": 59088,
+          "cpuTime": 0.038512
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "id": 59108,
+          "cpuTime": 0.225519
+        }
+      ],
+      "main": [
+        {
+          "name": "Timestamp",
+          "value": 2173957.311959
+        },
+        {
+          "name": "AudioHandlers",
+          "value": 2
+        },
+        {
+          "name": "AudioWorkletProcessors",
+          "value": 1
+        },
+        {
+          "name": "Documents",
+          "value": 2
+        },
+        {
+          "name": "Frames",
+          "value": 1
+        },
+        {
+          "name": "JSEventListeners",
+          "value": 699
+        },
+        {
+          "name": "LayoutObjects",
+          "value": 5581
+        },
+        {
+          "name": "MediaKeySessions",
+          "value": 0
+        },
+        {
+          "name": "MediaKeys",
+          "value": 0
+        },
+        {
+          "name": "Nodes",
+          "value": 47685
+        },
+        {
+          "name": "Resources",
+          "value": 29
+        },
+        {
+          "name": "ContextLifecycleStateObservers",
+          "value": 210
+        },
+        {
+          "name": "V8PerContextDatas",
+          "value": 2
+        },
+        {
+          "name": "WorkerGlobalScopes",
+          "value": 0
+        },
+        {
+          "name": "UACSSResources",
+          "value": 0
+        },
+        {
+          "name": "RTCPeerConnections",
+          "value": 0
+        },
+        {
+          "name": "ResourceFetchers",
+          "value": 3
+        },
+        {
+          "name": "AdSubframes",
+          "value": 0
+        },
+        {
+          "name": "DetachedScriptStates",
+          "value": 0
+        },
+        {
+          "name": "ArrayBufferContents",
+          "value": 53
+        },
+        {
+          "name": "LayoutCount",
+          "value": 988
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 999
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.486934
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.145507
+        },
+        {
+          "name": "DevToolsCommandDuration",
+          "value": 0.058312
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.509638
+        },
+        {
+          "name": "V8CompileDuration",
+          "value": 0
+        },
+        {
+          "name": "TaskDuration",
+          "value": 3.143561
+        },
+        {
+          "name": "TaskOtherDuration",
+          "value": 1.94317
+        },
+        {
+          "name": "ThreadTime",
+          "value": 2.912848
+        },
+        {
+          "name": "ProcessTime",
+          "value": 10.336951
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 14803884
+        },
+        {
+          "name": "JSHeapTotalSize",
+          "value": 16416768
+        },
+        {
+          "name": "FirstMeaningfulPaint",
+          "value": 2173936.264597
+        },
+        {
+          "name": "DomContentLoaded",
+          "value": 2173936.177953
+        },
+        {
+          "name": "NavigationStart",
+          "value": 2173936.060185
+        }
+      ]
+    }
+  },
+  "uiTaskWallPercent": 12.722432054356515,
+  "uiThreadOneCorePercent": 12.87328137490008
+}

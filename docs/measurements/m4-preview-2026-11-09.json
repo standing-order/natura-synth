@@ -1,0 +1,88 @@
+{
+  "url": "https://natura-synth-92zv7gwgy-campus-chaos.vercel.app",
+  "sourceCommit": "c06b3913edd2cf1445f984d87b974b5ab20dc085",
+  "status": 200,
+  "anonymousStatus": 302,
+  "headers": {
+    "cross-origin-embedder-policy": "require-corp",
+    "cross-origin-opener-policy": "same-origin",
+    "x-content-type-options": "nosniff"
+  },
+  "isolated": true,
+  "binaries": [
+    {
+      "file": "natura-wasm.wasm",
+      "bytes": 266221,
+      "sha256": "2494733b3273f9ed481fe1d85c04f61db60ddc778a2fe2deab7f4003955694b1"
+    },
+    {
+      "file": "natura-clock.wasm",
+      "bytes": 747,
+      "sha256": "fcb9562f3c3b472617727efa1a69d4c2c79101d31f97341bfd1181dc173f4c44"
+    }
+  ],
+  "renderHashesMatch": 5,
+  "feedbackScriptCount": 0,
+  "layouts": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fields": [
+        {
+          "name": "Pattern length",
+          "width": 489
+        },
+        {
+          "name": "Lane 1 length",
+          "width": 489
+        },
+        {
+          "name": "Step Velocity",
+          "width": 489
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "scrollWidth": 720,
+      "fields": [
+        {
+          "name": "Pattern length",
+          "width": 299
+        },
+        {
+          "name": "Lane 1 length",
+          "width": 299
+        },
+        {
+          "name": "Step Velocity",
+          "width": 299
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "fields": [
+        {
+          "name": "Pattern length",
+          "width": 308
+        },
+        {
+          "name": "Lane 1 length",
+          "width": 308
+        },
+        {
+          "name": "Step Velocity",
+          "width": 308
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "visualInspection": [
+    "Synth at 1440 px",
+    "Synth at 390 px",
+    "Listening page at 390 px"
+  ]
+}

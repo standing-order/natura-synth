@@ -1,0 +1,1670 @@
+{
+  "summary": [
+    {
+      "phase": 0,
+      "pulses": 61,
+      "minLeadMs": 81.22100210358076,
+      "maxIntervalErrorMs": 0.10566893424053703
+    },
+    {
+      "phase": 1,
+      "pulses": 60,
+      "minLeadMs": 370.5889153358348,
+      "maxIntervalErrorMs": 0.017201385136406344
+    }
+  ],
+  "events": [
+    {
+      "phase": 0,
+      "bytes": [
+        250
+      ],
+      "timestamp": 2236.456647549672,
+      "received": 2142.0350003242493,
+      "contextTime": 0.07546485260770976,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2136.6550002098083
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2236.456647549672,
+      "received": 2142.055000305176,
+      "contextTime": 0.07546485260770976,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2136.6550002098083
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2257.3120876168055,
+      "received": 2173.795000076294,
+      "contextTime": 0.11029478458049886,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2171.470000267029
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2278.1489668345494,
+      "received": 2191.9000000953674,
+      "contextTime": 0.12770975056689343,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2188.91500043869
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2298.9285502181997,
+      "received": 2208.1950001716614,
+      "contextTime": 0.14512471655328799,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2206.300000190735
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2319.7175524857735,
+      "received": 2224.8200001716614,
+      "contextTime": 0.16253968253968254,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2223.7400002479553
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2340.506554753347,
+      "received": 2241.255000114441,
+      "contextTime": 0.1799546485260771,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2241.135000228882
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2361.40910563598,
+      "received": 2274.2250003814697,
+      "contextTime": 0.2089795918367347,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2270.175000190735
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2382.247856313838,
+      "received": 2291.2800002098083,
+      "contextTime": 0.22639455782312926,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2287.595000267029
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2403.106864276253,
+      "received": 2308.6900000572205,
+      "contextTime": 0.2438095238095238,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2305
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2423.9493106301857,
+      "received": 2325.5600004196167,
+      "contextTime": 0.2612244897959184,
+      "anchor": {
+        "contextTime": 0,
+        "performanceTime": 2322.4050002098083
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2444.717431665172,
+      "received": 2357.9800000190735,
+      "contextTime": 0.2960544217687075,
+      "anchor": {
+        "contextTime": 0.0054384331065759905,
+        "performanceTime": 2357.2450003623962
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2465.4837581957845,
+      "received": 2375.4850001335144,
+      "contextTime": 0.313469387755102,
+      "anchor": {
+        "contextTime": 0.02284739909297051,
+        "performanceTime": 2374.6500000953674
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2486.368431313241,
+      "received": 2391.8650002479553,
+      "contextTime": 0.3250793650793651,
+      "anchor": {
+        "contextTime": 0.03448537641723354,
+        "performanceTime": 2386.29000043869
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2507.2812525647987,
+      "received": 2425.1200003623962,
+      "contextTime": 0.3599092970521542,
+      "anchor": {
+        "contextTime": 0.06930330839002263,
+        "performanceTime": 2421.1100001335144
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2528.123954362583,
+      "received": 2441.6550002098083,
+      "contextTime": 0.37732426303854877,
+      "anchor": {
+        "contextTime": 0.08671727437641724,
+        "performanceTime": 2438.5200004577637
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2548.922772118859,
+      "received": 2458.3900003433228,
+      "contextTime": 0.3947392290249433,
+      "anchor": {
+        "contextTime": 0.10413324036281174,
+        "performanceTime": 2455.9400000572205
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2569.711774386433,
+      "received": 2474.6500000953674,
+      "contextTime": 0.4121541950113379,
+      "anchor": {
+        "contextTime": 0.12154820634920632,
+        "performanceTime": 2473.3500003814697
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2590.500776654006,
+      "received": 2491.7400002479553,
+      "contextTime": 0.4295691609977324,
+      "anchor": {
+        "contextTime": 0.13896617233560093,
+        "performanceTime": 2490.7700004577637
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2611.338246385609,
+      "received": 2525.5600004196167,
+      "contextTime": 0.45859410430839004,
+      "anchor": {
+        "contextTime": 0.1679941156462585,
+        "performanceTime": 2519.795000076294
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2632.1934453907656,
+      "received": 2541.3550000190735,
+      "contextTime": 0.47600907029478456,
+      "anchor": {
+        "contextTime": 0.18540408163265304,
+        "performanceTime": 2537.210000038147
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2653.0443251857478,
+      "received": 2557.9450001716614,
+      "contextTime": 0.49342403628117915,
+      "anchor": {
+        "contextTime": 0.2028180476190476,
+        "performanceTime": 2554.6200003623962
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2673.884678625692,
+      "received": 2575.0250000953674,
+      "contextTime": 0.5108390022675737,
+      "anchor": {
+        "contextTime": 0.2202340136054422,
+        "performanceTime": 2572.04000043869
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2694.7166711904088,
+      "received": 2608.5650000572205,
+      "contextTime": 0.5456689342403628,
+      "anchor": {
+        "contextTime": 0.25506594557823126,
+        "performanceTime": 2606.8700003623962
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2715.482997721021,
+      "received": 2625.330000400543,
+      "contextTime": 0.5630839002267574,
+      "anchor": {
+        "contextTime": 0.27247691156462583,
+        "performanceTime": 2624.2800002098083
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2736.371999988595,
+      "received": 2641.6900000572205,
+      "contextTime": 0.5746938775510204,
+      "anchor": {
+        "contextTime": 0.2840868888888889,
+        "performanceTime": 2635.8900003433228
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2757.3110022561686,
+      "received": 2676.090000152588,
+      "contextTime": 0.6095238095238096,
+      "anchor": {
+        "contextTime": 0.31891882086167805,
+        "performanceTime": 2670.7250003814697
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2778.1773287867813,
+      "received": 2691.0150003433228,
+      "contextTime": 0.626938775510204,
+      "anchor": {
+        "contextTime": 0.3363317868480725,
+        "performanceTime": 2688.135000228882
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2799.0033816120667,
+      "received": 2708.0300002098083,
+      "contextTime": 0.6443537414965986,
+      "anchor": {
+        "contextTime": 0.3537467528344671,
+        "performanceTime": 2705.555000305176
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2819.81166950841,
+      "received": 2725.0650000572205,
+      "contextTime": 0.6617687074829932,
+      "anchor": {
+        "contextTime": 0.37116271882086166,
+        "performanceTime": 2722.965000152588
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2840.6006717759833,
+      "received": 2741.7350001335144,
+      "contextTime": 0.6791836734693878,
+      "anchor": {
+        "contextTime": 0.38857768480725624,
+        "performanceTime": 2740.380000114441
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2861.43798767003,
+      "received": 2774.6550002098083,
+      "contextTime": 0.7082086167800453,
+      "anchor": {
+        "contextTime": 0.4176006281179138,
+        "performanceTime": 2769.4050002098083
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2882.3043142006422,
+      "received": 2791.715000152588,
+      "contextTime": 0.7256235827664399,
+      "anchor": {
+        "contextTime": 0.4350165941043084,
+        "performanceTime": 2786.8200001716614
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2903.193316468216,
+      "received": 2809.2000002861023,
+      "contextTime": 0.7430385487528345,
+      "anchor": {
+        "contextTime": 0.45243356009070296,
+        "performanceTime": 2804.2400002479553
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2924.028462617006,
+      "received": 2824.16500043869,
+      "contextTime": 0.7604535147392291,
+      "anchor": {
+        "contextTime": 0.46984552607709756,
+        "performanceTime": 2821.6500000953674
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2944.8472885024366,
+      "received": 2858.375,
+      "contextTime": 0.7952834467120181,
+      "anchor": {
+        "contextTime": 0.5046754580498867,
+        "performanceTime": 2856.4800000190735
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2965.613615033049,
+      "received": 2875.0600004196167,
+      "contextTime": 0.8126984126984127,
+      "anchor": {
+        "contextTime": 0.5220914240362812,
+        "performanceTime": 2873.8950004577637
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 2986.5026173006227,
+      "received": 2891.4500002861023,
+      "contextTime": 0.8243083900226758,
+      "anchor": {
+        "contextTime": 0.5395053900226758,
+        "performanceTime": 2891.3100004196167
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3007.2977063768294,
+      "received": 2909.4450001716614,
+      "contextTime": 0.8475283446712019,
+      "anchor": {
+        "contextTime": 0.5569203560090703,
+        "performanceTime": 2908.720000267029
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3028.208590503333,
+      "received": 2941.545000076294,
+      "contextTime": 0.8765532879818594,
+      "anchor": {
+        "contextTime": 0.5859462993197279,
+        "performanceTime": 2937.75
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3049.0543251025206,
+      "received": 2959.220000267029,
+      "contextTime": 0.893968253968254,
+      "anchor": {
+        "contextTime": 0.6033612653061224,
+        "performanceTime": 2955.16500043869
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3069.8729112464716,
+      "received": 2975.0700001716614,
+      "contextTime": 0.9113832199546485,
+      "anchor": {
+        "contextTime": 0.620777231292517,
+        "performanceTime": 2972.580000400543
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3090.6688552095948,
+      "received": 2991.7350001335144,
+      "contextTime": 0.9287981859410431,
+      "anchor": {
+        "contextTime": 0.6381891972789115,
+        "performanceTime": 2989.9900002479553
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3111.4078574771684,
+      "received": 3025.3600001335144,
+      "contextTime": 0.9636281179138322,
+      "anchor": {
+        "contextTime": 0.6730141292517007,
+        "performanceTime": 3024.8150000572205
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3132.249227537115,
+      "received": 3041.800000190735,
+      "contextTime": 0.9752380952380952,
+      "anchor": {
+        "contextTime": 0.6846341065759637,
+        "performanceTime": 3036.4400000572205
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3153.126519614121,
+      "received": 3058.0700001716614,
+      "contextTime": 0.9926530612244898,
+      "anchor": {
+        "contextTime": 0.7020500725623583,
+        "performanceTime": 3053.8550000190735
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3173.989647447508,
+      "received": 3075.0750002861023,
+      "contextTime": 1.0100680272108844,
+      "anchor": {
+        "contextTime": 0.7194620385487527,
+        "performanceTime": 3071.2650003433228
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3194.7940603248626,
+      "received": 3107.8150000572205,
+      "contextTime": 1.0448979591836736,
+      "anchor": {
+        "contextTime": 0.754289970521542,
+        "performanceTime": 3106.090000152588
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3215.5603868554745,
+      "received": 3124.845000267029,
+      "contextTime": 1.062312925170068,
+      "anchor": {
+        "contextTime": 0.7717049365079367,
+        "performanceTime": 3123.505000114441
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3236.3517122419175,
+      "received": 3142.5350003242493,
+      "contextTime": 1.0797278911564625,
+      "anchor": {
+        "contextTime": 0.7891249024943311,
+        "performanceTime": 3140.930000305176
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3257.140714509491,
+      "received": 3158.675000190735,
+      "contextTime": 1.0971428571428572,
+      "anchor": {
+        "contextTime": 0.8065428684807255,
+        "performanceTime": 3158.345000267029
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3278.0492207024363,
+      "received": 3191.2800002098083,
+      "contextTime": 1.1261678004535147,
+      "anchor": {
+        "contextTime": 0.8355738117913833,
+        "performanceTime": 3187.380000114441
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3298.8582320997193,
+      "received": 3207.4900002479553,
+      "contextTime": 1.1435827664399092,
+      "anchor": {
+        "contextTime": 0.8529787777777778,
+        "performanceTime": 3204.7800002098083
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3319.6924926376523,
+      "received": 3224.9800000190735,
+      "contextTime": 1.1609977324263039,
+      "anchor": {
+        "contextTime": 0.8703947437641723,
+        "performanceTime": 3222.2000002861023
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3340.497683668158,
+      "received": 3241.470000267029,
+      "contextTime": 1.1784126984126984,
+      "anchor": {
+        "contextTime": 0.8878067097505669,
+        "performanceTime": 3239.6100001335144
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3361.285758094765,
+      "received": 3276.25,
+      "contextTime": 1.2132426303854875,
+      "anchor": {
+        "contextTime": 0.9226386417233561,
+        "performanceTime": 3274.4400000572205
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3382.0520846253767,
+      "received": 3292.7750000953674,
+      "contextTime": 1.230657596371882,
+      "anchor": {
+        "contextTime": 0.9400536077097505,
+        "performanceTime": 3291.8600001335144
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3402.940508057968,
+      "received": 3308.205000400543,
+      "contextTime": 1.242267573696145,
+      "anchor": {
+        "contextTime": 0.9516615850340135,
+        "performanceTime": 3303.465000152588
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3423.762902549479,
+      "received": 3340.625,
+      "contextTime": 1.2770975056689342,
+      "anchor": {
+        "contextTime": 0.9864795170068028,
+        "performanceTime": 3338.2850003242493
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3444.6218571056943,
+      "received": 3358.0150003433228,
+      "contextTime": 1.294512471655329,
+      "anchor": {
+        "contextTime": 1.0039084829931972,
+        "performanceTime": 3355.715000152588
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3465.4345343426403,
+      "received": 3375.16500043869,
+      "contextTime": 1.3119274376417234,
+      "anchor": {
+        "contextTime": 1.0213254489795918,
+        "performanceTime": 3373.125
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        248
+      ],
+      "timestamp": 3486.223536610214,
+      "received": 3391.6050000190735,
+      "contextTime": 1.3293424036281178,
+      "anchor": {
+        "contextTime": 1.0387444149659864,
+        "performanceTime": 3390.550000190735
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        252
+      ],
+      "timestamp": 3501.661064954885,
+      "received": 3408.1450004577637,
+      "contextTime": 1.3467573696145125,
+      "anchor": {
+        "contextTime": 1.056135380952381,
+        "performanceTime": 3407.9350004196167
+      }
+    },
+    {
+      "phase": 0,
+      "bytes": [
+        252
+      ],
+      "received": 3411.205000400543,
+      "contextTime": 1.3467573696145125,
+      "anchor": {
+        "contextTime": 1.056135380952381,
+        "performanceTime": 3407.9350004196167
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        250
+      ],
+      "timestamp": 4988.387917731972,
+      "received": 4607.340000152588,
+      "contextTime": 1.666031746031746,
+      "anchor": {
+        "contextTime": 1.3754267573696146,
+        "performanceTime": 4606.810000419617
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 4988.387917731972,
+      "received": 4607.340000152588,
+      "contextTime": 1.666031746031746,
+      "anchor": {
+        "contextTime": 1.3754267573696146,
+        "performanceTime": 4606.810000419617
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5009.226862559522,
+      "received": 4624.885000228882,
+      "contextTime": 1.6834467120181407,
+      "anchor": {
+        "contextTime": 1.392820723356009,
+        "performanceTime": 4624.200000286102
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5030.06591203727,
+      "received": 4657.840000152588,
+      "contextTime": 1.7124716553287982,
+      "anchor": {
+        "contextTime": 1.4218626666666667,
+        "performanceTime": 4653.245000362396
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5050.8822467832,
+      "received": 4674.760000228882,
+      "contextTime": 1.7298866213151927,
+      "anchor": {
+        "contextTime": 1.4392786326530613,
+        "performanceTime": 4670.660000324249
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5071.721258071095,
+      "received": 4691.555000305176,
+      "contextTime": 1.7473015873015874,
+      "anchor": {
+        "contextTime": 1.4566935986394558,
+        "performanceTime": 4688.075000286102
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5092.560207631685,
+      "received": 4708.16500043869,
+      "contextTime": 1.7647165532879818,
+      "anchor": {
+        "contextTime": 1.4741005646258505,
+        "performanceTime": 4705.4800000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5113.399222404083,
+      "received": 4724.580000400543,
+      "contextTime": 1.7821315192743765,
+      "anchor": {
+        "contextTime": 1.4915385306122448,
+        "performanceTime": 4722.920000076294
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5134.215389071968,
+      "received": 4757.505000114441,
+      "contextTime": 1.811156462585034,
+      "anchor": {
+        "contextTime": 1.5205484739229025,
+        "performanceTime": 4751.925000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5155.054505043305,
+      "received": 4774.535000324249,
+      "contextTime": 1.8285714285714285,
+      "anchor": {
+        "contextTime": 1.537965439909297,
+        "performanceTime": 4769.35000038147
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5175.893493519554,
+      "received": 4791.505000114441,
+      "contextTime": 1.8459863945578232,
+      "anchor": {
+        "contextTime": 1.5553794058956916,
+        "performanceTime": 4786.760000228882
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5196.7324716635785,
+      "received": 4824.75,
+      "contextTime": 1.8808163265306121,
+      "anchor": {
+        "contextTime": 1.5901953378684808,
+        "performanceTime": 4821.575000286102
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5217.548726272906,
+      "received": 4841.200000286102,
+      "contextTime": 1.8982312925170068,
+      "anchor": {
+        "contextTime": 1.6076263038548753,
+        "performanceTime": 4839.005000114441
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5238.387722428468,
+      "received": 4858.16500043869,
+      "contextTime": 1.9156462585034013,
+      "anchor": {
+        "contextTime": 1.62503926984127,
+        "performanceTime": 4856.420000076294
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5259.2267198367645,
+      "received": 4874.945000171661,
+      "contextTime": 1.933061224489796,
+      "anchor": {
+        "contextTime": 1.6424542358276644,
+        "performanceTime": 4873.835000038147
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5280.065593462818,
+      "received": 4891.705000400543,
+      "contextTime": 1.9504761904761905,
+      "anchor": {
+        "contextTime": 1.659858201814059,
+        "performanceTime": 4891.235000133514
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5300.881956413374,
+      "received": 4925.095000267029,
+      "contextTime": 1.979501133786848,
+      "anchor": {
+        "contextTime": 1.6889061451247165,
+        "performanceTime": 4920.29000043869
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5321.72105450701,
+      "received": 4941.60000038147,
+      "contextTime": 1.9969160997732427,
+      "anchor": {
+        "contextTime": 1.7063111111111111,
+        "performanceTime": 4937.695000171661
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5342.55999441424,
+      "received": 4958.075000286102,
+      "contextTime": 2.014331065759637,
+      "anchor": {
+        "contextTime": 1.7237260770975056,
+        "performanceTime": 4955.1050000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5363.39894147474,
+      "received": 4992.090000152588,
+      "contextTime": 2.049160997732426,
+      "anchor": {
+        "contextTime": 1.758556009070295,
+        "performanceTime": 4989.935000419617
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5384.21530626909,
+      "received": 5008.2300000190735,
+      "contextTime": 2.066575963718821,
+      "anchor": {
+        "contextTime": 1.7759679750566895,
+        "performanceTime": 5007.35000038147
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5405.0543775597,
+      "received": 5024.590000152588,
+      "contextTime": 2.078185941043084,
+      "anchor": {
+        "contextTime": 1.7875869523809522,
+        "performanceTime": 5018.970000267029
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5425.89326060819,
+      "received": 5042.865000247955,
+      "contextTime": 2.10140589569161,
+      "anchor": {
+        "contextTime": 1.8107979070294784,
+        "performanceTime": 5042.175000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5446.732315313788,
+      "received": 5074.795000076294,
+      "contextTime": 2.1304308390022677,
+      "anchor": {
+        "contextTime": 1.8398228503401362,
+        "performanceTime": 5071.205000400543
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5467.548621302056,
+      "received": 5093.020000457764,
+      "contextTime": 2.147845804988662,
+      "anchor": {
+        "contextTime": 1.8572398163265305,
+        "performanceTime": 5088.620000362396
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5488.387573480966,
+      "received": 5109.455000400543,
+      "contextTime": 2.1652607709750566,
+      "anchor": {
+        "contextTime": 1.874655782312925,
+        "performanceTime": 5106.035000324249
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5509.226434533304,
+      "received": 5125.0650000572205,
+      "contextTime": 2.182675736961451,
+      "anchor": {
+        "contextTime": 1.89206874829932,
+        "performanceTime": 5123.445000171661
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5530.042750326966,
+      "received": 5141.400000095367,
+      "contextTime": 2.2000907029478456,
+      "anchor": {
+        "contextTime": 1.9094847142857143,
+        "performanceTime": 5140.865000247955
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5550.8818569935975,
+      "received": 5174.345000267029,
+      "contextTime": 2.2291156462585033,
+      "anchor": {
+        "contextTime": 1.9385086575963717,
+        "performanceTime": 5169.890000343323
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5571.720848437111,
+      "received": 5191.195000171661,
+      "contextTime": 2.246530612244898,
+      "anchor": {
+        "contextTime": 1.9559296235827666,
+        "performanceTime": 5187.310000419617
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5592.559966280611,
+      "received": 5209.1900000572205,
+      "contextTime": 2.2639455782312927,
+      "anchor": {
+        "contextTime": 1.9733405895691611,
+        "performanceTime": 5204.72500038147
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5613.3989157554515,
+      "received": 5242.810000419617,
+      "contextTime": 2.2987755102040817,
+      "anchor": {
+        "contextTime": 2.00816952154195,
+        "performanceTime": 5239.550000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5634.21514032806,
+      "received": 5258.385000228882,
+      "contextTime": 2.316190476190476,
+      "anchor": {
+        "contextTime": 2.0255824875283444,
+        "performanceTime": 5256.960000038147
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5655.054169889129,
+      "received": 5275.970000267029,
+      "contextTime": 2.3336054421768706,
+      "anchor": {
+        "contextTime": 2.0429984535147394,
+        "performanceTime": 5274.380000114441
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5675.893230916758,
+      "received": 5291.960000038147,
+      "contextTime": 2.3510204081632655,
+      "anchor": {
+        "contextTime": 2.060402419501134,
+        "performanceTime": 5291.785000324249
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5696.732291162118,
+      "received": 5309.490000247955,
+      "contextTime": 2.365532879818594,
+      "anchor": {
+        "contextTime": 2.077827385487528,
+        "performanceTime": 5309.210000038147
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5717.548423110315,
+      "received": 5342.715000152588,
+      "contextTime": 2.3974603174603173,
+      "anchor": {
+        "contextTime": 2.106852328798186,
+        "performanceTime": 5338.2300000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5738.387459210826,
+      "received": 5358.200000286102,
+      "contextTime": 2.414875283446712,
+      "anchor": {
+        "contextTime": 2.1242682947845806,
+        "performanceTime": 5355.650000095367
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5759.22652656579,
+      "received": 5374.760000228882,
+      "contextTime": 2.4322902494331067,
+      "anchor": {
+        "contextTime": 2.141682260770975,
+        "performanceTime": 5373.0650000572205
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5780.065655452083,
+      "received": 5392.85000038147,
+      "contextTime": 2.449705215419501,
+      "anchor": {
+        "contextTime": 2.1591002267573693,
+        "performanceTime": 5390.485000133514
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5800.882104577283,
+      "received": 5425.800000190735,
+      "contextTime": 2.48453514739229,
+      "anchor": {
+        "contextTime": 2.193926158730159,
+        "performanceTime": 5425.310000419617
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5821.721197261915,
+      "received": 5441.430000305176,
+      "contextTime": 2.4961451247165534,
+      "anchor": {
+        "contextTime": 2.2055411360544217,
+        "performanceTime": 5436.925000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5842.560131940496,
+      "received": 5459.495000362396,
+      "contextTime": 2.513560090702948,
+      "anchor": {
+        "contextTime": 2.2229511020408164,
+        "performanceTime": 5454.330000400543
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5863.399164706144,
+      "received": 5491.380000114441,
+      "contextTime": 2.5483900226757368,
+      "anchor": {
+        "contextTime": 2.2577810340136057,
+        "performanceTime": 5489.16500043869
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5884.215365492053,
+      "received": 5508.370000362396,
+      "contextTime": 2.5658049886621317,
+      "anchor": {
+        "contextTime": 2.275198,
+        "performanceTime": 5506.575000286102
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5905.054246998432,
+      "received": 5525.160000324249,
+      "contextTime": 2.583219954648526,
+      "anchor": {
+        "contextTime": 2.2926229659863946,
+        "performanceTime": 5524
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5925.893320491386,
+      "received": 5540.995000362396,
+      "contextTime": 2.594829931972789,
+      "anchor": {
+        "contextTime": 2.304226943310658,
+        "performanceTime": 5535.610000133514
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5946.732275242271,
+      "received": 5575.930000305176,
+      "contextTime": 2.6296598639455784,
+      "anchor": {
+        "contextTime": 2.3390518752834466,
+        "performanceTime": 5570.430000305176
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5967.548550450314,
+      "received": 5591.720000267029,
+      "contextTime": 2.647074829931973,
+      "anchor": {
+        "contextTime": 2.3564658412698414,
+        "performanceTime": 5587.845000267029
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 5988.38756656446,
+      "received": 5608.055000305176,
+      "contextTime": 2.6644897959183673,
+      "anchor": {
+        "contextTime": 2.373883807256236,
+        "performanceTime": 5605.265000343323
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6009.226520804056,
+      "received": 5625.810000419617,
+      "contextTime": 2.681904761904762,
+      "anchor": {
+        "contextTime": 2.3912957732426308,
+        "performanceTime": 5622.675000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6030.065571359836,
+      "received": 5641.630000114441,
+      "contextTime": 2.6993197278911563,
+      "anchor": {
+        "contextTime": 2.408712739229025,
+        "performanceTime": 5640.095000267029
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6050.88187169286,
+      "received": 5674.775000095367,
+      "contextTime": 2.728344671201814,
+      "anchor": {
+        "contextTime": 2.4377376825396824,
+        "performanceTime": 5669.120000362396
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6071.720768144563,
+      "received": 5691.735000133514,
+      "contextTime": 2.7457596371882085,
+      "anchor": {
+        "contextTime": 2.455157648526077,
+        "performanceTime": 5686.535000324249
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6092.55966896117,
+      "received": 5708.425000190735,
+      "contextTime": 2.7631746031746034,
+      "anchor": {
+        "contextTime": 2.4725676145124718,
+        "performanceTime": 5703.945000171661
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6113.398637144361,
+      "received": 5742.6050000190735,
+      "contextTime": 2.7980045351473923,
+      "anchor": {
+        "contextTime": 2.5073975464852607,
+        "performanceTime": 5738.780000209808
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6134.214900902433,
+      "received": 5758.370000362396,
+      "contextTime": 2.815419501133787,
+      "anchor": {
+        "contextTime": 2.5248015124716554,
+        "performanceTime": 5756.180000305176
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6155.05393716667,
+      "received": 5776.1050000190735,
+      "contextTime": 2.8328344671201813,
+      "anchor": {
+        "contextTime": 2.5422284784580502,
+        "performanceTime": 5773.610000133514
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6175.8929109415685,
+      "received": 5791.6900000572205,
+      "contextTime": 2.8502494331065757,
+      "anchor": {
+        "contextTime": 2.5596404444444447,
+        "performanceTime": 5791.020000457764
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6196.709370146713,
+      "received": 5823.895000457764,
+      "contextTime": 2.8792743764172335,
+      "anchor": {
+        "contextTime": 2.588667387755102,
+        "performanceTime": 5820.050000190735
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        248
+      ],
+      "timestamp": 6217.548280994435,
+      "received": 5841.195000171661,
+      "contextTime": 2.896689342403628,
+      "anchor": {
+        "contextTime": 2.606092353741497,
+        "performanceTime": 5837.470000267029
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        252
+      ],
+      "timestamp": 6236.4599143690375,
+      "received": 5858.280000209808,
+      "contextTime": 2.914104308390023,
+      "anchor": {
+        "contextTime": 2.623502319727891,
+        "performanceTime": 5854.885000228882
+      }
+    },
+    {
+      "phase": 1,
+      "bytes": [
+        252
+      ],
+      "received": 5862.620000362396,
+      "contextTime": 2.919909297052154,
+      "anchor": {
+        "contextTime": 2.629295308390023,
+        "performanceTime": 5860.675000190735
+      }
+    }
+  ],
+  "sourceCommit": "c06b3913edd2cf1445f984d87b974b5ab20dc085",
+  "method": "Installed Chrome on local Mac; default AudioContext rate; timestamp sink; two POWER sessions separated by a 100 ms off wait. Device timestamp lifecycle, not physical MIDI transport.",
+  "runnerSource": "import {chromium,expect} from '@playwright/test';import {writeFileSync} from 'node:fs';\nconst browser=await chromium.launch({channel:'chrome'});try{\n const context=await browser.newContext({storageState:'.tools/m4-preview-auth.json'}),page=await context.newPage();\n await page.addInitScript(()=>{window.__resumePhase=0;window.__resumeEvents=[];const Native=AudioContext;window.AudioContext=class extends Native{constructor(options){super(options);window.__resumeContext=this;}};const out={id:'resume-sink',name:'Resume sink',state:'connected',open:async()=>{},close:async()=>{},send(bytes,timestamp){const c=window.__resumeContext;window.__resumeEvents.push({phase:window.__resumePhase,bytes:Array.from(bytes),timestamp,received:performance.now(),contextTime:c.currentTime,anchor:c.getOutputTimestamp()});}};Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map(),outputs:new Map([[out.id,out]]),onstatechange:null})});});\n await page.goto('https://natura-synth-92zv7gwgy-campus-chaos.vercel.app');\n for(let phase=0;phase<2;phase++){\n  await page.evaluate(phase=>window.__resumePhase=phase,phase);await page.getByRole('switch',{name:'POWER'}).click();await expect(page.getByRole('switch',{name:'POWER'})).toHaveAttribute('aria-checked','true');await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();await page.getByRole('combobox',{name:'MIDI clock output',exact:true}).selectOption('resume-sink');await page.getByRole('combobox',{name:'Send MIDI clock',exact:true}).selectOption('1');await page.getByRole('button',{name:'Play',exact:true}).click();await page.waitForTimeout(1200);await page.getByRole('button',{name:'Stop',exact:true}).click();await page.getByRole('switch',{name:'POWER'}).click();await expect(page.getByRole('switch',{name:'POWER'})).toHaveAttribute('aria-checked','false');await page.waitForTimeout(100);\n }\n const events=await page.evaluate(()=>window.__resumeEvents);const summary=[0,1].map(phase=>{const e=events.filter(e=>e.phase===phase&&e.bytes[0]===248);return {phase,pulses:e.length,minLeadMs:Math.min(...e.map(e=>e.timestamp-e.received)),maxIntervalErrorMs:Math.max(...e.slice(1).map((event,i)=>Math.abs(event.timestamp-e[i].timestamp-1000/48)))};});writeFileSync('.tools/m4-midi-resume.json',JSON.stringify({summary,events},null,2)+'\\n');console.log(JSON.stringify(summary));for(const x of summary)if(x.minLeadMs<=0||x.maxIntervalErrorMs>1)throw Error('Power-resume clock failure');\n}finally{await browser.close();}\n"
+}
