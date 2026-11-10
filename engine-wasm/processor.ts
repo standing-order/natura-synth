@@ -3,6 +3,7 @@ import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH, STATE_OFFSET, MIDI_WIDTH } fr
 import { modulation } from '../web/src/generated/modulation';
 import type { BasicPatch, AuditionKey, ModulationState } from '../web/src/bridge/EngineBridge';
 import { QuantumWatchdog } from './quantum-watchdog';
+import { PcmRing,createPcmRing } from '../web/src/audio/pcm-ring';
 declare const sampleRate: number;
 declare const currentFrame: number;
 declare abstract class AudioWorkletProcessor {
@@ -39,6 +40,8 @@ class NaturaProcessor extends AudioWorkletProcessor {
   private quanta = 0;
   private readonly patches: BasicPatch[] = [];
   private readonly keys: AuditionKey[] = [];
+  private recording?:PcmRing;
+  private recordShared=false;
   constructor(options: AudioWorkletNodeOptions) {
     super();
     const setup = options.processorOptions;
@@ -57,6 +60,19 @@ class NaturaProcessor extends AudioWorkletProcessor {
       this.midi=new Ring(setup.midi,MIDI_WIDTH);
     }
     this.port.onmessage = ({ data }) => {
+      if(data.type==='editor-request'){
+        // Flush controls that preceded this request before taking/applying a
+        // snapshot. This handler is outside the realtime process callback.
+        if(this.commands)for(let i=0;i<255&&this.commands.read(this.command);i++)this.apply(this.command);
+        let ok=true,values:Float64Array|undefined;
+        if(data.action==='snapshot'){const count=this.engine.natura_snapshot_export();values=new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),count).slice();ok=count>0;}
+        if(data.action==='pattern'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_pattern_apply(data.values.length,data.pattern);}}
+        if(data.action==='midi'){ok=data.bytes.length<=this.engine.natura_midi_file_capacity();if(ok){new Uint8Array(this.engine.memory.buffer,this.engine.natura_midi_file_buffer(),data.bytes.length).set(data.bytes);ok=!!this.engine.natura_pattern_midi_import(data.bytes.length,data.pattern);}}
+        if(data.action==='record-start'){this.recordShared=!!data.buffer;this.recording=data.buffer?new PcmRing(data.buffer):createPcmRing(sampleRate,false);this.recording.store(2,1);}
+        if(data.action==='record-stop'){this.recording?.store(2,0);if(!this.recordShared)this.flushRecording();ok=!this.recording?.load(3);this.recording=undefined;}
+        this.port.postMessage({type:'editor-result',id:data.id,ok,values,sequence:this.ack});
+      }
+      if(data.type==='record-read')this.flushRecording();
       if (data.type === 'command') this.apply(data.values);
       // Fallback telemetry is requested at UI rate, outside process().
       if (data.type === 'read') {this.port.postMessage({ type: 'telemetry', values: this.snapshot,midi:this.fallbackMidi.slice(0,this.fallbackMidiCount*MIDI_WIDTH) });this.fallbackMidiCount=0;}
@@ -93,6 +109,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
     const fixtures=Array.from({length:this.engine.natura_seq_fixture_count()},(_,i)=>({name:string(this.engine.natura_seq_fixture(i,0)),description:string(this.engine.natura_seq_fixture(i,1))}));
     this.port.postMessage({ type: 'ready',keyboardBanks, keyboardCodes, patches: this.patches, keys: this.keys, effectFixtures:Array.from({length:this.engine.natura_fx_fixture_count()},(_,i)=>({name:string(this.engine.natura_fx_fixture(i,0)),description:string(this.engine.natura_fx_fixture(i,1))})), parameterCount: this.engine.natura_parameter_count(),restored,state:this.state(),sequenceData:this.sequenceData(),fixtures,noteNames:Array.from({length:128},(_,n)=>string(this.engine.natura_seq_note_name(n))) });
   }
+  private flushRecording():void {const ring=this.recording;if(!ring)return;while((ring.load(0)>>>0)!==(ring.load(1)>>>0))this.port.postMessage({type:'record-data',samples:ring.drain(),overflow:!!ring.load(3)});if(ring.load(3))this.port.postMessage({type:'record-data',samples:new Float32Array(0),overflow:true});}
   private sequenceData():Float64Array {return new Float64Array(this.engine.memory.buffer,this.engine.natura_seq_state(),this.engine.natura_seq_state_count()).slice();}
   private restoreMappings(bytes:Uint8Array):boolean {
     const buffer=new Uint8Array(this.engine.memory.buffer,this.engine.natura_state_buffer(),this.engine.natura_state_capacity());
@@ -151,6 +168,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
       this.labelLengths[m]=-1;
     }
     this.engine.natura_render(128);
+    this.recording?.push(this.left,this.right);
     const midiCount=this.engine.natura_midi_output_update();
     for(let i=0;i<midiCount;i++){
       for(let j=0;j<MIDI_WIDTH;j++)this.midiCommand[j]=this.midiView[i*MIDI_WIDTH+j];

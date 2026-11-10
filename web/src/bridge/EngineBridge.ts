@@ -27,7 +27,11 @@ export interface SequenceState {
   revision:number;sequence:number;pattern:number;queued:number;entryEnabled:boolean;entryStep:number;
   chord:number[];filled:boolean[];settings:number[];lockParameters:number[];
   steps:{values:number[];notes:number[];count:number;lanes:number[];locks:number[];locked:boolean[]}[];
+  recording:boolean;quantize:number;recordErrors:number;songMode:boolean;songLoop:boolean;songPosition:number;songRunning:boolean;
+  song:{pattern:number;repeats:number;transpose:number}[];undoCount:number;redoCount:number;
 }
+export interface PatternChild {snapshot:Float64Array;stats:{peak:number;rms:number;pre:number;dc:number;pass:boolean;frames:number};}
+export interface SelectionResult {children:PatternChild[];parent:PatternChild['stats'];rejected:number;}
 // This interface grows with implemented milestones. There are no fake note,
 // pattern, patch or selection methods before their C++ implementations exist.
 export interface EngineBridge {
@@ -89,6 +93,25 @@ export interface EngineBridge {
   getNoteNames():readonly string[];
   getMidiOutputs():readonly {id:string;name:string}[];
   selectMidiOutput(id:string):void;
+  gridNote(pattern:number,step:number,note:number,on:boolean):void;
+  lockSteps(pattern:number,steps:number[]):void;
+  setRecording(enabled:boolean,quantize:number):void;
+  beginEdit():void;endEdit():void;undo():void;redo():void;
+  copySteps(pattern:number,start:number,count:number):void;
+  pasteSteps(pattern:number,start:number):void;
+  transformSteps(pattern:number,tool:number,start:number,count:number,amount:number):void;
+  loadSongStudy():void;
+  setSongEntry(at:number,pattern:number,repeats:number,transpose:number):void;
+  removeSongEntry(at:number):void;
+  setSongLoop(enabled:boolean):void;
+  setSongMode(enabled:boolean):void;
+  importMidi(bytes:Uint8Array,pattern:number):Promise<void>;
+  exportFile(kind:'wav'|'midi',song:boolean,bars:number,progress?:(text:string)=>void):Promise<Blob>;
+  generatePatterns(kind:0|1|2,parentA:number,parentB:number,amount:number,locks:number,kept:PatternChild[],progress:(text:string)=>void):Promise<SelectionResult>;
+  applyPattern(child:PatternChild,pattern:number):Promise<void>;
+  cancelEditorJob():void;
+  startAudioRecording(progress:(frames:number,rate:number)=>void):Promise<void>;
+  stopAudioRecording():Promise<Blob>;
 }
 export interface BenchmarkPatch {
   patch: number;

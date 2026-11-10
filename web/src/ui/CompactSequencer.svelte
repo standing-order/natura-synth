@@ -1,9 +1,11 @@
 <script lang="ts">
+  import {onDestroy} from 'svelte';
   import type {EngineBridge,SequenceState} from '../bridge/EngineBridge';
   import {sequencer} from '../generated/sequencer';
   import {TIMING_OFFSET} from '../audio/ring';
   import EngineNumber from './EngineNumber.svelte';
   let {bridge,patternState,powered,safe,openEditor}:{bridge:EngineBridge;patternState?:SequenceState;powered:boolean;safe:(action:()=>void)=>void;openEditor:(selected:number)=>void}=$props();
+  let knobLocks=$state(false),held=false;
   let page=$state(0),selected=$state(0),lane=$state('note'),copy=$state<number|null>(null);
   const nodes=new Map<number,HTMLElement>();const fields=Object.keys(sequencer.fields);
   const lanes=['note','velocity','gate','probability','ratchet','micro','condition','mod1','mod2','locks'];
@@ -11,21 +13,27 @@
   let current=$derived(patternState?.steps[selected]);let field=$derived(fields.indexOf(lane));
   const register=(node:HTMLElement,index:number)=>{nodes.set(index,node);return{destroy:()=>nodes.delete(index)}};
   export function paint(data:Float64Array){for(const [index,node] of nodes){const playing=data[TIMING_OFFSET]===1&&data[TIMING_OFFSET+4]===index;const text=String(playing);if(node.dataset.playing!==text)node.dataset.playing=text;}}
+  function releaseHeld(){if(held){held=false;if(powered)safe(()=>bridge.lockSteps(patternState?.pattern??0,knobLocks?[selected]:[]));}}
+  function holdStep(step:number){selected=step;held=true;if(patternState)safe(()=>bridge.lockSteps(patternState!.pattern,[step]));}
+  $effect(()=>{if(!powered)knobLocks=false;});
+  onDestroy(()=>{if(powered)safe(()=>bridge.lockSteps(0,[]));});
   function shown(step:NonNullable<SequenceState['steps'][number]>){if(lane==='note')return names[step.notes[0]];if(lane==='condition')return sequencer.conditions[step.values[field]];if(lane==='mod1'||lane==='mod2')return step.lanes[lane==='mod1'?0:1].toFixed(2);if(lane==='locks')return step.locked.filter(Boolean).length+' LOCK';return step.values[field]?.toFixed(lane==='micro'?1:0);}
   function height(step:SequenceState['steps'][number]){if(field<0)return 0;const range=Object.values(sequencer.fields)[field];return Math.max(0,Math.min(1,(step.values[field]-range[0])/(range[1]-range[0])))*100;}
 </script>
+<svelte:window onpointerup={releaseHeld} onpointercancel={releaseHeld} onkeyup={(event)=>{if(event.code==='Space')releaseHeld();}}/>
 <div class="compact-sequencer">
   <div class="compact-toolbar"><label>LANE<select aria-label="Sequencer lane" bind:value={lane}>{#each lanes as id}<option value={id}>{id.toUpperCase()}</option>{/each}</select></label>
     <div class="sequence-pages">{#each [0,1,2,3] as at}<button aria-pressed={page===at} onclick={()=>page=at}>Page {at+1}</button>{/each}</div>
     <button disabled={!powered} onclick={()=>copy=patternState?.pattern??null}>Copy</button><button disabled={!powered||copy===null} onclick={()=>safe(()=>bridge.copyPattern(copy!,patternState!.pattern))}>Paste</button><button disabled={!powered} onclick={()=>safe(()=>bridge.clearPattern(patternState!.pattern))}>Clear pattern</button>
     <label class="inline-label"><input type="checkbox" aria-label="Step entry" disabled={!powered} checked={patternState?.entryEnabled??false} onchange={(event)=>safe(()=>bridge.setStepEntry(selected,event.currentTarget.checked))}/>STEP ENTRY</label>
+    <label class="inline-label"><input type="checkbox" aria-label="Lock selected step with panel knobs" disabled={!powered} checked={knobLocks} onchange={(event)=>{knobLocks=event.currentTarget.checked;safe(()=>bridge.lockSteps(patternState!.pattern,knobLocks?[selected]:[]));}}/>LOCK KNOBS</label>
     <button onclick={()=>openEditor(selected)}>Step editor</button>
   </div>
   <div class="compact-steps" role="group" aria-label={'Pattern '+((patternState?.pattern??0)+1)+' page '+(page+1)}>
     {#each Array.from({length:16},(_,i)=>page*16+i) as at (at)}
       {@const step=patternState?.steps[at]}
       <div class="compact-step" use:register={at} class:selected={selected===at} data-on={(step?.values[0]??0)>.5}>
-        <button class="step-main" disabled={!powered} aria-label={'Select step '+(at+1)} aria-pressed={selected===at} onclick={()=>{selected=at;if(patternState?.entryEnabled)safe(()=>bridge.setStepEntry(at,true));}}>
+        <button class="step-main" disabled={!powered} aria-label={'Select step '+(at+1)} aria-pressed={selected===at} onpointerdown={(event)=>{event.currentTarget.setPointerCapture(event.pointerId);holdStep(at);}} onlostpointercapture={releaseHeld} onkeydown={(event)=>{if(event.code==='Space'){event.preventDefault();holdStep(at);}}} onclick={()=>{selected=at;if(knobLocks)safe(()=>bridge.lockSteps(patternState!.pattern,[at]));if(patternState?.entryEnabled)safe(()=>bridge.setStepEntry(at,true));}}>
           <i class="lane-bar" style={'--lane-height:'+(step?height(step):0)+'%'}></i><b>{at+1}</b><span>{step?shown(step):'—'}</span>
         </button>
         <div class="step-flags">{#each ['slide','accent','tie'] as flag}{@const index=fields.indexOf(flag)}<button disabled={!powered} aria-label={'Step '+(at+1)+' '+flag} aria-pressed={(step?.values[index]??0)>.5} onclick={()=>safe(()=>bridge.editStep(patternState!.pattern,at,index,(step?.values[index]??0)>.5?0:1))}>{flag[0].toUpperCase()}</button>{/each}</div>

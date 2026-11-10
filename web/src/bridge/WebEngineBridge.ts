@@ -1,10 +1,12 @@
 import workletUrl from '../../../engine-wasm/processor.ts?worker&url';
+import editorWorkerUrl from '../audio/editor.worker.ts?worker&url';
+import { createPcmRing } from '../audio/pcm-ring';
 import benchmarkWorkerUrl from '../audio/benchmark.worker.ts?worker&url';
 import { parameters, type ParameterId } from '../generated/parameters';
 import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH,STATE_OFFSET,TIMING_OFFSET,MIDI_WIDTH } from '../audio/ring';
 import { modulation } from '../generated/modulation';
 import { sequencer } from '../generated/sequencer';
-import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState } from './EngineBridge';
+import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState,PatternChild,SelectionResult } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private clockMapper?:WebAssembly.Exports&{_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_reset:()=>void;natura_clock_observe:(milliseconds:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number;natura_clock_anchor_valid:(ms:number,seconds:number,now:number,current:number,base:number,output:number)=>number};
@@ -58,6 +60,11 @@ export class WebEngineBridge implements EngineBridge {
   private storedMappingRevision=0;
   private requestId=0;
   private requests=new Map<number,{resolve:(text:string)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
+  private editorRequests=new Map<number,{resolve:(values:Float64Array|undefined)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
+  private editorWorker?:Worker;private rejectEditor?: (cause:Error)=>void;
+  private recordingWorker?:Worker;private recordingPoll?:ReturnType<typeof setInterval>;
+  private rejectRecording?:(cause:Error)=>void;private rejectRecordingReady?:(cause:Error)=>void;
+  private recordingResult?:Promise<Blob>;private finishRecording?:()=>void;
   constructor(private readonly onError: (message: string) => void = () => {}) {}
   benchmark(trials: number, progress: (completed: number, total: number) => void,quick=false): Promise<BenchmarkReport> {
     if (this.powered) return Promise.reject(new Error('Turn POWER off before measuring offline performance.'));
@@ -125,6 +132,8 @@ export class WebEngineBridge implements EngineBridge {
             this.storedMappingRevision=data.state.mappingRevision;
             if(!data.restored)this.onError('Saved MIDI mappings could not be restored. The stored copy has been preserved; import a valid backup or learn a new mapping.');
           }
+          if(data.type==='editor-result'){const request=this.editorRequests.get(data.id);if(request){clearTimeout(request.timeout);this.editorRequests.delete(data.id);if(data.ok)request.resolve(data.values);else request.reject(new Error('The edit could not be applied. Check file size, MIDI compatibility, or recording overflow. Existing pattern data was preserved.'));}this.node?.port.postMessage({type:'sequence-state'});this.rangeDirty=true;}
+          if(data.type==='record-data'){this.recordingWorker?.postMessage({type:'record-data',samples:data.samples,overflow:data.overflow});if(data.overflow)this.onError('Recording overflowed. Stop the take and try again with less background work.');}
           if (data.type === 'telemetry') { this.latest.set(data.values); this.fresh = true;if(data.midi)for(let i=0;i<data.midi.length;i+=MIDI_WIDTH)this.sendMidiOutput(data.midi.subarray(i,i+MIDI_WIDTH)); }
           if(data.type==='midi')for(let i=0;i<data.values.length;i+=MIDI_WIDTH)this.sendMidiOutput(data.values.subarray(i,i+MIDI_WIDTH));
           if(data.type==='sequence-state'){this.sequenceRequestPending=false;if(data.sequence>=this.lastSequenceCommand)this.acceptSequence(data.values,data.sequence);}
@@ -149,6 +158,7 @@ export class WebEngineBridge implements EngineBridge {
     }
   }
   async setPower(enabled: boolean): Promise<AudioStatus> {
+    if(!enabled&&this.recordingWorker)throw Error('Stop and save the audio recording before turning POWER off.');
     if (enabled && !this.context) {
       // Creation happens synchronously inside initialize(), preserving the gesture.
       this.initialization ??= this.initialize().catch(error => { this.initialization = undefined; throw error; });
@@ -185,8 +195,9 @@ export class WebEngineBridge implements EngineBridge {
     if (index < 0 || !Number.isFinite(value)) throw new Error('Invalid parameter');
     // The engine validates and clamps. The UI never computes musical data.
     if((id==='clock.send'&&value<.5)||(id==='clock.source'&&value>.5))this.stopMidiNow();
+    const discrete=this.powered&&!this.gestures.has(id);if(discrete)this.beginEdit();
     this.values.set(id, value); this.pending[index] = this.send(Op.Parameter, index, value) || Infinity;
-    this.rangeDirty=true;
+    if(discrete)this.endEdit();this.rangeDirty=true;
   }
   private savedMappings():Uint8Array|undefined {try {const text=localStorage.getItem('natura.midi.v1');return text?new TextEncoder().encode(text):undefined;}catch{this.onError('Browser storage is unavailable. Export MIDI mappings to keep a backup.');return undefined;}}
   private storeMappings(text:string):void {try{localStorage.setItem('natura.midi.v1',text);}catch{this.onError('MIDI mappings are active but could not be saved in this browser. Export a backup.');}}
@@ -202,8 +213,10 @@ export class WebEngineBridge implements EngineBridge {
     let at=0;const take=(count:number)=>{const values=Array.from(data.slice(at,at+count));at+=count;return values;};
     const [revision,pattern,queued,entryEnabled,entryStep,chordCount]=take(6),chord=take(sequencer.chordNotes).slice(0,chordCount),filled=take(sequencer.patterns).map(Boolean),settings=take(Object.keys(sequencer.patternFields).length),lockParameters=take(sequencer.locks);
     const steps=Array.from({length:sequencer.steps},()=>({values:take(Object.keys(sequencer.fields).length),notes:take(sequencer.polyphony),count:take(1)[0],lanes:take(sequencer.modLanes),locks:take(sequencer.locks),locked:take(sequencer.locks).map(Boolean)}));
+    const [recording,quantize,recordErrors,songMode,songLoop,songCount,songPosition,songRunning,undoCount,redoCount]=take(10);
+    const song=Array.from({length:sequencer.advanced.songEntries},()=>{const [pattern,repeats,transpose]=take(3);return {pattern,repeats,transpose};}).slice(0,songCount);
     if(at!==data.length){this.onError('The pattern and engine have different versions. Reload the page.');return;}
-    this.sequenceState={revision,sequence,pattern,queued,entryEnabled:!!entryEnabled,entryStep,chord,filled,settings,lockParameters,steps};
+    this.sequenceState={revision,sequence,pattern,queued,entryEnabled:!!entryEnabled,entryStep,chord,filled,settings,lockParameters,steps,recording:!!recording,quantize,recordErrors,songMode:!!songMode,songLoop:!!songLoop,songPosition,songRunning:!!songRunning,song,undoCount,redoCount};
   }
   getEffectFixtures():readonly {name:string;description:string}[]{return this.effectFixtures;}
   moveEffect(from:number,to:number):void {if(!this.powered)throw new Error('Turn POWER on before moving effects.');this.send(Op.Effects,0,from,to);this.rangeDirty=true;}
@@ -230,6 +243,53 @@ export class WebEngineBridge implements EngineBridge {
   setStepLane(pattern:number,step:number,lane:number,value:number):void{this.seq(9,pattern,step,lane,value);}
   copyPattern(source:number,destination:number):void{this.seq(10,source,destination);}
   clearPattern(pattern:number):void{this.seq(11,pattern);}
+  gridNote(pattern:number,step:number,note:number,on:boolean):void{this.seq(26,pattern,step,note,Number(on));}
+  lockSteps(pattern:number,steps:number[]):void{this.seq(28);for(const step of steps)this.seq(27,pattern,step,1);}
+  setRecording(enabled:boolean,quantize:number):void{this.seq(14,Number(enabled),0,0,quantize);}
+  beginEdit():void{this.seq(24);}endEdit():void{this.seq(25);}undo():void{this.seq(22);this.rangeDirty=true;}redo():void{this.seq(23);this.rangeDirty=true;}
+  copySteps(pattern:number,start:number,count:number):void{this.seq(15,pattern,start,count);}
+  pasteSteps(pattern:number,start:number):void{this.seq(16,pattern,start);}
+  transformSteps(pattern:number,tool:number,start:number,count:number,amount:number):void{this.seq(17,pattern,tool,start,count,amount,crypto.getRandomValues(new Uint32Array(1))[0]);}
+  loadSongStudy():void{this.seq(29);}
+  setSongEntry(at:number,pattern:number,repeats:number,transpose:number):void{this.seq(18,at,pattern,repeats,transpose);}
+  removeSongEntry(at:number):void{this.seq(19,at);}setSongLoop(enabled:boolean):void{this.seq(20,Number(enabled));}setSongMode(enabled:boolean):void{this.seq(21,Number(enabled));}
+  private editorRequest(action:string,extra:Record<string,unknown>={}):Promise<Float64Array|undefined>{
+    if(!this.powered||!this.node)return Promise.reject(new Error('Turn POWER on first.'));
+    const id=++this.requestId;return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{this.editorRequests.delete(id);reject(new Error('The audio host did not acknowledge the request.'));},10000);this.editorRequests.set(id,{resolve,reject,timeout});this.node!.port.postMessage({type:'editor-request',id,action,...extra});});
+  }
+  private async snapshot():Promise<Float64Array>{const data=await this.editorRequest('snapshot');if(!data)throw Error('The engine snapshot was empty.');return data;}
+  async importMidi(bytes:Uint8Array,pattern:number):Promise<void>{await this.editorRequest('midi',{bytes,pattern});}
+  async applyPattern(child:PatternChild,pattern:number):Promise<void>{await this.editorRequest('pattern',{values:child.snapshot,pattern});}
+  cancelEditorJob():void{this.editorWorker?.terminate();this.editorWorker=undefined;this.rejectEditor?.(new Error('Operation cancelled.'));this.rejectEditor=undefined;}
+  private async editorJob(request:Record<string,unknown>,progress:(text:string)=>void=()=>{}):Promise<{blob?:Blob;children?:PatternChild[];parent?:PatternChild['stats'];rejected?:number}>{
+    this.cancelEditorJob();const snapshot=await this.snapshot();
+    return new Promise((resolve,reject)=>{const url=new URL(editorWorkerUrl,import.meta.url);url.searchParams.set('run',String(++this.requestId));const worker=new Worker(url,{type:'module',credentials:'same-origin'});this.editorWorker=worker;this.rejectEditor=reject;
+      const finish=()=>{worker.terminate();if(this.editorWorker===worker){this.editorWorker=undefined;this.rejectEditor=undefined;}};
+      worker.onmessage=({data})=>{if(data.type==='progress')progress(`Rendering ${Math.round(Math.min(100,data.frames/data.contentFrames*100))}% and effect tails`);if(data.type==='selection-progress')progress(`Checked ${data.completed}/8 children · ${data.rejected} rejected`);if(data.type==='complete'){finish();resolve(data);}if(data.type==='error'){finish();reject(new Error(data.message));}};
+      worker.onerror=event=>{event.preventDefault();finish();reject(new Error('The offline engine stopped. Reload and try again.'));};worker.postMessage({...request,snapshot,rate:this.context!.sampleRate,seed:crypto.getRandomValues(new Uint32Array(1))[0]});
+    });
+  }
+  async exportFile(kind:'wav'|'midi',song:boolean,bars:number,progress?:(text:string)=>void):Promise<Blob>{const result=await this.editorJob({type:kind,song,bars,pattern:this.sequenceState?.pattern??0},progress);if(!result.blob)throw Error('No file was produced.');return result.blob;}
+  async generatePatterns(kind:0|1|2,parentA:number,parentB:number,amount:number,locks:number,kept:PatternChild[],progress:(text:string)=>void):Promise<SelectionResult>{const result=await this.editorJob({type:'select',kind,parentA,parentB,amount,locks,kept:kept.map(c=>c.snapshot)},progress);if(!result.children||!result.parent)throw Error('No children were produced.');return {children:result.children,parent:result.parent,rejected:result.rejected??0};}
+  async startAudioRecording(progress:(frames:number,rate:number)=>void):Promise<void>{
+    if(!this.powered||!this.context)throw Error('Turn POWER on before recording audio.');if(this.recordingWorker)throw Error('An audio recording is already running.');
+    const url=new URL(editorWorkerUrl,import.meta.url);url.searchParams.set('record',String(++this.requestId));const worker=new Worker(url,{type:'module',credentials:'same-origin'});this.recordingWorker=worker;
+    let readyResolve!:()=>void,readyReject!:(cause:Error)=>void;const ready=new Promise<void>((resolve,reject)=>{readyResolve=resolve;readyReject=reject;this.rejectRecordingReady=reject;});
+    this.recordingResult=new Promise<Blob>((resolve,reject)=>{this.rejectRecording=reject;
+      const finish=()=>{if(this.recordingPoll)clearInterval(this.recordingPoll);worker.terminate();this.recordingWorker=undefined;this.finishRecording=undefined;this.rejectRecording=undefined;this.rejectRecordingReady=undefined;};
+      this.finishRecording=()=>worker.postMessage({type:'record-stop'});
+      worker.onmessage=({data})=>{if(data.type==='record-ready')readyResolve();if(data.type==='record-progress')progress(data.frames,data.rate);if(data.type==='complete'){finish();resolve(data.blob);}if(data.type==='error'){const error=new Error(data.message);finish();readyReject(error);this.onError(error.message);reject(error);}};
+      worker.onerror=event=>{event.preventDefault();const error=new Error('The audio recording worker stopped.');finish();readyReject(error);reject(error);};
+    });
+    // A rejection is surfaced by stopAudioRecording and onError; attach a
+    // handler immediately so a failed long-running take is never unhandled.
+    void this.recordingResult.catch(()=>{});
+    const ring=this.shared?createPcmRing(this.context.sampleRate,true):undefined;
+    worker.postMessage({type:'record-start',rate:this.context.sampleRate,buffer:ring?.buffer});await ready;
+    await this.editorRequest('record-start',{buffer:ring?.buffer});
+    if(!ring)this.recordingPoll=setInterval(()=>this.node?.port.postMessage({type:'record-read'}),20);
+  }
+  async stopAudioRecording():Promise<Blob>{if(!this.recordingResult)throw Error('No audio recording is running.');if(this.recordingPoll){clearInterval(this.recordingPoll);this.recordingPoll=undefined;}let failure:unknown;try{await this.editorRequest('record-stop');}catch(cause){failure=cause;}this.finishRecording?.();const blob=await this.recordingResult;this.recordingResult=undefined;if(failure)throw failure;return blob;}
   getMidiOutputs():readonly {id:string;name:string}[]{return Array.from(this.midiAccess?.outputs?.values()??[]).map(p=>({id:p.id,name:p.name||'MIDI output'}));}
   selectMidiOutput(id:string):void {
     this.stopMidiPolling();
@@ -302,8 +362,8 @@ export class WebEngineBridge implements EngineBridge {
   }
   exportMappings():Promise<string>{return this.mappingRequest('mapping-export');}
   async importMappings(text:string):Promise<void>{const bytes=new TextEncoder().encode(text);if(bytes.length>modulation.stateBytes)throw new Error('The MIDI mapping file is too large.');await this.mappingRequest('mapping-import',bytes);}
-  beginGesture(id: ParameterId): void { this.gestures.add(id); }
-  endGesture(id: ParameterId): void { this.gestures.delete(id); }
+  beginGesture(id: ParameterId): void {if(this.gestures.has(id))return;if(this.powered)this.beginEdit();this.gestures.add(id);}
+  endGesture(id: ParameterId): void {if(!this.gestures.delete(id))return;if(this.powered)this.endEdit();}
   getPatches(): readonly BasicPatch[] { return this.patches; }
   getAuditionKeys(): readonly AuditionKey[] { return this.keys; }
   getKeyboardBank(octave:number):readonly AuditionKey[]{return this.keyboardBanks[octave]??[];}
@@ -421,7 +481,7 @@ export class WebEngineBridge implements EngineBridge {
     into.set(this.latest); this.acceptTelemetry(into); this.fresh = false; return true;
   }
   async dispose(): Promise<void> {
-    this.cancelBenchmark(); this.disconnectInput(); this.disconnectMidi();
+    this.cancelBenchmark();this.cancelEditorJob();if(this.recordingPoll)clearInterval(this.recordingPoll);this.recordingWorker?.terminate();this.rejectRecording?.(new Error('The audio engine closed.'));this.rejectRecordingReady?.(new Error('The audio engine closed.'));this.recordingWorker=undefined;this.recordingResult=undefined;for(const request of this.editorRequests.values()){clearTimeout(request.timeout);request.reject(new Error('The audio engine closed.'));}this.editorRequests.clear(); this.disconnectInput(); this.disconnectMidi();
     this.node?.disconnect(); await this.context?.close();
     this.context = undefined;this.clockMapper=undefined; this.node = undefined; this.initialization = undefined; this.powered = false;
     for(const request of this.requests.values()){clearTimeout(request.timeout);request.reject(new Error('The audio engine closed.'));}this.requests.clear();
