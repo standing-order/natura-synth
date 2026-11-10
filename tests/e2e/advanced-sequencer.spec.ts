@@ -37,3 +37,6 @@ test('panel knob locking reports the eight-slot capacity instead of dropping an 
   const names=await page.locator('input[type="range"]:visible').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')));const controls=names.filter((name):name is string=>!!name&&parameters.some(parameter=>parameter.name===name&&parameter.automatable)).slice(0,9);expect(controls).toHaveLength(9);
   for(const name of controls)await page.getByRole('slider',{name,exact:true}).first().fill('0.413');await expect(page.getByRole('alert')).toContainText('available slots');
 });
+test('song controls unlock automatically when the last entry finishes',async({page})=>{
+  const panel=page.getByRole('dialog',{name:'Step editor',exact:true});await panel.getByRole('button',{name:'Song',exact:true}).click();await panel.getByRole('button',{name:'Add current pattern',exact:true}).click();await panel.getByRole('button',{name:'Play song from start',exact:true}).click();const pattern=panel.getByRole('combobox',{name:'Song entry 1 pattern',exact:true});await expect(pattern).toBeDisabled();await expect(pattern).toBeEnabled({timeout:10000});await expect(panel.getByRole('button',{name:'Add current pattern',exact:true})).toBeEnabled();
+});

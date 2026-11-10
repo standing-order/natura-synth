@@ -91,7 +91,7 @@ public:
   bool popMidiOut(MidiOut& event)noexcept;
   double midiHostOffset()const noexcept{return hostFrame_;}
   bool sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f)noexcept;
-  unsigned sequenceRevision()const noexcept{return sequenceRevision_+sequencer_.revision();}
+  unsigned sequenceRevision()const noexcept{return sequenceRevision_+sequencer_.revision()+recorder_.errors;}
   const fx::Rack& effects()const noexcept{return effects_;}
   bool moveEffect(unsigned from,unsigned to)noexcept {beginEdit();const bool ok=effects_.move(from,to);if(ok)++stateRevision_;endEdit();return ok;}
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}

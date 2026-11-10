@@ -106,3 +106,9 @@ TEST_CASE("The maximum silent song and long MIDI gaps remain valid SMF", "[m7][m
 TEST_CASE("Offline export rejects oversized RIFF files before rendering", "[m7][wav]"){
   Engine engine;REQUIRE(engine.prepare(192000,8));engine.setParameter(index(Param::clock_tempo),20);io::Export exporter;CHECK_FALSE(exporter.begin(engine,false,seq::exportBarsMaximum,192000));CHECK(exporter.frames()==0);CHECK_FALSE(exporter.begin(engine,true,1,192000));
 }
+TEST_CASE("Automatic song completion and recording errors notify host observers", "[m7][state]"){
+  Engine engine;REQUIRE(engine.prepare(48000));engine.setParameter(index(Param::clock_tempo),300);engine.sequencer().settings(0,static_cast<unsigned>(PatternField::length),1);REQUIRE(engine.sequenceCommand(18,0,0,1,0,0,0));REQUIRE(engine.sequenceCommand(21,1,0,0,0,0,0));REQUIRE(engine.transport(Engine::Transport::Restart));advance(engine,1);REQUIRE(engine.songPlayer().running());const auto playing=engine.sequenceRevision();advance(engine,2400);CHECK_FALSE(engine.songPlayer().running());CHECK_FALSE(engine.transportClock().running());CHECK(engine.sequenceRevision()>playing);
+  const auto beforePanic=engine.sequenceRevision();engine.allNotesOff();CHECK(engine.sequenceRevision()>beforePanic);
+  REQUIRE(engine.sequenceCommand(14,1,0,0,100,0,0));REQUIRE(engine.transport(Engine::Transport::Restart));advance(engine,1);unsigned count=0;for(unsigned p=0;p<parameters.size()&&count<lockCount;p++)if(parameters[p].automatable){REQUIRE(engine.setParameter(p,parameters[p].initial));++count;}const auto beforeError=engine.sequenceRevision();for(unsigned p=0;p<parameters.size();p++)if(parameters[p].automatable&&engine.sequencer().patterns[0].lockParameters.back()!=p){bool used=false;for(auto assigned:engine.sequencer().patterns[0].lockParameters)used|=assigned==p;if(!used){REQUIRE(engine.setParameter(p,parameters[p].initial));break;}}
+  CHECK(engine.recorder().errors==1);CHECK(engine.sequenceRevision()>beforeError);
+}
