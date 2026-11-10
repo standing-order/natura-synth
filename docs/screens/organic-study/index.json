@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-10T02:15:30.227Z",
-  "method": "Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original, three studies and Strata light share the same engine state. Five full-panel 100% captures, five 200% section captures, Rhizome/Strata comparison, and Strata dark/light comparison. Strata is the selected direction; light-mode visual review is pending.",
+  "date": "2026-11-10T03:46:36.412Z",
+  "method": "Built local preview, Chromium, DPR 1, fonts loaded, host audio muted; First Light, POWER on. Base concepts/modes have no held note; additional Strata dark/light captures use a real LFO 1→OSC 1 Width assignment and an engine-held C3 note. Original control capture clears that assignment and releases the note. Seven full-panel 100% captures, seven 200% section captures, Rhizome/Strata comparison, Strata base dark/light comparison, and Strata modulated dark/light comparison. Owner visual approval pending.",
   "engineSha256": "d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1",
   "captures": [
     {
       "file": "organic-context-100.png",
-      "sha256": "73addcbb07a4d0d0cbf90fcb1790b458b31b7f3b0b7ffc3d2aefd20bd96fe8b0"
+      "sha256": "281d0338959f4d1a1938495d0540f32c6c444f96866e783ce37899fe0dd624bc"
     },
     {
       "file": "organic-section-200.png",
@@ -21,23 +21,39 @@
     },
     {
       "file": "strata-context-100.png",
-      "sha256": "0120eb959d6136865676def09d249f414715a5191c0aacabb8f468192471f9f0"
+      "sha256": "31f59e2c32ce344b30d950b768380955de3109027e392b35d1dd6572d8c37476"
     },
     {
       "file": "strata-section-200.png",
-      "sha256": "a6fd9a3a9664f584f58a3fda48431c035272e1bc67a1d784465f7e2d5433ef60"
+      "sha256": "698d7cbdfb86519ea315729de1d3b802dd162102b653d261ecd605b084bf62ed"
     },
     {
       "file": "strata-light-context-100.png",
-      "sha256": "18731ef2ae157533bc2e9d5306854e6ddb98b293e828087396eee7e39f930d31"
+      "sha256": "980eea5443e2e2651db3b30d1034cbe629903ef08995bff1a504418a8b04ae60"
     },
     {
       "file": "strata-light-section-200.png",
-      "sha256": "5b2393bc1971ba1e39cca21b10f9ac4aeb7eb5c31ade44ed5e85060e39bb3bf2"
+      "sha256": "6e4a5a83eae4c043987bbb63961d5c2b067c4750fd064262e47f98f59f36f6fd"
+    },
+    {
+      "file": "strata-light-modulated-context-100.png",
+      "sha256": "d2e8f6af2b6cd31928162675f607fc8ae3f6b6f4f5257df067ee2ec47235a866"
+    },
+    {
+      "file": "strata-light-modulated-section-200.png",
+      "sha256": "e93d99e02994049dbd94c9ea089917d21f9221f012b62527f150c82a1e2f5a99"
+    },
+    {
+      "file": "strata-modulated-context-100.png",
+      "sha256": "5215d0448cb69f74b9d3ee772bfe1597c5fc892b64dbb5ff5088c74286aeae2e"
+    },
+    {
+      "file": "strata-modulated-section-200.png",
+      "sha256": "4c33fa8effba06df16f13e45f56fe8ac5ddd9db963e21c12a9930b55bb30eb0b"
     },
     {
       "file": "original-context-100.png",
-      "sha256": "95ce84bb90951b119d60a8fde01c90ce69ff9ee52bfa21eee2e8813614fa7374"
+      "sha256": "650eb0e725fd91521a19bddcf6d264c2ed34378c99a47f2efb873921b49f628a"
     },
     {
       "file": "original-section-200.png",
@@ -45,11 +61,15 @@
     },
     {
       "file": "two-options.png",
-      "sha256": "867badc2ecbd973a8c42103d2626c5df29eb154c00b0ba9e204a38f4bb20655a"
+      "sha256": "1100d5321b2c231aedbb160c98dc2f299fe52e9d59e0a45af16bf3eea3c28102"
     },
     {
       "file": "strata-modes.png",
-      "sha256": "579ca4fbf3a8e445bc91d4135ae0eee819630d7770eb0721b0f09a7f6b8745ea"
+      "sha256": "032a401032ec2cc29cda27413baac5780b436c3a4899724f4e0425d07b7febf6"
+    },
+    {
+      "file": "strata-modulated-modes.png",
+      "sha256": "609a1661e8be0aa662711679ccf1fc421730d25420c415118c8b5595d95d229e"
     }
   ]
 }

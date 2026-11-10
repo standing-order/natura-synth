@@ -13,7 +13,7 @@
 
 <section class="hardware-section oscillator-bank" class:organic-oscillators={organic} data-study={organic?variant:'classic'} data-appearance={variant==='strata'?appearance:undefined} aria-label="Oscillator bank">
   {#if organic}
-    <div class="growth-header"><span class="growth-kicker">{variant==='rhizome'?'RHIZOME / SOUND SOURCE':variant==='strata'?'STRATA / SOUND SOURCE':'SOUND SOURCE'}</span><h2>Oscillators</h2>{#if variant==='strata'}<button class="appearance-switch" role="switch" aria-label="Strata light mode" aria-checked={appearance==='light'} onclick={()=>changeAppearance(appearance==='light'?'dark':'light')}>{appearance==='light'?'LIGHT':'DARK'}</button>{:else}<span class="growth-count">01—03</span>{/if}</div>
+    <div class="growth-header">{#if variant!=='strata'}<span class="growth-kicker">{variant==='rhizome'?'RHIZOME / SOUND SOURCE':'SOUND SOURCE'}</span>{/if}<h2>Oscillators</h2>{#if variant==='strata'}<button class="appearance-switch" role="switch" aria-label="Strata light mode" aria-checked={appearance==='light'} onclick={()=>changeAppearance(appearance==='light'?'dark':'light')}>{appearance==='light'?'LIGHT':'DARK'}</button>{:else}<span class="growth-count">01—03</span>{/if}</div>
     {#if variant==='rhizome'}
       <svg class="growth-spine rhizome-roots" viewBox="0 0 360 380" preserveAspectRatio="none" aria-hidden="true">
         <path class="root-shadow" d="M12 379C40 336 8 299 27 258S12 193 25 157S12 84 31 51"/>
@@ -24,10 +24,13 @@
         <path class="root-vein" d="M25 180L14 161M25 280L14 261M19 364L38 349"/>
       </svg>
     {:else if variant==='strata'}
-      <svg class="growth-spine strata-contours" viewBox="0 0 360 380" preserveAspectRatio="none" aria-hidden="true">
-        <path class="terrain-line" d="M-12 73C68 40 102 85 184 57S289 31 375 66M-12 80C68 47 102 92 184 64S289 38 375 73M-12 87C68 54 102 99 184 71S289 45 375 80M-12 94C68 61 102 106 184 78S289 52 375 87M-15 355C63 330 98 378 173 351S281 328 372 348M-15 363C63 338 98 386 173 359S281 336 372 356M-15 371C63 346 98 394 173 367S281 344 372 364M-15 379C63 354 98 402 173 375S281 352 372 372"/>
-        <path class="mineral-vein" d="M20 80L27 124L15 170L28 213L19 267L30 313L22 371M27 124L47 111M28 213L48 226M30 313L46 305M19 267L8 252"/>
-        <path class="crystal-tip" d="M17 166L15 151L22 159L26 173ZM20 265L13 250L22 255L25 268Z"/>
+      <svg class="strata-surface" viewBox="0 0 360 380" preserveAspectRatio="none" aria-hidden="true">
+        <path class="strata-ground" d="M10 0H360V380H6C15 347 0 329 4 294C9 261 3 238 8 206C13 171 5 154 8 119C11 82 3 65 6 35C8 22 7 10 10 0Z"/>
+        <path class="strata-edge" d="M10 0C7 10 8 22 6 35C3 65 11 82 8 119C5 154 13 171 8 206C3 238 9 261 4 294C0 329 15 347 6 380"/>
+        <path class="strata-division" d="M40 160C132 157 248 164 344 160M40 256C146 259 248 253 344 256"/>
+        <path class="strata-stem" d="M6 380C12 376 18 367 30 354"/>
+        <path class="strata-leaf" d="M17 370C15 359 20 350 34 347C38 356 30 368 17 370Z"/>
+        <path class="strata-leaf-vein" d="M17 370Q23 359 33 350M23 359L19 356M26 356L31 358"/>
       </svg>
     {:else}<svg class="growth-spine" viewBox="0 0 360 380" preserveAspectRatio="none" aria-hidden="true">
       <path class="root-shadow" d="M23 377C11 340 34 306 24 274S12 218 25 188S15 131 25 101S26 66 37 43"/>

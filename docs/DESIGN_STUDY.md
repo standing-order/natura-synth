@@ -1,35 +1,46 @@
-# Organic oscillator study
+# Strata oscillator design review
 
-## Selected direction: Strata
+The owner selected Strata, requested dark/light appearances, then approved a design-agent revision after research into the published Pigments and Phase Plant interfaces. This is a Phase 1 revision of one oscillator section during M6 review. It does not close M6 or start M7/Phase 2.
 
-The owner selected Strata and requested a light appearance. The pair shares all geometry and interaction: **Dark** uses jade/charcoal and bright green signals; **Light** uses limestone, sage facets, forest ink and darker green signals for contrast. This remains a single-section review before a broader redesign.
+## Current direction
 
-Use the **DARK/LIGHT** switch beside the oscillator heading, or **Settings → Strata appearance**. The preference survives reloads. Direct links use `/?design=strata&appearance=dark` or `/?design=strata&appearance=light`; an explicit link overrides the saved appearance. The review URL follows in-place design/mode changes, so it can be shared accurately. Mode changes preserve live parameter values and modulation.
+One quiet etched surface replaces the separate cards, repeated crystal meshes, contour wallpaper and serial-looking vine. Its gently irregular edge and one original botanical detail carry the organic identity. Jade/charcoal and limestone/sage share the same layout and control shapes.
 
-`strata-modes.png` compares actual dark/light captures in the same engine state. The light palette's lowest tested text/background contrast is **4.81366:1**; label contrast is also measured from the rendered browser. High Contrast remains a separate display setting. The earlier Canopy and Rhizome concepts remain available for reference.
+Five functional columns align across all three rows: Range, Tune, Shape, Width and FM/Sync/KBD. OSC 1's absent Tune position is intentionally empty. All fourteen controls remain available, with 48px rotaries and the existing native targets and gestures.
 
-The owner supplied a [directional reference](https://claude.ai/artifact/NVHYJVSQpt4nRvUjomAF7r) and requested selective use, then one working section before a wider redesign. This is a Phase 1 design study inside M6 review, not an approved replacement branding system or a new milestone.
+Base values use neutral pointers and inner arcs. Bipolar Tune has a metadata-derived zero reference; Range ticks derive from its actual options. Real modulation retains the distinct green outer arc and live dot. There are no arbitrary leaf thresholds or fabricated waveform animations.
 
-Open the branch preview with `/?design=organic`, `/?design=rhizome` or `/?design=strata`. The oscillator bank alone adopts the selected study. Settings includes **Oscillator design** to switch between concepts and **Organic oscillator study** to compare the original without resetting sound or modulation. The regular URL retains the existing design.
+Typography uses self-hosted Jost Medium 18px for the heading, Barlow 12px labels/waveform names and IBM Plex Mono 11px numbers. Static numeric readouts omit units and use up to two decimal places. Full accessible values, tooltips and the existing shared LCD remain unchanged; parameter names/ranges come from generated metadata. Abbreviations such as FM and KBD are retained.
 
-## Additional options requested by the owner
+## Appearance and interaction
 
-- **Rhizome:** warm bone and forest ink, open branching roots rather than enclosing cards, seed-shaped caps, lowercase labels and a larger humanist heading. Its pointer and active states use deep green. Lowest tested text/background palette contrast: **5.45523:1**.
-- **Strata:** dark jade, faceted mineral caps, asymmetrical terraces and topographic lines. Fine luminous value arcs and mineral veins provide the electronic edge. Lowest tested text/background palette contrast: **6.14375:1**.
+Open `/?design=strata&appearance=dark` or `/?design=strata&appearance=light`. Use the DARK/LIGHT switch beside the heading or Settings → Strata appearance. The preference survives reloads; explicit appearance links override it. In-place review changes update the URL and preserve sound values and modulation. High Contrast remains a separate flat display mode.
 
-Both are original SVG/CSS using the existing fonts, tokens and native controls. No image-generation connector or generated raster texture was needed. The previous green-pod concept remains available as Canopy. `two-options.png` places the actual 200% Rhizome and Strata section captures side by side, sharing the same engine state.
+The normal route retains the original panel. Canopy and Rhizome remain archived review concepts under their existing design routes and the Settings selector. Other panel sections have not been redesigned.
 
-## Choices
+## Design review and validation
 
-- Borrow deep loam/green surfaces, restrained chlorophyll accents, and growth communicating a control's value.
-- Draw original SVG stems, leaf arcs, stone caps and seed switches. Three slightly asymmetric pods keep the existing left-to-right order and all fourteen oscillator controls.
-- Retain familiar technical labels and existing self-hosted fonts. Use Jost for the section heading, Barlow for control labels and waveform names, and IBM Plex Mono for numeric values. Do not adopt the reference's entire type stack, logo placeholder, action vocabulary or literal single-lit-object rule.
-- Leaves appear along the value arc as its value increases; no continuous ornamental motion or extra animation loop. The existing modulation overlay remains a separate bright arc/dot.
-- All added colors, type sizes and component dimensions live in `brand/tokens.json`; High Contrast uses a flat ground and explicit outlines. Full values remain available to assistive technology, the shared LCD, typed entry and tooltips.
-- Reuse the existing parameter definitions and EngineBridge gestures. No engine, audio, clock, patch or parameter-schema change. No new dependency or external runtime request.
+The design agent inspected the section at 100% and 200% in both modes. Its actual-size readout measurements were:
 
-## Review
+| Readout | Rendered width | Available column |
+| --- | ---: | ---: |
+| Narrow pulse | 68.26px | 76px |
+| FM 3.99 | 26.41px | 64px |
+| Tune -6.99 | 33px | 56px |
 
-Look at the section at normal playing size, then its enlarged capture. Judge whether the material, silhouette and botanical structure feel elegant and naturally grown, whether the controls remain clear, and whether the lime accents provide enough electronic precision. The rest of the panel is available as context; visual approval is still open.
+Browser checks additionally verify column alignment, long readout bounds, actual rendered label contrast, neutral value versus modulation strokes, native gestures/typed/reset/keyboard controls, concept/mode switching, saved preferences, explicit links, hit bounds, 75–200% Fit, High Contrast and reduced motion.
 
-Captures and manifest are in `docs/screens/organic-study/`; regenerate with `node tools/capture-organic-study.mjs` against the built preview on port 5174. Twelve captures include all three concepts, Strata light and the original, plus two comparisons. The browser checks exercise actual computed label contrast in addition to the token palette, native interactions, cross-concept switching, appearance persistence/explicit links and High Contrast at 75–200% Fit. Listening references remain the unchanged M5 render index. M1/physical-device and UI CPU acceptance stay open; this visual study does not claim a new performance pass.
+The unchanged palettes have text/background minima of 6.14375:1 dark and 4.81366:1 light. Palette unit checks also cover pointer/cap contrast. M1, physical-device and the prior UI CPU-budget gates remain open; no new performance acceptance is claimed.
+
+## Reference lessons
+
+- [Pigments' official overview](https://www.arturia.com/products/software-instruments/pigments/overview): visual priority for sound representations and coherent modulation-color identity.
+- [Phase Plant's published documentation](https://kilohearts.com/docs/phase_plant): quiet repeated controls and clear functional organization. The inspected overview image labels itself v2.0.6; this was published-interface research, not an installed-release usability test.
+
+These informed hierarchy and interaction clarity. No reference artwork, layout or branding was copied. The owner's earlier [directional reference](https://claude.ai/artifact/NVHYJVSQpt4nRvUjomAF7r) supplied organic/technical cues and was not adopted wholesale.
+
+## Captures and scope
+
+Seventeen captures and hashes live in `docs/screens/organic-study/index.json`. `strata-modes.png` shows the untouched dark/light pair. `strata-modulated-modes.png` shows a real engine-assigned LFO 1 → OSC 1 Width route and held C3; host audio is muted during capture. Regenerate with `node tools/capture-organic-study.mjs` against the built preview on port 5174.
+
+All added visual values live in `brand/tokens.json`. No dependencies, C++ sound/clock/patch logic, parameter schema or animation loop changed. Existing M5 listening renders remain the sound reference. Wider visual rollout and full milestone acceptance await owner review.

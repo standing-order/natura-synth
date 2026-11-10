@@ -228,6 +228,26 @@ export const tokens = {
     "stone-dark": "#bdcdb7",
     "stone-edge": "#6d856a"
   },
+  "strataDesign": {
+    "padding": "16px",
+    "header": "48px",
+    "row": "96px",
+    "gutter": "24px",
+    "columns": "52px 56px 76px 56px 64px",
+    "heading": "18px",
+    "heading-line": "24px",
+    "heading-weight": 500,
+    "label": "12px",
+    "label-line": "16px",
+    "label-weight": 400,
+    "value": "11px",
+    "value-line": "14px",
+    "value-weight": 500,
+    "value-stroke": "1.5px",
+    "edge-opacity": 0.65,
+    "division-opacity": 0.55,
+    "ornament-opacity": 0.6
+  },
   "material": {
     "grain-opacity": 0.12,
     "panel-opacity": 0.02,

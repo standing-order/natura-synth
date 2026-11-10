@@ -12,6 +12,10 @@
   let position = $derived(normalized*100);
   let display = $derived(parameter.options?.find(option=>option.value===value)?.label??(parameter.marks ? parameter.marks[Math.round(value)] : value.toLocaleString(undefined,{maximumFractionDigits: value<1?4:2})+(parameter.unit?' '+parameter.unit:'')));
   let legend=$derived(label??(presentation==='knob'?parameter.shortName??parameter.name:parameter.name));
+  let strataLegend=$derived(legend.length<=3?legend:legend.charAt(0)+legend.slice(1).toLowerCase());
+  // Static panel formatting and arc geometry only; full engine values retain their units below.
+  let strataReadout=$derived(parameter.options||parameter.marks?display:value.toLocaleString(undefined,{maximumFractionDigits:2}));
+  let strataZero=$derived(parameter.min<0&&parameter.max>0?((0-parameter.min)/(parameter.max-parameter.min))**parameter.skew:null);
   let editing=$state(false),draft=$state(''),tip=$state(false),dragging=$state(false);
   let root=$state<HTMLDivElement>(),tooltipNode=$state<HTMLElement>(),editorPanel=$state<HTMLDivElement>(),rangeInput=$state<HTMLInputElement>();let editor=$state<HTMLInputElement>();let tipTimer:ReturnType<typeof setTimeout>|undefined;
   let gesture=false,custom=false,right=false,moved=false,lastX=0,lastY=0,dragValue=0;
@@ -41,27 +45,41 @@
 </script>
 {#snippet botanicalKnob()}
   <svg class="knob-art botanical-art" viewBox="0 0 64 64" aria-hidden="true" data-mod-kind="knob">
+    {#if botanicalVariant==='strata'}
+      <g class="strata-value-scale" transform="translate(32 32) scale(.85) translate(-32 -32)">
+        <path class="detent-track" d={knobArc(0,1)}/>
+        <path class="value-arc" d={knobArc(strataZero??0,normalized)}/>
+      </g>
+      {#if parameter.options}
+        {#each parameter.options as option}
+          {@const at=(option.value-parameter.min)/(parameter.max-parameter.min)}
+          {@const a=knobPoint(at,26)}{@const b=knobPoint(at,29)}
+          <path class="strata-detent" class:current={option.value===value} d={'M'+a.x+' '+a.y+'L'+b.x+' '+b.y}/>
+        {/each}
+      {/if}
+      {#if strataZero!==null}{@const zero=knobPoint(strataZero,23)}<circle class="strata-zero" cx={zero.x} cy={zero.y} r="1"/>{/if}
+      <path class="stone-base" d="M32 13C44 12 53 21 53 33C54 45 45 55 33 55C20 56 10 47 11 34C10 22 19 13 32 13Z"/>
+      <path class="stone-face" d="M32 11C44 10 52 19 52 31C53 43 44 53 32 53C20 54 11 45 12 32C11 20 20 11 32 11Z"/>
+      <path class="stone-highlight" d="M18 23Q22 16 30 16"/>
+      <path class="seed-pointer" d="M32 34V17" transform={'rotate('+(-135+normalized*270)+' 32 32)'}/>
+    {:else}
     <defs><linearGradient id={uid+'-stone'} x1="0" y1="0" x2=".8" y2="1"><stop class="stone-top"/><stop class="stone-bottom" offset="1"/></linearGradient></defs>
     <path class="detent-track" d={knobArc(0,1)}/>
     <path class="value-arc" d={knobArc(0,normalized)}/>
     {#each [.16,.40,.65,.88] as at}
-      {#if normalized>=at}{@const point=knobPoint(at)}<path class="value-leaf" d={botanicalVariant==='strata'?'M0 0L-4-3L-5-8L0-5Z':'M0 0C-5-1-7-6-6-9C0-8 3-4 0 0Z'} transform={'translate('+point.x+' '+point.y+') rotate('+(-135+at*270)+')'}/>{/if}
+      {#if normalized>=at}{@const point=knobPoint(at)}<path class="value-leaf" d="M0 0C-5-1-7-6-6-9C0-8 3-4 0 0Z" transform={'translate('+point.x+' '+point.y+') rotate('+(-135+at*270)+')'}/>{/if}
     {/each}
     {#if botanicalVariant==='rhizome'}
       <path class="stone-base" d="M30 12C46 14 55 27 51 40C46 54 31 59 19 53C5 44 10 27 17 18C21 13 26 10 30 12Z"/>
       <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M30 9C46 11 54 24 50 37C45 51 30 56 18 50C4 41 9 24 16 15C21 10 26 7 30 9Z"/>
       <path class="stone-highlight" d="M17 28C18 19 25 14 32 14M44 36Q41 44 34 46"/>
-    {:else if botanicalVariant==='strata'}
-      <path class="stone-base" d="M18 13L36 10Q39 10 42 13L53 24L56 40Q56 43 53 46L42 55L23 57Q20 57 18 54L9 42L9 27Q9 23 12 20Z"/>
-      <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M18 10L36 7Q39 7 42 10L51 21L54 37Q54 40 51 43L40 52L23 54Q20 54 18 51L9 39L9 24Q9 20 12 17Z"/>
-      <path class="mineral-facets" d="M18 10L23 25L9 39M23 25L43 31L51 21M43 31L40 52M23 25L23 54M43 31L54 37"/>
-      <path class="stone-highlight" d="M15 19L21 14L34 12"/>
     {:else}
       <path class="stone-base" d="M32 11C44 9 54 19 54 32C56 45 46 56 33 56C19 58 9 47 10 34C8 21 18 12 32 11Z"/>
       <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M32 10C43 8 52 18 52 30C54 42 45 53 33 53C20 55 11 45 12 32C10 20 19 11 32 10Z"/>
       <path class="stone-highlight" d="M17 24Q20 15 29 15"/>
     {/if}
-    <g transform={'rotate('+(-135+normalized*270)+' 32 32)'}><path class="seed-pointer" d={botanicalVariant==='strata'?'M32 35V17':'M32 34Q30 26 32 17'}/>{#if botanicalVariant==='strata'}<circle class="seed-tip" cx="32" cy="17" r="2"/>{:else}<path class="seed-tip" d="M32 23C26 22 26 17 27 15C32 15 35 20 32 23Z"/>{/if}</g>
+    <g transform={'rotate('+(-135+normalized*270)+' 32 32)'}><path class="seed-pointer" d="M32 34Q30 26 32 17"/><path class="seed-tip" d="M32 23C26 22 26 17 27 15C32 15 35 20 32 23Z"/></g>
+    {/if}
   </svg>
 {/snippet}
 <div bind:this={root} class="parameter" class:hardware={presentation==='knob'} class:dragging data-size={size} data-parameter={parameter.id}
@@ -74,11 +92,11 @@
   {#if configure}<button class="configure-control" aria-label={'Configure '+parameter.name} onclick={configure}>•••</button>{/if}
   {#if parameter.kind === 'switch'}
     <label class="switch-label"><input type="checkbox" {disabled} aria-label={parameter.name} checked={value>0.5} onchange={(e)=>{begin();change(e.currentTarget.checked?parameter.max:parameter.min);end();}} />
-      {#if botanical}<svg class="switch-art botanical-switch" viewBox="0 0 40 40" aria-hidden="true"><path class="switch-pod" d={botanicalVariant==='strata'?'M8 10L29 8L37 18L32 30L10 32L3 23Z':'M8 10C17 7 33 9 35 18C38 29 24 31 13 30C2 31 1 14 8 10Z'}/><path class="switch-stem" d="M9 22Q20 17 31 19"/><circle cx={value>.5?28:12} cy="20" r="6"/></svg>{:else}<svg class="switch-art" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="1" width="38" height="22" rx="3" /><path d={value>.5?'M3 3H37V11H3Z':'M3 13H37V21H3Z'} /><circle cx={value>0.5?28:12} cy="12" r="7" /></svg>{/if}
-      <span>{legend}</span><span class="on-label" aria-hidden="true">{value>.5?'ON':'OFF'}</span>
+      {#if botanical}<svg class="switch-art botanical-switch" viewBox="0 0 40 40" aria-hidden="true"><path class="switch-pod" d={botanicalVariant==='strata'?'M12 11C20 10 33 10 35 18C39 29 29 31 19 30C8 32 3 28 4 20C4 15 7 12 12 11Z':'M8 10C17 7 33 9 35 18C38 29 24 31 13 30C2 31 1 14 8 10Z'}/>{#if botanicalVariant!=='strata'}<path class="switch-stem" d="M9 22Q20 17 31 19"/>{/if}<circle cx={value>.5?28:12} cy="20" r="6"/></svg>{:else}<svg class="switch-art" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="1" width="38" height="22" rx="3" /><path d={value>.5?'M3 3H37V11H3Z':'M3 13H37V21H3Z'} /><circle cx={value>0.5?28:12} cy="12" r="7" /></svg>{/if}
+      <span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span><span class="on-label" aria-hidden="true">{value>.5?'ON':'OFF'}</span>
     </label>
   {:else if parameter.options}
-    <label><span>{legend}</span>
+    <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span>
       <div class:rotary-select={presentation==='knob'}>
         {#if presentation==='knob'}{#if botanical}{@render botanicalKnob()}{:else}<svg class="knob-art stepped" viewBox="0 0 64 64" aria-hidden="true"><circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-cap" cx="32" cy="32" r="18"/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+(-135+normalized*270)+' 32 32)'}/><path class="detent-track" d={knobArc(0,1)}/></svg>{/if}{/if}
         <select {disabled} aria-label={parameter.name} value={value} onchange={(e)=>{begin();change(Number(e.currentTarget.value));end();}}>{#each parameter.options as option}<option value={option.value}>{option.label}</option>{/each}</select>
@@ -88,7 +106,7 @@
   {:else if numeric}
     <label><span>{legend}</span><EngineNumber label={parameter.name} min={parameter.min} max={parameter.max} step={parameter.step??'any'} {value} {revision} {change} {disabled} /></label>
   {:else}
-    <label><span>{legend}</span><output class="control-value" aria-hidden="true">{display}</output>
+    <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span><output class="control-value" aria-hidden="true">{botanical&&botanicalVariant==='strata'?strataReadout:display}</output>
       <div class={presentation==='knob'?'knob-control':'slider-control'}>
         {#if presentation==='knob'}
           {#if botanical}{@render botanicalKnob()}{:else}<svg class="knob-art" viewBox="0 0 64 64" aria-hidden="true" data-mod-kind="knob">

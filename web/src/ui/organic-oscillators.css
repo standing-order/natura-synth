@@ -76,27 +76,55 @@
   --organic-ground:var(--strata-ground);--organic-surface:var(--strata-surface);--organic-pod-light:var(--strata-pod-light);--organic-atmosphere:var(--strata-atmosphere);--organic-shadow:var(--strata-shadow);
   --organic-ink:var(--strata-ink);--organic-muted:var(--strata-muted);--organic-signal:var(--strata-signal);--organic-vine:var(--strata-vine);--organic-vine-dim:var(--strata-vine-dim);--organic-line:var(--strata-line);
   --organic-stone-light:var(--strata-stone-light);--organic-stone-dark:var(--strata-stone-dark);--organic-stone-edge:var(--strata-stone-edge);--organic-pod-radius:var(--strata-pod-radius);--organic-pod-radius-alt:var(--strata-pod-radius-alt);--organic-seed-radius:var(--strata-seed-radius);
+  padding:var(--strataDesign-padding);border:0;background:none;z-index:2;
 }
-.instrument [data-study="strata"] .growth-header h2 {text-transform:uppercase;font:500 var(--size-heading) var(--font-display);letter-spacing:var(--size-labelTrack);}
-[data-study="strata"] .growth-kicker {color:var(--color-mod);}
-[data-study="strata"] .oscillator-row:before {background:linear-gradient(var(--organic-surface),var(--color-panel));}
-[data-study="strata"] .terrain-line {stroke:var(--organic-line);stroke-width:var(--size-rule);}
-[data-study="strata"] .mineral-vein {stroke:var(--color-mod);stroke-width:var(--size-rule);}
-[data-study="strata"] .crystal-tip {fill:var(--color-mod);}
-[data-study="strata"] .mineral-facets {fill:none;stroke:var(--organic-line);stroke-width:var(--size-rule);}
-[data-study="strata"] .botanical-art .value-arc {stroke:var(--color-active);stroke-width:var(--size-rule);}
-[data-study="strata"] .botanical-art .value-leaf {fill:var(--color-active);}
-[data-study="strata"] .botanical-art .seed-pointer {stroke-width:var(--size-rule);}
-[data-study="strata"] .hardware.parameter label>span {font:600 var(--size-legend) var(--font-body);letter-spacing:var(--size-labelTrack);}
+[data-study="strata"] .strata-surface {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;z-index:0;}
+[data-study="strata"] .strata-ground {fill:var(--color-panel);}
+[data-study="strata"] .strata-edge {stroke:var(--color-muted);stroke-width:var(--size-rule);opacity:var(--strataDesign-edge-opacity);}
+[data-study="strata"] .strata-division {stroke:var(--color-line);stroke-width:var(--size-rule);opacity:var(--strataDesign-division-opacity);}
+[data-study="strata"] .strata-stem {stroke:var(--color-muted);stroke-width:var(--size-rule);opacity:var(--strataDesign-ornament-opacity);}
+[data-study="strata"] .strata-leaf {fill:var(--color-muted);opacity:var(--strataDesign-ornament-opacity);}
+[data-study="strata"] .strata-leaf-vein {stroke:var(--color-panel);stroke-width:var(--size-rule);}
+[data-study="strata"] .growth-header {height:var(--strataDesign-header);padding:0;display:flex;align-items:center;z-index:1;}
+.instrument [data-study="strata"] .growth-header h2 {text-transform:none;font:var(--strataDesign-heading-weight) var(--strataDesign-heading)/var(--strataDesign-heading-line) var(--font-display);letter-spacing:normal;}
+[data-study="strata"] .section-body {position:relative;z-index:1;gap:0;}
+[data-study="strata"] .oscillator-row {height:var(--strataDesign-row);padding:var(--space-xs) 0;}
+[data-study="strata"] .oscillator-row:before {display:none;}
+[data-study="strata"] .oscillator-row h3 {left:0;top:calc(var(--strataDesign-label-line) + var(--space-lg) + var(--space-xs));}
+[data-study="strata"] .oscillator-number {width:var(--strataDesign-gutter);height:var(--size-hit);border:0;border-radius:0;background:none;color:var(--color-muted);font:var(--strataDesign-value-weight) var(--strataDesign-value)/var(--strataDesign-value-line) var(--font-mono);}
+[data-study="strata"] .oscillator-controls {display:grid;grid-template-columns:var(--strataDesign-columns);gap:0;margin-left:var(--strataDesign-gutter);}
+[data-study="strata"] .oscillator-controls>div {display:block;grid-column:5;}
+[data-study="strata"] .oscillator-controls>div:has([data-parameter$=".range"]) {grid-column:1;}
+[data-study="strata"] .oscillator-controls>div:has([data-parameter$=".tune"]) {grid-column:2;}
+[data-study="strata"] .oscillator-controls>div:has([data-parameter$=".shape"]) {grid-column:3;}
+[data-study="strata"] .oscillator-controls>div:has([data-parameter$=".width"]) {grid-column:4;}
+[data-study="strata"] .hardware,[data-study="strata"] .hardware[data-parameter$=".shape"] {width:100%;}
+[data-study="strata"] .hardware.parameter label {gap:var(--space-xs);letter-spacing:normal;}
+[data-study="strata"] .hardware.parameter label>span {font:var(--strataDesign-label-weight) var(--strataDesign-label)/var(--strataDesign-label-line) var(--font-body);letter-spacing:normal;text-transform:none;}
+[data-study="strata"] .hardware .control-value,[data-study="strata"] .hardware .detent-value,[data-study="strata"] .hardware .switch-label .on-label {font:var(--strataDesign-value-weight) var(--strataDesign-value)/var(--strataDesign-value-line) var(--font-mono);max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;}
+[data-study="strata"] [data-parameter$=".shape"] .control-value {font:var(--strataDesign-label-weight) var(--strataDesign-label)/var(--strataDesign-value-line) var(--font-body);}
+[data-study="strata"] .botanical-art .stone-base {stroke:none;}
+[data-study="strata"] .botanical-art .stone-face {fill:var(--organic-stone-dark);stroke:var(--organic-stone-edge);}
+[data-study="strata"] .botanical-art .stone-highlight {stroke:var(--organic-stone-edge);}
+[data-study="strata"] .botanical-art .value-arc {stroke:var(--color-muted);stroke-width:var(--strataDesign-value-stroke);}
+[data-study="strata"] .botanical-art .seed-pointer {stroke:var(--color-text);stroke-width:var(--size-focus);}
+[data-study="strata"] .strata-detent {stroke:var(--color-muted);stroke-width:var(--size-rule);}
+[data-study="strata"] .strata-detent.current {stroke:var(--color-text);stroke-width:var(--size-focus);}
+[data-study="strata"] .strata-zero {fill:var(--color-muted);}
+[data-study="strata"] .knob-overlay .mod-range {stroke:var(--color-active);}
+[data-study="strata"] .knob-overlay .mod-live {fill:var(--color-active);}
+[data-study="strata"] .hardware .configure-control {top:var(--space-lg);right:0;}
 .instrument .organic-oscillators[data-study="strata"][data-appearance="light"] {
   --organic-ground:var(--strataLight-ground);--organic-surface:var(--strataLight-surface);--organic-pod-light:var(--strataLight-pod-light);--organic-atmosphere:var(--strataLight-atmosphere);--organic-shadow:var(--strataLight-shadow);
   --organic-ink:var(--strataLight-ink);--organic-muted:var(--strataLight-muted);--organic-signal:var(--strataLight-signal);--organic-vine:var(--strataLight-vine);--organic-vine-dim:var(--strataLight-vine-dim);--organic-line:var(--strataLight-line);
   --organic-stone-light:var(--strataLight-stone-light);--organic-stone-dark:var(--strataLight-stone-dark);--organic-stone-edge:var(--strataLight-stone-edge);
 }
 .instrument .organic-oscillators .appearance-switch {position:absolute;right:var(--space-sm);bottom:var(--space-sm);height:var(--size-hit);min-height:var(--size-hit);padding:0 var(--space-sm);font:var(--size-scale) var(--font-mono);color:var(--color-text);border:var(--size-rule) solid var(--color-line);border-radius:var(--radius-button);background:var(--color-raised);}
+.instrument .organic-oscillators[data-study="strata"] .appearance-switch {position:static;align-self:center;margin-left:auto;font:var(--strataDesign-value-weight) var(--strataDesign-value) var(--font-body);letter-spacing:normal;background:none;}
 .study-settings {display:flex;gap:var(--space-xl);align-items:center;margin:var(--space-lg) 0;}
 .study-settings>label {flex:1;}
 [data-theme="highContrast"] .instrument .organic-oscillators {--color-panel:var(--organic-hc-ground);--color-raised:var(--organic-hc-ground);--color-skirt:var(--organic-hc-ground);--color-text:var(--organic-hc-ink);--color-muted:var(--organic-hc-ink);--color-active:var(--organic-hc-signal);--color-mod:var(--organic-hc-signal);--color-line:var(--organic-hc-line);--organic-surface:var(--organic-hc-ground);--organic-pod-light:var(--organic-hc-ground);--organic-stone-light:var(--organic-hc-ground);--organic-stone-dark:var(--organic-hc-ground);--organic-stone-edge:var(--organic-hc-line);--organic-vine-dim:var(--organic-hc-line);background:var(--color-panel);}
 [data-theme="highContrast"] .root-shadow {display:none;}
 [data-theme="highContrast"] .terrain-line,[data-theme="highContrast"] .fine-root {display:none;}
+[data-theme="highContrast"] [data-study="strata"] .stone-base,[data-theme="highContrast"] [data-study="strata"] .stone-highlight,[data-theme="highContrast"] [data-study="strata"] .strata-stem,[data-theme="highContrast"] [data-study="strata"] .strata-leaf,[data-theme="highContrast"] [data-study="strata"] .strata-leaf-vein {display:none;}
 [data-theme="highContrast"] .instrument .organic-oscillators[data-study="strata"][data-appearance="light"] {--organic-surface:var(--organic-hc-ground);--organic-pod-light:var(--organic-hc-ground);--organic-stone-light:var(--organic-hc-ground);--organic-stone-dark:var(--organic-hc-ground);--organic-stone-edge:var(--organic-hc-line);--organic-vine-dim:var(--organic-hc-line);}

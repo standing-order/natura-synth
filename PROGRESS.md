@@ -2,6 +2,18 @@
 
 ## Organic oscillator study · Owner design review
 
+### Design-agent revision · Local verification complete; preview deployment next
+
+The owner approved the specialist review brief with "ok, go for it". The agent rebuilt Strata as one continuous etched surface in both modes: a deliberate irregular edge, two quiet divisions and one original botanical detail replace the repeated crystal meshes, contour wallpaper and serial-looking vine. All 14 controls remain; Range/Tune/Shape/Width/auxiliary columns align across rows, with OSC 1 Tune intentionally empty. Range detents and zero-centered Tune geometry derive from source metadata. Neutral base indicators and the real green modulation overlay are separate.
+
+The agent reviewed 100%/200% and long values: Narrow pulse is **68.26px in 76px**, FM 3.99 is **26.41px in 64px**, and Tune -6.99 is **33px in 56px**. Heading/labels/numbers use self-hosted Jost 18px / Barlow 12px / IBM Plex Mono 11px. Static numbers omit units and use up to two decimals; full accessible/tooltip/LCD formatting remains. Mode persistence and explicit links are retained. Other concepts and panel sections keep their prior treatment.
+
+Final local verification: **36/36 browser checks** across Chromium, installed Chrome, Firefox and WebKit (**2.1 minutes**), **30 unit checks**, zero Svelte/TypeScript errors or warnings, successful production build and whitespace checks. The nine-case Chromium preflight also passed. The first full browser run retains **35/36** successes and the startup-readiness failure described in DECISIONS; its trace/context are preserved. An explicit POWER-ready precondition was added to the test and capture tool without changing application startup or assertion thresholds. The successful final pass ran separately from capture.
+
+Seventeen final captures and hashes exist in `docs/screens/organic-study/index.json`, with zero page errors. `strata-modes.png` shows base states; `strata-modulated-modes.png` uses an actual engine LFO 1 → OSC 1 Width assignment and held C3, with host audio muted. New browser assertions cover semantic column centers, long readout bounds and distinct base/modulation strokes in addition to existing behavior/contrast/mode checks. See `docs/DESIGN_STUDY.md` for the current brief and research sources.
+
+No dependency, C++, clock, audio, parameter-schema or animation-loop change. Audio/clock WASM hashes remain `d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1` / `30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4`. No new CPU acceptance is claimed. M1, prior UI-budget, physical-device and full hosted gates remain open. This is not full M6 visual acceptance or M7/Phase 2 work.
+
 ### Strata selected · Dark and light appearances deployed for review
 
 - [Open Strata light](https://natura-synth-4lr9meyt9-campus-chaos.vercel.app/?design=strata&appearance=light) · [Open Strata dark](https://natura-synth-4lr9meyt9-campus-chaos.vercel.app/?design=strata&appearance=dark) — Vercel sign-in required. Deployment `dpl_6qkBxq6XQACP6MAshb1JT2oVVaUy` is Ready / Preview at source `6057eb542190f59c773c719b054096ac1f835f88`; its exact-source Vercel status succeeds. Anonymous HTTPS retains SSO (302); authenticated hosted automation remains open. No bypass credential or access-setting change was used.
