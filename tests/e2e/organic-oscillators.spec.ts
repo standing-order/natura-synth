@@ -118,7 +118,11 @@ test('Strata light mode preserves live controls and modulation, persists, and ho
   const bank=page.getByRole('region',{name:'Oscillator bank',exact:true});
   const mode=bank.getByRole('switch',{name:'Strata light mode',exact:true});
   const width=bank.locator('[data-parameter="osc1.width"] input[type="range"]');
-  await width.fill('.35');await deck(page,'MOD');
+  const frameCount=async()=>Number((await page.getByTestId('frames').textContent()??'0').replaceAll(',',''));
+  let previousFrame=await frameCount();await width.fill('.35');
+  // Use an engine-echoed baseline, rather than the optimistic JS value before float32 round-trip.
+  for(let snapshot=0;snapshot<2;snapshot++){await expect.poll(frameCount).toBeGreaterThan(previousFrame);previousFrame=await frameCount();}
+  await deck(page,'MOD');
   await page.getByRole('button',{name:'LFO 1 source jack',exact:true}).dragTo(width);
   const value=await width.inputValue();
   await mode.click();await expect(mode).toHaveAttribute('aria-checked','true');

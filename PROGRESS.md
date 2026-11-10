@@ -2,13 +2,18 @@
 
 ## Organic oscillator study · Owner design review
 
-### Design-agent revision · Local verification complete; preview deployment next
+### Design-agent revision · Deployed for owner review; full CI open
+
+- [Open revised Strata dark](https://natura-synth-k0m0by5fi-campus-chaos.vercel.app/?design=strata&appearance=dark) · [Open revised Strata light](https://natura-synth-k0m0by5fi-campus-chaos.vercel.app/?design=strata&appearance=light) — Vercel sign-in required. Deployment `dpl_FasWHPC1EGxEaEGHoEaHhB3XqpVV` is Ready / Preview at UI source `56e8d78eefe782af896d8e39e810de6115401a0f`; anonymous HTTPS retains SSO (302). No bypass credential or access-setting change was used. Full authenticated hosted automation remains open.
+- Full [branch CI](https://github.com/standing-order/natura-synth/actions?query=branch%3Acodex%2Forganic-oscillator-study) remains open. Source 56e8d78 launched run [42752033633](https://github.com/standing-order/natura-synth/actions/runs/42752033633); the subsequent test-only engine-echo baseline correction launches a new run. No milestone-completion claim is made.
 
 The owner approved the specialist review brief with "ok, go for it". The agent rebuilt Strata as one continuous etched surface in both modes: a deliberate irregular edge, two quiet divisions and one original botanical detail replace the repeated crystal meshes, contour wallpaper and serial-looking vine. All 14 controls remain; Range/Tune/Shape/Width/auxiliary columns align across rows, with OSC 1 Tune intentionally empty. Range detents and zero-centered Tune geometry derive from source metadata. Neutral base indicators and the real green modulation overlay are separate.
 
 The agent reviewed 100%/200% and long values: Narrow pulse is **68.26px in 76px**, FM 3.99 is **26.41px in 64px**, and Tune -6.99 is **33px in 56px**. Heading/labels/numbers use self-hosted Jost 18px / Barlow 12px / IBM Plex Mono 11px. Static numbers omit units and use up to two decimals; full accessible/tooltip/LCD formatting remains. Mode persistence and explicit links are retained. Other concepts and panel sections keep their prior treatment.
 
 Final local verification: **36/36 browser checks** across Chromium, installed Chrome, Firefox and WebKit (**2.1 minutes**), **30 unit checks**, zero Svelte/TypeScript errors or warnings, successful production build and whitespace checks. The nine-case Chromium preflight also passed. The first full browser run retains **35/36** successes and the startup-readiness failure described in DECISIONS; its trace/context are preserved. An explicit POWER-ready precondition was added to the test and capture tool without changing application startup or assertion thresholds. The successful final pass ran separately from capture.
+
+The preceding source 6057eb5 [CI run](https://github.com/standing-order/natura-synth/actions/runs/42742060566) ended with native/soak success and **146/147** browser checks passing: Firefox compared optimistic normalized `0.35` with the engine float32 echo `0.35000001059638136`. Await two advancing engine-fed diagnostic snapshots before reading that preservation baseline, and retain exact equality across mode changes. All **4/4** focused rechecks pass across the same four browsers (**21.7 seconds**). Only test synchronization changed; the deployed UI is identical. Generation consistency also passes.
 
 Seventeen final captures and hashes exist in `docs/screens/organic-study/index.json`, with zero page errors. `strata-modes.png` shows base states; `strata-modulated-modes.png` uses an actual engine LFO 1 → OSC 1 Width assignment and held C3, with host audio muted. New browser assertions cover semantic column centers, long readout bounds and distinct base/modulation strokes in addition to existing behavior/contrast/mode checks. See `docs/DESIGN_STUDY.md` for the current brief and research sources.
 

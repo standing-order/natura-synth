@@ -12,6 +12,10 @@ The first full local pass retained 35/36 successes: Chromium's Canopy comparison
 
 The final separated run passes all 36 checks in 2.1 minutes across Chromium, installed Chrome, Firefox and WebKit. All five semantic column centers align within the 0.5px test tolerance at 75%, 100% and 200%; long waveform/numeric readouts fit their columns and real assigned modulation is visually distinct from base values. Seventeen final captures have zero page errors. C++ audio/clock binaries remain byte-identical; no CPU-budget or M1 acceptance is inferred from these visual checks.
 
+The preceding light-mode source 6057eb5 CI later completed with native/soak success and 146/147 browser checks passing. Firefox's mode-preservation check captured optimistic normalized text `0.35`, then received the engine's float32 round-trip `0.35000001059638136`, failing exact string equality. Before recording the preservation baseline, await two advancing engine-fed diagnostic frame snapshots. Keep exact value equality across mode changes; do not introduce a numerical tolerance or change C++/UI parameter handling. Recheck that mode-preservation contract in all four local browsers.
+
+All four focused engine-echo/mode-preservation rechecks pass in 21.7 seconds. The final UI remains source 56e8d78; the follow-up changes test synchronization and reporting only. Keep the failed prior CI result and the current full branch CI status distinct from the successful local visual/interaction checks.
+
 ## 2026-11-09 · Strata selected, with dark and light appearances
 
 The owner selected Strata and requested a light-mode option. Treat Strata as the chosen visual direction. Add a limestone/sage light palette to the same oscillator geometry, faceted caps, mineral veins and contours; retain the dark jade palette. Keep the scope to the oscillator review until the pair is reviewed for a wider rollout. Earlier concepts remain available for comparison rather than being treated as competing defaults. No M7 or Phase 2 work is authorized by this selection.
