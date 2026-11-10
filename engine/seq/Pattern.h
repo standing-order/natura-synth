@@ -6,6 +6,7 @@
 #include <cmath>
 namespace natura::seq {
 struct Step {
+  bool operator==(const Step&)const=default;
   std::array<double,stepFields.size()> values{};
   std::array<unsigned,polyphony> notes{};unsigned noteCount{1};
   std::array<double,laneCount> lanes{};
@@ -15,6 +16,7 @@ struct Step {
   bool set(unsigned f,double value)noexcept {if(f>=stepFields.size()||!std::isfinite(value)||value<stepFields[f].minimum||value>stepFields[f].maximum)return false;values[f]=stepFields[f].integer?std::round(value):value;if(f==static_cast<unsigned>(StepField::note))notes[0]=static_cast<unsigned>(std::round(value));return true;}
 };
 struct Pattern {
+  bool operator==(const Pattern&)const=default;
   std::array<double,patternFields.size()> values{};std::array<Step,stepCount> steps{};
   std::array<unsigned,lockCount> lockParameters{};
   Pattern()noexcept {for(unsigned i=0;i<values.size();i++)values[i]=patternFields[i].initial;lockParameters.fill(~0u);}

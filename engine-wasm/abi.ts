@@ -76,6 +76,28 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_seq_fixture:(index:number,kind:number)=>number;
   natura_midi_output:()=>number;
   natura_midi_output_update:()=>number;
+  natura_snapshot_buffer:()=>number;
+  natura_snapshot_capacity:()=>number;
+  natura_snapshot_export:()=>number;
+  natura_snapshot_import:(size:number)=>number;
+  natura_pattern_apply:(size:number,pattern:number)=>number;
+  natura_pattern_midi_import:(size:number,pattern:number)=>number;
+  natura_song_midi_export:(seed:number)=>number;
+  natura_song_midi_buffer:()=>number;
+  natura_export_begin:(song:number,bars:number,rate:number)=>number;
+  natura_export_render:(frames:number)=>number;
+  natura_export_value:(kind:number)=>number;
+  natura_wav_buffer:()=>number;
+  natura_wav_header:(rate:number,frames:number)=>number;
+  natura_wav_block:(frames:number,input:number)=>number;
+  natura_candidate_base:(size:number)=>number;
+  natura_candidate_parent:(slot:number,size:number)=>number;
+  natura_candidate_make:(kind:number,a:number,b:number,amount:number,locks:number,seed:number)=>number;
+  natura_candidate_export:()=>number;
+  natura_fitness_begin:(rate:number)=>number;
+  natura_fitness_render:()=>number;
+  natura_fitness_value:(kind:number)=>number;
+  natura_candidate_match:(rms:number)=>number;
 }
 export function instantiate(module: WebAssembly.Module, rate: number): WasmEngine {
   const instance = new WebAssembly.Instance(module, {

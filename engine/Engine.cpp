@@ -8,7 +8,7 @@ namespace natura {
 namespace {constexpr unsigned internal=16;}
 bool Engine::prepare(double rate,unsigned factor) noexcept {
   if(!std::isfinite(rate)||rate<44100||rate>192000||(factor!=2&&factor!=4&&factor!=8))return false;
-  if(!effects_.prepare(rate))return false;
+  if(!history_.prepare()||!effects_.prepare(rate))return false;
   fxOutput_.prepare(rate);fxBlend_={};
   sampleRate_=rate;clock_=0;forecastEventCount_=0;forecastFrame_=forecastPulse_=lastScheduledStart_=0;forecasting_=applyingTempo_=false;forecastClock_.prepare(rate);valueEpoch_=oldValueEpoch_=1;eventCount_=eventErrors_=changingCount_=0;patch_=lastPriority_=0;pendingPatch_=~0u;
   crossfade_=0;phase_=power_=powerStep_=powerTarget_=0;powerFrames_=0;crossfadeLength_=static_cast<unsigned>(rate*0.01);peak_=rms_=0;
@@ -17,6 +17,7 @@ bool Engine::prepare(double rate,unsigned factor) noexcept {
   baseTargets_=values_;oldValues_=values_;channels_.fill({});expressions_.fill({});oldExpressions_=expressions_;keys_.fill(-1);
   lowerMembers_=upperMembers_=0;keyboardOctave_=3;keyboardVelocity_=100;expressionDirty_=topologyDirty_=zoneDirty_=priorityDirty_=true;hostFrameSet_=looping_=panelHold_=false;hostFrame_=0;
   bank_.prepare(rate,factor);oldBank_.prepare(rate,factor);pendingPlan_=mod::Plan{};planDirty_=false;stateRevision_=0;learn_=mod::MidiLearn{};queuedOverrides_.fill(false);
+  lockEditSteps_=0;lockEditPattern_=0;recorder_={};song_={};songPlayer_={};songMode_=restoring_=recordTake_=false;seed_=1;
   transportClock_.prepare(rate);sequencer_.prepare();arp_.prepare();midiOutputRead_=midiOutputWrite_=0;
   transposeHeld_={};laneValues_.fill(0);transportTempo_=-1;sequenceStartBeat_=0;nextClick_=clickPhase_=clickEnvelope_=0;nextClockPulse_=0;
   lastTap_=~std::uint64_t{};tapCount_=entryStep_=activeLockCount_=sequenceRevision_=lastInputRoute_=0;sequenceEnabled_=arpEnabled_=stepEntry_=clockSend_=false;
@@ -30,7 +31,13 @@ bool Engine::setParameter(unsigned i,float value) noexcept {
   if(i==index(Param::clock_tempo)&&targets_[index(Param::clock_source)]>.5&&!applyingTempo_)return true;
   if(i==index(Param::clock_source)&&value>.5)for(unsigned j=0;j<eventCount_;){if(events_[j].kind==Kind::Tempo){for(unsigned k=j+1;k<eventCount_;k++)events_[k-1]=events_[k];--eventCount_;}else ++j;}
   if(i==index(Param::clock_tempo)&&!applyingTempo_&&targets_[index(Param::clock_send)]>.5&&targets_[index(Param::clock_source)]<.5){const auto& p=parameters[i];const auto tenths=static_cast<unsigned>(std::llround(std::clamp(value,p.minimum,p.maximum)*10));return enqueueClock({clock_+static_cast<std::uint64_t>(sampleRate_*.12),Kind::Tempo,0,tenths,0});}
+  if(!restoring_&&lockEditSteps_&&parameters[i].automatable){
+    auto& p=sequencer_.patterns[lockEditPattern_];unsigned slot=seq::lockCount;for(unsigned l=0;l<seq::lockCount;l++)if(p.lockParameters[l]==i){slot=l;break;}if(slot==seq::lockCount)for(unsigned l=0;l<seq::lockCount;l++)if(p.lockParameters[l]==~0u){slot=l;break;}if(slot==seq::lockCount)return false;
+    for(unsigned s=0;s<seq::stepCount;s++)if(lockEditSteps_&(std::uint64_t{1}<<s))sequencer_.lock(lockEditPattern_,s,slot,i,std::clamp(value,parameters[i].minimum,parameters[i].maximum),true);
+    return true;
+  }
   baseTargets_[i]=std::clamp(value,parameters[i].minimum,parameters[i].maximum);
+  if(!restoring_&&!countingIn())recorder_.parameter(sequencer_,transportClock_,i,baseTargets_[i]);
   if(pendingPatch_!=~0u&&!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq.")){queuedValues_[i]=std::clamp(static_cast<double>(value),static_cast<double>(parameters[i].minimum),static_cast<double>(parameters[i].maximum));queuedOverrides_[i]=true;return true;}
   for(unsigned slot=0;slot<activeLockCount_;slot++)if(activeLocks_[slot]==i)return true;
   return setEffectiveParameter(i,value);
@@ -53,7 +60,7 @@ void Engine::tickParameters() noexcept {
     if(!--remaining_[i]){values_[i]=targets_[i];changing_[j]=changing_[--changingCount_];}else ++j;}
 }
 void Engine::setPower(bool enabled) noexcept {powerTarget_=enabled?1:0;powerFrames_=crossfadeLength_;powerStep_=(powerTarget_-power_)/powerFrames_;if(!enabled)allNotesOff(false);}
-void Engine::setSeed(std::uint32_t seed) noexcept {bank_.setSeed(seed);oldBank_.setSeed(seed);effects_.setSeed(seed);sequencer_.seed(seed);arp_.seed(seed);}
+void Engine::setSeed(std::uint32_t seed) noexcept {seed_=seed?seed:1;bank_.setSeed(seed);oldBank_.setSeed(seed);effects_.setSeed(seed);sequencer_.seed(seed);arp_.seed(seed);}
 bool Engine::enqueue(Event event) noexcept {
   if(eventCount_==events_.size()){++eventErrors_;return false;}unsigned at=eventCount_;
   while(at&&events_[at-1].frame>event.frame){events_[at]=events_[at-1];--at;}events_[at]=event;++eventCount_;return true;
@@ -82,7 +89,7 @@ bool Engine::keyboard(unsigned key,bool down) noexcept {
   if(!down&&keys_[key]>=0){const auto note=static_cast<unsigned>(keys_[key]);keys_[key]=-1;return noteOff(note);}
   return true;
 }
-void Engine::allNotesOff(bool hard) noexcept {panelHold_=false;if(hard)effects_.panic();if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
+void Engine::allNotesOff(bool hard) noexcept {recorder_.finish(sequencer_,transportClock_.beat());if(recordTake_){endEdit();recordTake_=false;}songPlayer_.stop();lockEditSteps_=0;panelHold_=false;if(hard)effects_.panic();if(forecasting_){midiOut(0);midiOut(0xfc);if(lastScheduledStart_>clock_)midiOut(0xfc,0,0,lastScheduledStart_+1);}forecasting_=false;forecastEventCount_=0;sequencer_.fill(false);eventCount_=0;looping_=false;keys_.fill(-1);for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;transportClock_.stop();sequencer_.reset(transportClock_.beat());arp_.clear();arp_.reset(transportClock_.beat());transposeHeld_={};bank_.allNotesOff(hard);oldBank_.allNotesOff(hard);for(auto& c:channels_)c.pedal=false;}
 unsigned Engine::velocity(unsigned value)const noexcept {
   const auto mode=static_cast<unsigned>(std::round(values_[index(Param::midi_velocitycurve)]));const double v=value/127.0;
   return static_cast<unsigned>(std::clamp(std::round(mode==0?std::sqrt(v)*127:mode==2?v*v*127:mode==3?values_[index(Param::midi_fixedvelocity)]:value),1.0,127.0));
@@ -293,7 +300,7 @@ bool Engine::loadEffectFixture(unsigned fixture)noexcept {
   if(fixture<4){const std::array<Param,4> mode{Param::fx_drive_mode,Param::fx_ensemble_mode,Param::fx_phaser_stages,Param::fx_delay_mode};auto& pattern=sequencer_.patterns[0];pattern.lockParameters[0]=index(mode[fixture]);for(unsigned step=0;step<seq::stepCount;step++){pattern.steps[step].locked[0]=true;pattern.steps[step].locks[0]=fixture==0?(step%16)/4:(step%16)*3/16;}}
   ++sequenceRevision_;++stateRevision_;return true;
 }
-bool Engine::selectPattern(unsigned pattern,unsigned boundary)noexcept {return sequencer_.select(pattern,boundary,transportClock_,transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])));}
+bool Engine::selectPattern(unsigned pattern,unsigned boundary)noexcept {if(pattern>=seq::patternCount||boundary>3)return false;songPlayer_.stop();songMode_=false;lockEditSteps_=0;sequencer_.songTranspose(0);return sequencer_.select(pattern,boundary,transportClock_,transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])));}
 void Engine::midiOut(unsigned status,unsigned one,unsigned two,std::uint64_t frame)noexcept {
   if((targets_[index(Param::clock_send)]<.5||targets_[index(Param::clock_source)]>.5)&&status!=0&&!(status==0xfc&&forecasting_))return;
   if(midiOutputWrite_-midiOutputRead_==midiOutput_.size()){++eventErrors_;return;}
@@ -303,11 +310,12 @@ bool Engine::popMidiOut(MidiOut& event)noexcept {if(midiOutputRead_==midiOutputW
 void Engine::runTransport(Transport command)noexcept {
   if(command==Transport::Tap){if(lastTap_!=~std::uint64_t{}&&clock_>lastTap_){const auto elapsed=clock_-lastTap_;if(elapsed<=sampleRate_*3){taps_[tapCount_++%taps_.size()]=elapsed;double sum=0;const unsigned count=std::min<unsigned>(tapCount_,taps_.size());for(unsigned i=0;i<count;i++)sum+=taps_[i];setParameter(index(Param::clock_tempo),static_cast<float>(std::round(sampleRate_*60*count/sum*10)*.1));}else tapCount_=0;}lastTap_=clock_;return;}
   const auto release=[&]{sequencer_.release([&](seq::Event e){sequenceEvent(e);});arp_.release([&](seq::Event e){arpEvent(e);});for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;};
-  if(command==Transport::Stop){transportClock_.stop();release();sequencer_.seek(transportClock_.beat(),false);looping_=false;if(!forecasting_){midiOut(0);midiOut(0xfc);}return;}
-  if(command==Transport::Restart||command==Transport::Play){release();transportClock_.play(true);if(targets_[index(Param::clock_source)]<.5){transportClock_.tempo(targets_[index(Param::clock_tempo)]);transportTempo_=targets_[index(Param::clock_tempo)];}sequenceStartBeat_=command==Transport::Play&&targets_[index(Param::clock_countin)]>.5?transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])):0;sequencer_.reset(sequenceStartBeat_);arp_.reset(sequenceStartBeat_);nextClick_=0;nextClockPulse_=0;if(!forecasting_)midiOut(0xfa);}
-  else {transportClock_.play();arp_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));if(!forecasting_)midiOut(0xfb);}
+  if(command==Transport::Stop){recorder_.finish(sequencer_,transportClock_.beat());if(recordTake_){endEdit();recordTake_=false;}songPlayer_.stop();sequencer_.songTranspose(0);transportClock_.stop();release();sequencer_.seek(transportClock_.beat(),false);looping_=false;if(!forecasting_){midiOut(0);midiOut(0xfc);}return;}
+  if(command==Transport::Restart||command==Transport::Play){release();transportClock_.play(true);if(targets_[index(Param::clock_source)]<.5){transportClock_.tempo(targets_[index(Param::clock_tempo)]);transportTempo_=targets_[index(Param::clock_tempo)];}sequenceStartBeat_=command==Transport::Play&&targets_[index(Param::clock_countin)]>.5?transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])):0;sequencer_.reset(sequenceStartBeat_);if(songMode_)songPlayer_.start(song_,sequencer_,sequenceStartBeat_,[&](seq::Event e){sequenceEvent(e);});if(recorder_.armed&&!recordTake_){beginEdit();recordTake_=true;}arp_.reset(sequenceStartBeat_);nextClick_=0;nextClockPulse_=0;if(!forecasting_)midiOut(0xfa);}
+  else {transportClock_.play();if(songMode_)songPlayer_.resume(song_,sequencer_,transportClock_,[&](seq::Event e){sequenceEvent(e);});if(recorder_.armed&&!recordTake_){beginEdit();recordTake_=true;}arp_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));if(!forecasting_)midiOut(0xfb);}
 }
 void Engine::performNote(unsigned note,unsigned v,unsigned channel,unsigned releaseVelocity)noexcept {
+  if(!countingIn())recorder_.note(sequencer_,transportClock_,note,v,channel);
   if(stepEntry_){if(v){sequencer_.edit(sequencer_.selected(),entryStep_,static_cast<unsigned>(seq::StepField::note),note);sequencer_.edit(sequencer_.selected(),entryStep_,static_cast<unsigned>(seq::StepField::velocity),v);sequencer_.edit(sequencer_.selected(),entryStep_,static_cast<unsigned>(seq::StepField::on),1);}return;}
   if(targets_[index(Param::seq_enabled)]>.5&&targets_[index(Param::seq_transpose)]>.5){transposeHeld_[channel][note]=v>0;if(v)sequencer_.transpose(static_cast<int>(note)-48);else if(targets_[index(Param::seq_latch)]<.5){int last=48;for(const auto& row:transposeHeld_)for(unsigned n=0;n<128;n++)if(row[n])last=static_cast<int>(n);sequencer_.transpose(last-48);}return;}
   arp_.note(note,v,channel,targets_[index(Param::arp_latch)]>.5);
@@ -320,18 +328,19 @@ void Engine::sequenceEvent(seq::Event event)noexcept {
   switch(event.kind){
     case seq::Kind::On:if(arpEnabled_)arp_.note(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,false,event.accent,event.slide);else bank_.noteOn(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,values_,event.slide?targets_[index(Param::seq_slidetime)]*.001:0,event.accent?targets_[index(Param::seq_accent)]:0,event.legato);break;
     case seq::Kind::Off:if(arpEnabled_)arp_.note(event.a,0,18,false);else bank_.noteOff(event.a,18,values_);break;
-    case seq::Kind::Step:for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;break;
+    case seq::Kind::Step:recorder_.step(sequencer_,event.a,transportClock_.beat());for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;break;
     case seq::Kind::Lock:if(activeLockCount_<seq::lockCount){activeLocks_[activeLockCount_]=event.a;activeLockValues_[activeLockCount_++]=event.value;setEffectiveParameter(event.a,static_cast<float>(event.value));}break;
     case seq::Kind::Lane:laneValues_[event.a]=event.value;bank_.setSequenceLane(event.a,event.value);break;
     case seq::Kind::Pattern:oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.channelPanic(18);crossfade_=crossfadeLength_;break;
   }
 }
 void Engine::timing()noexcept {
+  bank_.setSequenceGain(sequencer_.patterns[sequencer_.selected()].get(seq::PatternField::gain));
   const unsigned route=(targets_[index(Param::seq_enabled)]>.5&&targets_[index(Param::seq_transpose)]>.5?1u:0u)|(targets_[index(Param::arp_enabled)]>.5?2u:0u)|(targets_[index(Param::arp_chordmemory)]>.5?4u:0u)|(stepEntry_?8u:0u);
   if(route!=lastInputRoute_){for(unsigned channel=0;channel<18;channel++){bank_.channelOff(channel,values_);oldBank_.channelOff(channel,oldValues_);if(stepEntry_)arp_.clearChannel(channel);}if(stepEntry_&&!arp_.hasNotes())arp_.release([&](seq::Event event){arpEvent(event);});transposeHeld_={};sequencer_.transpose(0);lastInputRoute_=route;}
 
   const bool sequence=targets_[index(Param::seq_enabled)]>.5,arp=targets_[index(Param::arp_enabled)]>.5,send=targets_[index(Param::clock_send)]>.5;
-  if(sequence!=sequenceEnabled_){sequencer_.release([&](seq::Event e){sequenceEvent(e);});sequencer_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));sequenceEnabled_=sequence;}
+  if(sequence!=sequenceEnabled_){sequencer_.release([&](seq::Event e){sequenceEvent(e);});sequencer_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));sequenceEnabled_=sequence;if(sequence&&songMode_)songPlayer_.start(song_,sequencer_,std::max(sequenceStartBeat_,transportClock_.beat()),[&](seq::Event e){sequenceEvent(e);});}
   if(arp!=arpEnabled_){arp_.clearChannel(18);arp_.release([&](seq::Event e){arpEvent(e);});bank_.channelOff(18,values_);bank_.channelOff(19,values_);arp_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));arpEnabled_=arp;
     const auto& current=sequencer_.patterns[sequencer_.selected()].steps[sequencer_.step()];
     if(sequence)for(unsigned n=0;n<128;n++)if(sequencer_.active(n))sequenceEvent({seq::Kind::On,n,static_cast<unsigned>(current.get(seq::StepField::velocity)),0,false,current.get(seq::StepField::accent)>.5});
@@ -342,6 +351,7 @@ void Engine::timing()noexcept {
   forecastMidi();
   if(!transportClock_.running())return;
   if(targets_[index(Param::clock_source)]>.5&&transportClock_.lastPulse()!=~std::uint64_t{}&&clock_-transportClock_.lastPulse()>sampleRate_*2){runTransport(Transport::Stop);return;}
+  if(songPlayer_.tick(song_,sequencer_,transportClock_,[&](seq::Event e){sequenceEvent(e);})){runTransport(Transport::Stop);return;}
   if(sequence)sequencer_.tick(transportClock_,targets_[index(Param::clock_swing)],targets_[index(Param::clock_swingdivision)]>.5,[&](seq::Event e){sequenceEvent(e);},transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])));
   if(arp)arp_.tick(transportClock_,targets_,[&](seq::Event e){arpEvent(e);});
   const double meterUnit=4.0/(2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)]));
@@ -352,6 +362,8 @@ void Engine::timing()noexcept {
 
 bool Engine::sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f)noexcept {
   if(!std::isfinite(d)||!std::isfinite(e)||!std::isfinite(f)||(op==4&&(d<0||d>127))||(op==8&&(d<0||d>=parameters.size())))return false;
+  const bool edit=(op>=2&&op<=5)||op==8||op==9||op==10||op==11||op==12||(op>=15&&op<=20)||op==26||op==29;
+  if(edit)beginEdit();
   bool ok=false;
   switch(op){
     case 0:ok=transport(static_cast<Transport>(a));break;
@@ -368,8 +380,28 @@ bool Engine::sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double
     case 11:if(a<seq::patternCount){auto& p=sequencer_.patterns[a];for(auto& step:p.steps)step=seq::Step{};ok=true;}break;
     case 12:ok=loadSequence(a);break;
     case 13:sequencer_.fill(a!=0);ok=true;break;
+    case 14:if(d>=seq::recordQuantizeMinimum&&d<=seq::recordQuantizeMaximum){recorder_.quantize=d;recorder_.armed=a!=0;if(recorder_.armed&&transportClock_.running()&&!recordTake_){beginEdit();recordTake_=true;}if(!recorder_.armed){recorder_.finish(sequencer_,transportClock_.beat());if(recordTake_){endEdit();recordTake_=false;}}ok=true;}break;
+    case 15:if(a<seq::patternCount)ok=editor_.copy(sequencer_.patterns[a],b,c);break;
+    case 16:if(a<seq::patternCount)ok=editor_.paste(sequencer_.patterns[a],b);break;
+    case 17:if(a<seq::patternCount&&d>=1&&d<=seq::stepCount)ok=editor_.transform(sequencer_.patterns[a],b,c,static_cast<unsigned>(d),e,static_cast<unsigned>(f));break;
+    case 18:if(!songPlayer_.running()&&d>=seq::songTransposeMinimum&&d<=seq::songTransposeMaximum)ok=song_.set(a,b,c,static_cast<int>(d));break;
+    case 19:if(!songPlayer_.running())ok=song_.remove(a);break;
+    case 20:song_.loop=a!=0;ok=true;break;
+    case 21:if(!a||song_.count){songMode_=a!=0;songPlayer_.stop();sequencer_.songTranspose(0);sequencer_.limitVisits(0);if(a)setParameter(index(Param::seq_enabled),1);ok=true;}break;
+    case 22:ok=undo();break;
+    case 23:ok=redo();break;
+    case 24:beginEdit();ok=true;break;
+    case 25:endEdit();ok=true;break;
+    case 26:if(a<seq::patternCount&&b<seq::stepCount&&c<128){auto& p=sequencer_.patterns[a];auto& st=p.steps[b];unsigned found=st.noteCount;for(unsigned n=0;n<st.noteCount;n++)if(st.notes[n]==c)found=n;
+      if(d>.5){const unsigned slot=p.get(seq::PatternField::poly)>.5&&st.get(seq::StepField::on)>.5?found:0;if(slot<seq::polyphony){ok=sequencer_.notes(a,b,slot,c);if(ok)sequencer_.edit(a,b,static_cast<unsigned>(seq::StepField::on),1);}}
+      else if(found<st.noteCount){if(st.noteCount==1)ok=sequencer_.edit(a,b,static_cast<unsigned>(seq::StepField::on),0);else{for(unsigned n=found+1;n<st.noteCount;n++)st.notes[n-1]=st.notes[n];--st.noteCount;st.values[static_cast<unsigned>(seq::StepField::note)]=st.notes[0];ok=true;}}
+    }break;
+    case 27:if(a<seq::patternCount&&b<seq::stepCount){if(lockEditPattern_!=a)lockEditSteps_=0;lockEditPattern_=a;if(c)lockEditSteps_|=std::uint64_t{1}<<b;else lockEditSteps_&=~(std::uint64_t{1}<<b);ok=true;}break;
+    case 28:lockEditSteps_=0;ok=true;break;
+    case 29:ok=loadSongFixture();break;
     default:break;
   }
+  if(edit)endEdit();
   if(ok)++sequenceRevision_;
   return ok;
 }
@@ -397,5 +429,26 @@ void Engine::forecastMidi()noexcept {
     forecastClock_.tick();++forecastFrame_;
   }
 }
+
+void Engine::captureSession(Session& s)const noexcept {
+  s.values=baseTargets_;s.plan=pendingPlan_;s.patterns=sequencer_.patterns;s.song=song_;s.effects=effects_.order();s.pattern=sequencer_.selected();s.seed=seed_;s.chordCount=arp_.chordCount();for(unsigned i=0;i<seq::chordNotes;i++)s.chord[i]=arp_.chord(i);
+}
+bool Engine::loadSongFixture()noexcept {
+  recorder_.armed=false;runTransport(Transport::Stop);songMode_=false;song_={};lockEditSteps_=0;
+  if(!loadSequence(1))return false;
+  for(unsigned p=2;p<4;p++){sequencer_.patterns[p]=sequencer_.patterns[0];for(unsigned s=0;s<16;s++){auto& step=sequencer_.patterns[p].steps[s];if(p==2){step.set(static_cast<unsigned>(seq::StepField::on),s%4==0?1:0);step.set(static_cast<unsigned>(seq::StepField::gate),90);}else{step.set(static_cast<unsigned>(seq::StepField::ratchet),s%4==3?4:1);step.set(static_cast<unsigned>(seq::StepField::accent),s%4==0?1:0);}}}
+  for(unsigned p=0;p<4;p++)song_.set(p,p,p%2?2:1,p==2?-12:0);
+  setParameter(index(Param::fx_delay_enabled),1);setParameter(index(Param::fx_delay_mix),.16f);setParameter(index(Param::fx_reverb_enabled),1);setParameter(index(Param::fx_reverb_mix),.12f);songMode_=true;++sequenceRevision_;return true;
+}
+bool Engine::restoreSession(const Session& s)noexcept {
+  restoring_=true;activeLockCount_=0;pendingPatch_=~0u;queuedOverrides_.fill(false);
+  for(unsigned i=0;i<parameters.size();i++)if(baseTargets_[i]!=s.values[i])setParameter(i,static_cast<float>(s.values[i]));
+  pendingPlan_=s.plan;planDirty_=true;sequencer_.patterns=s.patterns;song_=s.song;
+  sequencer_.changeAt(s.pattern,transportClock_.beat(),[&](seq::Event e){sequenceEvent(e);});
+  for(unsigned i=0;i<fx::movableCount;i++)for(unsigned j=i;j<fx::movableCount;j++)if(effects_.order()[j]==s.effects[i]){if(j!=i)effects_.move(j,i);break;}
+  arp_.restoreChord(s.chord,s.chordCount);setSeed(s.seed);++sequenceRevision_;++stateRevision_;restoring_=false;return true;
+}
+bool Engine::undo()noexcept {const auto* state=history_.undo();return state&&restoreSession(*state);}
+bool Engine::redo()noexcept {const auto* state=history_.redo();return state&&restoreSession(*state);}
 
 }

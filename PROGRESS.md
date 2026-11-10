@@ -1,5 +1,21 @@
 # Natura Synth progress
 
+## Milestone 7 · Advanced sequencer and capture · In progress
+
+The owner explicitly deferred final visual design until the end and authorized continued development. Branch: `codex/m7-advanced-sequencer`, starting from `607b773`. M6 visual approval remains open; provisional designs are retained without further aesthetic iteration. No Phase 2 work.
+
+Plan:
+
+1. Extend the existing C++ sequencer with editing transactions/history, live note/velocity/gate/lock recording and a bounded song chain.
+2. Add deterministic C++ render snapshots, WAV encoding and pattern/song MIDI import/export; keep file work and fitness renders in a worker.
+3. Implement scale-aware pattern mutation/breeding with gene locks and the required worker fitness checks.
+4. Expose the advanced grid, lanes/locks, song editing, recording and exports through EngineBridge and the current functional panel.
+5. Verify timing/recording/editing/song boundaries, allocation safety, export nulls, MIDI round trips, native/WASM parity and browser workflows. Produce a song-chain listening render, deploy a preview, report measured results and stop for review.
+
+Implementation checkpoint (not milestone completion): the first 118-test native regression run passed in 179.60 s. The expanded targeted run passes 6,910 assertions across 11 cases, including allocation safety with M7 edits/recording, a four-entry/20-onset chain with zero sample error, a 20-note MIDI round trip with no differing notes, and an 812,744-frame seeded song render whose offline/realtime residual is exactly zero. The render contains 751,304 content frames plus 1.28 s of tails at 48 kHz. Chromium's first five full M7 flows passed in 17.0 s, including non-silent PCM24 downloads via both shared and fallback capture. Unit checks: 32 passing; Svelte/TypeScript: zero errors/warnings. Final cross-browser, CI, render artifact, CPU and deployment checks remain in progress.
+
+M1, physical devices, full hosted automation and the prior UI CPU-budget checks remain open. Final visual acceptance moves to M9/M10 at the owner's request; functional/accessibility/contrast and real-time requirements remain unchanged.
+
 ## Organic oscillator study · Owner design review
 
 ### Design-agent revision · Deployed for owner review; full CI open

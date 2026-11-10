@@ -9,8 +9,25 @@ inline constexpr std::array<const char*,12> rootNames {"C","C#","D","D#","E","F"
 struct Field {double minimum,maximum,initial;bool integer;};
 enum class StepField : unsigned {on,note,velocity,gate,tie,slide,accent,ratchet,probability,condition,micro};
 inline constexpr std::array<Field,11> stepFields {{{0,1,0,true},{0,127,48,true},{1,127,100,true},{0,100,65,false},{0,1,0,true},{0,1,0,true},{0,1,0,true},{1,4,1,true},{0,100,100,false},{0,8,0,true},{-50,50,0,false}}};
-enum class PatternField : unsigned {length,division,direction,scale,root,poly,swing,swingOverride,lane1Length,lane2Length};
-inline constexpr std::array<Field,10> patternFields {{{1,64,16,true},{0,8,2,true},{0,4,0,true},{0,9,0,true},{0,11,0,true},{0,1,0,true},{50,75,50,false},{0,1,0,true},{1,64,16,true},{1,64,16,true}}};
+enum class PatternField : unsigned {length,division,direction,scale,root,poly,swing,swingOverride,lane1Length,lane2Length,gain};
+inline constexpr std::array<Field,11> patternFields {{{1,64,16,true},{0,8,2,true},{0,4,0,true},{0,9,0,true},{0,11,0,true},{0,1,0,true},{50,75,50,false},{0,1,0,true},{1,64,16,true},{1,64,16,true},{0,4,1,false}}};
+inline constexpr unsigned songEntries=64;
+inline constexpr unsigned songRepeatMinimum=1;
+inline constexpr unsigned songRepeatMaximum=16;
+inline constexpr int songTransposeMinimum=-24;
+inline constexpr int songTransposeMaximum=24;
+inline constexpr unsigned recordQuantizeMinimum=0;
+inline constexpr unsigned recordQuantizeMaximum=100;
+inline constexpr unsigned recordQuantizeInitial=100;
+inline constexpr unsigned historyDepth=50;
+inline constexpr unsigned mutationAmountMinimum=0;
+inline constexpr unsigned mutationAmountMaximum=100;
+inline constexpr unsigned mutationAmountInitial=35;
+inline constexpr unsigned exportBarsMinimum=1;
+inline constexpr unsigned exportBarsMaximum=1024;
+inline constexpr unsigned exportTailMaximumSeconds=60;
+inline constexpr unsigned exportQuietMilliseconds=500;
+inline constexpr std::array<const char*,5> patternGenes {"Notes","Rhythm","Accents","Slides","Parameter Locks"};
 inline constexpr unsigned directionCount=5,conditionCount=9,scaleCount=10;
 inline constexpr std::array<unsigned,scaleCount> scaleMasks {4095,2741,1453,1709,1451,1717,2477,661,1193,1257};
 }

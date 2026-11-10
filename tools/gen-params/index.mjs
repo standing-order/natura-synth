@@ -30,6 +30,8 @@ enum class StepField : unsigned {${Object.keys(seq.fields).join(',')}};
 inline constexpr std::array<Field,${Object.keys(seq.fields).length}> stepFields {{${Object.entries(seq.fields).map(([k,v])=>'{'+v.join(',')+','+!seq.continuousFields.includes(k)+'}').join(',')}}};
 enum class PatternField : unsigned {${Object.keys(seq.patternFields).join(',')}};
 inline constexpr std::array<Field,${Object.keys(seq.patternFields).length}> patternFields {{${Object.entries(seq.patternFields).map(([k,v])=>'{'+v.join(',')+','+!seq.continuousPatternFields.includes(k)+'}').join(',')}}};
+${Object.entries(seq.advanced).map(([key,value])=>'inline constexpr '+(key.includes('Transpose')?'int':'unsigned')+' '+key+'='+value+';').join('\n')}
+inline constexpr std::array<const char*,${seq.patternGenes.length}> patternGenes {${seq.patternGenes.map(s=>JSON.stringify(s)).join(',')}};
 inline constexpr unsigned directionCount=${seq.directions.length},conditionCount=${seq.conditions.length},scaleCount=${Object.keys(seq.scales).length};
 inline constexpr std::array<unsigned,scaleCount> scaleMasks {${Object.values(seq.scales).map(s=>s.reduce((a,n)=>a|(1<<n),0)).join(',')}};
 }

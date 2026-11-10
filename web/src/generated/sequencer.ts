@@ -246,6 +246,11 @@ export const sequencer = {
       1,
       64,
       16
+    ],
+    "gain": [
+      0,
+      4,
+      1
     ]
   },
   "laneRange": [
@@ -275,7 +280,8 @@ export const sequencer = {
     "swing": "Pattern swing %",
     "swingOverride": "Override global swing",
     "lane1Length": "Lane 1 length",
-    "lane2Length": "Lane 2 length"
+    "lane2Length": "Lane 2 length",
+    "gain": "Pattern gain"
   },
   "continuousFields": [
     "gate",
@@ -283,7 +289,8 @@ export const sequencer = {
     "micro"
   ],
   "continuousPatternFields": [
-    "swing"
+    "swing",
+    "gain"
   ],
   "roots": [
     "C",
@@ -298,5 +305,30 @@ export const sequencer = {
     "A",
     "A#",
     "B"
+  ],
+  "advanced": {
+    "songEntries": 64,
+    "songRepeatMinimum": 1,
+    "songRepeatMaximum": 16,
+    "songTransposeMinimum": -24,
+    "songTransposeMaximum": 24,
+    "recordQuantizeMinimum": 0,
+    "recordQuantizeMaximum": 100,
+    "recordQuantizeInitial": 100,
+    "historyDepth": 50,
+    "mutationAmountMinimum": 0,
+    "mutationAmountMaximum": 100,
+    "mutationAmountInitial": 35,
+    "exportBarsMinimum": 1,
+    "exportBarsMaximum": 1024,
+    "exportTailMaximumSeconds": 60,
+    "exportQuietMilliseconds": 500
+  },
+  "patternGenes": [
+    "Notes",
+    "Rhythm",
+    "Accents",
+    "Slides",
+    "Parameter Locks"
   ]
 } as const;

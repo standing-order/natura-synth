@@ -43,6 +43,7 @@ public:
   std::uint64_t steals()const noexcept { return steals_; }
   double preLimiterPeak()const noexcept { return preLimiterPeak_; }
   void setSequenceLane(unsigned lane,double value)noexcept {for(auto& voice:voices_)voice.setSequenceLane(lane,value);}
+  void setSequenceGain(double gain)noexcept{if(gain==sequenceGainTarget_)return;sequenceGainTarget_=gain;sequenceGainFrames_=std::max(1u,static_cast<unsigned>(rate_*.01));sequenceGainStep_=(gain-sequenceGain_)/sequenceGainFrames_;}
   void setPlan(const mod::Plan& plan)noexcept {plan_=plan;for(auto& voice:voices_)voice.invalidateModulation();}
   const mod::Plan& plan()const noexcept{return plan_;}
   double modulationValue(unsigned i,const Values& base)const noexcept {return voices_[referenceVoice_].modulationValue(i,base);}
@@ -73,6 +74,7 @@ private:
   unsigned fadeLength_{144},latestNote_{69},priority_{};
   std::uint64_t serial_{},steals_{};std::uint32_t seed_{1};
   mod::Plan plan_{};std::array<mod::Lfo,2> globalLfo_{};
+  double sequenceGain_{1},sequenceGainTarget_{1},sequenceGainStep_{};unsigned sequenceGainFrames_{};
   unsigned referenceVoice_{};std::uint32_t modRandom_{1};
 };
 }

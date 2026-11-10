@@ -20,6 +20,8 @@ public:
   double beat()const noexcept{return static_cast<double>(position_)/denominator_;}
   bool reached(double beat)const noexcept{return static_cast<double>(position_)+increment_*.5>beat*static_cast<double>(denominator_);}
   void tick()noexcept {if(running_)position_+=increment_;}
+  void advance(unsigned frames)noexcept {if(running_)position_+=static_cast<std::uint64_t>(increment_)*frames;}
+  unsigned framesUntil(double beat)const noexcept {if(reached(beat))return 0;return static_cast<unsigned>(std::max(0.,std::ceil((beat*denominator_-position_)/increment_-.5)));}
   void pulse(std::uint64_t frame,double timestampFrame=-1)noexcept {
     const double stamp=timestampFrame>=0?timestampFrame:static_cast<double>(frame);
     if(lastStamp_>=0&&stamp>lastStamp_){const double interval=stamp-lastStamp_;

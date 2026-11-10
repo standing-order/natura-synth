@@ -32,8 +32,9 @@ inline double curve(double x,unsigned shape)noexcept {
 inline bool audioSource(unsigned source)noexcept {return source==static_cast<unsigned>(Source::Osc3)||source==static_cast<unsigned>(Source::Noise);}
 inline bool audioDestination(unsigned d)noexcept {return d==index(Param::osc1_pitch)||d==index(Param::osc2_pitch)||d==index(Param::osc3_pitch)||d==index(Param::filter_cutoff)||d==index(Param::filter2_cutoff)||d==index(Param::osc1_fm);}
 struct Route {unsigned source{},destination{noDestination},via{},curve{};bool operator==(const Route&)const=default;};
-struct MacroTarget {unsigned destination{noDestination};double low{},high{1},anchor{};};
+struct MacroTarget {unsigned destination{noDestination};double low{},high{1},anchor{};bool operator==(const MacroTarget&)const=default;};
 struct Plan {
+  bool operator==(const Plan&)const=default;
   std::array<Route,slots> routes{};
   std::array<std::array<MacroTarget,macroTargets>,macroCount> macros{};
   std::array<std::array<char,labelBytes+1>,macroCount> labels{};

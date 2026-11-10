@@ -4,6 +4,9 @@
 #include "seq/Arpeggiator.h"
 #include "fx/Rack.h"
 #include "fx/Output.h"
+#include "Session.h"
+#include "seq/Editor.h"
+#include "seq/Recorder.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -78,6 +81,7 @@ public:
   const seq::Sequencer& sequencer()const noexcept{return sequencer_;}
   bool selectPattern(unsigned pattern,unsigned boundary)noexcept;
   bool loadSequence(unsigned fixture)noexcept;
+  bool loadSongFixture()noexcept;
   bool loadEffectFixture(unsigned fixture)noexcept;
   bool captureChord()noexcept{const bool ok=arp_.capture();if(ok)++sequenceRevision_;return ok;}
   const seq::Arpeggiator& arpeggiator()const noexcept{return arp_;}
@@ -91,6 +95,14 @@ public:
   const fx::Rack& effects()const noexcept{return effects_;}
   bool moveEffect(unsigned from,unsigned to)noexcept {if(!effects_.move(from,to))return false;++stateRevision_;return true;}
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
+  void captureSession(Session& into)const noexcept;
+  bool restoreSession(const Session& from)noexcept;
+  void beginEdit()noexcept{history_.begin([&](Session& s){captureSession(s);});}
+  void endEdit()noexcept{history_.end([&](Session& s){captureSession(s);});}
+  bool undo()noexcept;bool redo()noexcept;
+  unsigned undoCount()const noexcept{return history_.undoCount();}unsigned redoCount()const noexcept{return history_.redoCount();}
+  const seq::Song& song()const noexcept{return song_;}const seq::SongPlayer& songPlayer()const noexcept{return songPlayer_;}
+  bool songMode()const noexcept{return songMode_;}const seq::Recorder& recorder()const noexcept{return recorder_;}
 private:
   enum class Kind {Note,Midi,Transport,Tempo};
   struct Event {std::uint64_t frame;Kind kind;unsigned status,one,two;double pulseTimestamp{-1};};
@@ -153,5 +165,8 @@ private:
   unsigned sequenceRevision_{},lastInputRoute_{};
   seq::Clock forecastClock_{};std::uint64_t forecastFrame_{},forecastPulse_{},lastScheduledStart_{};
   std::array<Event,256> forecastEvents_{};unsigned forecastEventCount_{};bool forecasting_{},applyingTempo_{};
+  seq::Editor editor_{};seq::Recorder recorder_{};seq::Song song_{};seq::SongPlayer songPlayer_{};
+  History history_{};unsigned seed_{1};bool songMode_{},restoring_{},recordTake_{};
+  std::uint64_t lockEditSteps_{};unsigned lockEditPattern_{};
 };
 }

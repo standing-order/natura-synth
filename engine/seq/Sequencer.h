@@ -9,13 +9,18 @@ class Sequencer {
   struct Queued {double beat{};Event event{};unsigned token{};};
 public:
   std::array<Pattern,patternCount> patterns{};
-  void prepare()noexcept {for(auto& p:patterns){for(unsigned i=0;i<p.values.size();i++)p.values[i]=patternFields[i].initial;p.lockParameters.fill(~0u);for(auto& step:p.steps)step=Step{};}selected_=0;seed_=1;reset(0);revision_=0;transpose_=0;fill_=false;}
+  void prepare()noexcept {for(auto& p:patterns){for(unsigned i=0;i<p.values.size();i++)p.values[i]=patternFields[i].initial;p.lockParameters.fill(~0u);for(auto& step:p.steps)step=Step{};}selected_=0;seed_=1;reset(0);revision_=0;transpose_=songTranspose_=0;fill_=false;}
   void limitVisits(std::uint64_t count)noexcept {visitLimit_=count;}
+  double nextBeat()const noexcept {double next=switchBeat_;if(!visitLimit_||visit_<visitLimit_)next=std::min(next,origin_+visit_*patterns[selected_].division()-patterns[selected_].division()*.5);if(queueSize_)next=std::min(next,queue_[0].beat);return next;}
   void seed(std::uint32_t seed)noexcept {seed_=seed?seed:1;}
   unsigned selected()const noexcept{return selected_;}unsigned queued()const noexcept{return pending_;}unsigned step()const noexcept{return playhead_;}
   unsigned revision()const noexcept{return revision_;}unsigned errors()const noexcept{return errors_;}
   bool active(unsigned note)const noexcept{return note<active_.size()&&active_[note];}
   unsigned lanePosition(unsigned lane)const noexcept{return lane<laneCount?lanePositions_[lane]:0;}
+  struct Location {unsigned step{};double beat{};};
+  Location recordLocation(double beat)const noexcept {Location at{playhead_,lastStepBeat_};for(unsigned i=0;i<queueSize_;i++)if(queue_[i].event.kind==Kind::Step&&std::abs(queue_[i].beat-beat)<std::abs(at.beat-beat))at={queue_[i].event.a,queue_[i].beat};return at;}
+  void songTranspose(int value)noexcept{songTranspose_=value;}
+  template<class Sink>void changeAt(unsigned pattern,double beat,Sink&& sink)noexcept {release(sink);selected_=pattern;reset(beat);++revision_;sink(Event{Kind::Pattern,pattern});}
   bool edit(unsigned pattern,unsigned step,unsigned field,double value)noexcept {if(pattern>=patternCount||step>=stepCount||!patterns[pattern].steps[step].set(field,value))return false;if(field==static_cast<unsigned>(StepField::note)){auto& p=patterns[pattern];auto& st=p.steps[step];st.set(field,snap(static_cast<int>(st.get(StepField::note)),static_cast<unsigned>(p.get(PatternField::scale)),static_cast<unsigned>(p.get(PatternField::root))));}++revision_;return true;}
   bool settings(unsigned pattern,unsigned field,double value)noexcept {if(pattern>=patternCount||!patterns[pattern].set(field,value))return false;++revision_;return true;}
   bool notes(unsigned p,unsigned s,unsigned slot,unsigned note)noexcept {if(p>=patternCount||s>=stepCount||slot>=polyphony||note>127)return false;auto& st=patterns[p].steps[s];note=snap(static_cast<int>(note),static_cast<unsigned>(patterns[p].get(PatternField::scale)),static_cast<unsigned>(patterns[p].get(PatternField::root)));st.notes[slot]=note;st.noteCount=std::max(st.noteCount,slot+1);if(!slot)st.values[static_cast<unsigned>(StepField::note)]=note;++revision_;return true;}
@@ -23,7 +28,7 @@ public:
   bool lock(unsigned p,unsigned s,unsigned slot,unsigned parameter,double value,bool enabled)noexcept {if(p>=patternCount||s>=stepCount||slot>=lockCount)return false;if(!enabled){patterns[p].steps[s].locked[slot]=false;++revision_;return true;}if(parameter>=parameters.size()||!parameters[parameter].automatable||!std::isfinite(value)||value<parameters[parameter].minimum||value>parameters[parameter].maximum)return false;auto& pattern=patterns[p];if(pattern.lockParameters[slot]!=parameter){pattern.lockParameters[slot]=parameter;for(auto& step:pattern.steps)step.locked[slot]=false;}pattern.steps[s].locks[slot]=value;pattern.steps[s].locked[slot]=enabled;++revision_;return true;}
   bool lane(unsigned p,unsigned s,unsigned lane,double value)noexcept {if(p>=patternCount||s>=stepCount||lane>=laneCount||!std::isfinite(value)||value<laneMinimum||value>laneMaximum)return false;patterns[p].steps[s].lanes[lane]=value;++revision_;return true;}
   void transpose(int value)noexcept {transpose_=std::clamp(value,-127,127);}void fill(bool value)noexcept{fill_=value;}
-  void reset(double beat)noexcept {origin_=beat;visit_=0;visitLimit_=0;queueSize_=0;pending_=~0u;switchBeat_=std::numeric_limits<double>::infinity();active_.fill(false);plannedActive_.fill(false);tokens_.fill(0);plannedTokens_.fill(0);previousTie_=previousSlide_=false;playhead_=0;walk_=0;errors_=0;serial_=0;lastDivision_=-1;}
+  void reset(double beat)noexcept {origin_=lastStepBeat_=beat;visit_=0;visitLimit_=0;queueSize_=0;pending_=~0u;switchBeat_=std::numeric_limits<double>::infinity();active_.fill(false);plannedActive_.fill(false);tokens_.fill(0);plannedTokens_.fill(0);previousTie_=previousSlide_=false;playhead_=0;walk_=0;errors_=0;serial_=0;lastDivision_=-1;}
   void seek(double beat,bool absolute=true)noexcept {const double base=absolute?0:origin_;const unsigned head=playhead_;reset(base);visit_=static_cast<std::uint64_t>(std::max(0.,std::ceil((beat-base)/patterns[selected_].division()-1e-9)));playhead_=head;}
   bool select(unsigned pattern,unsigned boundary,const Clock& clock,double bar)noexcept {
     if(pattern>=patternCount||boundary>3)return false;
@@ -48,7 +53,7 @@ public:
       const auto& e=q.event;
       if(e.kind==Kind::Off){if(tokens_[e.a]!=q.token||!active_[e.a])continue;active_[e.a]=false;}
       if(e.kind==Kind::On){if(active_[e.a]&&q.token==tokens_[e.a])continue;active_[e.a]=true;tokens_[e.a]=q.token;}
-      if(e.kind==Kind::Step){playhead_=e.a;for(unsigned l=0;l<laneCount;l++)lanePositions_[l]=static_cast<unsigned>(e.value)%static_cast<unsigned>(pattern.get(l?PatternField::lane2Length:PatternField::lane1Length));}
+      if(e.kind==Kind::Step){playhead_=e.a;lastStepBeat_=q.beat;for(unsigned l=0;l<laneCount;l++)lanePositions_[l]=static_cast<unsigned>(e.value)%static_cast<unsigned>(pattern.get(l?PatternField::lane2Length:PatternField::lane1Length));}
       sink(e);
     }
   }
@@ -72,7 +77,7 @@ private:
     const unsigned repeats=static_cast<unsigned>(step.get(StepField::ratchet));const unsigned count=p.get(PatternField::poly)>.5?step.noteCount:1;
     const double offset=duration*step.get(StepField::micro)*.01;
     const double at=std::max(origin_,start+offset),span=end-start;
-    std::array<bool,128> next{};for(unsigned i=0;i<count;i++)next[snap(static_cast<int>(step.notes[i])+transpose_,static_cast<unsigned>(p.get(PatternField::scale)),static_cast<unsigned>(p.get(PatternField::root)))]=true;
+    std::array<bool,128> next{};for(unsigned i=0;i<count;i++)next[snap(static_cast<int>(step.notes[i])+transpose_+songTranspose_,static_cast<unsigned>(p.get(PatternField::scale)),static_cast<unsigned>(p.get(PatternField::root)))]=true;
     // New notes precede releases during a slide, preserving legato allocation.
     for(unsigned r=0;r<repeats;r++){
       const double onset=at+span*r/repeats;
@@ -87,7 +92,7 @@ private:
     previousTie_=tied;previousSlide_=slide;
   }
   std::array<Queued,256> queue_{};unsigned queueSize_{},selected_{},pending_{~0u},playhead_{},walk_{},errors_{},serial_{},revision_{};
-  double origin_{},switchBeat_{std::numeric_limits<double>::infinity()},lastDivision_{-1};std::uint64_t visit_{},visitLimit_{};std::uint32_t seed_{1};int transpose_{};bool fill_{},previousTie_{},previousSlide_{};
+  double origin_{},lastStepBeat_{},switchBeat_{std::numeric_limits<double>::infinity()},lastDivision_{-1};std::uint64_t visit_{},visitLimit_{};std::uint32_t seed_{1};int transpose_{},songTranspose_{};bool fill_{},previousTie_{},previousSlide_{};
   std::array<bool,128> active_{},plannedActive_{};std::array<unsigned,128> tokens_{},plannedTokens_{};std::array<unsigned,laneCount> lanePositions_{};
 };
 }

@@ -7,6 +7,7 @@ public:
   void seed(std::uint32_t value)noexcept {seed_=value?value:1;}
   bool capture()noexcept {chordCount_=0;unsigned root=0;for(unsigned n=0;n<128&&chordCount_<chordNotes;n++)if(orders_[n]){if(!chordCount_)root=n;chord_[chordCount_++]=static_cast<int>(n)-static_cast<int>(root);}dirty_=true;return chordCount_>0;}
   unsigned chordCount()const noexcept{return chordCount_;}int chord(unsigned i)const noexcept{return i<chordCount_?chord_[i]:0;}
+  void restoreChord(const std::array<int,chordNotes>& chord,unsigned count)noexcept {chord_=chord;chordCount_=std::min(count,chordNotes);dirty_=true;}
   bool hasNotes()const noexcept {for(auto order:orders_)if(order)return true;return false;}
   void note(unsigned n,unsigned velocity,unsigned channel,bool latch,bool accent=false,bool slide=false)noexcept {
     if(n>=128||channel>=held_.size())return;

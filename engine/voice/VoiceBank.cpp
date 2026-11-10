@@ -12,6 +12,7 @@ Topology Topology::from(const Values& p) noexcept {
 void VoiceBank::prepare(double rate,unsigned factor) noexcept {
   plan_=mod::Plan{};referenceVoice_=0;rate_=rate;inputRunning_=false;previousMono_=true;normalization_=1;topology_={0,1,1,factor};serial_=steals_=0;seed_=1;latestNote_=69;priority_=0;
   for(auto& channel:held_){channel.fill({});}
+  sequenceGain_=sequenceGainTarget_=1;sequenceGainStep_=0;sequenceGainFrames_=0;
   groups_.fill({});pedals_.fill(false);renderVoice_.fill(false);
   for(unsigned i=0;i<voices_.size();i++)voices_[i].prepare(rate,factor,i);
   for(auto& row:pressure_)row.fill(-1);
@@ -120,6 +121,7 @@ void VoiceBank::remap(const VoiceBank& source,const Topology& topology,const Val
   if(topology.factor!=source.topology_.factor){leftDecimator_.reset();rightDecimator_.reset();input_.reset();rawLeft_.reset();rawRight_.reset();rawRunning_=false;}
 }
 Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& expressions,double external,std::uint64_t epoch,Stereo* preFx) noexcept {
+  if(sequenceGainFrames_){sequenceGain_+=sequenceGainStep_;if(!--sequenceGainFrames_)sequenceGain_=sequenceGainTarget_;}
   const unsigned stack=topology_.stack;const double spread=get(p,Param::voice_spread);
   const double normalization=normalization_;
   for(unsigned g=0;g<topology_.capacity;g++){
@@ -138,6 +140,7 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
         expression.slide=std::clamp(expression.slide+performance.global.slide,-1.0,1.0);expression.volume*=performance.global.volume;expression.pan=std::clamp(expression.pan+performance.global.pan,-1.0,1.0);
       }
       if(pressure_[group.channel][group.note]>=0)expression.pressure=pressure_[group.channel][group.note];
+      if(group.channel==18||group.channel==19)expression.volume*=sequenceGain_;
       voice.setExpression(expression);
       if(plan_.active){auto modulationPerformance=performance;if(performance.mpe&&!held_[group.channel][group.note].down){modulationPerformance.note=group.frozen;modulationPerformance.bendUnit=group.frozenBend;}voice.modulate(p,plan_,globalLfo_,modulationPerformance,pressure_[group.channel][group.note],held_[group.channel][group.note].random,stack>1?position:0,epoch);}
       else voice.modulate(p,plan_,globalLfo_,performance,0,0,0,epoch);

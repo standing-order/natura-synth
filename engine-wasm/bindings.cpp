@@ -3,12 +3,13 @@
 #include "seq/Fixtures.h"
 #include "fx/Fixtures.h"
 #include "seq/MidiPattern.h"
+#include "editor-host.h"
 namespace {
-natura::Engine engine;std::array<char,natura::mod::stateBytes> state;
+natura::Engine engine;natura::EditorHost editor;std::array<char,natura::mod::stateBytes> state;
 constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
 constexpr unsigned timingOffset=stateOffset+4;
 std::array<double,timingOffset+16> telemetry{};
-constexpr unsigned seqWidth=6+natura::seq::chordNotes+natura::seq::patternCount+natura::seq::patternFields.size()+natura::seq::lockCount+natura::seq::stepCount*(natura::seq::stepFields.size()+natura::seq::polyphony+1+natura::seq::laneCount+natura::seq::lockCount*2);
+constexpr unsigned seqWidth=10+natura::seq::songEntries*3+6+natura::seq::chordNotes+natura::seq::patternCount+natura::seq::patternFields.size()+natura::seq::lockCount+natura::seq::stepCount*(natura::seq::stepFields.size()+natura::seq::polyphony+1+natura::seq::laneCount+natura::seq::lockCount*2);
 std::array<double,seqWidth> seqState{};
 std::array<double,256*4> midiOutput{};
 natura::seq::MidiFile midiFile; natura::seq::Sequencer midiScratch;
@@ -104,6 +105,7 @@ const double* natura_seq_state(){
   for(const auto& p:seq.patterns){bool filled=false;for(const auto& step:p.steps)filled|=step.get(natura::seq::StepField::on)>.5;put(filled);}
   for(auto value:pattern.values)put(value);for(auto p:pattern.lockParameters)put(p);
   for(const auto& step:pattern.steps){for(auto v:step.values)put(v);for(auto n:step.notes)put(n);put(step.noteCount);for(auto v:step.lanes)put(v);for(auto v:step.locks)put(v);for(bool b:step.locked)put(b);}
+  put(engine.recorder().armed);put(engine.recorder().quantize);put(engine.recorder().errors);put(engine.songMode());put(engine.song().loop);put(engine.song().count);put(engine.songPlayer().position());put(engine.songPlayer().running());put(engine.undoCount());put(engine.redoCount());for(const auto& e:engine.song().entries){put(e.pattern);put(e.repeats);put(e.transpose);}
   return seqState.data();
 }
 const char* natura_seq_note_name(unsigned note){return note<128?noteNames[note].data():"";}
@@ -119,6 +121,30 @@ int natura_midi_file_config(unsigned count,double bpm,unsigned numerator,unsigne
 int natura_midi_file_set(unsigned i,unsigned tick,unsigned duration,unsigned note,unsigned velocity,unsigned channel){if(i>=midiFile.notes.size()||note>127||velocity<1||velocity>127||channel>15)return 0;midiFile.notes[i]={tick,duration,note,velocity,channel};return 1;}
 double natura_midi_file_value(unsigned kind,unsigned i){if(kind==0)return midiFile.count;if(kind==1)return midiFile.bpm;if(kind==2)return midiFile.numerator;if(kind==3)return midiFile.denominator;if(i>=midiFile.count)return 0;const auto& note=midiFile.notes[i];return kind==4?note.tick:kind==5?note.duration:kind==6?note.note:kind==7?note.velocity:note.channel;}
 unsigned natura_pattern_midi_export(unsigned pattern,unsigned seed){if(pattern>=natura::seq::patternCount)return 0;return natura::seq::exportPatternMidi(engine.sequencer().patterns[pattern],midiFile,midiScratch,engine.target(natura::index(natura::Param::clock_tempo)),engine.target(natura::index(natura::Param::clock_swing)),engine.target(natura::index(natura::Param::clock_swingdivision))>.5,engine.target(natura::index(natura::Param::seq_accent)),seed,static_cast<unsigned>(engine.target(natura::index(natura::Param::clock_numerator))),2u<<static_cast<unsigned>(engine.target(natura::index(natura::Param::clock_denominator))))?midiFile.size:0;}
+
+double* natura_snapshot_buffer(){return editor.data.data();}
+unsigned natura_snapshot_capacity(){return editor.data.size();}
+unsigned natura_snapshot_export(){return editor.snapshot(engine);}
+int natura_snapshot_import(unsigned size){return editor.read(size)&&engine.restoreSession(editor.staging);}
+int natura_pattern_apply(unsigned size,unsigned pattern){return editor.read(size)&&editor.applyPattern(engine,pattern);}
+int natura_pattern_midi_import(unsigned bytes,unsigned pattern){if(pattern>=natura::seq::patternCount||bytes>midiFile.bytes.size()||!midiFile.read({midiFile.bytes.data(),bytes}))return 0;auto candidate=engine.sequencer().patterns[pattern];if(!midiFile.toPattern(candidate))return 0;engine.beginEdit();engine.sequencer().patterns[pattern]=candidate;engine.sequenceCommand(2,pattern,static_cast<unsigned>(natura::seq::PatternField::length),0,candidate.length(),0,0);engine.endEdit();return 1;}
+unsigned natura_song_midi_export(unsigned seed){return editor.midi.write(engine.song(),engine.sequencer().patterns,midiScratch,engine.baseTarget(natura::index(natura::Param::clock_tempo)),engine.baseTarget(natura::index(natura::Param::clock_swing)),engine.baseTarget(natura::index(natura::Param::clock_swingdivision))>.5,engine.baseTarget(natura::index(natura::Param::seq_accent)),seed,static_cast<unsigned>(engine.baseTarget(natura::index(natura::Param::clock_numerator))),2u<<static_cast<unsigned>(engine.baseTarget(natura::index(natura::Param::clock_denominator))))?editor.midi.bytes.size():0;}
+const std::uint8_t* natura_song_midi_buffer(){return editor.midi.bytes.data();}
+int natura_export_begin(unsigned song,unsigned bars,unsigned rate){return editor.exporter.begin(engine,song!=0,bars,rate);}
+unsigned natura_export_render(unsigned frames){return editor.exporter.render(engine,frames);}
+double natura_export_value(unsigned kind){return kind==0?editor.exporter.done():kind==1?editor.exporter.frames():kind==2?editor.exporter.contentFrames():editor.exporter.truncated();}
+std::uint8_t* natura_wav_buffer(){return editor.wav.data();}
+unsigned natura_wav_header(unsigned rate,double frames){return std::isfinite(frames)&&frames>=0&&frames==std::trunc(frames)&&natura::io::wavHeader(editor.wav.data(),rate,static_cast<std::uint64_t>(frames))?44:0;}
+unsigned natura_wav_block(unsigned frames,unsigned input){return frames<=natura::Engine::maxBlock?natura::io::wavBlock(editor.wav.data(),input?engine.inputLeft():engine.left(),input?engine.inputRight():engine.right(),frames):0;}
+int natura_candidate_base(unsigned size){if(!editor.read(size))return 0;editor.base=editor.staging;return 1;}
+int natura_candidate_parent(unsigned slot,unsigned size){if(slot>=8||!editor.read(size))return 0;editor.parents[slot]=editor.staging.patterns[editor.staging.pattern];return 1;}
+int natura_candidate_make(unsigned kind,unsigned a,unsigned b,double amount,unsigned locks,unsigned seed){return editor.candidate(kind,a,b,amount,locks,seed);}
+unsigned natura_candidate_export(){return natura::SessionCodec::write(editor.staging,editor.data.data(),editor.data.size());}
+int natura_fitness_begin(unsigned rate){return editor.fitnessBegin(engine,rate);}
+unsigned natura_fitness_render(){return editor.fitnessRender(engine);}
+double natura_fitness_value(unsigned kind){return editor.fitness(kind);}
+int natura_candidate_match(double rms){return editor.match(rms);}
+
 const double* natura_telemetry(){return telemetry.data();}
 unsigned natura_telemetry_count(){return telemetry.size();}
 void natura_update_telemetry(){
