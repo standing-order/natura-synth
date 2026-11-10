@@ -1,14 +1,62 @@
 # Natura Synth progress
 
-## Milestone 6 · Panel UI · In progress
+## Milestone 6 · Panel UI · Awaiting owner visual approval; reference checks open
 
-Owner approved the deployed Drive Mix correction and explicitly authorized the next step on 2026-11-09: "ok great. continue to the next step!". Branch: `codex/m6-panel`, based on M5 report commit `1b1165b`. This authorizes M6, with the existing M1/physical reference checks, failed virtual-output observations and hosted automation limitation retained. No Phase 2 work.
+Owner authorized M6 on 2026-11-09 with "ok great. continue to the next step!". Phase 1 only, branch `codex/m6-panel`. Verified source: `afca1066b7fa19c3beb49e185584f3dc028e9b66`; application rendering source `ba715ee7d1f4cedd2fe607c751e27cc7103be5b7`. Subsequent report changes are documentation only. No M7 or Phase 2 work has started.
 
-M6 follows SPEC sections 8 and 9: 1280 × 800 signal-flow panel, SVG controls, transport, eight Deck tabs, compact sequencer, four-octave keyboard, 75–200% zoom/Fit/Fullscreen, three themes, accessibility and first-run guidance. The generator now owns the geometry, control and theme tokens; all defined text/background pairs pass 4.5:1. Jost 5.3.0 is added under OFL-1.1, with actual notices bundled. Shared pointer behavior adds fine drag, wheel adjustment, typed values, reset and timed tooltips. The keyboard receives C++ key-bank metadata and packed held-note masks through EngineBridge; no pitch or note-hold behavior is recreated in TypeScript.
+- [Play the panel](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/) · [48-view visual gallery](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/renders/m6/index.html) — open directly in the owner's normally signed-in Chrome; Vercel sign-in is required.
+- [Green CI, attempt 2](https://github.com/standing-order/natura-synth/actions/runs/42724876176) · [raw CI measurements](docs/measurements/m6-ci-2026-11-09.json) · [local evidence](docs/measurements/m6-local-2026-11-09.json) · [per-tab UI measurements](docs/measurements/m6-ui-profile-2026-11-09.json).
+- [Panel guide](docs/PANEL.md) · [accessibility checklist](docs/PANEL_ACCESSIBILITY.md) · [capture manifest](docs/screens/m6/index.json) · [unchanged audio render index](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/renders/m5/INDEX.md).
 
-Current work: finish visual fitting, regression navigation and performance measurement, then run CI, deploy and capture each theme/tab/zoom baseline for owner review. M6 is not complete. Native/WASM parity, full FX clock soak and the UI CPU/RAF measurement must be refreshed. M1 stays open at the owner's prior instruction. Audio renders and the M5 listening room remain the comparison reference.
+### Built
 
-Deferred by milestone ownership: M7 recording/song/expanded editing/audio export; M8 preset/project storage, A/B/undo and Natural Selection; M9 complete Settings and PWA. No fake controls for those actions. Scala parsing and a live engine CPU readout also remain explicit prerequisites; the current UI offers existing A4/MPE controls and the working silent CPU measurement. The first-run third tip describes Play rather than promising unavailable BREED.
+The 1280 × 800 hardware panel follows the specified 48/36/380/244/92-pixel regions, 36-pixel walnut cheeks and five signal-flow columns. It exposes 52 main parameters plus POWER, all 228 schema parameters across the application, eight lazy-mounted Deck tabs, a compact sixteen-cell sequencer plus the existing detailed editor, four playable octaves, wheels, Hold, POWER, first-run guidance, zoom/Fit/Fullscreen and Classic/Night/High Contrast. Original SVG identity, favicon and Phase 1 PWA icon assets are included. Jost 5.3.0 is added under OFL-1.1; all four font families are self-hosted and actual notices are bundled. No other dependency was added.
+
+Controls support horizontal/vertical drag, Shift/right fine drag, wheel, double-click reset, Cmd/Ctrl numeric entry, keyboard operation and 600 ms viewport-clamped tooltips. Rack reordering starts only on its dedicated handle, with keyboard alternatives; all seven Mix thumbs retain native continuous dragging. Separate rack scroll space prevents overlay scrollbars covering lower controls. Native dialogs trap focus and return it correctly. Every tested text/background pair exceeds 4.5:1; the lowest tested Classic/Night/High Contrast pairs are 5.21323 / 5.56838 / 11.46213:1. Base targets are at least 24 × 24 pixels at 100%; reduced motion and flat High Contrast textures are implemented.
+
+C++ supplies keyboard-bank metadata and four held-note masks appended without shifting existing telemetry offsets. Panel Hold is independent of learned CC64 and coexists with a physical pedal/MPE reconfiguration; panic/POWER clear it. Schema 7 makes twelve explicit short-label changes and preserves all IDs, indices, ranges, defaults and full names. Sound, patch and timing decisions remain in C++; EngineBridge owns all UI communication.
+
+### Verification
+
+- **110 native cases / 189,253,783 assertions**, 818.99 seconds; **29 unit tests**; zero type errors/warnings; generation/build and **120 locked licence checks** pass. The focused held-mask/Hold/allocation run passes three cases / 105 assertions.
+- **200/200 serial built-preview checks**, 8.8 minutes, across Chromium, installed Chrome, extracted Edge, Firefox and WebKit. **120/120 Linux CI browser checks**, 10.4 minutes, pass on the fresh attempt with unchanged assertions. The initial attempt's WebKit page.goto load timeout (119/120, before functional assertions) is preserved; only the failed verify job was rerun. Earlier scrollbar, misplaced-test and concurrent 2.666819 ms MIDI observations are retained in DECISIONS/local evidence.
+- **396/396 stereo native/WASM pairs** and five MIDI exports are bit-identical. All 396 PCM hashes and all five MIDI-file hashes also match M5. Both channels, four rates and Eco/High/Ultra are covered. The metadata-expanded audio WASM is `d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1`; clock WASM remains `30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4`. All **171 CI build files** match the local build byte for byte.
+- Full-FX High 4x CI clock gate: **600.192000 seconds / 225,072 quanta**, zero missed quanta, host-clock divergence, event/control/page errors. Sparse active-voice samples range **4–8**, with eight-voice capacity; this is not a constant held-eight stress test. Preserve the separate failed virtual-output diagnostic: **622 underruns / 6.634255 seconds** on AMD EPYC 7763. The owner's engine-clock acceptance policy is unchanged.
+- All **48 screenshots** exist at 1280 × 800 and 2560 × 1600: three themes × eight tabs × 100%/200%. Their manifest hashes and packaged preview bytes match, gallery fonts load locally and its page has no errors. Visual approval is still the owner's action.
+
+### CPU and frame observations
+
+Native verify-runner High 4x CPU: **3.60989% mono / 33.95060% full FX**, sixty measured audio seconds after ten warm-up seconds. Its CPU model was not captured; this is not M1 acceptance. These are separate from the M3 UI figures below.
+
+Installed Chrome on Apple M3, 1280 × 800, full-FX musical fixture 9, High 4x / 48 kHz, ten-second warm-up and at least thirty measured audio seconds per tab, with fresh sequential contexts. Controls/key indicators/playheads retain a 60 Hz ceiling. Passive scope/modulation/peak graphics use 20 Hz; background graphics pause under modals while the engine and MIDI I/O continue. Static regions/art and animated overlays are cached separately. CPU uses raw CDP main-thread ThreadTime; TaskDuration and process counters are retained separately. RAF cadence is not physical display presentation.
+
+| Tab | Main thread, % one core | RAF callbacks/s | Scope updates/s |
+| --- | ---: | ---: | ---: |
+| MOD | 6.36678 | 60.04996 | 20.01665 |
+| LFO | 5.48566 | 60.00133 | 19.98934 |
+| SEQ | 5.81596 | 60.02865 | 20.02065 |
+| ARP | 5.15698 | 60.02465 | 20.01932 |
+| VOICE | 5.79099 | 60.01465 | 20.01599 |
+| FX | 6.77143 | 60.01266 | 20.01532 |
+| TUNE | 5.20393 | 60.02065 | 19.98468 |
+| BROWSER | 5.21744 | 60.02529 | 20.03061 |
+
+All measured M3 CPU values exceed five percent; **no UI CPU-budget pass is claimed**. The unavailable M1 reference and physical frame delivery remain open by the owner's instruction. All eight short runs have zero clock/event/page errors and reported output underruns. Voice counts are sparse musical samples, not constant held-eight processing. Preliminary low-frame-rate/high-CPU results remain documented.
+
+### Known limits and Deferred
+
+Normal signed-in Chrome runtime access was confirmed for the preceding panel source 21997d9. The final branch deployment is Ready through GitHub/Vercel status and its DNS/TLS resolves to normal Vercel SSO; owner browser activity interrupted the final manual visit. Complete authenticated five-browser hosted automation remains open. No rejected preview-bypass credential, saved authentication, or site-access change was used.
+
+M1, Intel i5/Eco, Windows, physical MIDI/MPE/audio interfaces and manual screen-reader review remain open. Preserve the Linux virtual-output failure, first-attempt load timeout and concurrent timing observation; final serial tests do not erase them. The live top bar shows actual output, and Settings offers the working silent CPU benchmark rather than an invented engine CPU number.
+
+Deferred by ownership: M7 recording/song/expanded editing/audio export; M8 preset/project state, A/B/undo and Natural Selection; M9 complete Settings/PWA distribution, full help and marketing. Scala parsing and live engine CPU remain explicit engine/host prerequisites. No fake actions, shipped stubs or TODOs are introduced. No Phase 2 work.
+
+### Review and listening checklist — stop here
+
+1. Review each theme/tab at 100% and 200% in the gallery; check labels, knob visibility, Deck scrolling, focus and contrast. SPEC 12.2 requires "Visual baselines approved" before M6 closes.
+2. In the panel, try a knob drag, Shift/right fine drag, wheel, reset and typed entry. Verify Drive Mix follows its thumb and the rack moves only from its handle; try keyboard Hold and pitch return.
+3. Start quietly. Load Living Canopy in FX, Play effects study, adjust Mix, then Stop and hear tails. Compare the [M5 listening room](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/renders/m5/index.html); its ten original WAVs are unchanged. Check for clicks, stable stereo and clear tails on the usual interface.
+4. Record browser/device and any exact issue. Owner visual/listening feedback is pending. Wait for "continue" before M7; reference/hardware acceptance stays open.
 
 ## Milestone 5 · Effects · Accepted for continuation; reference checks open
 

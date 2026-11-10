@@ -1,5 +1,11 @@
 # Human listening review
 
+## Milestone 6 · Panel review pending
+
+The owner approved the deployed Drive Mix correction and authorized M6 with "ok great. continue to the next step!" on 2026-11-09. The new [panel](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/) and [48-view gallery](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/renders/m6/index.html) await visual approval. All 396 native/WASM PCM hashes and five MIDI-file hashes match M5, so its ten WAVs remain the listening reference; no new M6 audio render is substituted.
+
+Review Classic/Night/High Contrast, all tabs and both zoom sizes. Then try knob drag/fine/type/reset, the keyboard/Hold and Drive Mix. Start quietly, load Living Canopy in FX, play, vary Mix and stop to hear tails. Confirm stable stereo and no clicks on the usual output device; record browser, device and exact settings/observation. General prior positive feedback does not close detailed physical listening, clock-loopback or reference acceptance. M3 UI CPU remains above five percent; M1 and device testing stay open as requested. Stop for owner approval/"continue" before M7. No Phase 2 work.
+
 ## Milestone 5 · Positive owner feedback; interaction correction
 
 The owner authorized M5 with "ok, continue" on 2026-11-09, then confirmed "the synth is up" after normal Vercel sign-in. After the listening checklist, the owner reported "ok it's good" and a specific interaction defect: dragging Drive Mix picked up the whole Drive card, while clicking its track adjusted the value. The screenshot shows Living Canopy selected and an HTML drag ghost of the Drive card. Browser, audio device and a study-by-study listening assessment were not supplied; the general positive feedback does not close those detailed or hardware checks.
