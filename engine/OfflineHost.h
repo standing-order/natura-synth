@@ -7,7 +7,7 @@
 namespace natura {
 // Offline operations and host handoff storage. No methods here are called by
 // the audio process loop; the live host only snapshots or applies an edit.
-class EditorHost {
+class OfflineHost {
 public:
   std::array<double,SessionCodec::capacity> data{};Session staging{},base{};
   std::array<seq::Pattern,8> parents{};io::Export exporter{};seq::MidiSong midi{};
@@ -43,6 +43,7 @@ public:
     if(kind==4)return rendered_;if(kind==5)return finite_&&rendered_==fitnessFrames_&&peak_>=.001&&pre_<=.8912509381337456&&fitness(3)<=.01;return fitnessFrames_;
   }
   bool match(double parentRms)noexcept {const double rms=fitness(1);if(!std::isfinite(parentRms)||rms<=0)return false;auto& p=staging.patterns[staging.pattern];const double gain=p.get(seq::PatternField::gain)*parentRms/rms;return p.set(static_cast<unsigned>(seq::PatternField::gain),gain);}
+  bool matched(double parentRms)const noexcept {return std::isfinite(parentRms)&&parentRms>0&&std::abs(fitness(1)/parentRms-1)<=seq::fitnessRmsTolerancePercent*.01;}
 private:
   unsigned fitnessFrames_{},rendered_{};double peak_{},pre_{},sum_{},dcLeft_{},dcRight_{};bool finite_{true};
 };

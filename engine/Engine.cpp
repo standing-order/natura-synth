@@ -384,7 +384,7 @@ bool Engine::sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double
     case 11:if(a<seq::patternCount){auto& p=sequencer_.patterns[a];for(auto& step:p.steps)step=seq::Step{};ok=true;}break;
     case 12:ok=loadSequence(a);break;
     case 13:sequencer_.fill(a!=0);ok=true;break;
-    case 14:if(d>=seq::recordQuantizeMinimum&&d<=seq::recordQuantizeMaximum){recorder_.quantize=d;recorder_.armed=a!=0;if(recorder_.armed&&transportClock_.running()&&!recordTake_){beginEdit();recordTake_=true;}if(!recorder_.armed){recorder_.finish(sequencer_,transportClock_.beat());if(recordTake_){endEdit();recordTake_=false;}}ok=true;}break;
+    case 14:if(d>=seq::recordQuantizeMinimum&&d<=seq::recordQuantizeMaximum){recorder_.quantize=d;recorder_.armed=a!=0;if(recorder_.armed){stepEntry_=false;setParameter(index(Param::seq_enabled),1);}if(recorder_.armed&&transportClock_.running()&&!recordTake_){beginEdit();recordTake_=true;}if(!recorder_.armed){recorder_.finish(sequencer_,transportClock_.beat());if(recordTake_){endEdit();recordTake_=false;}}ok=true;}break;
     case 15:if(a<seq::patternCount)ok=editor_.copy(sequencer_.patterns[a],b,c);break;
     case 16:if(a<seq::patternCount)ok=editor_.paste(sequencer_.patterns[a],b);break;
     case 17:if(a<seq::patternCount&&d>=1&&d<=seq::stepCount)ok=editor_.transform(sequencer_.patterns[a],b,c,static_cast<unsigned>(d),e,static_cast<unsigned>(f));break;
@@ -436,6 +436,7 @@ void Engine::forecastMidi()noexcept {
 
 void Engine::captureSession(Session& s)const noexcept {
   s.values=baseTargets_;s.plan=pendingPlan_;s.patterns=sequencer_.patterns;s.song=song_;s.effects=effects_.order();s.pattern=sequencer_.selected();s.patch=patch_;s.seed=seed_;s.chordCount=arp_.chordCount();for(unsigned i=0;i<seq::chordNotes;i++)s.chord[i]=arp_.chord(i);
+  s.values[index(Param::clock_tempo)]=static_cast<float>(target(index(Param::clock_tempo)));
   if(pendingPatch_<basicPatches.size()){s.patch=pendingPatch_;for(unsigned i=0;i<parameters.size();i++)if(i!=index(Param::quality_mode)&&!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq."))s.values[i]=queuedOverrides_[i]?queuedValues_[i]:basicValue(pendingPatch_,i);}
 }
 bool Engine::loadSongFixture()noexcept {
@@ -447,7 +448,7 @@ bool Engine::loadSongFixture()noexcept {
 }
 bool Engine::restoreSession(const Session& s)noexcept {
   restoring_=true;patch_=s.patch;activeLockCount_=0;pendingPatch_=~0u;queuedOverrides_.fill(false);
-  for(unsigned i=0;i<parameters.size();i++)if(baseTargets_[i]!=s.values[i])setParameter(i,static_cast<float>(s.values[i]));
+  for(unsigned i=0;i<parameters.size();i++)if(baseTargets_[i]!=s.values[i]||(i==index(Param::clock_tempo)&&static_cast<float>(target(i))!=static_cast<float>(s.values[i])))setParameter(i,static_cast<float>(s.values[i]));
   pendingPlan_=s.plan;planDirty_=true;sequencer_.patterns=s.patterns;song_=s.song;
   sequencer_.changeAt(s.pattern,transportClock_.beat(),[&](seq::Event e){sequenceEvent(e);});
   for(unsigned i=0;i<fx::movableCount;i++)for(unsigned j=i;j<fx::movableCount;j++)if(effects_.order()[j]==s.effects[i]){if(j!=i)effects_.move(j,i);break;}

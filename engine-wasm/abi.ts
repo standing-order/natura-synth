@@ -98,6 +98,7 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_fitness_render:()=>number;
   natura_fitness_value:(kind:number)=>number;
   natura_candidate_match:(rms:number)=>number;
+  natura_candidate_matched:(rms:number)=>number;
 }
 export function instantiate(module: WebAssembly.Module, rate: number): WasmEngine {
   const instance = new WebAssembly.Instance(module, {

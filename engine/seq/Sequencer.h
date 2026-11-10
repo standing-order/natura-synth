@@ -18,7 +18,7 @@ public:
   bool active(unsigned note)const noexcept{return note<active_.size()&&active_[note];}
   unsigned lanePosition(unsigned lane)const noexcept{return lane<laneCount?lanePositions_[lane]:0;}
   struct Location {unsigned step{};double beat{};};
-  Location recordLocation(double beat)const noexcept {Location at{playhead_,lastStepBeat_};for(unsigned i=0;i<queueSize_;i++)if(queue_[i].event.kind==Kind::Step&&std::abs(queue_[i].beat-beat)<std::abs(at.beat-beat))at={queue_[i].event.a,queue_[i].beat};return at;}
+  Location recordLocation(double beat)const noexcept {unsigned head=playhead_;if(!visit_){const auto& p=patterns[selected_];const auto direction=static_cast<unsigned>(p.get(PatternField::direction));auto randomState=seed_;head=direction==1?p.length()-1:direction==3?random(randomState)%p.length():0;}Location at{head,lastStepBeat_};for(unsigned i=0;i<queueSize_;i++)if(queue_[i].event.kind==Kind::Step&&std::abs(queue_[i].beat-beat)<std::abs(at.beat-beat))at={queue_[i].event.a,queue_[i].beat};return at;}
   void songTranspose(int value)noexcept{songTranspose_=value;}
   template<class Sink>void changeAt(unsigned pattern,double beat,Sink&& sink)noexcept {release(sink);selected_=pattern;reset(beat);++revision_;sink(Event{Kind::Pattern,pattern});}
   bool edit(unsigned pattern,unsigned step,unsigned field,double value)noexcept {if(pattern>=patternCount||step>=stepCount||!patterns[pattern].steps[step].set(field,value))return false;if(field==static_cast<unsigned>(StepField::note)){auto& p=patterns[pattern];auto& st=p.steps[step];st.set(field,snap(static_cast<int>(st.get(StepField::note)),static_cast<unsigned>(p.get(PatternField::scale)),static_cast<unsigned>(p.get(PatternField::root))));}++revision_;return true;}

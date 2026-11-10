@@ -1,4 +1,5 @@
 import { instantiate,type WasmEngine } from '../../../engine-wasm/abi';
+import {sequencer} from '../generated/sequencer';
 import { PcmRing } from './pcm-ring';
 interface Request {type:'wav'|'midi'|'select'|'record-start'|'record-data'|'record-stop';snapshot:Float64Array;rate:number;song?:boolean;bars?:number;pattern?:number;seed?:number;kind?:number;parentA?:number;parentB?:number;amount?:number;locks?:number;kept?:Float64Array[];buffer?:SharedArrayBuffer;samples?:Float32Array;overflow?:boolean;}
 let module:WebAssembly.Module|undefined,recordEngine:WasmEngine|undefined,recordRing:PcmRing|undefined,recordTimer:ReturnType<typeof setInterval>|undefined,recordChunks:Uint8Array[]=[],recordFrames=0,recordRate=0;
@@ -26,11 +27,11 @@ self.onmessage=async({data}:MessageEvent<Request>)=>{
       const parent=await fitness(e,data.rate);if(!parent.pass)throw Error('The parent needs a safe audible level before breeding: peak above −60 dBFS, headroom below −1 dBFS, and no sustained DC. Lower the output or feedback, or choose another pattern.');
       for(let i=0;i<(data.kept?.length??0);i++){const kept=data.kept![i];new Float64Array(e.memory.buffer,e.natura_snapshot_buffer(),kept.length).set(kept);if(!e.natura_candidate_parent(i,kept.length))throw Error('A kept parent could not be loaded.');}
       const children:{snapshot:Float64Array;stats:Awaited<ReturnType<typeof fitness>>}[]=[];let rejected=0;
-      for(let attempt=0;attempt<96&&children.length<8;attempt++){
+      for(let attempt=0;attempt<sequencer.advanced.fitnessAttempts&&children.length<8;attempt++){
         if(!e.natura_candidate_make(data.kind??0,data.parentA??data.pattern??0,data.kind===2?(1<<(data.kept?.length??0))-1:data.parentB??0,data.amount??35,data.locks??0,(data.seed??1)+attempt*7919))throw Error('Choose valid parent patterns and unlocked genes.');
         let stats=await fitness(e,data.rate);if(!stats.pass){rejected++;continue;}
-        for(let pass=0;pass<4&&Math.abs(stats.rms/parent.rms-1)>.02;pass++){if(!e.natura_candidate_match(parent.rms))break;stats=await fitness(e,data.rate);}
-        if(!stats.pass||Math.abs(stats.rms/parent.rms-1)>.02){rejected++;continue;}
+        for(let pass=0;pass<sequencer.advanced.fitnessMatchPasses&&!e.natura_candidate_matched(parent.rms);pass++){if(!e.natura_candidate_match(parent.rms))break;stats=await fitness(e,data.rate);}
+        if(!stats.pass||!e.natura_candidate_matched(parent.rms)){rejected++;continue;}
         children.push({snapshot:candidateData(e),stats});self.postMessage({type:'selection-progress',completed:children.length,total:8,rejected});await pause();
       }
       if(children.length!==8)throw Error(`Only ${children.length} children passed the two-bar safety and loudness tests. Try gentler mutation or a different parent.`);

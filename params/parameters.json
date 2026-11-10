@@ -7189,7 +7189,10 @@
       "exportBarsMinimum": 1,
       "exportBarsMaximum": 1024,
       "exportTailMaximumSeconds": 60,
-      "exportQuietMilliseconds": 500
+      "exportQuietMilliseconds": 500,
+      "fitnessAttempts": 96,
+      "fitnessMatchPasses": 4,
+      "fitnessRmsTolerancePercent": 2
     },
     "patternGenes": [
       "Notes",

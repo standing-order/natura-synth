@@ -3,9 +3,9 @@
 #include "seq/Fixtures.h"
 #include "fx/Fixtures.h"
 #include "seq/MidiPattern.h"
-#include "editor-host.h"
+#include "OfflineHost.h"
 namespace {
-natura::Engine engine;natura::EditorHost editor;std::array<char,natura::mod::stateBytes> state;
+natura::Engine engine;natura::OfflineHost editor;std::array<char,natura::mod::stateBytes> state;
 constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
 constexpr unsigned timingOffset=stateOffset+4;
 std::array<double,timingOffset+16> telemetry{};
@@ -144,6 +144,7 @@ int natura_fitness_begin(unsigned rate){return editor.fitnessBegin(engine,rate);
 unsigned natura_fitness_render(){return editor.fitnessRender(engine);}
 double natura_fitness_value(unsigned kind){return editor.fitness(kind);}
 int natura_candidate_match(double rms){return editor.match(rms);}
+int natura_candidate_matched(double rms){return editor.matched(rms);}
 
 const double* natura_telemetry(){return telemetry.data();}
 unsigned natura_telemetry_count(){return telemetry.size();}

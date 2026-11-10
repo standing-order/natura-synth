@@ -6,6 +6,7 @@
 #include "selection/PatternGenome.h"
 #include "io/Wav.h"
 #include "io/Export.h"
+#include "OfflineHost.h"
 #include <vector>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
@@ -45,6 +46,7 @@ TEST_CASE("Live recording quantizes onset captures gates and writes locks", "[m7
   const auto& step=seq.patterns[0].steps[1];CHECK(step.notes[0]==61);CHECK(step.get(StepField::velocity)==93);CHECK(step.get(StepField::micro)==0);CHECK(step.get(StepField::gate)==Catch::Approx(100.*3200/6000).margin(.00001));
   recorder.parameter(seq,clock,index(Param::filter_cutoff),1234);CHECK(seq.patterns[0].steps[2].locked[0]);CHECK(seq.patterns[0].lockParameters[0]==index(Param::filter_cutoff));
   recorder.quantize=0;tick(3000);recorder.note(seq,clock,64,100,0);CHECK(seq.patterns[0].steps[2].get(StepField::micro)==Catch::Approx(100./30).margin(.00001));recorder.finish(seq,clock.beat());CHECK(recorder.errors==0);
+  for(unsigned direction:{1u,3u}){Clock start;start.prepare(48000);start.play(true);Sequencer first;first.prepare();first.settings(0,static_cast<unsigned>(PatternField::direction),direction);Recorder take;take.armed=true;take.note(first,start,60,90,0);unsigned actual=~0u;first.tick(start,50,false,[&](Event event){if(event.kind==Kind::Step)actual=event.a;});REQUIRE(actual<stepCount);CHECK(first.patterns[0].steps[actual].get(StepField::on)==1);CHECK(first.patterns[0].steps[actual].notes[0]==60);}
 }
 TEST_CASE("History groups gestures limits memory and discards the redo branch", "[m7][history]"){
   Engine engine;REQUIRE(engine.prepare(48000));const auto cutoff=index(Param::filter_cutoff);const auto initial=engine.baseTarget(cutoff);
@@ -87,7 +89,7 @@ TEST_CASE("Offline song rendering nulls against seeded realtime with effect tail
   std::cout<<"M7_OFFLINE frames="<<exporter.frames()<<" contentFrames="<<exporter.contentFrames()<<" nullRms="<<rms<<" worst="<<worst<<" tailSeconds="<<(exporter.frames()-exporter.contentFrames())/48000.<<"\n";
 }
 TEST_CASE("Recorded sustained notes follow reverse step visits and panel locks keep base values", "[m7][recording]"){
-  Engine engine;REQUIRE(engine.prepare(48000));auto& p=engine.sequencer().patterns[0];p.set(static_cast<unsigned>(PatternField::length),4);p.set(static_cast<unsigned>(PatternField::direction),1);engine.setParameter(index(Param::seq_enabled),1);engine.sequenceCommand(14,1,0,0,100,0,0);engine.transport(Engine::Transport::Restart);advance(engine,100);engine.noteOn(64,91);advance(engine,9000);engine.noteOff(64);advance(engine,1);
+  Engine engine;REQUIRE(engine.prepare(48000));auto& p=engine.sequencer().patterns[0];p.set(static_cast<unsigned>(PatternField::length),4);p.set(static_cast<unsigned>(PatternField::direction),1);REQUIRE(engine.setStepEntry(3,true));engine.sequenceCommand(14,1,0,0,100,0,0);CHECK_FALSE(engine.stepEntry());CHECK(engine.target(index(Param::seq_enabled))==1);engine.transport(Engine::Transport::Restart);advance(engine,100);engine.noteOn(64,91);advance(engine,9000);engine.noteOff(64);advance(engine,1);
   CHECK(p.steps[3].get(StepField::tie)==1);CHECK(p.steps[2].get(StepField::on)==1);CHECK(p.steps[2].get(StepField::tie)==0);CHECK(p.steps[2].get(StepField::gate)==Catch::Approx(100.*3100/6000).margin(.02));
   engine.sequenceCommand(14,0,0,0,100,0,0);engine.transport(Engine::Transport::Stop);advance(engine,1);const auto cutoff=index(Param::filter_cutoff);const auto base=engine.baseTarget(cutoff);engine.sequenceCommand(27,0,1,1,0,0,0);engine.beginEdit();REQUIRE(engine.setParameter(cutoff,2000));engine.endEdit();CHECK(engine.baseTarget(cutoff)==base);CHECK(p.steps[1].locked[0]);CHECK(p.steps[1].locks[0]==2000);engine.sequenceCommand(28,0,0,0,0,0,0);REQUIRE(engine.undo());CHECK_FALSE(p.steps[1].locked[0]);
 }
@@ -97,6 +99,7 @@ TEST_CASE("Shared history restores queued patch identity and modulation edits", 
   const auto plan=engine.modulation();REQUIRE(engine.setRoute(0,static_cast<unsigned>(mod::Source::Constant),index(Param::filter_cutoff),0,0));REQUIRE(engine.undo());CHECK(engine.modulation()==plan);
   REQUIRE(engine.setMacroLabel(0,"Rain",4));REQUIRE(engine.undo());CHECK(engine.modulation().labels==plan.labels);
   REQUIRE(engine.loadBasicPatch(4));REQUIRE(engine.loadBasicPatch(5));Session pending,applied;engine.captureSession(pending);advance(engine,2048);engine.captureSession(applied);CHECK(pending.patch==5);CHECK(pending.values==applied.values);CHECK(pending.plan==applied.plan);
+  Engine clock;REQUIRE(clock.prepare(48000));REQUIRE(clock.setParameter(index(Param::clock_send),1));clock.beginEdit();REQUIRE(clock.setParameter(index(Param::clock_tempo),174.3f));clock.endEdit();REQUIRE(clock.undo());REQUIRE(clock.redo());advance(clock,5761);CHECK(clock.baseTarget(index(Param::clock_tempo))==Catch::Approx(174.3).margin(.0001));CHECK(clock.transportClock().tempo()==Catch::Approx(174.3));CHECK(clock.eventErrors()==0);
 }
 TEST_CASE("The maximum silent song and long MIDI gaps remain valid SMF", "[m7][midi-file]"){
   Sequencer seq,scratch;seq.prepare();seq.patterns[0].set(static_cast<unsigned>(PatternField::length),stepCount);seq.patterns[0].set(static_cast<unsigned>(PatternField::division),divisions.size()-1);seq.patterns[0].set(static_cast<unsigned>(PatternField::direction),2);Song song;for(unsigned i=0;i<songEntries;i++)REQUIRE(song.set(i,0,songRepeatMaximum,0));
@@ -111,4 +114,7 @@ TEST_CASE("Automatic song completion and recording errors notify host observers"
   const auto beforePanic=engine.sequenceRevision();engine.allNotesOff();CHECK(engine.sequenceRevision()>beforePanic);
   REQUIRE(engine.sequenceCommand(14,1,0,0,100,0,0));REQUIRE(engine.transport(Engine::Transport::Restart));advance(engine,1);unsigned count=0;for(unsigned p=0;p<parameters.size()&&count<lockCount;p++)if(parameters[p].automatable){REQUIRE(engine.setParameter(p,parameters[p].initial));++count;}const auto beforeError=engine.sequenceRevision();for(unsigned p=0;p<parameters.size();p++)if(parameters[p].automatable&&engine.sequencer().patterns[0].lockParameters.back()!=p){bool used=false;for(auto assigned:engine.sequencer().patterns[0].lockParameters)used|=assigned==p;if(!used){REQUIRE(engine.setParameter(p,parameters[p].initial));break;}}
   CHECK(engine.recorder().errors==1);CHECK(engine.sequenceRevision()>beforeError);
+}
+TEST_CASE("The portable worker host owns the audition and loudness verdict", "[m7][selection]"){
+  Engine engine;REQUIRE(engine.prepare(48000,8));REQUIRE(engine.loadSequence(0));OfflineHost host;REQUIRE(host.snapshot(engine)>0);REQUIRE(host.fitnessBegin(engine,48000));while(host.fitnessRender(engine)){}REQUIRE(host.fitness(5)==1);const double rms=host.fitness(1);CHECK(host.matched(rms));CHECK_FALSE(host.matched(rms*2));CHECK_FALSE(host.matched(0));CHECK_FALSE(host.matched(std::numeric_limits<double>::quiet_NaN()));
 }
