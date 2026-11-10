@@ -27,6 +27,6 @@ public:
 private:
   void put(unsigned value){bytes.push_back(static_cast<std::uint8_t>(value));}
   void big(unsigned value,unsigned count){for(unsigned i=0;i<count;i++)put(value>>(8*(count-i-1)));}
-  void vlq(std::uint32_t value){std::array<unsigned,5> data{};unsigned n=0;data[n++]=value&127;while((value>>=7))data[n++]=(value&127)|128;while(n)put(data[--n]);}
+  void vlq(std::uint32_t value){while(value>0x0fffffffu){vlq(0x0fffffffu);put(0xff);put(0x7f);put(0);value-=0x0fffffffu;}std::array<unsigned,4> data{};unsigned n=0;data[n++]=value&127;while((value>>=7))data[n++]=(value&127)|128;while(n)put(data[--n]);}
 };
 }

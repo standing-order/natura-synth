@@ -93,12 +93,12 @@ public:
   bool sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f)noexcept;
   unsigned sequenceRevision()const noexcept{return sequenceRevision_+sequencer_.revision();}
   const fx::Rack& effects()const noexcept{return effects_;}
-  bool moveEffect(unsigned from,unsigned to)noexcept {if(!effects_.move(from,to))return false;++stateRevision_;return true;}
+  bool moveEffect(unsigned from,unsigned to)noexcept {beginEdit();const bool ok=effects_.move(from,to);if(ok)++stateRevision_;endEdit();return ok;}
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
   void captureSession(Session& into)const noexcept;
   bool restoreSession(const Session& from)noexcept;
   void beginEdit()noexcept{history_.begin([&](Session& s){captureSession(s);});}
-  void endEdit()noexcept{history_.end([&](Session& s){captureSession(s);});}
+  void endEdit()noexcept{const auto undo=history_.undoCount(),redo=history_.redoCount();history_.end([&](Session& s){captureSession(s);});if(undo!=history_.undoCount()||redo!=history_.redoCount())++sequenceRevision_;}
   bool undo()noexcept;bool redo()noexcept;
   unsigned undoCount()const noexcept{return history_.undoCount();}unsigned redoCount()const noexcept{return history_.redoCount();}
   const seq::Song& song()const noexcept{return song_;}const seq::SongPlayer& songPlayer()const noexcept{return songPlayer_;}
@@ -166,7 +166,7 @@ private:
   seq::Clock forecastClock_{};std::uint64_t forecastFrame_{},forecastPulse_{},lastScheduledStart_{};
   std::array<Event,256> forecastEvents_{};unsigned forecastEventCount_{};bool forecasting_{},applyingTempo_{};
   seq::Editor editor_{};seq::Recorder recorder_{};seq::Song song_{};seq::SongPlayer songPlayer_{};
-  History history_{};unsigned seed_{1};bool songMode_{},restoring_{},recordTake_{};
+  History history_{};unsigned seed_{1};bool songMode_{},restoring_{},recordTake_{},pendingPatchEdit_{};
   std::uint64_t lockEditSteps_{};unsigned lockEditPattern_{};
 };
 }

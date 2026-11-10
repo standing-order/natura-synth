@@ -13,9 +13,11 @@
   let current=$derived(patternState?.steps[selected]);let field=$derived(fields.indexOf(lane));
   const register=(node:HTMLElement,index:number)=>{nodes.set(index,node);return{destroy:()=>nodes.delete(index)}};
   export function paint(data:Float64Array){for(const [index,node] of nodes){const playing=data[TIMING_OFFSET]===1&&data[TIMING_OFFSET+4]===index;const text=String(playing);if(node.dataset.playing!==text)node.dataset.playing=text;}}
+  export function releaseLocks(){held=false;knobLocks=false;if(powered)safe(()=>bridge.lockSteps(0,[]));}
   function releaseHeld(){if(held){held=false;if(powered)safe(()=>bridge.lockSteps(patternState?.pattern??0,knobLocks?[selected]:[]));}}
   function holdStep(step:number){selected=step;held=true;if(patternState)safe(()=>bridge.lockSteps(patternState!.pattern,[step]));}
-  $effect(()=>{if(!powered)knobLocks=false;});
+  let lastPattern=-1;
+  $effect(()=>{const pattern=patternState?.pattern??-1;if(!powered||pattern!==lastPattern){knobLocks=false;held=false;}lastPattern=pattern;});
   onDestroy(()=>{if(powered)safe(()=>bridge.lockSteps(0,[]));});
   function shown(step:NonNullable<SequenceState['steps'][number]>){if(lane==='note')return names[step.notes[0]];if(lane==='condition')return sequencer.conditions[step.values[field]];if(lane==='mod1'||lane==='mod2')return step.lanes[lane==='mod1'?0:1].toFixed(2);if(lane==='locks')return step.locked.filter(Boolean).length+' LOCK';return step.values[field]?.toFixed(lane==='micro'?1:0);}
   function height(step:SequenceState['steps'][number]){if(field<0)return 0;const range=Object.values(sequencer.fields)[field];return Math.max(0,Math.min(1,(step.values[field]-range[0])/(range[1]-range[0])))*100;}

@@ -79,6 +79,7 @@ int main(int argc,char** argv){
   if(!midiOut.empty()){static natura::seq::MidiFile file;static natura::seq::Sequencer scratch;if(!natura::seq::exportPatternMidi(engine.sequencer().patterns[0],file,scratch,engine.target(natura::index(natura::Param::clock_tempo)),engine.target(natura::index(natura::Param::clock_swing)),engine.target(natura::index(natura::Param::clock_swingdivision))>.5,engine.target(natura::index(natura::Param::seq_accent)),seed,static_cast<unsigned>(engine.target(natura::index(natura::Param::clock_numerator))),2u<<static_cast<unsigned>(engine.target(natura::index(natura::Param::clock_denominator)))))return 1;std::ofstream output(midiOut,std::ios::binary);output.write(reinterpret_cast<const char*>(file.bytes.data()),file.size);if(!output)return 1;}
   if(offline){
     if(wav.empty())return 1;
+    static natura::Session source;engine.captureSession(source);if(!engine.prepare(rate,8)||!engine.restoreSession(source))return 1;
     natura::io::Export exporter;if(!exporter.begin(engine,song,4,rate))return 1;
     std::ofstream output(wav,std::ios::binary);std::array<std::uint8_t,natura::Engine::maxBlock*6> bytes{};output.write(reinterpret_cast<const char*>(bytes.data()),44);unsigned count=0;double peak=0;const auto started=std::chrono::steady_clock::now();
     while((count=exporter.render(engine,block))){peak=std::max<double>(peak,engine.peak());const auto size=natura::io::wavBlock(bytes.data(),engine.left(),engine.right(),count);output.write(reinterpret_cast<const char*>(bytes.data()),size);}

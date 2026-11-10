@@ -1,5 +1,6 @@
 #pragma once
 #include "Session.h"
+#include "patch/BasicPatches.h"
 #include <limits>
 #include <type_traits>
 namespace natura {
@@ -7,7 +8,7 @@ namespace natura {
 // are explicit, versioned and validated; there is no compiler-ABI struct dump.
 class SessionCodec {
 public:
-  static constexpr unsigned capacity=40000,version=1;
+  static constexpr unsigned capacity=40000,version=2;
   static unsigned write(const Session& session,double* output,unsigned size)noexcept {
     SessionCodec codec(output,size,false);codec.number(unsigned{version});codec.walk(const_cast<Session&>(session));return codec.ok_?codec.at_:0;
   }
@@ -24,7 +25,7 @@ private:
   void number(unsigned&& value)noexcept{number(value);}
   template<class T,std::size_t N>void array(std::array<T,N>& values)noexcept{for(auto& value:values)number(value);}
   void walk(Session& s)noexcept {
-    array(s.values);number(s.pattern);number(s.seed);array(s.effects);number(s.chordCount);array(s.chord);
+    array(s.values);number(s.pattern);number(s.patch);number(s.seed);array(s.effects);number(s.chordCount);array(s.chord);
     for(auto& r:s.plan.routes){number(r.source);number(r.destination);number(r.via);number(r.curve);}
     for(auto& macro:s.plan.macros)for(auto& t:macro){number(t.destination);number(t.low);number(t.high);number(t.anchor);}
     for(auto& label:s.plan.labels)array(label);
@@ -33,7 +34,7 @@ private:
   }
   static bool valid(const Session& s)noexcept {
     for(unsigned i=0;i<parameters.size();i++)if(s.values[i]<parameters[i].minimum||s.values[i]>parameters[i].maximum)return false;
-    if(s.pattern>=seq::patternCount||s.chordCount>seq::chordNotes||s.song.count>seq::songEntries)return false;
+    if(s.pattern>=seq::patternCount||s.patch>=basicPatches.size()||s.chordCount>seq::chordNotes||s.song.count>seq::songEntries)return false;
     for(auto c:s.chord)if(c<0||c>127)return false;
     std::array<bool,fx::moduleCount> seen{};for(unsigned i=0;i<fx::moduleCount;i++){const auto m=s.effects[i];if(m>=fx::moduleCount||seen[m]||(i>=fx::movableCount&&m!=i))return false;seen[m]=true;}
     for(const auto& r:s.plan.routes)if(r.source>=mod::sourceCount||r.via>=mod::sourceCount||r.curve>=mod::curveCount||r.destination>mod::noDestination||(r.destination<parameters.size()&&!parameters[r.destination].modulatable))return false;

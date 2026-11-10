@@ -42,7 +42,7 @@ TEST_CASE("Live recording quantizes onset captures gates and writes locks", "[m7
   Clock clock;clock.prepare(48000);clock.play(true);Sequencer seq;seq.prepare();Recorder recorder;recorder.armed=true;
   const auto tick=[&](unsigned n){for(unsigned i=0;i<n;i++){seq.tick(clock,50,false,[](Event){});clock.tick();}};
   tick(6200);recorder.note(seq,clock,61,93,0);tick(3000);recorder.note(seq,clock,61,0,0);
-  const auto& step=seq.patterns[0].steps[1];CHECK(step.notes[0]==61);CHECK(step.get(StepField::velocity)==93);CHECK(step.get(StepField::micro)==0);CHECK(step.get(StepField::gate)==Catch::Approx(50).margin(.00001));
+  const auto& step=seq.patterns[0].steps[1];CHECK(step.notes[0]==61);CHECK(step.get(StepField::velocity)==93);CHECK(step.get(StepField::micro)==0);CHECK(step.get(StepField::gate)==Catch::Approx(100.*3200/6000).margin(.00001));
   recorder.parameter(seq,clock,index(Param::filter_cutoff),1234);CHECK(seq.patterns[0].steps[2].locked[0]);CHECK(seq.patterns[0].lockParameters[0]==index(Param::filter_cutoff));
   recorder.quantize=0;tick(3000);recorder.note(seq,clock,64,100,0);CHECK(seq.patterns[0].steps[2].get(StepField::micro)==Catch::Approx(100./30).margin(.00001));recorder.finish(seq,clock.beat());CHECK(recorder.errors==0);
 }
@@ -90,4 +90,16 @@ TEST_CASE("Recorded sustained notes follow reverse step visits and panel locks k
   Engine engine;REQUIRE(engine.prepare(48000));auto& p=engine.sequencer().patterns[0];p.set(static_cast<unsigned>(PatternField::length),4);p.set(static_cast<unsigned>(PatternField::direction),1);engine.setParameter(index(Param::seq_enabled),1);engine.sequenceCommand(14,1,0,0,100,0,0);engine.transport(Engine::Transport::Restart);advance(engine,100);engine.noteOn(64,91);advance(engine,9000);engine.noteOff(64);advance(engine,1);
   CHECK(p.steps[3].get(StepField::tie)==1);CHECK(p.steps[2].get(StepField::on)==1);CHECK(p.steps[2].get(StepField::tie)==0);CHECK(p.steps[2].get(StepField::gate)==Catch::Approx(100.*3100/6000).margin(.02));
   engine.sequenceCommand(14,0,0,0,100,0,0);engine.transport(Engine::Transport::Stop);advance(engine,1);const auto cutoff=index(Param::filter_cutoff);const auto base=engine.baseTarget(cutoff);engine.sequenceCommand(27,0,1,1,0,0,0);engine.beginEdit();REQUIRE(engine.setParameter(cutoff,2000));engine.endEdit();CHECK(engine.baseTarget(cutoff)==base);CHECK(p.steps[1].locked[0]);CHECK(p.steps[1].locks[0]==2000);engine.sequenceCommand(28,0,0,0,0,0,0);REQUIRE(engine.undo());CHECK_FALSE(p.steps[1].locked[0]);
+}
+TEST_CASE("Shared history restores queued patch identity and modulation edits", "[m7][history]"){
+  Engine engine;REQUIRE(engine.prepare(48000));REQUIRE(engine.loadBasicPatch(1));advance(engine,1024);REQUIRE(engine.loadBasicPatch(2));REQUIRE(engine.loadBasicPatch(3));advance(engine,2048);REQUIRE(engine.patch()==3);
+  REQUIRE(engine.undo());CHECK(engine.patch()==2);REQUIRE(engine.redo());CHECK(engine.patch()==3);
+  const auto plan=engine.modulation();REQUIRE(engine.setRoute(0,static_cast<unsigned>(mod::Source::Constant),index(Param::filter_cutoff),0,0));REQUIRE(engine.undo());CHECK(engine.modulation()==plan);
+  REQUIRE(engine.setMacroLabel(0,"Rain",4));REQUIRE(engine.undo());CHECK(engine.modulation().labels==plan.labels);
+  REQUIRE(engine.loadBasicPatch(4));REQUIRE(engine.loadBasicPatch(5));Session pending,applied;engine.captureSession(pending);advance(engine,2048);engine.captureSession(applied);CHECK(pending.patch==5);CHECK(pending.values==applied.values);CHECK(pending.plan==applied.plan);
+}
+TEST_CASE("The maximum silent song and long MIDI gaps remain valid SMF", "[m7][midi-file]"){
+  Sequencer seq,scratch;seq.prepare();seq.patterns[0].set(static_cast<unsigned>(PatternField::length),stepCount);seq.patterns[0].set(static_cast<unsigned>(PatternField::division),divisions.size()-1);Song song;for(unsigned i=0;i<songEntries;i++)REQUIRE(song.set(i,0,songRepeatMaximum,0));
+  MidiSong file;REQUIRE(file.write(song,seq.patterns,scratch,120,50,false,0,1,4,4));MidiFile decoded;REQUIRE(decoded.read(file.bytes));CHECK(decoded.count==0);
+  decoded.count=1;decoded.notes[0]={3000000000u,24000,60,100,0};REQUIRE(decoded.write());MidiFile second;REQUIRE(second.read({decoded.bytes.data(),decoded.size}));REQUIRE(second.count==1);CHECK(second.notes[0]==decoded.notes[0]);
 }

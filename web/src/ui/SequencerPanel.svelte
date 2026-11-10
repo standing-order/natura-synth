@@ -9,7 +9,7 @@
   import CapturePanel from './CapturePanel.svelte';
   import EngineNumber from './EngineNumber.svelte';
   let {bridge,patternState,powered,safe}:{bridge:EngineBridge;patternState:SequenceState|undefined;powered:boolean;safe:(action:()=>void)=>void}=$props();
-  let tab=$state('steps'),amount=$state<number>(sequencer.advanced.mutationAmountInitial),knobLocks=$state(false);
+  let tab=$state('steps'),amount=$state<number>(sequencer.advanced.mutationAmountInitial);
   let page=$state(0),selected=$state(0),selection=$state<number[]>([0]),boundary=$state(0),fixture=$state(0),copyFrom=$state(0),lockSlot=$state(0),lockParameter=$state(0);
   let playbackText:HTMLOutputElement;const stepNodes=new Map<number,HTMLElement>(),padNodes=new Map<number,HTMLElement>();
   const fields=Object.keys(sequencer.fields) as (keyof typeof sequencer.fields)[];
@@ -23,7 +23,7 @@
   function registerPad(node:HTMLElement,index:number){padNodes.set(index,node);return {destroy(){padNodes.delete(index);}};}
   export function showCapture(){tab='capture';}
   export function showGrid(){tab='grid';}
-  export function releaseLocks(){knobLocks=false;if(powered)safe(()=>bridge.lockSteps(0,[]));}
+  export function releaseLocks(){if(powered)safe(()=>bridge.lockSteps(0,[]));}
   export function selectStep(index:number){selected=index;selection=[index];page=Math.floor(index/16);}
   export function paint(data:Float64Array){
     const at=TIMING_OFFSET,running=data[at]===1,pattern=data[at+2],step=data[at+4],queued=data[at+3];
@@ -31,7 +31,7 @@
     for(const [index,node] of stepNodes){const active=running&&index===step;if(node.dataset.playing!==String(active))node.dataset.playing=String(active);}
     for(const [index,node] of padNodes){const status=index===queued?'queued':index===pattern?'current':'idle';if(node.dataset.status!==status)node.dataset.status=status;}
   }
-  function choose(index:number,shift:boolean){selection=shift?Array.from({length:Math.abs(index-selected)+1},(_,i)=>Math.min(index,selected)+i):[index];selected=index;if(knobLocks&&patternState)safe(()=>bridge.lockSteps(patternState!.pattern,selection));if(patternState?.entryEnabled)safe(()=>bridge.setStepEntry(index,true));}
+  function choose(index:number,shift:boolean){selection=shift?Array.from({length:Math.abs(index-selected)+1},(_,i)=>Math.min(index,selected)+i):[index];selected=index;if(patternState?.entryEnabled)safe(()=>bridge.setStepEntry(index,true));}
   function edit(field:number,value:number){if(patternState)safe(()=>{bridge.beginEdit();try{for(const step of selection)bridge.editStep(patternState!.pattern,step,field,value);}finally{bridge.endEdit();}});}
   function fill(enabled:boolean){if(powered)safe(()=>bridge.fill(enabled));}
   function options(field:string):readonly string[]|undefined{return field==='division'?sequencer.divisionNames:field==='direction'?sequencer.directions:field==='scale'?Object.keys(sequencer.scales):field==='poly'?['Mono','Poly']:field==='root'?sequencer.roots:undefined;}
@@ -90,7 +90,7 @@
       <button onclick={()=>safe(()=>bridge.copySteps(patternState!.pattern,page*16,Math.min(16,patternState!.settings[0]-page*16)))}>Copy page</button><button onclick={()=>safe(()=>bridge.pasteSteps(patternState!.pattern,page*16))}>Paste page</button>
       {#each ['Clear selected','Shift left','Shift right','Reverse','Double pattern','Randomize'] as text,tool}<button onclick={()=>safe(()=>bridge.transformSteps(patternState!.pattern,tool,Math.min(...selection),selection.length,amount))}>{text}</button>{/each}
       <label>Randomize amount<input type="range" aria-label="Randomize amount" min={sequencer.advanced.mutationAmountMinimum} max={sequencer.advanced.mutationAmountMaximum} bind:value={amount}/></label>
-      <label class="inline-label"><input type="checkbox" aria-label="Use panel knobs for step locks" checked={knobLocks} onchange={(event)=>{knobLocks=event.currentTarget.checked;safe(()=>bridge.lockSteps(patternState!.pattern,knobLocks?selection:[]));}}/>Use panel knobs for selected step locks</label>
+      <p>For panel-knob locks, use LOCK KNOBS in the SEQ deck. For a selected range, use Step parameter locks below.</p>
     </div>
     {#if tab==='grid'}<AdvancedGrid {bridge} {patternState} {safe} {choose}/>{/if}
     <div class="step-grid" aria-label={'Pattern '+(patternState.pattern+1)+' page '+(page+1)}>

@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
-import {preparePanel,flipPower,editor} from './panel-helpers';
+import {preparePanel,flipPower,editor,deck} from './panel-helpers';
 test.beforeEach(async({page})=>{await preparePanel(page);await page.goto('/');await flipPower(page);await editor(page);});
 test('range editing undo piano roll and song chain use the engine',async({page})=>{
   const panel=page.getByRole('dialog',{name:'Step editor',exact:true});await panel.getByRole('button',{name:'Load test project',exact:true}).click();
@@ -21,4 +21,10 @@ test('offline WAV and MIDI exports produce files and MIDI imports into a pattern
 });
 test('pattern breeding yields eight checked children and supports selection',async({page})=>{
   test.setTimeout(120000);const panel=page.getByRole('dialog',{name:'Step editor',exact:true});await panel.getByRole('button',{name:'Load test project',exact:true}).click();await panel.getByRole('button',{name:'Pattern selection',exact:true}).click();await panel.getByRole('button',{name:'Breed patterns',exact:true}).click();await expect(panel.getByRole('button',{name:/Load and play child \d/})).toHaveCount(8,{timeout:100000});await panel.getByRole('checkbox',{name:'Keep child 1',exact:true}).check();await expect(panel.getByRole('button',{name:'Next generation',exact:true})).toBeEnabled();await panel.getByRole('button',{name:'Load and play child 1',exact:true}).click();await expect(panel.getByText(/Loaded into the current pattern/)).toBeVisible();
+});
+test('a recorded take undoes together and panel knob locks preserve the base value',async({page})=>{
+  const panel=page.getByRole('dialog',{name:'Step editor',exact:true});await panel.getByRole('button',{name:'Load test project',exact:true}).click();await panel.getByRole('button',{name:'Clear pattern',exact:true}).click();
+  await panel.getByRole('button',{name:'Record sequence',exact:true}).click();await panel.getByRole('button',{name:'Play',exact:true}).click();await page.keyboard.down('KeyA');await page.waitForTimeout(180);await page.keyboard.up('KeyA');await panel.getByRole('button',{name:'Stop',exact:true}).click();await panel.getByRole('button',{name:'Record sequence',exact:true}).click();
+  await expect.poll(()=>panel.locator('.step-cell input:checked').count()).toBeGreaterThan(0);await panel.getByRole('button',{name:'Undo',exact:true}).click();await expect(panel.locator('.step-cell input:checked')).toHaveCount(0);
+  await deck(page,'SEQ');const cutoff=page.getByRole('slider',{name:'Cutoff',exact:true});const base=await cutoff.inputValue();await page.getByRole('checkbox',{name:'Lock selected step with panel knobs',exact:true}).check();await cutoff.fill('0.4');await expect(cutoff).toHaveValue(base);await page.getByRole('checkbox',{name:'Lock selected step with panel knobs',exact:true}).uncheck();await editor(page);await panel.getByText('Step parameter locks',{exact:true}).click();await expect(panel.locator('.sequence-locks p').last()).toContainText('Cutoff:');
 });

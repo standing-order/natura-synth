@@ -23,14 +23,14 @@ public:
     if(!armed||!clock.running())return;
     if(held.down)release(seq,held,clock.beat());
     auto& p=seq.patterns[seq.selected()];const auto location=seq.recordLocation(clock.beat());auto& step=p.steps[location.step];
-    unsigned slot=0;
-    if(p.get(PatternField::poly)>.5&&step.get(StepField::on)>.5){slot=step.noteCount;for(unsigned n=0;n<step.noteCount;n++)if(step.notes[n]==note)slot=n;if(slot>=polyphony){++errors;return;}}
     const unsigned snapped=snap(static_cast<int>(note),static_cast<unsigned>(p.get(PatternField::scale)),static_cast<unsigned>(p.get(PatternField::root)));
+    unsigned slot=0;
+    if(p.get(PatternField::poly)>.5&&step.get(StepField::on)>.5){slot=step.noteCount;for(unsigned n=0;n<step.noteCount;n++)if(step.notes[n]==snapped)slot=n;if(slot>=polyphony){++errors;return;}}
     seq.notes(seq.selected(),location.step,slot,snapped);seq.edit(seq.selected(),location.step,static_cast<unsigned>(StepField::on),1);seq.edit(seq.selected(),location.step,static_cast<unsigned>(StepField::velocity),velocity);
     seq.edit(seq.selected(),location.step,static_cast<unsigned>(StepField::tie),0);
     const double offset=(clock.beat()-location.beat)*(1-quantize*.01);
     seq.edit(seq.selected(),location.step,static_cast<unsigned>(StepField::micro),std::clamp(offset/p.division()*100,-50.,50.));
-    held={clock.beat(),seq.selected(),location.step,snapped,true};
+    held={location.beat+offset,seq.selected(),location.step,snapped,true};
   }
   void parameter(Sequencer& seq,const Clock& clock,unsigned parameter,double value)noexcept {
     if(!armed||!clock.running()||parameter>=parameters.size()||!parameters[parameter].automatable)return;

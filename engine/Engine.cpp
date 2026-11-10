@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cmath>
 namespace natura {
-namespace {constexpr unsigned internal=16;}
+namespace {constexpr unsigned internal=16;struct ScopedEdit {Engine& engine;explicit ScopedEdit(Engine& e)noexcept:engine(e){engine.beginEdit();}~ScopedEdit(){engine.endEdit();}};}
 bool Engine::prepare(double rate,unsigned factor) noexcept {
   if(!std::isfinite(rate)||rate<44100||rate>192000||(factor!=2&&factor!=4&&factor!=8))return false;
   if(!history_.prepare()||!effects_.prepare(rate))return false;
@@ -17,7 +17,7 @@ bool Engine::prepare(double rate,unsigned factor) noexcept {
   baseTargets_=values_;oldValues_=values_;channels_.fill({});expressions_.fill({});oldExpressions_=expressions_;keys_.fill(-1);
   lowerMembers_=upperMembers_=0;keyboardOctave_=3;keyboardVelocity_=100;expressionDirty_=topologyDirty_=zoneDirty_=priorityDirty_=true;hostFrameSet_=looping_=panelHold_=false;hostFrame_=0;
   bank_.prepare(rate,factor);oldBank_.prepare(rate,factor);pendingPlan_=mod::Plan{};planDirty_=false;stateRevision_=0;learn_=mod::MidiLearn{};queuedOverrides_.fill(false);
-  lockEditSteps_=0;lockEditPattern_=0;recorder_={};song_={};songPlayer_={};songMode_=restoring_=recordTake_=false;seed_=1;
+  lockEditSteps_=0;lockEditPattern_=0;recorder_={};song_={};songPlayer_={};songMode_=restoring_=recordTake_=pendingPatchEdit_=false;seed_=1;
   transportClock_.prepare(rate);sequencer_.prepare();arp_.prepare();midiOutputRead_=midiOutputWrite_=0;
   transposeHeld_={};laneValues_.fill(0);transportTempo_=-1;sequenceStartBeat_=0;nextClick_=clickPhase_=clickEnvelope_=0;nextClockPulse_=0;
   lastTap_=~std::uint64_t{};tapCount_=entryStep_=activeLockCount_=sequenceRevision_=lastInputRoute_=0;sequenceEnabled_=arpEnabled_=stepEntry_=clockSend_=false;
@@ -177,6 +177,7 @@ void Engine::updateExpressions() noexcept {
 void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,values_);crossfade_=crossfadeLength_;}
 bool Engine::loadBasicPatch(unsigned patch) noexcept {
   if(patch>=basicPatches.size())return false;
+  if(!pendingPatchEdit_){beginEdit();pendingPatchEdit_=true;}
   if(crossfade_){pendingPatch_=patch;pendingPlan_=basicPlan(patch);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;return true;}
   applyPatch(patch,false);return true;
 }
@@ -192,10 +193,12 @@ void Engine::applyPatch(unsigned patch,bool queued)noexcept {
   if(!queued)pendingPlan_=basicPlan(patch);
   bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;
   changingCount_=0;for(unsigned i=fx::firstParameter;i<parameters.size();i++){values_[i]=oldValues_[i];remaining_[i]=std::max(1u,static_cast<unsigned>(sampleRate_*parameters[i].smoothingMs*.001));steps_[i]=(targets_[i]-values_[i])/remaining_[i];changing_[changingCount_++]=i;}effects_.invalidate();expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;
+  if(pendingPatchEdit_){pendingPatchEdit_=false;endEdit();}
 }
-bool Engine::setRoute(unsigned slot,unsigned source,unsigned destination,unsigned via,unsigned curve)noexcept {if(!pendingPlan_.setRoute(slot,source,destination,via,curve))return false;if(!source)setParameter(index(Param::matrix1_amount)+slot,0);planDirty_=true;++stateRevision_;return true;}
-bool Engine::assignModulation(unsigned source,unsigned destination)noexcept {const int slot=pendingPlan_.assign(source,destination);if(slot<0)return false;setParameter(index(Param::matrix1_amount)+static_cast<unsigned>(slot),static_cast<float>(mod::assignmentAmount));planDirty_=true;++stateRevision_;return true;}
+bool Engine::setRoute(unsigned slot,unsigned source,unsigned destination,unsigned via,unsigned curve)noexcept {ScopedEdit edit(*this);if(!pendingPlan_.setRoute(slot,source,destination,via,curve))return false;if(!source)setParameter(index(Param::matrix1_amount)+slot,0);planDirty_=true;++stateRevision_;return true;}
+bool Engine::assignModulation(unsigned source,unsigned destination)noexcept {ScopedEdit edit(*this);const int slot=pendingPlan_.assign(source,destination);if(slot<0)return false;setParameter(index(Param::matrix1_amount)+static_cast<unsigned>(slot),static_cast<float>(mod::assignmentAmount));planDirty_=true;++stateRevision_;return true;}
 bool Engine::setMacroTarget(unsigned macro,unsigned slot,unsigned destination,double low,double high)noexcept {
+  ScopedEdit edit(*this);
   if(destination!=mod::noDestination&&(destination>=parameters.size()||!std::isfinite(low)||!std::isfinite(high)))return false;
   const double anchor=destination<parameters.size()?mod::normalized(destination,target(destination)):0;
   if(!pendingPlan_.setMacro(macro,slot,destination,destination<parameters.size()?mod::normalized(destination,low):0,destination<parameters.size()?mod::normalized(destination,high):1,anchor))return false;
@@ -208,7 +211,7 @@ bool Engine::assignMacro(unsigned macro,unsigned destination)noexcept {
   }
   return false;
 }
-bool Engine::setMacroLabel(unsigned macro,const char* text,unsigned bytes)noexcept {if(!pendingPlan_.label(macro,text,bytes))return false;planDirty_=true;++stateRevision_;return true;}
+bool Engine::setMacroLabel(unsigned macro,const char* text,unsigned bytes)noexcept {ScopedEdit edit(*this);if(!pendingPlan_.label(macro,text,bytes))return false;planDirty_=true;++stateRevision_;return true;}
 bool Engine::learn(unsigned p,bool perPatch,bool omni,double low,double high)noexcept {if(!learn_.arm(p,perPatch?(pendingPatch_==~0u?patch_:pendingPatch_)+1:0,omni,low,high))return false;++stateRevision_;return true;}
 bool Engine::importMappings(std::string_view text)noexcept {if(!learnStaging_.read(text,static_cast<unsigned>(basicPatches.size())))return false;learn_=learnStaging_;++stateRevision_;return true;}
 double Engine::modulationRange(unsigned i,bool high)const noexcept {
@@ -300,7 +303,7 @@ bool Engine::loadEffectFixture(unsigned fixture)noexcept {
   if(fixture<4){const std::array<Param,4> mode{Param::fx_drive_mode,Param::fx_ensemble_mode,Param::fx_phaser_stages,Param::fx_delay_mode};auto& pattern=sequencer_.patterns[0];pattern.lockParameters[0]=index(mode[fixture]);for(unsigned step=0;step<seq::stepCount;step++){pattern.steps[step].locked[0]=true;pattern.steps[step].locks[0]=fixture==0?(step%16)/4:(step%16)*3/16;}}
   ++sequenceRevision_;++stateRevision_;return true;
 }
-bool Engine::selectPattern(unsigned pattern,unsigned boundary)noexcept {if(pattern>=seq::patternCount||boundary>3)return false;songPlayer_.stop();songMode_=false;lockEditSteps_=0;sequencer_.songTranspose(0);return sequencer_.select(pattern,boundary,transportClock_,transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])));}
+bool Engine::selectPattern(unsigned pattern,unsigned boundary)noexcept {if(pattern>=seq::patternCount||boundary>3)return false;songPlayer_.stop();songMode_=false;if(pattern!=lockEditPattern_)lockEditSteps_=0;sequencer_.songTranspose(0);return sequencer_.select(pattern,boundary,transportClock_,transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])));}
 void Engine::midiOut(unsigned status,unsigned one,unsigned two,std::uint64_t frame)noexcept {
   if((targets_[index(Param::clock_send)]<.5||targets_[index(Param::clock_source)]>.5)&&status!=0&&!(status==0xfc&&forecasting_))return;
   if(midiOutputWrite_-midiOutputRead_==midiOutput_.size()){++eventErrors_;return;}
@@ -331,7 +334,7 @@ void Engine::sequenceEvent(seq::Event event)noexcept {
     case seq::Kind::Step:recorder_.step(sequencer_,event.a,transportClock_.beat());for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;break;
     case seq::Kind::Lock:if(activeLockCount_<seq::lockCount){activeLocks_[activeLockCount_]=event.a;activeLockValues_[activeLockCount_++]=event.value;setEffectiveParameter(event.a,static_cast<float>(event.value));}break;
     case seq::Kind::Lane:laneValues_[event.a]=event.value;bank_.setSequenceLane(event.a,event.value);break;
-    case seq::Kind::Pattern:oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.channelPanic(18);crossfade_=crossfadeLength_;break;
+    case seq::Kind::Pattern:if(event.a!=lockEditPattern_)lockEditSteps_=0;oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.channelPanic(18);crossfade_=crossfadeLength_;break;
   }
 }
 void Engine::timing()noexcept {
@@ -362,7 +365,7 @@ void Engine::timing()noexcept {
 
 bool Engine::sequenceCommand(unsigned op,unsigned a,unsigned b,unsigned c,double d,double e,double f)noexcept {
   if(!std::isfinite(d)||!std::isfinite(e)||!std::isfinite(f)||(op==4&&(d<0||d>127))||(op==8&&(d<0||d>=parameters.size())))return false;
-  const bool edit=(op>=2&&op<=5)||op==8||op==9||op==10||op==11||op==12||(op>=15&&op<=20)||op==26||op==29;
+  const bool edit=(op>=2&&op<=6)||op==8||op==9||op==10||op==11||op==12||(op>=15&&op<=20)||op==26||op==29;
   if(edit)beginEdit();
   bool ok=false;
   switch(op){
@@ -431,7 +434,8 @@ void Engine::forecastMidi()noexcept {
 }
 
 void Engine::captureSession(Session& s)const noexcept {
-  s.values=baseTargets_;s.plan=pendingPlan_;s.patterns=sequencer_.patterns;s.song=song_;s.effects=effects_.order();s.pattern=sequencer_.selected();s.seed=seed_;s.chordCount=arp_.chordCount();for(unsigned i=0;i<seq::chordNotes;i++)s.chord[i]=arp_.chord(i);
+  s.values=baseTargets_;s.plan=pendingPlan_;s.patterns=sequencer_.patterns;s.song=song_;s.effects=effects_.order();s.pattern=sequencer_.selected();s.patch=patch_;s.seed=seed_;s.chordCount=arp_.chordCount();for(unsigned i=0;i<seq::chordNotes;i++)s.chord[i]=arp_.chord(i);
+  if(pendingPatch_<basicPatches.size()){s.patch=pendingPatch_;for(unsigned i=0;i<parameters.size();i++)if(i!=index(Param::quality_mode)&&!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq."))s.values[i]=queuedOverrides_[i]?queuedValues_[i]:basicValue(pendingPatch_,i);}
 }
 bool Engine::loadSongFixture()noexcept {
   recorder_.armed=false;runTransport(Transport::Stop);songMode_=false;song_={};lockEditSteps_=0;
@@ -441,7 +445,7 @@ bool Engine::loadSongFixture()noexcept {
   setParameter(index(Param::fx_delay_enabled),1);setParameter(index(Param::fx_delay_mix),.16f);setParameter(index(Param::fx_reverb_enabled),1);setParameter(index(Param::fx_reverb_mix),.12f);songMode_=true;++sequenceRevision_;return true;
 }
 bool Engine::restoreSession(const Session& s)noexcept {
-  restoring_=true;activeLockCount_=0;pendingPatch_=~0u;queuedOverrides_.fill(false);
+  restoring_=true;patch_=s.patch;activeLockCount_=0;pendingPatch_=~0u;queuedOverrides_.fill(false);
   for(unsigned i=0;i<parameters.size();i++)if(baseTargets_[i]!=s.values[i])setParameter(i,static_cast<float>(s.values[i]));
   pendingPlan_=s.plan;planDirty_=true;sequencer_.patterns=s.patterns;song_=s.song;
   sequencer_.changeAt(s.pattern,transportClock_.beat(),[&](seq::Event e){sequenceEvent(e);});

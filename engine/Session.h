@@ -11,7 +11,7 @@ struct Session {
   std::array<seq::Pattern,seq::patternCount> patterns{};
   seq::Song song{};
   std::array<unsigned,fx::moduleCount> effects{};
-  std::array<int,seq::chordNotes> chord{};unsigned chordCount{},pattern{},seed{1};
+  std::array<int,seq::chordNotes> chord{};unsigned chordCount{},pattern{},patch{},seed{1};
   bool operator==(const Session&)const=default;
 };
 // Storage is allocated once during prepare(). Gesture boundaries copy data;
@@ -19,7 +19,7 @@ struct Session {
 class History {
 public:
   bool prepare()noexcept {if(!states_)states_.reset(new(std::nothrow) Session[capacity]);start_=cursor_=count_=depth_=0;return states_!=nullptr;}
-  template<class Capture>void begin(Capture&& capture)noexcept {if(depth_++==0)capture(states_[(start_+cursor_)%capacity]);}
+  template<class Capture>void begin(Capture&& capture)noexcept {if(!states_)return;if(depth_++==0)capture(states_[(start_+cursor_)%capacity]);}
   template<class Capture>void end(Capture&& capture)noexcept {
     if(!depth_||--depth_)return;
     capture(scratch_);if(scratch_==states_[(start_+cursor_)%capacity])return;
