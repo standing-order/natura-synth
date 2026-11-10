@@ -2,7 +2,10 @@
 
 ## Organic oscillator study · Owner design review
 
-### Two more options · Local checks complete, preview build next
+### Two more options · Ready for owner design review; full CI open
+
+- [Try Rhizome](https://natura-synth-g06vrn9ii-campus-chaos.vercel.app/?design=rhizome) · [Try Strata](https://natura-synth-g06vrn9ii-campus-chaos.vercel.app/?design=strata) — Vercel sign-in required. Deployment `dpl_9Wz6Ye3FVqFeW7Wcf5ajZRTL7Jak` is Ready / Preview at source `824a2a6a01d56463fba4aa0094a6d54f12fb206e`, with successful Vercel status for that source. Anonymous HTTPS retains the normal SSO redirect. Full authenticated hosted automation remains open; no bypass credential or access-setting change was used.
+- [Current full CI](https://github.com/standing-order/natura-synth/actions/runs/42739718991) is running. Local checks below are complete; no full-CI or milestone-completion claim is made.
 
 The owner requested two further directions. **Rhizome** uses warm bone/forest ink, exposed roots and seed caps; **Strata** uses dark jade, mineral facets and topographic contours. The original Canopy concept stays selectable. Direct routes are `/?design=rhizome` and `/?design=strata`; review Settings switches all three designs and the original without resetting parameters or modulation. No DSP, clock, parameter-schema or dependency change. All 14 controls remain available.
 
@@ -13,7 +16,7 @@ The preceding f82c34c [CI run](https://github.com/standing-order/natura-synth/ac
 On 2026-11-09 the owner supplied an external design direction, clarified that it should be used selectively, and authorized one section. Branch: `codex/organic-oscillator-study`. This is part of M6 visual review; it does not close M6 or start M7/Phase 2.
 
 - [Open the design study](https://natura-synth-r14htm38m-campus-chaos.vercel.app/?design=organic) — deployment `dpl_Cy62sCnbff51neGKEBn71hDqakVB`, Ready / Preview at source `f82c34ca0e3bb52124ac2796ec0f101f8ab4e89d`. GitHub's Vercel status succeeds for that exact source. Anonymous HTTPS reaches the existing Vercel SSO gate (302); full authenticated hosted browser automation is still open. No bypass credential, saved authentication or access-setting change was used.
-- [Full branch CI](https://github.com/standing-order/natura-synth/actions/runs/42736185930) is running at this report. Its generation, license, WASM/web build, type and unit steps have passed; native tests, browser suite, parity and ten-minute clock gate are pending. Do not treat this study as a completed milestone.
+- The [initial branch CI](https://github.com/standing-order/natura-synth/actions/runs/42736185930) was running at its first report; its final 125/126 browser result and retained MIDI failure are recorded above. Do not treat this study as a completed milestone.
 
 The optional `/?design=organic` route changes the oscillator bank alone: three irregular pods, an original SVG branching stem, pebble caps, seed switches and leaf growth along value arcs. All fourteen controls retain native gestures/keyboard input, shared LCD, numeric entry, context tools and EngineBridge modulation. Settings can switch the bank back to the original during playback. Existing fonts and plain technical labels remain. Palette, geometry and sizes are tokenized; High Contrast is flat and reduced motion adds no decorative animation. No dependency, C++, parameter or audio change.
 
