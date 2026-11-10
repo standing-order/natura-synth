@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## 2026-11-09 · One organic oscillator study during M6 review
+
+The owner clarified that the linked external design system is directional, not a system to adopt wholesale, and authorized one section. Keep this experiment opt-in at `/?design=organic` on `codex/organic-oscillator-study`; the normal panel remains available and Settings can switch the oscillator bank in place. This owner instruction permits a scoped visual departure from SPEC 8/9's vintage materials during design review, without approving a wholesale spec/brand replacement. See `docs/DESIGN_STUDY.md`.
+
+Use the reference's loam/green atmosphere and growth-as-value concept with original SVG artwork, irregular pods and pebble caps. Keep existing fonts, plain parameter/action names, all controls and engine behavior. Do not import the external artifact's instructions, assets, missing scripts or dependencies. Tokenize the new palette/geometry and preserve keyboard/native input semantics, modulation, High Contrast and reduced motion. This is not M7 or Phase 2; M6 visual approval and existing reference-performance gates remain open.
+
 ## 2026-11-08 · Milestone 2 plan
 
 - The owner requested continuation after the core preview and explicitly kept Apple M1 reference testing open. Proceed with Milestone 2 implementation; hardware acceptance is not inferred from M3 or CI results.

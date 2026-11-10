@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-10T01:28:34.482Z",
+  "method": "Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original and study share the same engine state. Two full-panel 100% captures and two 200% section captures. Owner visual approval pending.",
+  "engineSha256": "d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1",
+  "captures": [
+    {
+      "file": "organic-context-100.png",
+      "sha256": "8c2e12b0535985e875d745f8f44d714931aec9ce6edb3867256b0992743dd17c"
+    },
+    {
+      "file": "organic-section-200.png",
+      "sha256": "23a8e3fedfcc491ea3e2a1f6e3c2fe7ef487affe503836e723b190fed7edf3b9"
+    },
+    {
+      "file": "original-context-100.png",
+      "sha256": "95ce84bb90951b119d60a8fde01c90ce69ff9ee52bfa21eee2e8813614fa7374"
+    },
+    {
+      "file": "original-section-200.png",
+      "sha256": "392fe8dd269404feba2ecc2043b0ca035eff70b8a9e8096db16785102a41c6e1"
+    }
+  ]
+}

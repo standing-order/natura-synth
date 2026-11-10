@@ -1,5 +1,17 @@
 # Natura Synth progress
 
+## Organic oscillator study · Owner design review
+
+On 2026-11-09 the owner supplied an external design direction, clarified that it should be used selectively, and authorized one section. Branch: `codex/organic-oscillator-study`. This is part of M6 visual review; it does not close M6 or start M7/Phase 2.
+
+The optional `/?design=organic` route changes the oscillator bank alone: three irregular pods, an original SVG branching stem, pebble caps, seed switches and leaf growth along value arcs. All fourteen controls retain native gestures/keyboard input, shared LCD, numeric entry, context tools and EngineBridge modulation. Settings can switch the bank back to the original during playback. Existing fonts and plain technical labels remain. Palette, geometry and sizes are tokenized; High Contrast is flat and reduced motion adds no decorative animation. No dependency, C++, parameter or audio change.
+
+- Final local verification: **30 unit checks**, zero Svelte/TypeScript errors or warnings, production build and diff whitespace checks pass. The initial focused panel suite passes **36/36** across Chromium, installed Chrome, Firefox and WebKit. After the readout-width refinement, all **8/8 final organic checks** pass across those four browsers, including native drag, keyboard/typed/reset, modulation through C++, in-place original comparison, 75–200% Fit, hit bounds, High Contrast and reduced motion.
+- The lowest tested study text/background contrast is **6.27846:1**. Pointer/stone text contrast also exceeds 4.5:1. Four original/study captures and their hashes exist in `docs/screens/organic-study/index.json`; capture has zero page errors. See `docs/DESIGN_STUDY.md` for the review brief.
+- The audio WASM remains `d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1`; clock WASM remains `30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4`. Existing M5 listening renders are unchanged. No new CPU result or reference-performance acceptance is claimed; the M6/M1/physical-device gates below remain open.
+
+Review the section at actual size and enlarged: does it feel naturally grown and elegant, are its controls immediately clear, and does the restrained lime retain a technical edge? Owner visual feedback is the next step before any wider redesign.
+
 ## Milestone 6 · Panel UI · Awaiting owner visual approval; reference checks open
 
 Owner authorized M6 on 2026-11-09 with "ok great. continue to the next step!". Phase 1 only, branch `codex/m6-panel`. Verified source: `afca1066b7fa19c3beb49e185584f3dc028e9b66`; application rendering source `ba715ee7d1f4cedd2fe607c751e27cc7103be5b7`. Subsequent report changes are documentation only. No M7 or Phase 2 work has started.

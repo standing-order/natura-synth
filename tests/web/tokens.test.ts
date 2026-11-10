@@ -21,6 +21,15 @@ it('panel regions preserve the specified 1280 by 800 canvas and hit targets',()=
   expect(n(tokens.size.hit)).toBeGreaterThanOrEqual(24);
 });
 
+it('the organic oscillator study keeps its text and stone pointer above 4.5:1',()=>{
+  const o=tokens.organic;
+  const contrast=(a:string,b:string)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+  for(const text of [o.ink,o.muted,o.signal])for(const bg of [o.ground,o.surface,o['pod-light'],o.atmosphere])expect(contrast(text,bg)).toBeGreaterThanOrEqual(4.5);
+  for(const stone of [o['stone-light'],o['stone-dark']])expect(contrast(o.ink,stone)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(o['hc-ink'],o['hc-ground'])).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(o['hc-signal'],o['hc-ground'])).toBeGreaterThanOrEqual(4.5);
+});
+
 import {visualFrameSlot} from '../../web/src/ui/geometry';
 it('visual updates stay within 60 slots per second on high-refresh displays',()=>{
   for(const refresh of [60,120,144,240]){const slots=Array.from({length:refresh},(_,i)=>visualFrameSlot(i*1000/refresh+.001));expect(new Set(slots).size).toBe(60);}
