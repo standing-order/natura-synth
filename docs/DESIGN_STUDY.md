@@ -1,5 +1,13 @@
 # Organic oscillator study
 
+## Selected direction: Strata
+
+The owner selected Strata and requested a light appearance. The pair shares all geometry and interaction: **Dark** uses jade/charcoal and bright green signals; **Light** uses limestone, sage facets, forest ink and darker green signals for contrast. This remains a single-section review before a broader redesign.
+
+Use the **DARK/LIGHT** switch beside the oscillator heading, or **Settings → Strata appearance**. The preference survives reloads. Direct links use `/?design=strata&appearance=dark` or `/?design=strata&appearance=light`; an explicit link overrides the saved appearance. The review URL follows in-place design/mode changes, so it can be shared accurately. Mode changes preserve live parameter values and modulation.
+
+`strata-modes.png` compares actual dark/light captures in the same engine state. The light palette's lowest tested text/background contrast is **4.81366:1**; label contrast is also measured from the rendered browser. High Contrast remains a separate display setting. The earlier Canopy and Rhizome concepts remain available for reference.
+
 The owner supplied a [directional reference](https://claude.ai/artifact/NVHYJVSQpt4nRvUjomAF7r) and requested selective use, then one working section before a wider redesign. This is a Phase 1 design study inside M6 review, not an approved replacement branding system or a new milestone.
 
 Open the branch preview with `/?design=organic`, `/?design=rhizome` or `/?design=strata`. The oscillator bank alone adopts the selected study. Settings includes **Oscillator design** to switch between concepts and **Organic oscillator study** to compare the original without resetting sound or modulation. The regular URL retains the existing design.
@@ -24,4 +32,4 @@ Both are original SVG/CSS using the existing fonts, tokens and native controls. 
 
 Look at the section at normal playing size, then its enlarged capture. Judge whether the material, silhouette and botanical structure feel elegant and naturally grown, whether the controls remain clear, and whether the lime accents provide enough electronic precision. The rest of the panel is available as context; visual approval is still open.
 
-Captures and manifest are in `docs/screens/organic-study/`; regenerate with `node tools/capture-organic-study.mjs` against the built preview on port 5174. Nine captures include all three concepts and the original. The browser checks exercise actual computed label contrast in addition to the token palette, native interactions, cross-concept switching and High Contrast at 75–200% Fit. Listening references remain the unchanged M5 render index. M1/physical-device and UI CPU acceptance stay open; this visual study does not claim a new performance pass.
+Captures and manifest are in `docs/screens/organic-study/`; regenerate with `node tools/capture-organic-study.mjs` against the built preview on port 5174. Twelve captures include all three concepts, Strata light and the original, plus two comparisons. The browser checks exercise actual computed label contrast in addition to the token palette, native interactions, cross-concept switching, appearance persistence/explicit links and High Contrast at 75–200% Fit. Listening references remain the unchanged M5 render index. M1/physical-device and UI CPU acceptance stay open; this visual study does not claim a new performance pass.

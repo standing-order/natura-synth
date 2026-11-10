@@ -212,6 +212,22 @@ export const tokens = {
     "pod-radius-alt": "8px 25px 6px 24px / 7px 18px 8px 27px",
     "seed-radius": "3px"
   },
+  "strataLight": {
+    "ground": "#e5e9df",
+    "surface": "#d7dfd1",
+    "pod-light": "#edf0e6",
+    "atmosphere": "#f0f2e9",
+    "shadow": "#abb5a5",
+    "ink": "#243d36",
+    "muted": "#4c6257",
+    "signal": "#3b641f",
+    "vine": "#456f5b",
+    "vine-dim": "#94a68f",
+    "line": "#8b9e88",
+    "stone-light": "#e9f0df",
+    "stone-dark": "#bdcdb7",
+    "stone-edge": "#6d856a"
+  },
   "material": {
     "grain-opacity": 0.12,
     "panel-opacity": 0.02,

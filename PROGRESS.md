@@ -2,6 +2,14 @@
 
 ## Organic oscillator study · Owner design review
 
+### Strata selected · Dark and light appearances ready locally
+
+The owner chose Strata and requested a light mode. Keep its faceted controls, contours, mineral veins and all 14 controls in both palettes. The light appearance uses limestone/sage surfaces, forest ink and darker active strokes. A keyboard-operable **DARK/LIGHT** switch sits on the section; **Settings → Strata appearance** stays synchronized. Appearance persists in UI preferences, explicit `appearance=dark` / `appearance=light` links override it, and in-place review changes update the URL. Sound values and modulation remain intact. Scope remains the oscillator section; M6-wide visual acceptance, M7 and Phase 2 are not inferred.
+
+Final local checks: **36/36 browser checks** across Chromium, installed Chrome, Firefox and WebKit (2.0 minutes), **30 unit checks**, zero Svelte/TypeScript errors or warnings, and a successful production build. Coverage includes native gestures/keyboard/typed/reset, modulation, cross-concept and dark/light switching, saved preferences and explicit links, actual label contrast, hit bounds, 75–200% Fit, High Contrast and reduced motion. Light palette text/background minimum: **4.81366:1**. Twelve captures and hashes exist in `docs/screens/organic-study/`, including `strata-modes.png`; capture has zero page errors.
+
+No dependency, C++, clock, audio, parameter-schema or animation-loop change. No new CPU acceptance is claimed; M1, prior UI-budget and physical/hosted gates remain open. Deployment and full CI are recorded separately after the source push.
+
 ### Two more options · Ready for owner design review; full CI open
 
 - [Try Rhizome](https://natura-synth-g06vrn9ii-campus-chaos.vercel.app/?design=rhizome) · [Try Strata](https://natura-synth-g06vrn9ii-campus-chaos.vercel.app/?design=strata) — Vercel sign-in required. Deployment `dpl_9Wz6Ye3FVqFeW7Wcf5ajZRTL7Jak` is Ready / Preview at source `824a2a6a01d56463fba4aa0094a6d54f12fb206e`, with successful Vercel status for that source. Anonymous HTTPS retains the normal SSO redirect. Full authenticated hosted automation remains open; no bypass credential or access-setting change was used.

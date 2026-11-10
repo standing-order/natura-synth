@@ -3,10 +3,11 @@ import {parameters} from '../../web/src/generated/parameters';
 import {preparePanel,flipPower,settings,closeOverlays,deck} from './panel-helpers';
 import {oscillatorStudies} from '../../web/src/ui/oscillator-studies';
 
-for(const {id:design} of oscillatorStudies)test.describe(design,()=>{
+const cases=[...oscillatorStudies.map(study=>({...study,appearance:'dark'})),{id:'strata',name:'Strata light',appearance:'light'}];
+for(const {id:design,appearance} of cases)test.describe(design+' '+appearance,()=>{
 
 test('organic controls keep native gestures, engine values and modulation during comparison',async({page})=>{
-  await preparePanel(page);await page.goto('/?design='+design);await flipPower(page);
+  await preparePanel(page);await page.goto('/?design='+design+'&appearance='+appearance);await flipPower(page);
   const bank=page.getByRole('region',{name:'Oscillator bank',exact:true});
   const width=bank.locator('[data-parameter="osc1.width"] input[type="range"]');
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
@@ -35,7 +36,7 @@ test('organic controls keep native gestures, engine values and modulation during
 });
 
 test('organic controls fit the section at supported zooms and remain legible in high contrast',async({page})=>{
-  await preparePanel(page);await page.goto('/?design='+design);
+  await preparePanel(page);await page.goto('/?design='+design+'&appearance='+appearance);
   await expect(page.locator('.organic-oscillators .parameter')).toHaveCount(14);
   const labelContrasts=await page.locator('.organic-oscillators').evaluate(bank=>{
     const luminance=(color:string)=>{
@@ -51,7 +52,7 @@ test('organic controls fit the section at supported zooms and remain legible in 
     await expect.poll(async()=>(await page.getByTestId('instrument').boundingBox())!.width).toBe(viewport.width);
     const issues=await page.locator('.organic-oscillators').evaluate(bank=>{
       const bounds=bank.getBoundingClientRect(),scale=bounds.width/360;
-      return Array.from(bank.querySelectorAll('input,select')).flatMap(node=>{
+      return Array.from(bank.querySelectorAll('input,select,.appearance-switch')).flatMap(node=>{
         const r=node.getBoundingClientRect();return r.width<24*scale-.1||r.height<24*scale-.1||r.left<bounds.left-.1||r.right>bounds.right+.1||r.top<bounds.top-.1||r.bottom>bounds.bottom+.1?[node.getAttribute('aria-label')]:[];
       });
     });expect(issues).toEqual([]);
@@ -62,4 +63,25 @@ test('organic controls fit the section at supported zooms and remain legible in 
   expect(await page.locator('.organic-oscillators').evaluate(node=>getComputedStyle(node).backgroundColor)).toBe('rgb(0, 0, 0)');
   const motion=await page.locator('.organic-oscillators *').evaluateAll(nodes=>nodes.filter(node=>getComputedStyle(node).animationName!=='none').length);expect(motion).toBe(0);
 });
+});
+
+test('Strata light mode preserves live controls and modulation, persists, and honors explicit links',async({page})=>{
+  await preparePanel(page);await page.goto('/?design=strata&appearance=dark');await flipPower(page);
+  const bank=page.getByRole('region',{name:'Oscillator bank',exact:true});
+  const mode=bank.getByRole('switch',{name:'Strata light mode',exact:true});
+  const width=bank.locator('[data-parameter="osc1.width"] input[type="range"]');
+  await width.fill('.35');await deck(page,'MOD');
+  await page.getByRole('button',{name:'LFO 1 source jack',exact:true}).dragTo(width);
+  const value=await width.inputValue();
+  await mode.click();await expect(mode).toHaveAttribute('aria-checked','true');
+  await expect(bank).toHaveAttribute('data-appearance','light');await expect(width).toHaveValue(value);
+  await expect(bank.locator('[data-parameter="osc1.width"] .mod-live')).toHaveAttribute('visibility','visible');
+  await expect(page).toHaveURL(/appearance=light/);
+  await settings(page);await page.getByRole('combobox',{name:'Strata appearance',exact:true}).selectOption('dark');await closeOverlays(page);
+  await expect(mode).toHaveAttribute('aria-checked','false');await expect(width).toHaveValue(value);
+  await mode.focus();await mode.press('Space');await expect(mode).toHaveAttribute('aria-checked','true');
+  await page.goto('/?design=strata');await expect(mode).toHaveAttribute('aria-checked','true');
+  await page.reload();await expect(mode).toHaveAttribute('aria-checked','true');
+  await page.goto('/?design=strata&appearance=dark');await expect(mode).toHaveAttribute('aria-checked','false');
+  await page.goto('/?design=strata&appearance=light');await expect(mode).toHaveAttribute('aria-checked','true');
 });

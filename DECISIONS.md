@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## 2026-11-09 · Strata selected, with dark and light appearances
+
+The owner selected Strata and requested a light-mode option. Treat Strata as the chosen visual direction. Add a limestone/sage light palette to the same oscillator geometry, faceted caps, mineral veins and contours; retain the dark jade palette. Keep the scope to the oscillator review until the pair is reviewed for a wider rollout. Earlier concepts remain available for comparison rather than being treated as competing defaults. No M7 or Phase 2 work is authorized by this selection.
+
+Use a labeled, keyboard-operable Dark/Light switch on the section and a synchronized Strata appearance setting. Persist appearance with existing UI preferences; explicit appearance links override that preference. Update the shareable review URL when the selected concept or appearance changes. These are UI preferences, never engine parameters or patch data. Both modes retain the same native controls and modulation nodes, with a separate High Contrast override. Palette values remain in `brand/tokens.json`; no dependency, animation loop, sound, clock or parameter-schema change.
+
 ## 2026-11-09 · Two additional oscillator directions
 
 The owner requested two further options after reviewing the first study. Keep Canopy intact as a selectable starting point, add Rhizome (light/open roots/seed caps) and Strata (dark jade/mineral contours/faceted caps), and expose in-place switching in review Settings. The routes remain opt-in and affect one section. Original SVG/CSS is sufficient; no Higgsfield generation, asset download, font or package dependency is required. All parameter and engine state stays in the existing bridge.

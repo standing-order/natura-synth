@@ -1,9 +1,9 @@
 <script lang="ts">
   import type {ComponentProps} from 'svelte';
   import ControlBank from './ControlBank.svelte';
-  import type {OscillatorStudy} from './oscillator-studies';
-  type Props = Pick<ComponentProps<typeof ControlBank>, 'values'|'change'|'begin'|'end'|'configure'|'assign'|'registerMod'> & {organic?:boolean;variant?:OscillatorStudy};
-  let {values,change,begin,end,configure,assign,registerMod,organic=false,variant='organic'}:Props=$props();
+  import type {OscillatorStudy,OscillatorAppearance} from './oscillator-studies';
+  type Props = Pick<ComponentProps<typeof ControlBank>, 'values'|'change'|'begin'|'end'|'configure'|'assign'|'registerMod'> & {organic?:boolean;variant?:OscillatorStudy;appearance:OscillatorAppearance;changeAppearance:(appearance:OscillatorAppearance)=>void};
+  let {values,change,begin,end,configure,assign,registerMod,organic=false,variant='strata',appearance,changeAppearance}:Props=$props();
   const rows = [
     ['osc1.range','osc1.shape','osc1.width','osc1.fm'],
     ['osc2.range','osc2.tune','osc2.shape','osc2.width','osc2.sync'],
@@ -11,9 +11,9 @@
   ];
 </script>
 
-<section class="hardware-section oscillator-bank" class:organic-oscillators={organic} data-study={organic?variant:'classic'} aria-label="Oscillator bank">
+<section class="hardware-section oscillator-bank" class:organic-oscillators={organic} data-study={organic?variant:'classic'} data-appearance={variant==='strata'?appearance:undefined} aria-label="Oscillator bank">
   {#if organic}
-    <div class="growth-header"><span class="growth-kicker">{variant==='rhizome'?'RHIZOME / SOUND SOURCE':variant==='strata'?'STRATA / SOUND SOURCE':'SOUND SOURCE'}</span><h2>Oscillators</h2><span class="growth-count">01—03</span></div>
+    <div class="growth-header"><span class="growth-kicker">{variant==='rhizome'?'RHIZOME / SOUND SOURCE':variant==='strata'?'STRATA / SOUND SOURCE':'SOUND SOURCE'}</span><h2>Oscillators</h2>{#if variant==='strata'}<button class="appearance-switch" role="switch" aria-label="Strata light mode" aria-checked={appearance==='light'} onclick={()=>changeAppearance(appearance==='light'?'dark':'light')}>{appearance==='light'?'LIGHT':'DARK'}</button>{:else}<span class="growth-count">01—03</span>{/if}</div>
     {#if variant==='rhizome'}
       <svg class="growth-spine rhizome-roots" viewBox="0 0 360 380" preserveAspectRatio="none" aria-hidden="true">
         <path class="root-shadow" d="M12 379C40 336 8 299 27 258S12 193 25 157S12 84 31 51"/>

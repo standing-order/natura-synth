@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-10T01:57:37.706Z",
-  "method": "Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original and three studies share the same engine state. Four full-panel 100% captures, four 200% section captures, and a comparison of actual Rhizome/Strata section captures. Owner visual approval pending.",
+  "date": "2026-11-10T02:15:30.227Z",
+  "method": "Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original, three studies and Strata light share the same engine state. Five full-panel 100% captures, five 200% section captures, Rhizome/Strata comparison, and Strata dark/light comparison. Strata is the selected direction; light-mode visual review is pending.",
   "engineSha256": "d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1",
   "captures": [
     {
       "file": "organic-context-100.png",
-      "sha256": "dc030fc31fdf1a9b10764b8987f696bfb97f6b6b11f9fd9c12daf46b7bda7177"
+      "sha256": "73addcbb07a4d0d0cbf90fcb1790b458b31b7f3b0b7ffc3d2aefd20bd96fe8b0"
     },
     {
       "file": "organic-section-200.png",
@@ -21,11 +21,19 @@
     },
     {
       "file": "strata-context-100.png",
-      "sha256": "4c455d2982a6b3454baccba15caf20f247d8fbd5150dad150dd2cf73ca68f08c"
+      "sha256": "0120eb959d6136865676def09d249f414715a5191c0aacabb8f468192471f9f0"
     },
     {
       "file": "strata-section-200.png",
-      "sha256": "95eda79be96e621fd3cf0aecf39cf016625880378abc0b51942a82b6cbf3bc7b"
+      "sha256": "a6fd9a3a9664f584f58a3fda48431c035272e1bc67a1d784465f7e2d5433ef60"
+    },
+    {
+      "file": "strata-light-context-100.png",
+      "sha256": "18731ef2ae157533bc2e9d5306854e6ddb98b293e828087396eee7e39f930d31"
+    },
+    {
+      "file": "strata-light-section-200.png",
+      "sha256": "5b2393bc1971ba1e39cca21b10f9ac4aeb7eb5c31ade44ed5e85060e39bb3bf2"
     },
     {
       "file": "original-context-100.png",
@@ -37,7 +45,11 @@
     },
     {
       "file": "two-options.png",
-      "sha256": "fe37f6a078d2bb95726b236028b8e270e1a46310b5b34b821c3a8d73da863445"
+      "sha256": "867badc2ecbd973a8c42103d2626c5df29eb154c00b0ba9e204a38f4bb20655a"
+    },
+    {
+      "file": "strata-modes.png",
+      "sha256": "579ca4fbf3a8e445bc91d4135ae0eee819630d7770eb0721b0f09a7f6b8745ea"
     }
   ]
 }

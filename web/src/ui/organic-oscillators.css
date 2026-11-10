@@ -88,8 +88,15 @@
 [data-study="strata"] .botanical-art .value-leaf {fill:var(--color-active);}
 [data-study="strata"] .botanical-art .seed-pointer {stroke-width:var(--size-rule);}
 [data-study="strata"] .hardware.parameter label>span {font:600 var(--size-legend) var(--font-body);letter-spacing:var(--size-labelTrack);}
+.instrument .organic-oscillators[data-study="strata"][data-appearance="light"] {
+  --organic-ground:var(--strataLight-ground);--organic-surface:var(--strataLight-surface);--organic-pod-light:var(--strataLight-pod-light);--organic-atmosphere:var(--strataLight-atmosphere);--organic-shadow:var(--strataLight-shadow);
+  --organic-ink:var(--strataLight-ink);--organic-muted:var(--strataLight-muted);--organic-signal:var(--strataLight-signal);--organic-vine:var(--strataLight-vine);--organic-vine-dim:var(--strataLight-vine-dim);--organic-line:var(--strataLight-line);
+  --organic-stone-light:var(--strataLight-stone-light);--organic-stone-dark:var(--strataLight-stone-dark);--organic-stone-edge:var(--strataLight-stone-edge);
+}
+.instrument .organic-oscillators .appearance-switch {position:absolute;right:var(--space-sm);bottom:var(--space-sm);height:var(--size-hit);min-height:var(--size-hit);padding:0 var(--space-sm);font:var(--size-scale) var(--font-mono);color:var(--color-text);border:var(--size-rule) solid var(--color-line);border-radius:var(--radius-button);background:var(--color-raised);}
 .study-settings {display:flex;gap:var(--space-xl);align-items:center;margin:var(--space-lg) 0;}
 .study-settings>label {flex:1;}
 [data-theme="highContrast"] .instrument .organic-oscillators {--color-panel:var(--organic-hc-ground);--color-raised:var(--organic-hc-ground);--color-skirt:var(--organic-hc-ground);--color-text:var(--organic-hc-ink);--color-muted:var(--organic-hc-ink);--color-active:var(--organic-hc-signal);--color-mod:var(--organic-hc-signal);--color-line:var(--organic-hc-line);--organic-surface:var(--organic-hc-ground);--organic-pod-light:var(--organic-hc-ground);--organic-stone-light:var(--organic-hc-ground);--organic-stone-dark:var(--organic-hc-ground);--organic-stone-edge:var(--organic-hc-line);--organic-vine-dim:var(--organic-hc-line);background:var(--color-panel);}
 [data-theme="highContrast"] .root-shadow {display:none;}
 [data-theme="highContrast"] .terrain-line,[data-theme="highContrast"] .fine-root {display:none;}
+[data-theme="highContrast"] .instrument .organic-oscillators[data-study="strata"][data-appearance="light"] {--organic-surface:var(--organic-hc-ground);--organic-pod-light:var(--organic-hc-ground);--organic-stone-light:var(--organic-hc-ground);--organic-stone-dark:var(--organic-hc-ground);--organic-stone-edge:var(--organic-hc-line);--organic-vine-dim:var(--organic-hc-line);}
