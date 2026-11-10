@@ -1,68 +1,68 @@
 {
-  "date": "2026-11-10T05:34:04.678Z",
-  "sourceCommit": "879a5861df1f3c79c504f489db0a9f275363e6d3",
+  "date": "2026-11-10T06:40:00.333Z",
+  "sourceCommit": "960f701b6dee687a74496621f114a9837e7aa7d0",
   "hardware": "Apple M3",
   "platform": "darwin",
   "architecture": "arm64",
-  "nativeRendererSha256": "f694df92c6475f654f14a7a1f2176aa53697bc599a69c4a99272f2e8eb0e5b01",
+  "nativeRendererSha256": "d15d8abe73d1ca2909959e2258519d612fd74fea2a2c753cab6bcf79a858ddb7",
   "methodology": "Three sequential native process-CPU/audio trials per workload, 48 kHz, High 4x, seed 123, 10 audio seconds warm-up plus 60 measured seconds. No concurrent task browser tests, builds or renders. Full FX uses the musical 4-to-8-voice sequencer fixture, not constant held-eight processing. M1 and prior UI CPU acceptance remain open.",
   "results": [
     {
       "name": "Mono",
-      "medianOneCorePercent": 2.39395,
+      "medianOneCorePercent": 2.40204,
       "trials": [
         {
           "audioSeconds": 60,
           "warmupSeconds": 10,
-          "renderSeconds": 1.45321,
-          "cpuSeconds": 1.43894,
-          "oneCorePercent": 2.39823,
+          "renderSeconds": 1.59702,
+          "cpuSeconds": 1.46881,
+          "oneCorePercent": 2.44801,
           "oversampling": 4
         },
         {
           "audioSeconds": 60,
           "warmupSeconds": 10,
-          "renderSeconds": 1.43152,
-          "cpuSeconds": 1.42804,
-          "oneCorePercent": 2.38007,
+          "renderSeconds": 1.44906,
+          "cpuSeconds": 1.44122,
+          "oneCorePercent": 2.40204,
           "oversampling": 4
         },
         {
           "audioSeconds": 60,
           "warmupSeconds": 10,
-          "renderSeconds": 1.44051,
-          "cpuSeconds": 1.43637,
-          "oneCorePercent": 2.39395,
+          "renderSeconds": 1.42641,
+          "cpuSeconds": 1.42127,
+          "oneCorePercent": 2.36878,
           "oversampling": 4
         }
       ]
     },
     {
       "name": "Full FX musical sequence",
-      "medianOneCorePercent": 21.5306,
+      "medianOneCorePercent": 21.6012,
       "trials": [
         {
           "audioSeconds": 60,
           "warmupSeconds": 10,
-          "renderSeconds": 12.9801,
-          "cpuSeconds": 12.9013,
-          "oneCorePercent": 21.5021,
+          "renderSeconds": 13.1662,
+          "cpuSeconds": 12.933,
+          "oneCorePercent": 21.555,
           "oversampling": 4
         },
         {
           "audioSeconds": 60,
           "warmupSeconds": 10,
-          "renderSeconds": 12.9602,
-          "cpuSeconds": 12.9184,
-          "oneCorePercent": 21.5306,
+          "renderSeconds": 13.1065,
+          "cpuSeconds": 12.9607,
+          "oneCorePercent": 21.6012,
           "oversampling": 4
         },
         {
           "audioSeconds": 60,
           "warmupSeconds": 10,
-          "renderSeconds": 13.2275,
-          "cpuSeconds": 13.0011,
-          "oneCorePercent": 21.6684,
+          "renderSeconds": 13.7226,
+          "cpuSeconds": 13.2352,
+          "oneCorePercent": 22.0586,
           "oversampling": 4
         }
       ]

@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "f842a1b550d0971b92c397a587b5289165faad74",
+  "purpose": "Functional M7 verification; visual direction remains provisional.",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "pageErrors": [],
+  "files": [
+    {
+      "file": "song.png",
+      "sha256": "dcdaa45d0941fda34597ab5e59bf76c3cf5b9a1b49ebcb1b133131197e41c01c"
+    },
+    {
+      "file": "piano-roll.png",
+      "sha256": "1d687167791601bfba9c8314686ee20137b89512e6a6d16edf0dfe9859e75e35"
+    },
+    {
+      "file": "capture.png",
+      "sha256": "068ac26e2b2aa1bfe81325d7c826e3c6ecaa6352a73a18a41a996712eae6cdc7"
+    }
+  ]
+}
