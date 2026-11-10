@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## 2026-11-09 · Two additional oscillator directions
+
+The owner requested two further options after reviewing the first study. Keep Canopy intact as a selectable starting point, add Rhizome (light/open roots/seed caps) and Strata (dark jade/mineral contours/faceted caps), and expose in-place switching in review Settings. The routes remain opt-in and affect one section. Original SVG/CSS is sufficient; no Higgsfield generation, asset download, font or package dependency is required. All parameter and engine state stays in the existing bridge.
+
+A visual capture exposed inherited cream label text on Rhizome's light ground even though its token contrast tests passed. Set the section's actual text color explicitly and add a browser measurement of computed label/background contrast. The corrected capture and final browser checks must pass; palette-only assertions are insufficient evidence of rendered contrast.
+
+Preserve the previous source f82c34c CI result: native and soak succeed; verify has 125/126 browser checks passing. WebKit's paused-UI shared-ring MIDI test reports a maximum timestamp lead of 505.798820861678 ms against its 252.90249433106575 ms limit. No cause is established and no MIDI threshold or engine logic is changed for this visual iteration. Full CI/reference acceptance and M6 visual approval remain open.
+
 ## 2026-11-09 · One organic oscillator study during M6 review
 
 The owner clarified that the linked external design system is directional, not a system to adopt wholesale, and authorized one section. Keep this experiment opt-in at `/?design=organic` on `codex/organic-oscillator-study`; the normal panel remains available and Settings can switch the oscillator bank in place. This owner instruction permits a scoped visual departure from SPEC 8/9's vintage materials during design review, without approving a wholesale spec/brand replacement. See `docs/DESIGN_STUDY.md`.

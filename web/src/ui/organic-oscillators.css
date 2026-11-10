@@ -4,6 +4,7 @@
   --color-text:var(--organic-ink);--color-muted:var(--organic-muted);--color-active:var(--organic-signal);--color-mod:var(--organic-vine);--color-line:var(--organic-line);
   padding:var(--space-lg) var(--space-sm) var(--space-sm);border-right:var(--size-rule) solid var(--color-line);
   background:radial-gradient(ellipse at top left,var(--organic-atmosphere),transparent),var(--color-panel);
+  color:var(--color-text);
   isolation:isolate;
 }
 .organic-oscillators .growth-header {position:relative;height:var(--organic-header);padding-left:var(--organic-inset);}
@@ -54,5 +55,41 @@
 .organic-oscillators .switch-label input:checked+svg circle {fill:var(--color-active);}
 .organic-oscillators .hardware .switch-label .on-label {font-size:var(--organic-value-size);line-height:1;}
 .organic-oscillators .hardware .configure-control {top:var(--space-lg);right:calc(var(--space-sm) * -1);background:var(--color-panel);}
+.instrument .organic-oscillators[data-study="rhizome"] {
+  --organic-ground:var(--rhizome-ground);--organic-surface:var(--rhizome-surface);--organic-pod-light:var(--rhizome-pod-light);--organic-atmosphere:var(--rhizome-atmosphere);--organic-shadow:var(--rhizome-shadow);
+  --organic-ink:var(--rhizome-ink);--organic-muted:var(--rhizome-muted);--organic-signal:var(--rhizome-signal);--organic-vine:var(--rhizome-vine);--organic-vine-dim:var(--rhizome-vine-dim);--organic-line:var(--rhizome-line);
+  --organic-stone-light:var(--rhizome-stone-light);--organic-stone-dark:var(--rhizome-stone-dark);--organic-stone-edge:var(--rhizome-stone-edge);--organic-seed-radius:var(--rhizome-seed-radius);
+}
+.organic-oscillators[data-study="rhizome"] .oscillator-row:before {background:none;border:0;}
+.instrument [data-study="rhizome"] .growth-header h2 {font:400 var(--size-title) var(--font-body);letter-spacing:normal;}
+[data-study="rhizome"] .growth-count {bottom:var(--space-sm);}
+[data-study="rhizome"] .root-shadow {stroke-width:var(--size-focus);}
+[data-study="rhizome"] .root-stem {stroke-width:var(--size-focus);}
+[data-study="rhizome"] .root-branch {stroke:var(--organic-vine-dim);}
+[data-study="rhizome"] .fine-root {stroke:var(--organic-line);}
+[data-study="rhizome"] .oscillator-number {border:0;background:var(--color-panel);font:500 var(--size-preset) var(--font-display);}
+[data-study="rhizome"] .hardware.parameter label>span {font:400 var(--size-section) var(--font-body);text-transform:lowercase;}
+[data-study="rhizome"] .botanical-art .stone-base {stroke:none;}
+[data-study="rhizome"] .botanical-art .stone-highlight {stroke:var(--organic-ground);}
+[data-study="rhizome"] .botanical-art .seed-pointer {stroke-width:var(--size-rule);}
+.instrument .organic-oscillators[data-study="strata"] {
+  --organic-ground:var(--strata-ground);--organic-surface:var(--strata-surface);--organic-pod-light:var(--strata-pod-light);--organic-atmosphere:var(--strata-atmosphere);--organic-shadow:var(--strata-shadow);
+  --organic-ink:var(--strata-ink);--organic-muted:var(--strata-muted);--organic-signal:var(--strata-signal);--organic-vine:var(--strata-vine);--organic-vine-dim:var(--strata-vine-dim);--organic-line:var(--strata-line);
+  --organic-stone-light:var(--strata-stone-light);--organic-stone-dark:var(--strata-stone-dark);--organic-stone-edge:var(--strata-stone-edge);--organic-pod-radius:var(--strata-pod-radius);--organic-pod-radius-alt:var(--strata-pod-radius-alt);--organic-seed-radius:var(--strata-seed-radius);
+}
+.instrument [data-study="strata"] .growth-header h2 {text-transform:uppercase;font:500 var(--size-heading) var(--font-display);letter-spacing:var(--size-labelTrack);}
+[data-study="strata"] .growth-kicker {color:var(--color-mod);}
+[data-study="strata"] .oscillator-row:before {background:linear-gradient(var(--organic-surface),var(--color-panel));}
+[data-study="strata"] .terrain-line {stroke:var(--organic-line);stroke-width:var(--size-rule);}
+[data-study="strata"] .mineral-vein {stroke:var(--color-mod);stroke-width:var(--size-rule);}
+[data-study="strata"] .crystal-tip {fill:var(--color-mod);}
+[data-study="strata"] .mineral-facets {fill:none;stroke:var(--organic-line);stroke-width:var(--size-rule);}
+[data-study="strata"] .botanical-art .value-arc {stroke:var(--color-active);stroke-width:var(--size-rule);}
+[data-study="strata"] .botanical-art .value-leaf {fill:var(--color-active);}
+[data-study="strata"] .botanical-art .seed-pointer {stroke-width:var(--size-rule);}
+[data-study="strata"] .hardware.parameter label>span {font:600 var(--size-legend) var(--font-body);letter-spacing:var(--size-labelTrack);}
+.study-settings {display:flex;gap:var(--space-xl);align-items:center;margin:var(--space-lg) 0;}
+.study-settings>label {flex:1;}
 [data-theme="highContrast"] .instrument .organic-oscillators {--color-panel:var(--organic-hc-ground);--color-raised:var(--organic-hc-ground);--color-skirt:var(--organic-hc-ground);--color-text:var(--organic-hc-ink);--color-muted:var(--organic-hc-ink);--color-active:var(--organic-hc-signal);--color-mod:var(--organic-hc-signal);--color-line:var(--organic-hc-line);--organic-surface:var(--organic-hc-ground);--organic-pod-light:var(--organic-hc-ground);--organic-stone-light:var(--organic-hc-ground);--organic-stone-dark:var(--organic-hc-ground);--organic-stone-edge:var(--organic-hc-line);--organic-vine-dim:var(--organic-hc-line);background:var(--color-panel);}
 [data-theme="highContrast"] .root-shadow {display:none;}
+[data-theme="highContrast"] .terrain-line,[data-theme="highContrast"] .fine-root {display:none;}

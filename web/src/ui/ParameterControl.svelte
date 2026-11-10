@@ -4,8 +4,9 @@
   import type { ParameterId } from '../generated/parameters';
   import {tokens} from '../generated/tokens';
   import {knobArc,knobPoint} from './geometry';
+  import type {OscillatorStudy} from './oscillator-studies';
   type Definition = { id: ParameterId; name: string;shortName?:string; min: number; max: number; default:number;kind: string; step?:number; unit: string; skew: number; scale?: string; description: string; tip: string; options?: readonly {value: number; label: string}[]; marks?: readonly string[] };
-  let { parameter, value, change, begin, end,configure,assign,numeric=false,revision=0,disabled=false,presentation='slider',size='m',label,botanical=false }: { parameter: Definition; value: number; change: (value: number) => void; begin: () => void; end: () => void;configure?:()=>void;assign?:(source:number)=>void;numeric?:boolean;revision?:number;disabled?:boolean;presentation?:'slider'|'knob';size?:'l'|'m'|'s';label?:string;botanical?:boolean } = $props();
+  let { parameter, value, change, begin, end,configure,assign,numeric=false,revision=0,disabled=false,presentation='slider',size='m',label,botanical=false,botanicalVariant='organic' }: { parameter: Definition; value: number; change: (value: number) => void; begin: () => void; end: () => void;configure?:()=>void;assign?:(source:number)=>void;numeric?:boolean;revision?:number;disabled?:boolean;presentation?:'slider'|'knob';size?:'l'|'m'|'s';label?:string;botanical?:boolean;botanicalVariant?:OscillatorStudy } = $props();
   const uid=$props.id();
   let normalized = $derived(parameter.scale==='log'?Math.log(value/parameter.min)/Math.log(parameter.max/parameter.min):((value-parameter.min)/(parameter.max-parameter.min))**parameter.skew);
   let position = $derived(normalized*100);
@@ -44,12 +45,23 @@
     <path class="detent-track" d={knobArc(0,1)}/>
     <path class="value-arc" d={knobArc(0,normalized)}/>
     {#each [.16,.40,.65,.88] as at}
-      {#if normalized>=at}{@const point=knobPoint(at)}<path class="value-leaf" d="M0 0C-5-1-7-6-6-9C0-8 3-4 0 0Z" transform={'translate('+point.x+' '+point.y+') rotate('+(-135+at*270)+')'}/>{/if}
+      {#if normalized>=at}{@const point=knobPoint(at)}<path class="value-leaf" d={botanicalVariant==='strata'?'M0 0L-4-3L-5-8L0-5Z':'M0 0C-5-1-7-6-6-9C0-8 3-4 0 0Z'} transform={'translate('+point.x+' '+point.y+') rotate('+(-135+at*270)+')'}/>{/if}
     {/each}
-    <path class="stone-base" d="M32 11C44 9 54 19 54 32C56 45 46 56 33 56C19 58 9 47 10 34C8 21 18 12 32 11Z"/>
-    <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M32 10C43 8 52 18 52 30C54 42 45 53 33 53C20 55 11 45 12 32C10 20 19 11 32 10Z"/>
-    <path class="stone-highlight" d="M17 24Q20 15 29 15"/>
-    <g transform={'rotate('+(-135+normalized*270)+' 32 32)'}><path class="seed-pointer" d="M32 34Q30 26 32 17"/><path class="seed-tip" d="M32 23C26 22 26 17 27 15C32 15 35 20 32 23Z"/></g>
+    {#if botanicalVariant==='rhizome'}
+      <path class="stone-base" d="M30 12C46 14 55 27 51 40C46 54 31 59 19 53C5 44 10 27 17 18C21 13 26 10 30 12Z"/>
+      <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M30 9C46 11 54 24 50 37C45 51 30 56 18 50C4 41 9 24 16 15C21 10 26 7 30 9Z"/>
+      <path class="stone-highlight" d="M17 28C18 19 25 14 32 14M44 36Q41 44 34 46"/>
+    {:else if botanicalVariant==='strata'}
+      <path class="stone-base" d="M18 13L36 10Q39 10 42 13L53 24L56 40Q56 43 53 46L42 55L23 57Q20 57 18 54L9 42L9 27Q9 23 12 20Z"/>
+      <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M18 10L36 7Q39 7 42 10L51 21L54 37Q54 40 51 43L40 52L23 54Q20 54 18 51L9 39L9 24Q9 20 12 17Z"/>
+      <path class="mineral-facets" d="M18 10L23 25L9 39M23 25L43 31L51 21M43 31L40 52M23 25L23 54M43 31L54 37"/>
+      <path class="stone-highlight" d="M15 19L21 14L34 12"/>
+    {:else}
+      <path class="stone-base" d="M32 11C44 9 54 19 54 32C56 45 46 56 33 56C19 58 9 47 10 34C8 21 18 12 32 11Z"/>
+      <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M32 10C43 8 52 18 52 30C54 42 45 53 33 53C20 55 11 45 12 32C10 20 19 11 32 10Z"/>
+      <path class="stone-highlight" d="M17 24Q20 15 29 15"/>
+    {/if}
+    <g transform={'rotate('+(-135+normalized*270)+' 32 32)'}><path class="seed-pointer" d={botanicalVariant==='strata'?'M32 35V17':'M32 34Q30 26 32 17'}/>{#if botanicalVariant==='strata'}<circle class="seed-tip" cx="32" cy="17" r="2"/>{:else}<path class="seed-tip" d="M32 23C26 22 26 17 27 15C32 15 35 20 32 23Z"/>{/if}</g>
   </svg>
 {/snippet}
 <div bind:this={root} class="parameter" class:hardware={presentation==='knob'} class:dragging data-size={size} data-parameter={parameter.id}
@@ -62,7 +74,7 @@
   {#if configure}<button class="configure-control" aria-label={'Configure '+parameter.name} onclick={configure}>•••</button>{/if}
   {#if parameter.kind === 'switch'}
     <label class="switch-label"><input type="checkbox" {disabled} aria-label={parameter.name} checked={value>0.5} onchange={(e)=>{begin();change(e.currentTarget.checked?parameter.max:parameter.min);end();}} />
-      {#if botanical}<svg class="switch-art botanical-switch" viewBox="0 0 40 40" aria-hidden="true"><path class="switch-pod" d="M8 10C17 7 33 9 35 18C38 29 24 31 13 30C2 31 1 14 8 10Z"/><path class="switch-stem" d="M9 22Q20 17 31 19"/><circle cx={value>.5?28:12} cy="20" r="6"/></svg>{:else}<svg class="switch-art" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="1" width="38" height="22" rx="3" /><path d={value>.5?'M3 3H37V11H3Z':'M3 13H37V21H3Z'} /><circle cx={value>0.5?28:12} cy="12" r="7" /></svg>{/if}
+      {#if botanical}<svg class="switch-art botanical-switch" viewBox="0 0 40 40" aria-hidden="true"><path class="switch-pod" d={botanicalVariant==='strata'?'M8 10L29 8L37 18L32 30L10 32L3 23Z':'M8 10C17 7 33 9 35 18C38 29 24 31 13 30C2 31 1 14 8 10Z'}/><path class="switch-stem" d="M9 22Q20 17 31 19"/><circle cx={value>.5?28:12} cy="20" r="6"/></svg>{:else}<svg class="switch-art" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="1" width="38" height="22" rx="3" /><path d={value>.5?'M3 3H37V11H3Z':'M3 13H37V21H3Z'} /><circle cx={value>0.5?28:12} cy="12" r="7" /></svg>{/if}
       <span>{legend}</span><span class="on-label" aria-hidden="true">{value>.5?'ON':'OFF'}</span>
     </label>
   {:else if parameter.options}

@@ -2,6 +2,14 @@
 
 ## Organic oscillator study · Owner design review
 
+### Two more options · Local checks complete, preview build next
+
+The owner requested two further directions. **Rhizome** uses warm bone/forest ink, exposed roots and seed caps; **Strata** uses dark jade, mineral facets and topographic contours. The original Canopy concept stays selectable. Direct routes are `/?design=rhizome` and `/?design=strata`; review Settings switches all three designs and the original without resetting parameters or modulation. No DSP, clock, parameter-schema or dependency change. All 14 controls remain available.
+
+Final local verification: **24/24 browser checks** across Chromium, installed Chrome, Firefox and WebKit; **30 unit checks**, production build and zero Svelte/TypeScript errors or warnings. Browser checks measure actual rendered label contrast, gestures, typed/reset/keyboard control, shared-engine modulation, cross-concept switching, hit bounds, 75–200% Fit, High Contrast and reduced motion. Lowest tested text/background palette contrast is **5.45523:1 Rhizome / 6.14375:1 Strata**. Nine captures and hashes exist in `docs/screens/organic-study/`, including `two-options.png`; capture has zero page errors. No new CPU acceptance is claimed; M1 and the existing UI-performance gates remain open.
+
+The preceding f82c34c [CI run](https://github.com/standing-order/natura-synth/actions/runs/42736185930) finished after its earlier report: native and soak pass, verify retains one WebKit paused-UI MIDI lead failure (**505.79882 ms**, limit **252.90249 ms**), with **125/126** browser checks passing. Its failure remains recorded; no threshold is relaxed. Current visual approval and full CI acceptance remain open.
+
 On 2026-11-09 the owner supplied an external design direction, clarified that it should be used selectively, and authorized one section. Branch: `codex/organic-oscillator-study`. This is part of M6 visual review; it does not close M6 or start M7/Phase 2.
 
 - [Open the design study](https://natura-synth-r14htm38m-campus-chaos.vercel.app/?design=organic) — deployment `dpl_Cy62sCnbff51neGKEBn71hDqakVB`, Ready / Preview at source `f82c34ca0e3bb52124ac2796ec0f101f8ab4e89d`. GitHub's Vercel status succeeds for that exact source. Anonymous HTTPS reaches the existing Vercel SSO gate (302); full authenticated hosted browser automation is still open. No bypass credential, saved authentication or access-setting change was used.

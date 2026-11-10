@@ -2,7 +2,14 @@
 
 The owner supplied a [directional reference](https://claude.ai/artifact/NVHYJVSQpt4nRvUjomAF7r) and requested selective use, then one working section before a wider redesign. This is a Phase 1 design study inside M6 review, not an approved replacement branding system or a new milestone.
 
-Open the branch preview with `/?design=organic`. The oscillator bank alone adopts the study. Settings includes **Organic oscillator study** to compare the original without resetting sound or modulation. The regular URL retains the existing design.
+Open the branch preview with `/?design=organic`, `/?design=rhizome` or `/?design=strata`. The oscillator bank alone adopts the selected study. Settings includes **Oscillator design** to switch between concepts and **Organic oscillator study** to compare the original without resetting sound or modulation. The regular URL retains the existing design.
+
+## Additional options requested by the owner
+
+- **Rhizome:** warm bone and forest ink, open branching roots rather than enclosing cards, seed-shaped caps, lowercase labels and a larger humanist heading. Its pointer and active states use deep green. Lowest tested text/background palette contrast: **5.45523:1**.
+- **Strata:** dark jade, faceted mineral caps, asymmetrical terraces and topographic lines. Fine luminous value arcs and mineral veins provide the electronic edge. Lowest tested text/background palette contrast: **6.14375:1**.
+
+Both are original SVG/CSS using the existing fonts, tokens and native controls. No image-generation connector or generated raster texture was needed. The previous green-pod concept remains available as Canopy. `two-options.png` places the actual 200% Rhizome and Strata section captures side by side, sharing the same engine state.
 
 ## Choices
 
@@ -17,4 +24,4 @@ Open the branch preview with `/?design=organic`. The oscillator bank alone adopt
 
 Look at the section at normal playing size, then its enlarged capture. Judge whether the material, silhouette and botanical structure feel elegant and naturally grown, whether the controls remain clear, and whether the lime accents provide enough electronic precision. The rest of the panel is available as context; visual approval is still open.
 
-Captures and manifest are in `docs/screens/organic-study/`; regenerate with `node tools/capture-organic-study.mjs` against the built preview on port 5174. Listening references remain the unchanged M5 render index. M1/physical-device and UI CPU acceptance stay open; this visual study does not claim a new performance pass.
+Captures and manifest are in `docs/screens/organic-study/`; regenerate with `node tools/capture-organic-study.mjs` against the built preview on port 5174. Nine captures include all three concepts and the original. The browser checks exercise actual computed label contrast in addition to the token palette, native interactions, cross-concept switching and High Contrast at 75–200% Fit. Listening references remain the unchanged M5 render index. M1/physical-device and UI CPU acceptance stay open; this visual study does not claim a new performance pass.

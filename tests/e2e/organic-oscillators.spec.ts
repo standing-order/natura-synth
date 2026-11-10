@@ -1,9 +1,12 @@
 import {test,expect} from '@playwright/test';
 import {parameters} from '../../web/src/generated/parameters';
 import {preparePanel,flipPower,settings,closeOverlays,deck} from './panel-helpers';
+import {oscillatorStudies} from '../../web/src/ui/oscillator-studies';
+
+for(const {id:design} of oscillatorStudies)test.describe(design,()=>{
 
 test('organic controls keep native gestures, engine values and modulation during comparison',async({page})=>{
-  await preparePanel(page);await page.goto('/?design=organic');await flipPower(page);
+  await preparePanel(page);await page.goto('/?design='+design);await flipPower(page);
   const bank=page.getByRole('region',{name:'Oscillator bank',exact:true});
   const width=bank.locator('[data-parameter="osc1.width"] input[type="range"]');
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
@@ -23,12 +26,26 @@ test('organic controls keep native gestures, engine values and modulation during
   await expect(bank).not.toHaveClass(/organic-oscillators/);await expect(width).toHaveValue(before);
   await settings(page);await page.getByRole('checkbox',{name:'Organic oscillator study',exact:true}).check();await closeOverlays(page);
   await expect(bank.locator('[data-parameter="osc1.width"] .mod-live')).toHaveAttribute('visibility','visible');
+  for(const {id} of oscillatorStudies){
+    await settings(page);await page.getByRole('combobox',{name:'Oscillator design',exact:true}).selectOption(id);await closeOverlays(page);
+    await expect(bank).toHaveAttribute('data-study',id);await expect(width).toHaveValue(before);
+    await expect(bank.locator('[data-parameter="osc1.width"] .mod-live')).toHaveAttribute('visibility','visible');
+  }
   expect(errors).toEqual([]);
 });
 
 test('organic controls fit the section at supported zooms and remain legible in high contrast',async({page})=>{
-  await preparePanel(page);await page.goto('/?design=organic');
+  await preparePanel(page);await page.goto('/?design='+design);
   await expect(page.locator('.organic-oscillators .parameter')).toHaveCount(14);
+  const labelContrasts=await page.locator('.organic-oscillators').evaluate(bank=>{
+    const luminance=(color:string)=>{
+      const values=color.match(/[\d.]+/g)!.slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+      return values[0]*.2126+values[1]*.7152+values[2]*.0722;
+    };
+    const bg=luminance(getComputedStyle(bank).backgroundColor);
+    return Array.from(bank.querySelectorAll('.hardware label>span')).map(node=>{const fg=luminance(getComputedStyle(node).color);return(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);});
+  });
+  expect(Math.min(...labelContrasts)).toBeGreaterThanOrEqual(4.5);
   for(const viewport of [{width:960,height:600},{width:1280,height:800},{width:2560,height:1600}]){
     await page.setViewportSize(viewport);
     await expect.poll(async()=>(await page.getByTestId('instrument').boundingBox())!.width).toBe(viewport.width);
@@ -44,4 +61,5 @@ test('organic controls fit the section at supported zooms and remain legible in 
   await page.getByRole('checkbox',{name:'Reduce Motion',exact:true}).check();await closeOverlays(page);
   expect(await page.locator('.organic-oscillators').evaluate(node=>getComputedStyle(node).backgroundColor)).toBe('rgb(0, 0, 0)');
   const motion=await page.locator('.organic-oscillators *').evaluateAll(nodes=>nodes.filter(node=>getComputedStyle(node).animationName!=='none').length);expect(motion).toBe(0);
+});
 });

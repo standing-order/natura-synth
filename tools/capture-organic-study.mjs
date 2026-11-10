@@ -1,6 +1,7 @@
 import {chromium} from '@playwright/test';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {oscillatorStudies} from '../web/src/ui/oscillator-studies.ts';
 const directory='docs/screens/organic-study';mkdirSync(directory,{recursive:true});
 const browser=await chromium.launch();
 const captures=[],errors=[];
@@ -18,15 +19,26 @@ try{
     else await page.screenshot({path:directory+'/'+file,animations:'disabled'});
     captures.push({file,sha256:createHash('sha256').update(readFileSync(directory+'/'+file)).digest('hex')});
   }
-  await capture('organic-context-100.png');
-  await page.setViewportSize({width:2560,height:1600});await capture('organic-section-200.png',true);
-  await page.setViewportSize({width:1280,height:800});
+  for(const {id} of oscillatorStudies){
+    await page.getByRole('button',{name:'Settings',exact:true}).click();
+    await page.getByRole('combobox',{name:'Oscillator design',exact:true}).selectOption(id);
+    await page.getByRole('button',{name:'Close settings',exact:true}).click();
+    await capture(id+'-context-100.png');
+    await page.setViewportSize({width:2560,height:1600});await capture(id+'-section-200.png',true);
+    await page.setViewportSize({width:1280,height:800});
+  }
   await page.getByRole('button',{name:'Settings',exact:true}).click();
   await page.getByRole('checkbox',{name:'Organic oscillator study',exact:true}).uncheck();
   await page.getByRole('button',{name:'Close settings',exact:true}).click();
   await capture('original-context-100.png');
   await page.setViewportSize({width:2560,height:1600});await capture('original-section-200.png',true);
+  const files=['rhizome-section-200.png','strata-section-200.png'].map(file=>readFileSync(directory+'/'+file));
+  const comparison=await browser.newPage({viewport:{width:files[0].readUInt32BE(16)*2,height:files[0].readUInt32BE(20)},deviceScaleFactor:1});
+  await comparison.setContent('<style>body{display:flex;margin:0}img{display:block}</style>'+files.map(buffer=>'<img alt="Oscillator design" src="data:image/png;base64,'+buffer.toString('base64')+'">').join(''));
+  await comparison.locator('img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+  await comparison.screenshot({path:directory+'/two-options.png'});
+  captures.push({file:'two-options.png',sha256:createHash('sha256').update(readFileSync(directory+'/two-options.png')).digest('hex')});
   if(errors.length)throw Error(errors.join('\n'));
 }finally{await browser.close();}
-writeFileSync(directory+'/index.json',JSON.stringify({date:new Date().toISOString(),method:'Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original and study share the same engine state. Two full-panel 100% captures and two 200% section captures. Owner visual approval pending.',engineSha256:createHash('sha256').update(readFileSync('web/public/engine/natura-wasm.wasm')).digest('hex'),captures},null,2)+'\n');
+writeFileSync(directory+'/index.json',JSON.stringify({date:new Date().toISOString(),method:'Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original and three studies share the same engine state. Four full-panel 100% captures, four 200% section captures, and a comparison of actual Rhizome/Strata section captures. Owner visual approval pending.',engineSha256:createHash('sha256').update(readFileSync('web/public/engine/natura-wasm.wasm')).digest('hex'),captures},null,2)+'\n');
 console.log(JSON.stringify({captures:captures.length,directory,errors}));

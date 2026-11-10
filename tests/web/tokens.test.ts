@@ -22,12 +22,14 @@ it('panel regions preserve the specified 1280 by 800 canvas and hit targets',()=
 });
 
 it('the organic oscillator study keeps its text and stone pointer above 4.5:1',()=>{
-  const o=tokens.organic;
   const contrast=(a:string,b:string)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+  for(const palette of [tokens.organic,tokens.rhizome,tokens.strata]){
+  const o={...tokens.organic,...palette};
   for(const text of [o.ink,o.muted,o.signal])for(const bg of [o.ground,o.surface,o['pod-light'],o.atmosphere])expect(contrast(text,bg)).toBeGreaterThanOrEqual(4.5);
   for(const stone of [o['stone-light'],o['stone-dark']])expect(contrast(o.ink,stone)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(o['hc-ink'],o['hc-ground'])).toBeGreaterThanOrEqual(4.5);
   expect(contrast(o['hc-signal'],o['hc-ground'])).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 import {visualFrameSlot} from '../../web/src/ui/geometry';

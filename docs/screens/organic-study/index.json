@@ -1,15 +1,31 @@
 {
-  "date": "2026-11-10T01:28:34.482Z",
-  "method": "Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original and study share the same engine state. Two full-panel 100% captures and two 200% section captures. Owner visual approval pending.",
+  "date": "2026-11-10T01:57:37.706Z",
+  "method": "Built local preview, Chromium, DPR 1, fonts loaded; First Light, POWER on and no held notes; original and three studies share the same engine state. Four full-panel 100% captures, four 200% section captures, and a comparison of actual Rhizome/Strata section captures. Owner visual approval pending.",
   "engineSha256": "d4b89dda37af4bf6aca91f847de1963f54479a8798afb9e2b2127a2d580f82a1",
   "captures": [
     {
       "file": "organic-context-100.png",
-      "sha256": "8c2e12b0535985e875d745f8f44d714931aec9ce6edb3867256b0992743dd17c"
+      "sha256": "dc030fc31fdf1a9b10764b8987f696bfb97f6b6b11f9fd9c12daf46b7bda7177"
     },
     {
       "file": "organic-section-200.png",
-      "sha256": "23a8e3fedfcc491ea3e2a1f6e3c2fe7ef487affe503836e723b190fed7edf3b9"
+      "sha256": "d9b01dd37e3d79add00617c66319500a8d531bf52c35f5622429fcd79c50d6b0"
+    },
+    {
+      "file": "rhizome-context-100.png",
+      "sha256": "abb65dca57dfbecb68f10abc640da03f62449c2560a7af30be8aef5aef74cbac"
+    },
+    {
+      "file": "rhizome-section-200.png",
+      "sha256": "f615d7024ecd1cf7d8ecd2f68a92c604b953a540b1561d138f6991ce6e37cdbe"
+    },
+    {
+      "file": "strata-context-100.png",
+      "sha256": "4c455d2982a6b3454baccba15caf20f247d8fbd5150dad150dd2cf73ca68f08c"
+    },
+    {
+      "file": "strata-section-200.png",
+      "sha256": "95eda79be96e621fd3cf0aecf39cf016625880378abc0b51942a82b6cbf3bc7b"
     },
     {
       "file": "original-context-100.png",
@@ -18,6 +34,10 @@
     {
       "file": "original-section-200.png",
       "sha256": "392fe8dd269404feba2ecc2043b0ca035eff70b8a9e8096db16785102a41c6e1"
+    },
+    {
+      "file": "two-options.png",
+      "sha256": "fe37f6a078d2bb95726b236028b8e270e1a46310b5b34b821c3a8d73da863445"
     }
   ]
 }
