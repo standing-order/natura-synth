@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-10T05:34:04.678Z",
+  "sourceCommit": "879a5861df1f3c79c504f489db0a9f275363e6d3",
+  "hardware": "Apple M3",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "nativeRendererSha256": "f694df92c6475f654f14a7a1f2176aa53697bc599a69c4a99272f2e8eb0e5b01",
+  "methodology": "Three sequential native process-CPU/audio trials per workload, 48 kHz, High 4x, seed 123, 10 audio seconds warm-up plus 60 measured seconds. No concurrent task browser tests, builds or renders. Full FX uses the musical 4-to-8-voice sequencer fixture, not constant held-eight processing. M1 and prior UI CPU acceptance remain open.",
+  "results": [
+    {
+      "name": "Mono",
+      "medianOneCorePercent": 2.39395,
+      "trials": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.45321,
+          "cpuSeconds": 1.43894,
+          "oneCorePercent": 2.39823,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.43152,
+          "cpuSeconds": 1.42804,
+          "oneCorePercent": 2.38007,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 1.44051,
+          "cpuSeconds": 1.43637,
+          "oneCorePercent": 2.39395,
+          "oversampling": 4
+        }
+      ]
+    },
+    {
+      "name": "Full FX musical sequence",
+      "medianOneCorePercent": 21.5306,
+      "trials": [
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 12.9801,
+          "cpuSeconds": 12.9013,
+          "oneCorePercent": 21.5021,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 12.9602,
+          "cpuSeconds": 12.9184,
+          "oneCorePercent": 21.5306,
+          "oversampling": 4
+        },
+        {
+          "audioSeconds": 60,
+          "warmupSeconds": 10,
+          "renderSeconds": 13.2275,
+          "cpuSeconds": 13.0011,
+          "oneCorePercent": 21.6684,
+          "oversampling": 4
+        }
+      ]
+    }
+  ]
+}

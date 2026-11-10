@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {parameters} from '../../web/src/generated/parameters';
 import {preparePanel,flipPower,editor,deck} from './panel-helpers';
 test.beforeEach(async({page})=>{await preparePanel(page);await page.goto('/');await flipPower(page);await editor(page);});
 test('range editing undo piano roll and song chain use the engine',async({page})=>{
@@ -30,4 +31,9 @@ test('a recorded take undoes together and panel knob locks preserve the base val
 });
 test('the M7 listening room decodes both original PCM24 renders',async({page})=>{
   const metrics=JSON.parse(await readFile('web/public/renders/m7/metrics.json','utf8'));await page.goto('/renders/m7/');await expect(page.getByRole('heading',{name:'Advanced sequencer listening room',exact:true})).toBeVisible();const audio=page.locator('audio');await expect(audio).toHaveCount(2);await expect.poll(()=>audio.evaluateAll(nodes=>nodes.filter(node=>node.readyState>=1).length)).toBe(2);const durations=await audio.evaluateAll(nodes=>nodes.map(node=>node.duration));for(let i=0;i<2;i++)expect(durations[i]).toBeCloseTo(metrics.results[i].seconds,3);
+});
+test('panel knob locking reports the eight-slot capacity instead of dropping an edit',async({page})=>{
+  await deck(page,'SEQ');await page.getByRole('checkbox',{name:'Lock selected step with panel knobs',exact:true}).check();
+  const names=await page.locator('input[type="range"]:visible').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')));const controls=names.filter((name):name is string=>!!name&&parameters.some(parameter=>parameter.name===name&&parameter.automatable)).slice(0,9);expect(controls).toHaveLength(9);
+  for(const name of controls)await page.getByRole('slider',{name,exact:true}).first().fill('0.413');await expect(page.getByRole('alert')).toContainText('available slots');
 });

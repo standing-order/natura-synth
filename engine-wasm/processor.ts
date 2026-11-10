@@ -134,7 +134,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
     if (command[0] === Op.Power) {
       this.watchdog.power(command[2]!==0);this.engine.natura_set_power(command[2]);
     }
-    if (command[0] === Op.Parameter) this.engine.natura_set_parameter(command[1], command[2]);
+    if(command[0]===Op.Parameter&&!this.engine.natura_set_parameter(command[1],command[2]))this.controlErrors++;
     if (command[0] === Op.NoteOn) this.engine.natura_screen(command[1], command[2]);
     if (command[0] === Op.NoteOff) this.engine.natura_screen(command[1], 0);
     if (command[0] === Op.Panic) this.engine.natura_panic();

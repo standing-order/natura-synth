@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "879a5861df1f3c79c504f489db0a9f275363e6d3",
+  "engineSha256": "3d1627ba2e0096c4aef3d690d9b2c615d485fdb3f8a9e1b59b7dc40df3265672",
+  "results": [
+    {
+      "kind": "loop",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "frames": 432768,
+      "contentFrames": 384000,
+      "bitIdentical": true,
+      "worstDifference": 0,
+      "nullRms": 0,
+      "nullDbFS": null,
+      "nativeSha256": "8bdc455a79a516138f26582c6ffe2c0989a4286ca1c5941d3d3f7ac1bbca6573",
+      "wasmSha256": "8bdc455a79a516138f26582c6ffe2c0989a4286ca1c5941d3d3f7ac1bbca6573"
+    },
+    {
+      "kind": "song",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "frames": 810696,
+      "contentFrames": 751304,
+      "bitIdentical": true,
+      "worstDifference": 0,
+      "nullRms": 0,
+      "nullDbFS": null,
+      "nativeSha256": "f9fc763a3604c32c3d7932581205389369a8751cd82c7e7e81fbcbf2b61e97d6",
+      "wasmSha256": "f9fc763a3604c32c3d7932581205389369a8751cd82c7e7e81fbcbf2b61e97d6"
+    }
+  ]
+}
