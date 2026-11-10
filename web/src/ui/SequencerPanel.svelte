@@ -12,6 +12,7 @@
   let tab=$state('steps'),amount=$state<number>(sequencer.advanced.mutationAmountInitial);
   let page=$state(0),selected=$state(0),selection=$state<number[]>([0]),boundary=$state(0),fixture=$state(0),copyFrom=$state(0),lockSlot=$state(0),lockParameter=$state(0);
   let playbackText:HTMLOutputElement;const stepNodes=new Map<number,HTMLElement>(),padNodes=new Map<number,HTMLElement>();
+  let expandedGrid=$state<{paint(data:Float64Array):void}>();
   const fields=Object.keys(sequencer.fields) as (keyof typeof sequencer.fields)[];
   const settingFields=Object.keys(sequencer.patternFields) as (keyof typeof sequencer.patternFields)[];
   let current=$derived(patternState?.steps[selected]);
@@ -26,6 +27,7 @@
   export function releaseLocks(){if(powered)safe(()=>bridge.lockSteps(0,[]));}
   export function selectStep(index:number){selected=index;selection=[index];page=Math.floor(index/16);}
   export function paint(data:Float64Array){
+    expandedGrid?.paint(data);
     const at=TIMING_OFFSET,running=data[at]===1,pattern=data[at+2],step=data[at+4],queued=data[at+3];
     const text=(data[at+10]?'Count-in':running?'Playing':'Stopped')+' · quarter '+data[at+1].toFixed(2)+' · pattern '+(pattern+1)+' · step '+(step+1)+' · '+data[at+8].toFixed(1)+' BPM';if(playbackText&&playbackText.textContent!==text)playbackText.textContent=text;
     for(const [index,node] of stepNodes){const active=running&&index===step;if(node.dataset.playing!==String(active))node.dataset.playing=String(active);}
@@ -92,7 +94,7 @@
       <label>Randomize amount<input type="range" aria-label="Randomize amount" min={sequencer.advanced.mutationAmountMinimum} max={sequencer.advanced.mutationAmountMaximum} bind:value={amount}/></label>
       <p>For panel-knob locks, use LOCK KNOBS in the SEQ deck. For a selected range, use Step parameter locks below.</p>
     </div>
-    {#if tab==='grid'}<AdvancedGrid {bridge} {patternState} {safe} {choose}/>{/if}
+    {#if tab==='grid'}<AdvancedGrid {bridge} {patternState} {safe} {choose} bind:this={expandedGrid}/>{/if}
     <div class="step-grid" aria-label={'Pattern '+(patternState.pattern+1)+' page '+(page+1)}>
       {#each patternState.steps.slice(page*16,page*16+16) as step,index (page*16+index)}
         {@const at=page*16+index}

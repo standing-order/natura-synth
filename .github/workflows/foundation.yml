@@ -61,6 +61,7 @@ jobs:
             sleep 1
           done
           PREVIEW_URL=http://127.0.0.1:5174 npm run test:parity
+          node tools/parity-advanced-sequencer.mjs
       - name: Panel engine CPU observation
         run: |
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m6/native-cpu.json
@@ -74,6 +75,7 @@ jobs:
             renders/m6/midi-parity.json
             renders/m6/native-cpu.json
             renders/m6/native-poly-cpu.json
+            renders/m7/export-parity.json
             test-results/
             web/dist/
   soak:

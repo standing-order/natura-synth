@@ -14,7 +14,7 @@ public:
     for(const auto c:std::string_view{"MThd"})put(c);big(6,4);big(0,2);big(1,2);big(MidiFile::ppq,2);for(const auto c:std::string_view{"MTrk"})put(c);big(0,4);
     put(0);put(0xff);put(0x51);put(3);big(static_cast<unsigned>(std::llround(60000000/bpm)),3);put(0);put(0xff);put(0x58);put(4);put(numerator);put(denominator==2?1:denominator==4?2:3);put(24);put(8);
     scratch.prepare();scratch.patterns=patterns;scratch.seed(seed);Clock clock;clock.prepare(MidiFile::ppq);clock.tempo(60);clock.play(true);SongPlayer player;auto once=song;once.loop=false;
-    unsigned tick=0,last=0;bool ok=true;
+    std::uint64_t tick=0,last=0;bool ok=true;
     const auto sink=[&](Event e){if(e.kind!=Kind::On&&e.kind!=Kind::Off)return;if(tick<last){ok=false;return;}vlq(tick-last);last=tick;put(e.kind==Kind::On?0x90:0x80);put(e.a);put(e.kind==Kind::On?static_cast<unsigned>(std::clamp(e.b+(e.accent?accent*32:0),1.,127.)):0);};
     if(!player.start(once,scratch,0,sink))return false;
     while(player.running()){
@@ -27,6 +27,6 @@ public:
 private:
   void put(unsigned value){bytes.push_back(static_cast<std::uint8_t>(value));}
   void big(unsigned value,unsigned count){for(unsigned i=0;i<count;i++)put(value>>(8*(count-i-1)));}
-  void vlq(std::uint32_t value){while(value>0x0fffffffu){vlq(0x0fffffffu);put(0xff);put(0x7f);put(0);value-=0x0fffffffu;}std::array<unsigned,4> data{};unsigned n=0;data[n++]=value&127;while((value>>=7))data[n++]=(value&127)|128;while(n)put(data[--n]);}
+  void vlq(std::uint64_t value){while(value>0x0fffffffu){vlq(0x0fffffffu);put(0xff);put(0x7f);put(0);value-=0x0fffffffu;}std::array<unsigned,4> data{};unsigned n=0;data[n++]=value&127;while((value>>=7))data[n++]=(value&127)|128;while(n)put(data[--n]);}
 };
 }

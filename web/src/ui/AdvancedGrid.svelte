@@ -1,8 +1,11 @@
 <script lang="ts">
   import type {EngineBridge,SequenceState} from '../bridge/EngineBridge';
   import {sequencer} from '../generated/sequencer';
+  import {TIMING_OFFSET} from '../audio/ring';
   let {bridge,patternState,safe,choose}:{bridge:EngineBridge;patternState:SequenceState;safe:(action:()=>void)=>void;choose:(step:number,shift:boolean)=>void}=$props();
   let bottom=$state(48),painting=false,paintOn=true;
+  let playhead:HTMLDivElement;let lastStep=-1,lastRunning=false;
+  export function paint(data:Float64Array){const step=data[TIMING_OFFSET+4],running=data[TIMING_OFFSET]===1;if(!playhead)return;if(step!==lastStep){playhead.style.setProperty('--playhead-step',String(step));lastStep=step;}if(running!==lastRunning){playhead.hidden=!running;lastRunning=running;}}
   const fields=Object.keys(sequencer.fields) as (keyof typeof sequencer.fields)[];
   let notes=$derived(bridge.getNoteNames().map((name,note)=>({name,note})).slice(bottom,Math.min(128,bottom+24)).reverse());
   let length=$derived(patternState.settings[Object.keys(sequencer.patternFields).indexOf('length')]);
@@ -14,6 +17,7 @@
 <div class="patch-row"><label>Keyboard range<select aria-label="Grid keyboard range" bind:value={bottom}>{#each Array.from({length:10},(_,i)=>i*12) as at}<option value={at}>{bridge.getNoteNames()[at]} and above</option>{/each}</select></label><p>Drag to draw or erase. Use the step editor for exact values. Poly mode permits four notes per step.</p></div>
 <div class="expanded-scroll" role="region" aria-label="64-step piano roll and lanes">
   <div class="expanded-grid">
+    <div class="grid-playhead" aria-hidden="true" hidden bind:this={playhead}></div>
     <div class="grid-row"><strong>STEP</strong>{#each patternState.steps as _,step}<button disabled={step>=length} onclick={(event)=>choose(step,event.shiftKey)} aria-label={'Edit grid step '+(step+1)}>{step+1}</button>{/each}</div>
     {#each notes as {name,note}}
       <div class="grid-row note-row" class:root={note%12===0}><strong>{name}</strong>{#each patternState.steps as _,step}
@@ -33,7 +37,8 @@
 </div>
 <style>
   .expanded-scroll{overflow:auto;max-width:100%;border:var(--size-rule) solid var(--color-line);padding:var(--space-sm)}
-  .expanded-grid{display:grid;gap:var(--size-rule);width:max-content}
+  .expanded-grid{position:relative;display:grid;gap:var(--size-rule);width:max-content}
+  .grid-playhead{position:absolute;inset-block:0;left:calc(var(--size-deck-control-min) + var(--size-rule) + var(--playhead-step,0) * (var(--size-hit) + var(--size-rule)));width:var(--size-hit);border-inline:var(--size-focus) solid var(--color-time);pointer-events:none;z-index:2}
   .grid-row{display:grid;grid-template-columns:var(--size-deck-control-min) repeat(64,var(--size-hit));gap:var(--size-rule);align-items:center}
   .grid-row strong{position:sticky;left:0;background:var(--color-panel);font:var(--size-legend) var(--font-mono);z-index:1}
   .grid-row button{min-width:0;min-height:var(--size-hit);padding:0;border:var(--size-rule) solid var(--color-line);border-radius:0;font:var(--size-scale) var(--font-mono)}

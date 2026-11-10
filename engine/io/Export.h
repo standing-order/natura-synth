@@ -7,8 +7,10 @@ public:
     if((!song&&(bars<seq::exportBarsMinimum||bars>seq::exportBarsMaximum))||(song&&!engine.song().count))return false;
     if(engine.baseTarget(index(Param::input_source))>.5&&engine.baseTarget(index(Param::mixer_fifth_enabled))>.5&&engine.baseTarget(index(Param::mixer_fifth))>0)return false;
     const double beats=song?engine.song().beats(engine.sequencer().patterns):bars*engine.transportClock().bar(static_cast<unsigned>(engine.baseTarget(index(Param::clock_numerator))),2u<<static_cast<unsigned>(engine.baseTarget(index(Param::clock_denominator))));
+    const auto content=static_cast<std::uint64_t>(std::llround(beats*rate*60/engine.baseTarget(index(Param::clock_tempo))));
+    if(content+static_cast<std::uint64_t>(rate)*seq::exportTailMaximumSeconds>(0xffffffffull-36)/6)return false;
     engine.sequenceCommand(14,0,0,0,seq::recordQuantizeInitial,0,0);engine.sequenceCommand(21,song?1:0,0,0,0,0,0);engine.setStepEntry(0,false);engine.setParameter(index(Param::seq_enabled),1);engine.setParameter(index(Param::clock_source),0);engine.setParameter(index(Param::clock_send),0);engine.setParameter(index(Param::clock_metronome),0);engine.setParameter(index(Param::clock_countin),0);engine.setParameter(index(Param::quality_mode),2);
-    rate_=rate;content_=static_cast<std::uint64_t>(std::llround(beats*rate*60/engine.baseTarget(index(Param::clock_tempo))));frame_=quiet_=0;done_=truncated_=stopped_=false;engine.setPower(true);engine.transport(Engine::Transport::Restart);return true;
+    rate_=rate;content_=content;frame_=quiet_=0;done_=truncated_=stopped_=false;engine.setPower(true);engine.transport(Engine::Transport::Restart);return true;
   }
   unsigned render(Engine& engine,unsigned requested)noexcept {
     if(done_||!requested||requested>Engine::maxBlock)return 0;

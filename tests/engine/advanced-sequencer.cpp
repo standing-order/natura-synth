@@ -99,7 +99,10 @@ TEST_CASE("Shared history restores queued patch identity and modulation edits", 
   REQUIRE(engine.loadBasicPatch(4));REQUIRE(engine.loadBasicPatch(5));Session pending,applied;engine.captureSession(pending);advance(engine,2048);engine.captureSession(applied);CHECK(pending.patch==5);CHECK(pending.values==applied.values);CHECK(pending.plan==applied.plan);
 }
 TEST_CASE("The maximum silent song and long MIDI gaps remain valid SMF", "[m7][midi-file]"){
-  Sequencer seq,scratch;seq.prepare();seq.patterns[0].set(static_cast<unsigned>(PatternField::length),stepCount);seq.patterns[0].set(static_cast<unsigned>(PatternField::division),divisions.size()-1);Song song;for(unsigned i=0;i<songEntries;i++)REQUIRE(song.set(i,0,songRepeatMaximum,0));
+  Sequencer seq,scratch;seq.prepare();seq.patterns[0].set(static_cast<unsigned>(PatternField::length),stepCount);seq.patterns[0].set(static_cast<unsigned>(PatternField::division),divisions.size()-1);seq.patterns[0].set(static_cast<unsigned>(PatternField::direction),2);Song song;for(unsigned i=0;i<songEntries;i++)REQUIRE(song.set(i,0,songRepeatMaximum,0));
   MidiSong file;REQUIRE(file.write(song,seq.patterns,scratch,120,50,false,0,1,4,4));MidiFile decoded;REQUIRE(decoded.read(file.bytes));CHECK(decoded.count==0);
   decoded.count=1;decoded.notes[0]={3000000000u,24000,60,100,0};REQUIRE(decoded.write());MidiFile second;REQUIRE(second.read({decoded.bytes.data(),decoded.size}));REQUIRE(second.count==1);CHECK(second.notes[0]==decoded.notes[0]);
+}
+TEST_CASE("Offline export rejects oversized RIFF files before rendering", "[m7][wav]"){
+  Engine engine;REQUIRE(engine.prepare(192000,8));engine.setParameter(index(Param::clock_tempo),20);io::Export exporter;CHECK_FALSE(exporter.begin(engine,false,seq::exportBarsMaximum,192000));CHECK(exporter.frames()==0);CHECK_FALSE(exporter.begin(engine,true,1,192000));
 }

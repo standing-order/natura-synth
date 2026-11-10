@@ -25,8 +25,8 @@ public:
     count=0;size=0;bpm=120;numerator=denominator=4;if(input.size()>maxMidiBytes||input.size()<14||!magic(input,0,"MThd"))return false;const unsigned header=be(input,4,4),format=be(input,8,2),tracks=be(input,10,2),division=be(input,12,2);if(header<6||header>input.size()-8||format>1||!tracks||!division||(division&0x8000))return false;
     unsigned at=8+header;
     for(unsigned track=0;track<tracks;track++){
-      if(at>input.size()||input.size()-at<8||!magic(input,at,"MTrk"))return false;const auto length=be(input,at+4,4);at+=8;if(length>input.size()-at)return false;const unsigned end=at+length;unsigned status=0;std::uint32_t tick=0;bool noteTrack=false;open_.fill(~0u);
-      while(at<end){std::uint32_t delta=0;if(!readVlq(input,at,end,delta)||at>=end||delta>0xffffffffu-tick)return false;tick+=delta;unsigned s=input[at++];if(s<0x80){if(!status)return false;--at;s=status;}else if(s<0xf0)status=s;
+      if(at>input.size()||input.size()-at<8||!magic(input,at,"MTrk"))return false;const auto length=be(input,at+4,4);at+=8;if(length>input.size()-at)return false;const unsigned end=at+length;unsigned status=0;std::uint64_t tick=0;bool noteTrack=false;open_.fill(~0u);
+      while(at<end){std::uint32_t delta=0;if(!readVlq(input,at,end,delta)||at>=end||delta>~std::uint64_t{}-tick)return false;tick+=delta;unsigned s=input[at++];if(s<0x80){if(!status)return false;--at;s=status;}else if(s<0xf0)status=s;
         if(s==0xff){status=0;if(at==end)return false;const unsigned type=input[at++];std::uint32_t len=0;if(!readVlq(input,at,end,len)||len>end-at)return false;if(type==0x51&&len==3){const auto micros=be(input,at,3);if(micros)bpm=60000000.0/micros;}if(type==0x58&&len>=2&&input[at+1]<8){numerator=input[at];denominator=1u<<input[at+1];}at+=len;if(type==0x2f){at=end;break;}continue;}
         if(s==0xf0||s==0xf7){status=0;std::uint32_t len=0;if(!readVlq(input,at,end,len)||len>end-at)return false;at+=len;continue;}
         if(s>=0xf0||at==end)return false;const unsigned a=input[at++],type=s&0xf0,c=s&15;if(a>127)return false;unsigned b=0;if(type!=0xc0&&type!=0xd0){if(at==end||(b=input[at++])>127)return false;}
