@@ -1768,7 +1768,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack.",
-    "tip": "Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack.",
+    "tip": "Compare Mono and Legato with overlapping notes before trying chords in Poly.",
     "kind": "choice",
     "options": [
       {
@@ -1810,7 +1810,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices.",
-    "tip": "Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices.",
+    "tip": "Shorten long releases if new chords steal notes before their tails finish.",
     "kind": "choice",
     "options": [
       {
@@ -1900,7 +1900,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Adds a unison stack to every Poly note. Unison mode always uses the stack.",
-    "tip": "Adds a unison stack to every Poly note. Unison mode always uses the stack.",
+    "tip": "Use fewer unison voices when you also need dense polyphonic chords.",
     "kind": "switch",
     "modulatable": false,
     "modScope": "voice",
@@ -1924,7 +1924,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Chooses the number of oscillating voices per stacked note.",
-    "tip": "Chooses the number of oscillating voices per stacked note.",
+    "tip": "Add voices one at a time and compare at matched loudness.",
     "kind": "choice",
     "options": [
       {
@@ -1987,7 +1987,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Spreads stacked pitches around the played note with a curved distribution.",
-    "tip": "Spreads stacked pitches around the played note with a curved distribution.",
+    "tip": "Begin with a small detune so the musical root stays clear.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2016,7 +2016,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Spreads poly and unison voices across the stereo field.",
-    "tip": "Spreads poly and unison voices across the stereo field.",
+    "tip": "Compare a wide setting in mono to check how the voices combine.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2045,7 +2045,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.",
-    "tip": "Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.",
+    "tip": "Reduce DNA when making exact pitch comparisons, then add variation gradually.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2074,7 +2074,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Scales this part of the global DNA amount.",
-    "tip": "Scales this part of the global DNA amount.",
+    "tip": "Use a held chord to hear fixed voice-to-voice tuning differences.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2103,7 +2103,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Scales this part of the global DNA amount.",
-    "tip": "Scales this part of the global DNA amount.",
+    "tip": "Listen over several seconds; slow drift is not an immediate pitch jump.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2132,7 +2132,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Scales this part of the global DNA amount.",
-    "tip": "Scales this part of the global DNA amount.",
+    "tip": "Hold the same note on different voices to hear cutoff mismatch.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2161,7 +2161,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Scales this part of the global DNA amount.",
-    "tip": "Scales this part of the global DNA amount.",
+    "tip": "Compare repeated chords to hear the slight differences in contour timing.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2190,7 +2190,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Scales this part of the global DNA amount.",
-    "tip": "Scales this part of the global DNA amount.",
+    "tip": "Use a sustained chord to judge balance between individual voice levels.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2219,7 +2219,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Adds a slight waveform asymmetry, scaled by DNA.",
-    "tip": "Adds a slight waveform asymmetry, scaled by DNA.",
+    "tip": "Keep this subtle when you want a clean, balanced waveform.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2248,7 +2248,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Adds capacitor-like saw droop, scaled by DNA.",
-    "tip": "Adds capacitor-like saw droop, scaled by DNA.",
+    "tip": "Compare a single saw at matched level before adding other sources.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2272,7 +2272,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Chooses whole-voice oversampling; a 10 ms transition preserves held notes.",
-    "tip": "Chooses whole-voice oversampling; a 10 ms transition preserves held notes.",
+    "tip": "Use Eco for less CPU, High for normal playing and Ultra for critical offline comparison.",
     "kind": "choice",
     "options": [
       {
@@ -2315,7 +2315,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Sets the fifth mixer channel level before saturation.",
-    "tip": "Sets the fifth mixer channel level before saturation.",
+    "tip": "Use headphones for external audio and increase feedback slowly.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2339,7 +2339,7 @@ export const parameters = [
       "group": 1
     },
     "description": "Enables the fifth mixer channel.",
-    "tip": "Enables the fifth mixer channel.",
+    "tip": "Enable the path and raise its level; either control alone can leave it silent.",
     "kind": "switch",
     "modulatable": false,
     "modScope": "voice",
@@ -2363,7 +2363,7 @@ export const parameters = [
       "group": 1
     },
     "description": "Selects a bounded post-filter feedback tap or connected external audio.",
-    "tip": "Selects a bounded post-filter feedback tap or connected external audio.",
+    "tip": "Select External only after explicitly connecting an input in Settings.",
     "kind": "choice",
     "options": [
       {
@@ -2402,7 +2402,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Sets the secondary filter frequency.",
-    "tip": "Sets the secondary filter frequency.",
+    "tip": "Audition Filter 2 alone where possible before combining it with the ladder.",
     "kind": "continuous",
     "scale": "log",
     "modulatable": true,
@@ -2432,7 +2432,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Raises the secondary filter resonance.",
-    "tip": "Raises the secondary filter resonance.",
+    "tip": "Increase slowly and compare the emphasized band with the unfiltered body.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2461,7 +2461,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Sets secondary filter keyboard tracking, anchored at A4.",
-    "tip": "Sets secondary filter keyboard tracking, anchored at A4.",
+    "tip": "Use octave-spaced notes to judge how much the secondary filter follows pitch.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2485,7 +2485,7 @@ export const parameters = [
       "group": 2
     },
     "description": "Chooses the secondary state-variable filter response.",
-    "tip": "Chooses the secondary state-variable filter response.",
+    "tip": "Choose the response before fine-tuning cutoff and resonance.",
     "kind": "choice",
     "options": [
       {
@@ -2527,7 +2527,7 @@ export const parameters = [
       "group": 2
     },
     "description": "Places Filter 2 after the ladder or blends its parallel path equally with the ladder.",
-    "tip": "Places Filter 2 after the ladder or blends its parallel path equally with the ladder.",
+    "tip": "Series applies Filter 2 after the ladder; Parallel blends their outputs equally.",
     "kind": "choice",
     "options": [
       {
@@ -2589,7 +2589,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Sets the lower-zone member channel count.",
-    "tip": "Sets the lower-zone member channel count.",
+    "tip": "Match the lower-zone member count to the MPE controller before playing.",
     "kind": "choice",
     "options": [
       {
@@ -2679,7 +2679,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Sets the global pitch-wheel range.",
-    "tip": "Sets the global pitch-wheel range.",
+    "tip": "Match the upward range to your controller or intended melodic interval.",
     "kind": "continuous",
     "modulatable": false,
     "modScope": "voice",
@@ -2703,7 +2703,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Sets the global pitch-wheel range.",
-    "tip": "Sets the global pitch-wheel range.",
+    "tip": "Set this independently when downward bends should travel a different interval.",
     "kind": "continuous",
     "modulatable": false,
     "modScope": "voice",
@@ -2727,7 +2727,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Sets the default per-member pitch range; MIDI RPN 0 can override it.",
-    "tip": "Sets the default per-member pitch range; MIDI RPN 0 can override it.",
+    "tip": "Match the member bend range to the MPE controller to avoid exaggerated pitch changes.",
     "kind": "continuous",
     "modulatable": false,
     "modScope": "voice",
@@ -2756,7 +2756,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Scales pressure-driven amplifier expression for each note.",
-    "tip": "Scales pressure-driven amplifier expression for each note.",
+    "tip": "Begin with a modest response and compare soft and firm held notes.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2785,7 +2785,7 @@ export const parameters = [
       "span": 0.18
     },
     "description": "Sets per-note CC74 cutoff movement around its neutral centre.",
-    "tip": "Sets per-note CC74 cutoff movement around its neutral centre.",
+    "tip": "CC74 rests around its neutral center; test both directions on one held member note.",
     "kind": "continuous",
     "modulatable": true,
     "modScope": "voice",
@@ -2809,7 +2809,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Shapes incoming MIDI velocity in the engine.",
-    "tip": "Shapes incoming MIDI velocity in the engine.",
+    "tip": "Play quiet and loud pairs to choose a curve that suits your keyboard.",
     "kind": "choice",
     "options": [
       {
@@ -2851,7 +2851,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Sets the Fixed velocity curve value.",
-    "tip": "Sets the Fixed velocity curve value.",
+    "tip": "This setting matters when the velocity curve uses its Fixed choice.",
     "kind": "continuous",
     "modulatable": false,
     "modScope": "voice",
@@ -2875,7 +2875,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Repeats the fixed C++ audition phrase; All notes off stops it.",
-    "tip": "Repeats the fixed C++ audition phrase; All notes off stops it.",
+    "tip": "Turn this off when you want the original demo phrase to end after one pass.",
     "kind": "switch",
     "modulatable": false,
     "modScope": "voice",
@@ -2989,8 +2989,8 @@ export const parameters = [
       "enabled": false,
       "group": 0
     },
-    "description": "Oscillator 1 pitch.",
-    "tip": "Double-click to restore the default.",
+    "description": "Offsets OSC 1 pitch in semitones as an additional modulation destination.",
+    "tip": "Use a small matrix amount for vibrato rather than moving the base register.",
     "modulatable": true,
     "modSpan": 0.125,
     "modScope": "voice",
@@ -3014,8 +3014,8 @@ export const parameters = [
       "enabled": false,
       "group": 0
     },
-    "description": "Oscillator 2 pitch.",
-    "tip": "Double-click to restore the default.",
+    "description": "Offsets OSC 2 pitch in semitones in addition to its range and frequency controls.",
+    "tip": "Combine a slow pitch route with a small depth before trying audio-rate movement.",
     "modulatable": true,
     "modSpan": 0.125,
     "modScope": "voice",
@@ -3039,8 +3039,8 @@ export const parameters = [
       "enabled": false,
       "group": 0
     },
-    "description": "Oscillator 3 pitch.",
-    "tip": "Double-click to restore the default.",
+    "description": "Offsets OSC 3 pitch in semitones as an additional modulation destination.",
+    "tip": "Check OSC 3 keyboard tracking when using this destination for pitched movement.",
     "modulatable": true,
     "modSpan": 0.125,
     "modScope": "voice",
@@ -3064,8 +3064,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Voice amplitude.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the individual voice amplitude before it joins the shared output.",
+    "tip": "Use a modest route depth for tremolo so the note does not vanish unexpectedly.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -3089,8 +3089,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Voice pan.",
-    "tip": "Double-click to restore the default.",
+    "description": "Places the individual voice between the left and right output channels.",
+    "tip": "Try a slow bipolar source for motion around the center position.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -3114,8 +3114,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 rate.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the free-running LFO cycle rate when tempo sync is off.",
+    "tip": "Start slowly so you can follow a complete modulation cycle.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3140,8 +3140,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 shape.",
-    "tip": "Double-click to restore the default.",
+    "description": "Chooses the periodic or seeded random shape of the LFO source.",
+    "tip": "Compare a smooth wave with a square wave at the same route depth.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3195,8 +3195,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 tempo sync.",
-    "tip": "Double-click to restore the default.",
+    "description": "Makes the LFO follow a clock division instead of its free rate.",
+    "tip": "Enable sync before choosing the musical division.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3220,8 +3220,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 division.",
-    "tip": "Double-click to restore the default.",
+    "description": "Chooses the musical duration of a synchronized LFO cycle.",
+    "tip": "Listen across several bars when selecting a slow division.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3367,8 +3367,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 fade-in.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets how long a retriggered LFO takes to reach its full depth.",
+    "tip": "Use a fade to keep the attack steady before vibrato or filter motion develops.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3392,8 +3392,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 phase.",
-    "tip": "Double-click to restore the default.",
+    "description": "Offsets the start position of the LFO waveform within its cycle.",
+    "tip": "Compare the first movement after a retrigger with a short repeated note.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3417,8 +3417,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 bipolar.",
-    "tip": "Double-click to restore the default.",
+    "description": "Chooses motion around zero instead of a unipolar source above zero.",
+    "tip": "Use bipolar motion for movement around a base value; use unipolar for one-sided travel.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3442,8 +3442,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 trigger.",
-    "tip": "Double-click to restore the default.",
+    "description": "Selects free-running, mono-retrigger or poly-retrigger LFO behavior.",
+    "tip": "Compare isolated notes and overlapping chords to hear which voices restart the cycle.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3481,8 +3481,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 1 depth.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the LFO source before it reaches its matrix routes.",
+    "tip": "If all routes from this LFO are too strong, reduce source depth before editing each amount.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3506,8 +3506,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 rate.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the free-running LFO cycle rate when tempo sync is off.",
+    "tip": "Start slowly so you can follow a complete modulation cycle.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3532,8 +3532,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 shape.",
-    "tip": "Double-click to restore the default.",
+    "description": "Chooses the periodic or seeded random shape of the LFO source.",
+    "tip": "Compare a smooth wave with a square wave at the same route depth.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3587,8 +3587,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 tempo sync.",
-    "tip": "Double-click to restore the default.",
+    "description": "Makes the LFO follow a clock division instead of its free rate.",
+    "tip": "Enable sync before choosing the musical division.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3612,8 +3612,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 division.",
-    "tip": "Double-click to restore the default.",
+    "description": "Chooses the musical duration of a synchronized LFO cycle.",
+    "tip": "Listen across several bars when selecting a slow division.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3759,8 +3759,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 fade-in.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets how long a retriggered LFO takes to reach its full depth.",
+    "tip": "Use a fade to keep the attack steady before vibrato or filter motion develops.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3784,8 +3784,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 phase.",
-    "tip": "Double-click to restore the default.",
+    "description": "Offsets the start position of the LFO waveform within its cycle.",
+    "tip": "Compare the first movement after a retrigger with a short repeated note.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3809,8 +3809,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 bipolar.",
-    "tip": "Double-click to restore the default.",
+    "description": "Chooses motion around zero instead of a unipolar source above zero.",
+    "tip": "Use bipolar motion for movement around a base value; use unipolar for one-sided travel.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3834,8 +3834,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 trigger.",
-    "tip": "Double-click to restore the default.",
+    "description": "Selects free-running, mono-retrigger or poly-retrigger LFO behavior.",
+    "tip": "Compare isolated notes and overlapping chords to hear which voices restart the cycle.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -3873,8 +3873,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "LFO 2 depth.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the LFO source before it reaches its matrix routes.",
+    "tip": "If all routes from this LFO are too strong, reduce source depth before editing each amount.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "lfo",
@@ -3898,8 +3898,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Mod envelope attack.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the Mod Envelope rise time after its trigger.",
+    "tip": "Use a slow attack for a movement that develops after the loudness onset.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -3924,8 +3924,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Mod envelope decay.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the Mod Envelope travel time from its peak to sustain.",
+    "tip": "Shorten decay for an initial filter gesture without shortening the loudness body.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -3950,8 +3950,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Mod envelope sustain.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the held level of the Mod Envelope after decay.",
+    "tip": "Compare zero sustain with a held level while a note remains down.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -3975,8 +3975,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Mod envelope release.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets how long the Mod Envelope returns to zero after release.",
+    "tip": "Check both the modulation tail and the separate loudness release.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -4001,8 +4001,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Mod envelope loop.",
-    "tip": "Double-click to restore the default.",
+    "description": "Repeats the Mod Envelope attack, decay and release while its gate remains held.",
+    "tip": "Set a short release for a compact repeating gesture; the loop does not hold sustain.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4026,8 +4026,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Mod envelope curve.",
-    "tip": "Double-click to restore the default.",
+    "description": "Selects the shape of the Mod Envelope time segments.",
+    "tip": "Compare curve choices with the same durations before changing timing.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4066,7 +4066,7 @@ export const parameters = [
       "group": 4
     },
     "description": "Blends oscillator three into noise for classic wheel-controlled modulation.",
-    "tip": "Double-click to restore the default.",
+    "tip": "Start at the oscillator end for regular motion, then add noise for a less periodic result.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -4090,8 +4090,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Oscillator modulation.",
-    "tip": "Double-click to restore the default.",
+    "description": "Enables the wheel-scaled classic oscillator/noise source on oscillator pitch.",
+    "tip": "Raise the wheel and Classic pitch depth as well as enabling this destination.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4115,8 +4115,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Filter modulation.",
-    "tip": "Double-click to restore the default.",
+    "description": "Enables the wheel-scaled classic oscillator/noise source on ladder cutoff.",
+    "tip": "Raise the wheel and Classic filter depth to hear the traditional filter movement.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4140,8 +4140,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Classic pitch depth.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the pitch excursion of classic wheel-controlled modulation.",
+    "tip": "Begin with a small depth; the wheel controls how much of it you hear.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -4165,8 +4165,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Classic filter depth.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the cutoff excursion of classic wheel-controlled modulation.",
+    "tip": "Choose a modest depth before trying the oscillator/noise mixture at full wheel.",
     "modulatable": true,
     "modSpan": 1,
     "modScope": "voice",
@@ -4190,8 +4190,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Mod wheel.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the screen-wheel fallback for the smoothed classic and matrix wheel source.",
+    "tip": "A received physical CC1 message takes over from the screen-wheel fallback.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4215,8 +4215,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Macro 1.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets Macro 1, which moves its assigned destinations between their saved endpoints.",
+    "tip": "Name the macro for what it changes and audition every target at both endpoints.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4240,8 +4240,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Macro 2.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets Macro 2, which moves its assigned destinations between their saved endpoints.",
+    "tip": "Name the macro for what it changes and audition every target at both endpoints.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4265,8 +4265,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Macro 3.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets Macro 3, which moves its assigned destinations between their saved endpoints.",
+    "tip": "Name the macro for what it changes and audition every target at both endpoints.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4290,8 +4290,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Macro 4.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets Macro 4, which moves its assigned destinations between their saved endpoints.",
+    "tip": "Name the macro for what it changes and audition every target at both endpoints.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4315,8 +4315,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 1 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 1 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4340,8 +4340,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 2 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 2 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4365,8 +4365,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 3 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 3 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4390,8 +4390,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 4 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 4 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4415,8 +4415,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 5 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 5 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4440,8 +4440,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 6 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 6 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4465,8 +4465,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 7 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 7 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4490,8 +4490,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 8 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 8 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4515,8 +4515,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 9 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 9 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4540,8 +4540,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 10 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 10 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4565,8 +4565,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 11 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 11 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4590,8 +4590,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 12 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 12 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4615,8 +4615,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 13 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 13 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4640,8 +4640,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 14 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 14 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4665,8 +4665,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 15 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 15 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4690,8 +4690,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Slot 16 amount.",
-    "tip": "Double-click to restore the default.",
+    "description": "Scales the signed modulation depth of matrix slot 16 after its source, Via and curve.",
+    "tip": "Negative depth reverses the movement; check the source and Via if the route seems silent.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4715,8 +4715,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Tempo reference.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets the internal transport tempo in beats per minute.",
+    "tip": "Choose Internal clock before editing the tempo; MIDI-follow mode supplies it externally.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4741,8 +4741,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Meter numerator.",
-    "tip": "Double-click to restore the default.",
+    "description": "Sets how many denominator beat units form one transport bar.",
+    "tip": "Use the count-in and metronome to hear the new bar grouping.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",
@@ -4766,8 +4766,8 @@ export const parameters = [
       "enabled": false,
       "group": 4
     },
-    "description": "Meter denominator.",
-    "tip": "Double-click to restore the default.",
+    "description": "Selects the note value used as the transport meter beat unit.",
+    "tip": "Changing the beat unit changes the bar length; check a complete pattern cycle.",
     "modulatable": false,
     "modSpan": 1,
     "modScope": "voice",

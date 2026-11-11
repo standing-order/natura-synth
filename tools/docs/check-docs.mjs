@@ -4,7 +4,7 @@ const read=path=>readFileSync(path,'utf8');const sha=bytes=>createHash('sha256')
 const source=JSON.parse(read('params/parameters.json')),guides=JSON.parse(read('web/public/help/source.json'));
 const manual=guides.find(g=>g.id==='user-manual').markdown;
 for(const p of source.parameters){
- if(!p.description?.trim()||!p.tip?.trim())throw Error('Undocumented parameter '+p.id);
+ if(!p.description?.trim()||!p.tip?.trim()||p.description===p.name+'.'||p.description===p.tip||p.tip==='Double-click to restore the default.')throw Error('Undocumented parameter '+p.id);
  const entry='### '+p.name+' · '+p.id+'\n';if(manual.split(entry).length!==2)throw Error('Missing/duplicate reference '+p.id);
  if(!manual.includes(p.description)||!manual.includes('Tip: '+p.tip))throw Error('Stale parameter text '+p.id);
 }

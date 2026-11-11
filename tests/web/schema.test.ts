@@ -4,7 +4,7 @@ import { parameters } from '../../web/src/generated/parameters';
 const documentation=JSON.parse(readFileSync('tests/fixtures/m9-documentation.json','utf8'));
 const documented=(old:Record<string,unknown>)=>{const edit=documentation[old.id as string];if(!edit)return old;expect(old.description).toBe(edit.before.description);expect(old.tip).toBe(edit.before.tip);return {...old,...edit.after};};
 const panelLabels=JSON.parse(readFileSync('tests/fixtures/m6-short-labels.json','utf8'));
-const panelVersion=(old:Record<string,unknown>)=>{const label=panelLabels[old.id as string];if(!label)return old;expect(old.shortName).toBe(label.before);return {...old,shortName:label.after};};
+const panelVersion=(old:Record<string,unknown>)=>{old=documented(old);const label=panelLabels[old.id as string];if(!label)return old;expect(old.shortName).toBe(label.before);return {...old,shortName:label.after};};
 it('preserves every shipped M1 parameter ID range default and index',()=>{
   const previous=JSON.parse(readFileSync('tests/fixtures/m1-parameter-ids.json','utf8'));
   for(let index=0;index<previous.length;index++)for(const key of ['id','min','max','default'] as const)expect(parameters[index][key]).toEqual(previous[index][key]);
@@ -25,7 +25,7 @@ it('preserves M3 identities and makes the schema-5 configuration metadata transi
   }
 });
 
-it('preserves M4 fields except the explicit schema-7 short-label transition and appends FX identities',()=>{
+it('preserves M4 non-prose fields and applies only declared label and documentation transitions',()=>{
   const previous=JSON.parse(readFileSync('tests/fixtures/m4-parameter-ids.json','utf8'));
   for(let index=0;index<previous.length;index++){const current={...parameters[index],mutation:previous[index].mutation};expect(current).toEqual(panelVersion(previous[index]));}
   expect(parameters[previous.length].id).toBe('fx.bypass');
@@ -42,4 +42,4 @@ it('schema 8 preserves all shipped sound identities and explicitly adds genetics
   expect(parameters.length).toBe(230);expect(parameters[228].id).toBe('selection.evolve');expect(parameters[229].id).toBe('selection.gain');
 });
 
-it('M9 replaces only the explicitly reviewed effect descriptions and tips',()=>{expect(Object.keys(documentation)).toHaveLength(58);for(const [id,edit] of Object.entries(documentation) as [string,{after:{description:string;tip:string}}][]){const p=parameters.find(p=>p.id===id)!;expect(p.description).toBe(edit.after.description);expect(p.tip).toBe(edit.after.tip);expect(p.description.length).toBeGreaterThan(30);}});
+it('M9 replaces only the explicitly reviewed descriptions and tips',()=>{expect(Object.keys(documentation)).toHaveLength(148);for(const [id,edit] of Object.entries(documentation) as [string,{after:{description:string;tip:string}}][]){const p=parameters.find(p=>p.id===id)!;expect(p.description).toBe(edit.after.description);expect(p.tip).toBe(edit.after.tip);expect(p.description.length).toBeGreaterThan(30);}});

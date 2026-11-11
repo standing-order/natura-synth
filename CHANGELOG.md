@@ -14,9 +14,14 @@ Notable changes are grouped by release using Added, Changed and Fixed. Preview r
 
 ### Changed
 
-- Replace 58 placeholder effect descriptions/tips with practical text in the single parameter source. Preserve every sound identity/range/default and all non-prose metadata.
+- Replace 148 generic parameter descriptions/tips with practical text in the single parameter source. Preserve every sound identity/range/default and all non-prose metadata.
 - Extend native/WASM parity and browser coverage to guide recipes, failed installs, cache eviction/repair and safe worker updates.
 - Keep final visual design, M1 reference and physical-device/listening approval open.
+
+### Preview deployments
+
+- Initial M9 candidate: [660d4f6 preview](https://natura-synth-5qzj9a9dj-campus-chaos.vercel.app/), 2026-11-11.
+- Complete-reference candidate: [M9 branch preview](https://natura-synth-git-codex-m9-docs-offline-campus-chaos.vercel.app/), 2026-11-11. Replaces all remaining label-only descriptions and repeated tips; no sound or timing change.
 
 ### Fixed
 

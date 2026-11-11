@@ -217,7 +217,7 @@ Mixer | Range: 0 to 10 | Default: 0.
 
 Sets the fifth mixer channel level before saturation.
 
-Tip: Sets the fifth mixer channel level before saturation.
+Tip: Use headphones for external audio and increase feedback slowly.
 
 ### Feedback / input on · mixer.fifth.enabled
 
@@ -225,7 +225,7 @@ Mixer | Range: 0 to 1 | Default: 0.
 
 Enables the fifth mixer channel.
 
-Tip: Enables the fifth mixer channel.
+Tip: Enable the path and raise its level; either control alone can leave it silent.
 
 ### Cutoff · filter.cutoff
 
@@ -296,7 +296,7 @@ Filter 2 | Range: 20 to 20000 Hz | Default: 1800 Hz.
 
 Sets the secondary filter frequency.
 
-Tip: Sets the secondary filter frequency.
+Tip: Audition Filter 2 alone where possible before combining it with the ladder.
 
 ### Filter 2 resonance · filter2.resonance
 
@@ -304,7 +304,7 @@ Filter 2 | Range: 0 to 10 | Default: 0.
 
 Raises the secondary filter resonance.
 
-Tip: Raises the secondary filter resonance.
+Tip: Increase slowly and compare the emphasized band with the unfiltered body.
 
 
 <!-- page -->
@@ -315,7 +315,7 @@ Filter 2 | Range: 0 to 1 | Default: 0.
 
 Sets secondary filter keyboard tracking, anchored at A4.
 
-Tip: Sets secondary filter keyboard tracking, anchored at A4.
+Tip: Use octave-spaced notes to judge how much the secondary filter follows pitch.
 
 ### Filter 2 mode · filter2.mode
 
@@ -323,7 +323,7 @@ Filter 2 | Range: 0 to 3 | Default: 0.
 
 Chooses the secondary state-variable filter response.
 
-Tip: Chooses the secondary state-variable filter response.
+Tip: Choose the response before fine-tuning cutoff and resonance.
 
 Choices: 0 = LP; 1 = BP; 2 = HP; 3 = Notch.
 
@@ -333,7 +333,7 @@ Filter 2 | Range: 0 to 2 | Default: 0.
 
 Places Filter 2 after the ladder or blends its parallel path equally with the ladder.
 
-Tip: Places Filter 2 after the ladder or blends its parallel path equally with the ladder.
+Tip: Series applies Filter 2 after the ladder; Parallel blends their outputs equally.
 
 Choices: 0 = Off; 1 = Series; 2 = Parallel.
 
@@ -512,7 +512,7 @@ Voice | Range: 0 to 3 | Default: 0.
 
 Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack.
 
-Tip: Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack.
+Tip: Compare Mono and Legato with overlapping notes before trying chords in Poly.
 
 Choices: 0 = Mono; 1 = Legato; 2 = Poly; 3 = Unison.
 
@@ -522,7 +522,7 @@ Voice | Range: 1 to 16 notes | Default: 8 notes.
 
 Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices.
 
-Tip: Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices.
+Tip: Shorten long releases if new chords steal notes before their tails finish.
 
 Choices: 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15; 16 = 16.
 
@@ -532,7 +532,7 @@ Voice | Range: 0 to 1 | Default: 0.
 
 Adds a unison stack to every Poly note. Unison mode always uses the stack.
 
-Tip: Adds a unison stack to every Poly note. Unison mode always uses the stack.
+Tip: Use fewer unison voices when you also need dense polyphonic chords.
 
 ### Unison voices · unison.count
 
@@ -540,7 +540,7 @@ Voice | Range: 1 to 8 voices | Default: 4 voices.
 
 Chooses the number of oscillating voices per stacked note.
 
-Tip: Chooses the number of oscillating voices per stacked note.
+Tip: Add voices one at a time and compare at matched loudness.
 
 Choices: 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8.
 
@@ -550,7 +550,7 @@ Voice | Range: 0 to 50 cents | Default: 12 cents.
 
 Spreads stacked pitches around the played note with a curved distribution.
 
-Tip: Spreads stacked pitches around the played note with a curved distribution.
+Tip: Begin with a small detune so the musical root stays clear.
 
 ### Stereo spread · voice.spread
 
@@ -558,7 +558,7 @@ Voice | Range: 0 to 1 | Default: 0.5.
 
 Spreads poly and unison voices across the stereo field.
 
-Tip: Spreads poly and unison voices across the stereo field.
+Tip: Compare a wide setting in mono to check how the voices combine.
 
 
 <!-- page -->
@@ -567,9 +567,9 @@ Tip: Spreads poly and unison voices across the stereo field.
 
 Voice | Range: -1 to 1 | Default: 0.
 
-Voice pan.
+Places the individual voice between the left and right output channels.
 
-Tip: Double-click to restore the default.
+Tip: Try a slow bipolar source for motion around the center position.
 
 ### DNA · voice.dna
 
@@ -577,7 +577,7 @@ DNA | Range: 0 to 1 | Default: 0.35.
 
 Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.
 
-Tip: Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.
+Tip: Reduce DNA when making exact pitch comparisons, then add variation gradually.
 
 ### Tuning mismatch · dna.tuning
 
@@ -585,7 +585,7 @@ DNA | Range: 0 to 1 | Default: 1.
 
 Scales this part of the global DNA amount.
 
-Tip: Scales this part of the global DNA amount.
+Tip: Use a held chord to hear fixed voice-to-voice tuning differences.
 
 ### Slow drift · dna.drift
 
@@ -593,7 +593,7 @@ DNA | Range: 0 to 1 | Default: 1.
 
 Scales this part of the global DNA amount.
 
-Tip: Scales this part of the global DNA amount.
+Tip: Listen over several seconds; slow drift is not an immediate pitch jump.
 
 ### Filter mismatch · dna.filter
 
@@ -601,7 +601,7 @@ DNA | Range: 0 to 1 | Default: 1.
 
 Scales this part of the global DNA amount.
 
-Tip: Scales this part of the global DNA amount.
+Tip: Hold the same note on different voices to hear cutoff mismatch.
 
 ### Contour mismatch · dna.envelope
 
@@ -609,7 +609,7 @@ DNA | Range: 0 to 1 | Default: 1.
 
 Scales this part of the global DNA amount.
 
-Tip: Scales this part of the global DNA amount.
+Tip: Compare repeated chords to hear the slight differences in contour timing.
 
 ### VCA mismatch · dna.vca
 
@@ -617,7 +617,7 @@ DNA | Range: 0 to 1 | Default: 1.
 
 Scales this part of the global DNA amount.
 
-Tip: Scales this part of the global DNA amount.
+Tip: Use a sustained chord to judge balance between individual voice levels.
 
 
 <!-- page -->
@@ -628,7 +628,7 @@ DNA | Range: 0 to 1 | Default: 0.5.
 
 Adds a slight waveform asymmetry, scaled by DNA.
 
-Tip: Adds a slight waveform asymmetry, scaled by DNA.
+Tip: Keep this subtle when you want a clean, balanced waveform.
 
 ### Saw curvature · dna.curvature
 
@@ -636,7 +636,7 @@ DNA | Range: 0 to 1 | Default: 0.
 
 Adds capacitor-like saw droop, scaled by DNA.
 
-Tip: Adds capacitor-like saw droop, scaled by DNA.
+Tip: Compare a single saw at matched level before adding other sources.
 
 ### MPE mode · midi.mpe
 
@@ -652,7 +652,7 @@ MIDI | Range: 0 to 15 | Default: 15.
 
 Sets the lower-zone member channel count.
 
-Tip: Sets the lower-zone member channel count.
+Tip: Match the lower-zone member count to the MPE controller before playing.
 
 Choices: 0 = 0; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15.
 
@@ -662,7 +662,7 @@ MIDI | Range: 0 to 96 st | Default: 48 st.
 
 Sets the default per-member pitch range; MIDI RPN 0 can override it.
 
-Tip: Sets the default per-member pitch range; MIDI RPN 0 can override it.
+Tip: Match the member bend range to the MPE controller to avoid exaggerated pitch changes.
 
 ### Pressure response · midi.pressure
 
@@ -670,7 +670,7 @@ MIDI | Range: 0 to 1 | Default: 0.5.
 
 Scales pressure-driven amplifier expression for each note.
 
-Tip: Scales pressure-driven amplifier expression for each note.
+Tip: Begin with a modest response and compare soft and firm held notes.
 
 ### MPE slide depth · midi.slide
 
@@ -678,7 +678,7 @@ MIDI | Range: 0 to 4 oct | Default: 2 oct.
 
 Sets per-note CC74 cutoff movement around its neutral centre.
 
-Tip: Sets per-note CC74 cutoff movement around its neutral centre.
+Tip: CC74 rests around its neutral center; test both directions on one held member note.
 
 
 <!-- page -->
@@ -689,7 +689,7 @@ MIDI | Range: 0 to 3 | Default: 1.
 
 Shapes incoming MIDI velocity in the engine.
 
-Tip: Shapes incoming MIDI velocity in the engine.
+Tip: Play quiet and loud pairs to choose a curve that suits your keyboard.
 
 Choices: 0 = Soft; 1 = Linear; 2 = Hard; 3 = Fixed.
 
@@ -699,7 +699,7 @@ MIDI | Range: 1 to 127 | Default: 100.
 
 Sets the Fixed velocity curve value.
 
-Tip: Sets the Fixed velocity curve value.
+Tip: This setting matters when the velocity curve uses its Fixed choice.
 
 ### Upper MPE members · midi.uppermembers
 
@@ -717,7 +717,7 @@ Input | Range: 0 to 1 | Default: 0.
 
 Selects a bounded post-filter feedback tap or connected external audio.
 
-Tip: Selects a bounded post-filter feedback tap or connected external audio.
+Tip: Select External only after explicitly connecting an input in Settings.
 
 Choices: 0 = Feedback; 1 = External audio.
 
@@ -754,7 +754,7 @@ Output | Range: 0 to 2 | Default: 1.
 
 Chooses whole-voice oversampling; a 10 ms transition preserves held notes.
 
-Tip: Chooses whole-voice oversampling; a 10 ms transition preserves held notes.
+Tip: Use Eco for less CPU, High for normal playing and Ultra for critical offline comparison.
 
 Choices: 0 = Eco · 2x; 1 = High · 4x; 2 = Ultra · 8x.
 
@@ -762,9 +762,9 @@ Choices: 0 = Eco · 2x; 1 = High · 4x; 2 = Ultra · 8x.
 
 Output | Range: 0 to 1 | Default: 1.
 
-Voice amplitude.
+Scales the individual voice amplitude before it joins the shared output.
 
-Tip: Double-click to restore the default.
+Tip: Use a modest route depth for tremolo so the note does not vanish unexpectedly.
 
 ### Test frequency · test.frequency
 
@@ -788,7 +788,7 @@ Diagnostics | Range: 0 to 1 | Default: 0.
 
 Repeats the fixed C++ audition phrase; All notes off stops it.
 
-Tip: Repeats the fixed C++ audition phrase; All notes off stops it.
+Tip: Turn this off when you want the original demo phrase to end after one pass.
 
 ### Glide · voice.glide
 
@@ -815,7 +815,7 @@ Controllers | Range: 0 to 24 st | Default: 2 st.
 
 Sets the global pitch-wheel range.
 
-Tip: Sets the global pitch-wheel range.
+Tip: Match the upward range to your controller or intended melodic interval.
 
 ### Pitch bend down · midi.benddown
 
@@ -823,7 +823,7 @@ Controllers | Range: 0 to 24 st | Default: 2 st.
 
 Sets the global pitch-wheel range.
 
-Tip: Sets the global pitch-wheel range.
+Tip: Set this independently when downward bends should travel a different interval.
 
 ### Mod Mix · controllers.mix
 
@@ -831,39 +831,39 @@ Controllers | Range: 0 to 1 | Default: 0.
 
 Blends oscillator three into noise for classic wheel-controlled modulation.
 
-Tip: Double-click to restore the default.
+Tip: Start at the oscillator end for regular motion, then add noise for a less periodic result.
 
 ### Oscillator modulation · controllers.osc
 
 Controllers | Range: 0 to 1 | Default: 0.
 
-Oscillator modulation.
+Enables the wheel-scaled classic oscillator/noise source on oscillator pitch.
 
-Tip: Double-click to restore the default.
+Tip: Raise the wheel and Classic pitch depth as well as enabling this destination.
 
 ### Filter modulation · controllers.filter
 
 Controllers | Range: 0 to 1 | Default: 0.
 
-Filter modulation.
+Enables the wheel-scaled classic oscillator/noise source on ladder cutoff.
 
-Tip: Double-click to restore the default.
+Tip: Raise the wheel and Classic filter depth to hear the traditional filter movement.
 
 ### Classic pitch depth · controllers.pitchdepth
 
 Controllers | Range: 0 to 12 st | Default: 2 st.
 
-Classic pitch depth.
+Sets the pitch excursion of classic wheel-controlled modulation.
 
-Tip: Double-click to restore the default.
+Tip: Begin with a small depth; the wheel controls how much of it you hear.
 
 ### Classic filter depth · controllers.filterdepth
 
 Controllers | Range: 0 to 4 oct | Default: 2 oct.
 
-Classic filter depth.
+Sets the cutoff excursion of classic wheel-controlled modulation.
 
-Tip: Double-click to restore the default.
+Tip: Choose a modest depth before trying the oscillator/noise mixture at full wheel.
 
 
 <!-- page -->
@@ -872,25 +872,25 @@ Tip: Double-click to restore the default.
 
 Controllers | Range: 0 to 1 | Default: 0.
 
-Mod wheel.
+Sets the screen-wheel fallback for the smoothed classic and matrix wheel source.
 
-Tip: Double-click to restore the default.
+Tip: A received physical CC1 message takes over from the screen-wheel fallback.
 
 ### LFO 1 rate · lfo1.rate
 
 LFO 1 | Range: 0.01 to 50 Hz | Default: 1 Hz.
 
-LFO 1 rate.
+Sets the free-running LFO cycle rate when tempo sync is off.
 
-Tip: Double-click to restore the default.
+Tip: Start slowly so you can follow a complete modulation cycle.
 
 ### LFO 1 shape · lfo1.shape
 
 LFO 1 | Range: 0 to 6 | Default: 0.
 
-LFO 1 shape.
+Chooses the periodic or seeded random shape of the LFO source.
 
-Tip: Double-click to restore the default.
+Tip: Compare a smooth wave with a square wave at the same route depth.
 
 Choices: 0 = Sine; 1 = Triangle; 2 = Saw Up; 3 = Saw Down; 4 = Square; 5 = Sample and Hold; 6 = Smooth Random.
 
@@ -898,17 +898,17 @@ Choices: 0 = Sine; 1 = Triangle; 2 = Saw Up; 3 = Saw Down; 4 = Square; 5 = Sampl
 
 LFO 1 | Range: 0 to 1 | Default: 0.
 
-LFO 1 tempo sync.
+Makes the LFO follow a clock division instead of its free rate.
 
-Tip: Double-click to restore the default.
+Tip: Enable sync before choosing the musical division.
 
 ### LFO 1 division · lfo1.division
 
 LFO 1 | Range: 0 to 29 | Default: 15.
 
-LFO 1 division.
+Chooses the musical duration of a synchronized LFO cycle.
 
-Tip: Double-click to restore the default.
+Tip: Listen across several bars when selecting a slow division.
 
 Choices: 0 = 8 bars; 1 = 8 bars dotted; 2 = 8 bars triplet; 3 = 4 bars; 4 = 4 bars dotted; 5 = 4 bars triplet; 6 = 2 bars; 7 = 2 bars dotted; 8 = 2 bars triplet; 9 = 1 bar; 10 = 1 bar dotted; 11 = 1 bar triplet; 12 = 1/2; 13 = 1/2 dotted; 14 = 1/2 triplet; 15 = 1/4; 16 = 1/4 dotted; 17 = 1/4 triplet; 18 = 1/8; 19 = 1/8 dotted; 20 = 1/8 triplet; 21 = 1/16; 22 = 1/16 dotted; 23 = 1/16 triplet; 24 = 1/32; 25 = 1/32 dotted; 26 = 1/32 triplet; 27 = 1/64; 28 = 1/64 dotted; 29 = 1/64 triplet.
 
@@ -916,17 +916,17 @@ Choices: 0 = 8 bars; 1 = 8 bars dotted; 2 = 8 bars triplet; 3 = 4 bars; 4 = 4 ba
 
 LFO 1 | Range: 0 to 10 s | Default: 0 s.
 
-LFO 1 fade-in.
+Sets how long a retriggered LFO takes to reach its full depth.
 
-Tip: Double-click to restore the default.
+Tip: Use a fade to keep the attack steady before vibrato or filter motion develops.
 
 ### LFO 1 phase · lfo1.phase
 
 LFO 1 | Range: 0 to 1 | Default: 0.
 
-LFO 1 phase.
+Offsets the start position of the LFO waveform within its cycle.
 
-Tip: Double-click to restore the default.
+Tip: Compare the first movement after a retrigger with a short repeated note.
 
 
 <!-- page -->
@@ -935,17 +935,17 @@ Tip: Double-click to restore the default.
 
 LFO 1 | Range: 0 to 1 | Default: 1.
 
-LFO 1 bipolar.
+Chooses motion around zero instead of a unipolar source above zero.
 
-Tip: Double-click to restore the default.
+Tip: Use bipolar motion for movement around a base value; use unipolar for one-sided travel.
 
 ### LFO 1 trigger · lfo1.trigger
 
 LFO 1 | Range: 0 to 2 | Default: 2.
 
-LFO 1 trigger.
+Selects free-running, mono-retrigger or poly-retrigger LFO behavior.
 
-Tip: Double-click to restore the default.
+Tip: Compare isolated notes and overlapping chords to hear which voices restart the cycle.
 
 Choices: 0 = Free; 1 = Key; 2 = Global.
 
@@ -953,25 +953,25 @@ Choices: 0 = Free; 1 = Key; 2 = Global.
 
 LFO 1 | Range: 0 to 1 | Default: 1.
 
-LFO 1 depth.
+Scales the LFO source before it reaches its matrix routes.
 
-Tip: Double-click to restore the default.
+Tip: If all routes from this LFO are too strong, reduce source depth before editing each amount.
 
 ### LFO 2 rate · lfo2.rate
 
 LFO 2 | Range: 0.01 to 50 Hz | Default: 1 Hz.
 
-LFO 2 rate.
+Sets the free-running LFO cycle rate when tempo sync is off.
 
-Tip: Double-click to restore the default.
+Tip: Start slowly so you can follow a complete modulation cycle.
 
 ### LFO 2 shape · lfo2.shape
 
 LFO 2 | Range: 0 to 6 | Default: 0.
 
-LFO 2 shape.
+Chooses the periodic or seeded random shape of the LFO source.
 
-Tip: Double-click to restore the default.
+Tip: Compare a smooth wave with a square wave at the same route depth.
 
 Choices: 0 = Sine; 1 = Triangle; 2 = Saw Up; 3 = Saw Down; 4 = Square; 5 = Sample and Hold; 6 = Smooth Random.
 
@@ -979,17 +979,17 @@ Choices: 0 = Sine; 1 = Triangle; 2 = Saw Up; 3 = Saw Down; 4 = Square; 5 = Sampl
 
 LFO 2 | Range: 0 to 1 | Default: 0.
 
-LFO 2 tempo sync.
+Makes the LFO follow a clock division instead of its free rate.
 
-Tip: Double-click to restore the default.
+Tip: Enable sync before choosing the musical division.
 
 ### LFO 2 division · lfo2.division
 
 LFO 2 | Range: 0 to 29 | Default: 15.
 
-LFO 2 division.
+Chooses the musical duration of a synchronized LFO cycle.
 
-Tip: Double-click to restore the default.
+Tip: Listen across several bars when selecting a slow division.
 
 Choices: 0 = 8 bars; 1 = 8 bars dotted; 2 = 8 bars triplet; 3 = 4 bars; 4 = 4 bars dotted; 5 = 4 bars triplet; 6 = 2 bars; 7 = 2 bars dotted; 8 = 2 bars triplet; 9 = 1 bar; 10 = 1 bar dotted; 11 = 1 bar triplet; 12 = 1/2; 13 = 1/2 dotted; 14 = 1/2 triplet; 15 = 1/4; 16 = 1/4 dotted; 17 = 1/4 triplet; 18 = 1/8; 19 = 1/8 dotted; 20 = 1/8 triplet; 21 = 1/16; 22 = 1/16 dotted; 23 = 1/16 triplet; 24 = 1/32; 25 = 1/32 dotted; 26 = 1/32 triplet; 27 = 1/64; 28 = 1/64 dotted; 29 = 1/64 triplet.
 
@@ -1000,33 +1000,33 @@ Choices: 0 = 8 bars; 1 = 8 bars dotted; 2 = 8 bars triplet; 3 = 4 bars; 4 = 4 ba
 
 LFO 2 | Range: 0 to 10 s | Default: 0 s.
 
-LFO 2 fade-in.
+Sets how long a retriggered LFO takes to reach its full depth.
 
-Tip: Double-click to restore the default.
+Tip: Use a fade to keep the attack steady before vibrato or filter motion develops.
 
 ### LFO 2 phase · lfo2.phase
 
 LFO 2 | Range: 0 to 1 | Default: 0.
 
-LFO 2 phase.
+Offsets the start position of the LFO waveform within its cycle.
 
-Tip: Double-click to restore the default.
+Tip: Compare the first movement after a retrigger with a short repeated note.
 
 ### LFO 2 bipolar · lfo2.bipolar
 
 LFO 2 | Range: 0 to 1 | Default: 1.
 
-LFO 2 bipolar.
+Chooses motion around zero instead of a unipolar source above zero.
 
-Tip: Double-click to restore the default.
+Tip: Use bipolar motion for movement around a base value; use unipolar for one-sided travel.
 
 ### LFO 2 trigger · lfo2.trigger
 
 LFO 2 | Range: 0 to 2 | Default: 2.
 
-LFO 2 trigger.
+Selects free-running, mono-retrigger or poly-retrigger LFO behavior.
 
-Tip: Double-click to restore the default.
+Tip: Compare isolated notes and overlapping chords to hear which voices restart the cycle.
 
 Choices: 0 = Free; 1 = Key; 2 = Global.
 
@@ -1034,25 +1034,25 @@ Choices: 0 = Free; 1 = Key; 2 = Global.
 
 LFO 2 | Range: 0 to 1 | Default: 1.
 
-LFO 2 depth.
+Scales the LFO source before it reaches its matrix routes.
 
-Tip: Double-click to restore the default.
+Tip: If all routes from this LFO are too strong, reduce source depth before editing each amount.
 
 ### Mod envelope attack · modenv.attack
 
 Mod Envelope | Range: 0.001 to 10 s | Default: 0.01 s.
 
-Mod envelope attack.
+Sets the Mod Envelope rise time after its trigger.
 
-Tip: Double-click to restore the default.
+Tip: Use a slow attack for a movement that develops after the loudness onset.
 
 ### Mod envelope decay · modenv.decay
 
 Mod Envelope | Range: 0.001 to 10 s | Default: 0.2 s.
 
-Mod envelope decay.
+Sets the Mod Envelope travel time from its peak to sustain.
 
-Tip: Double-click to restore the default.
+Tip: Shorten decay for an initial filter gesture without shortening the loudness body.
 
 
 <!-- page -->
@@ -1061,33 +1061,33 @@ Tip: Double-click to restore the default.
 
 Mod Envelope | Range: 0 to 1 | Default: 0.5.
 
-Mod envelope sustain.
+Sets the held level of the Mod Envelope after decay.
 
-Tip: Double-click to restore the default.
+Tip: Compare zero sustain with a held level while a note remains down.
 
 ### Mod envelope release · modenv.release
 
 Mod Envelope | Range: 0.001 to 10 s | Default: 0.2 s.
 
-Mod envelope release.
+Sets how long the Mod Envelope returns to zero after release.
 
-Tip: Double-click to restore the default.
+Tip: Check both the modulation tail and the separate loudness release.
 
 ### Mod envelope loop · modenv.loop
 
 Mod Envelope | Range: 0 to 1 | Default: 0.
 
-Mod envelope loop.
+Repeats the Mod Envelope attack, decay and release while its gate remains held.
 
-Tip: Double-click to restore the default.
+Tip: Set a short release for a compact repeating gesture; the loop does not hold sustain.
 
 ### Mod envelope curve · modenv.curve
 
 Mod Envelope | Range: 0 to 2 | Default: 0.
 
-Mod envelope curve.
+Selects the shape of the Mod Envelope time segments.
 
-Tip: Double-click to restore the default.
+Tip: Compare curve choices with the same durations before changing timing.
 
 Choices: 0 = Exponential; 1 = Linear; 2 = Snappy.
 
@@ -1095,25 +1095,25 @@ Choices: 0 = Exponential; 1 = Linear; 2 = Snappy.
 
 Macros | Range: 0 to 1 | Default: 0.
 
-Macro 1.
+Sets Macro 1, which moves its assigned destinations between their saved endpoints.
 
-Tip: Double-click to restore the default.
+Tip: Name the macro for what it changes and audition every target at both endpoints.
 
 ### Macro 2 · macro2.value
 
 Macros | Range: 0 to 1 | Default: 0.
 
-Macro 2.
+Sets Macro 2, which moves its assigned destinations between their saved endpoints.
 
-Tip: Double-click to restore the default.
+Tip: Name the macro for what it changes and audition every target at both endpoints.
 
 ### Macro 3 · macro3.value
 
 Macros | Range: 0 to 1 | Default: 0.
 
-Macro 3.
+Sets Macro 3, which moves its assigned destinations between their saved endpoints.
 
-Tip: Double-click to restore the default.
+Tip: Name the macro for what it changes and audition every target at both endpoints.
 
 
 <!-- page -->
@@ -1122,57 +1122,57 @@ Tip: Double-click to restore the default.
 
 Macros | Range: 0 to 1 | Default: 0.
 
-Macro 4.
+Sets Macro 4, which moves its assigned destinations between their saved endpoints.
 
-Tip: Double-click to restore the default.
+Tip: Name the macro for what it changes and audition every target at both endpoints.
 
 ### Slot 1 amount · matrix1.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 1 amount.
+Scales the signed modulation depth of matrix slot 1 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 2 amount · matrix2.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 2 amount.
+Scales the signed modulation depth of matrix slot 2 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 3 amount · matrix3.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 3 amount.
+Scales the signed modulation depth of matrix slot 3 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 4 amount · matrix4.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 4 amount.
+Scales the signed modulation depth of matrix slot 4 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 5 amount · matrix5.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 5 amount.
+Scales the signed modulation depth of matrix slot 5 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 6 amount · matrix6.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 6 amount.
+Scales the signed modulation depth of matrix slot 6 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 
 <!-- page -->
@@ -1181,57 +1181,57 @@ Tip: Double-click to restore the default.
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 7 amount.
+Scales the signed modulation depth of matrix slot 7 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 8 amount · matrix8.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 8 amount.
+Scales the signed modulation depth of matrix slot 8 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 9 amount · matrix9.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 9 amount.
+Scales the signed modulation depth of matrix slot 9 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 10 amount · matrix10.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 10 amount.
+Scales the signed modulation depth of matrix slot 10 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 11 amount · matrix11.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 11 amount.
+Scales the signed modulation depth of matrix slot 11 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 12 amount · matrix12.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 12 amount.
+Scales the signed modulation depth of matrix slot 12 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 13 amount · matrix13.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 13 amount.
+Scales the signed modulation depth of matrix slot 13 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 
 <!-- page -->
@@ -1240,49 +1240,49 @@ Tip: Double-click to restore the default.
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 14 amount.
+Scales the signed modulation depth of matrix slot 14 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 15 amount · matrix15.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 15 amount.
+Scales the signed modulation depth of matrix slot 15 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Slot 16 amount · matrix16.amount
 
 Matrix | Range: -1 to 1 | Default: 0.
 
-Slot 16 amount.
+Scales the signed modulation depth of matrix slot 16 after its source, Via and curve.
 
-Tip: Double-click to restore the default.
+Tip: Negative depth reverses the movement; check the source and Via if the route seems silent.
 
 ### Tempo reference · clock.tempo
 
 Clock Reference | Range: 20 to 300 BPM | Default: 120 BPM.
 
-Tempo reference.
+Sets the internal transport tempo in beats per minute.
 
-Tip: Double-click to restore the default.
+Tip: Choose Internal clock before editing the tempo; MIDI-follow mode supplies it externally.
 
 ### Meter numerator · clock.numerator
 
 Clock Reference | Range: 1 to 16 | Default: 4.
 
-Meter numerator.
+Sets how many denominator beat units form one transport bar.
 
-Tip: Double-click to restore the default.
+Tip: Use the count-in and metronome to hear the new bar grouping.
 
 ### Meter denominator · clock.denominator
 
 Clock Reference | Range: 0 to 3 | Default: 1.
 
-Meter denominator.
+Selects the note value used as the transport meter beat unit.
 
-Tip: Double-click to restore the default.
+Tip: Changing the beat unit changes the bar length; check a complete pattern cycle.
 
 Choices: 0 = 2; 1 = 4; 2 = 8; 3 = 16.
 
@@ -1290,9 +1290,9 @@ Choices: 0 = 2; 1 = 4; 2 = 8; 3 = 16.
 
 Oscillators | Range: -48 to 48 st | Default: 0 st.
 
-Oscillator 1 pitch.
+Offsets OSC 1 pitch in semitones as an additional modulation destination.
 
-Tip: Double-click to restore the default.
+Tip: Use a small matrix amount for vibrato rather than moving the base register.
 
 
 <!-- page -->
@@ -1301,17 +1301,17 @@ Tip: Double-click to restore the default.
 
 Oscillators | Range: -48 to 48 st | Default: 0 st.
 
-Oscillator 2 pitch.
+Offsets OSC 2 pitch in semitones in addition to its range and frequency controls.
 
-Tip: Double-click to restore the default.
+Tip: Combine a slow pitch route with a small depth before trying audio-rate movement.
 
 ### Oscillator 3 pitch · osc3.pitch
 
 Oscillators | Range: -48 to 48 st | Default: 0 st.
 
-Oscillator 3 pitch.
+Offsets OSC 3 pitch in semitones as an additional modulation destination.
 
-Tip: Double-click to restore the default.
+Tip: Check OSC 3 keyboard tracking when using this destination for pitched movement.
 
 ### Swing · clock.swing
 
