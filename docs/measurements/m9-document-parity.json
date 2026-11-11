@@ -1,0 +1,121 @@
+{
+  "sourceCommit": "c65558102ae90dc6659186a122d1c4b3c50045b6",
+  "engineSha256": "563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032",
+  "memoryBytes": 67108864,
+  "canonical": [
+    {
+      "file": "web/public/help/recipes/brass.natura",
+      "sha256": "b76f6eed25ec9446c32a74c31d01480f2818e8da87e19ddab9918076136e17cd",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/help/recipes/fat-bass.natura",
+      "sha256": "9b7aeb76e8859a19dc8313c7658dbc1890eaff805ecf96565493e0dc3ceda5b1",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/help/recipes/filter-kick.natura",
+      "sha256": "e3bb85fa9dc5784918fecde1eebaa160175f14ef0b22776787946d522e4cdccf",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/help/recipes/pluck.natura",
+      "sha256": "100ec7bc8caa349b7031c0a19ad98fd1eb9a23c6000489fd4730b0efbcd98f3b",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/help/recipes/surf.natura",
+      "sha256": "cdb114816fa4f92f62e8119e915d3e9c182dcd41e37abc8a4920adc8240b4f9d",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/help/recipes/sync-lead.natura",
+      "sha256": "08f4e8645de6f4a5baa974674c4e589c9256f0022a41a63d5c445354d54d6c05",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/help/recipes/warm-pad.natura",
+      "sha256": "7bb8055b1746d6fca7a5d4130db7a9a85ba656a69988b880c3f3673a9560b692",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/help/recipes/wind.natura",
+      "sha256": "1ff8234de32d2595d9c73f7489569833b118cadd7daef125131d1cade9857cea",
+      "bitIdentical": true
+    }
+  ],
+  "audio": [
+    {
+      "file": "brass.wav",
+      "document": "web/public/help/recipes/brass.natura",
+      "frames": 131401,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "f2c3f4cd1a1a0f8b354e2cf5044363803948e6b45bbc6cbdf8455e76d5dd0b9f"
+    },
+    {
+      "file": "fat-bass.wav",
+      "document": "web/public/help/recipes/fat-bass.natura",
+      "frames": 135089,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be"
+    },
+    {
+      "file": "filter-kick.wav",
+      "document": "web/public/help/recipes/filter-kick.natura",
+      "frames": 126921,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "9b748cc72804e0f896826843c8413ad92120b299e4ccb35dcac22f2142f74195"
+    },
+    {
+      "file": "pluck.wav",
+      "document": "web/public/help/recipes/pluck.natura",
+      "frames": 150473,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "2fd43f5f53d3999de1ecf0658b2622ebd6f2796bbeba5c3fd64c17fee5acb035"
+    },
+    {
+      "file": "surf.wav",
+      "document": "web/public/help/recipes/surf.natura",
+      "frames": 205641,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "760d6840b7addb8611622af12b6391848a0d74577464d53de46f592eeb861ec3"
+    },
+    {
+      "file": "sync-lead.wav",
+      "document": "web/public/help/recipes/sync-lead.natura",
+      "frames": 132425,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "aea9ce4c2c6b692fda73f4b3578e4fd9c3bc27f763e76cb5dc7d0f01def93391"
+    },
+    {
+      "file": "warm-pad.wav",
+      "document": "web/public/help/recipes/warm-pad.natura",
+      "frames": 126921,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "04fba90c92080db3f7f9ce9bb5e719dc28e940e662ac3fa0a4525952f49ffd33"
+    },
+    {
+      "file": "wind.wav",
+      "document": "web/public/help/recipes/wind.natura",
+      "frames": 188361,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "c8c814cf5f8f6a91388e89b89a84d5f1beba09a7c13536880eaecaefa5f3301e"
+    }
+  ]
+}
