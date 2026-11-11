@@ -5,7 +5,7 @@ test.beforeEach(async({page})=>{await preparePanel(page);await page.goto('/');aw
 test('factory browser searches filters favorites and restores a user sound after reload',async({page})=>{
   await expect(page.getByRole('listbox',{name:'Sounds and projects'}).getByRole('option')).toHaveCount(64);
   await page.getByRole('searchbox',{name:'Search sounds'}).fill('Tar Pit');await page.getByRole('listbox',{name:'Sounds and projects'}).getByRole('option',{name:/Tar Pit/}).click();await expect(page.getByRole('textbox',{name:'Preset name',exact:true})).toHaveValue('Tar Pit');await page.getByRole('button',{name:'Favorite sound',exact:true}).click();await expect(page.getByRole('button',{name:'Favorite sound',exact:true})).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('textbox',{name:'Preset name',exact:true}).fill('My Natura Bass');await page.getByRole('button',{name:'Save As',exact:true}).click();await expect(page.getByRole('status').filter({hasText:'Saved to this browser'})).toBeVisible();
+  await page.getByRole('textbox',{name:'Preset name',exact:true}).fill('My Natura Bass');await page.keyboard.press('Control+Shift+S');await expect(page.getByRole('status').filter({hasText:'Saved to this browser'})).toBeVisible();
   await page.reload();await flipPower(page);await deck(page,'BROWSER');await page.getByRole('searchbox',{name:'Search sounds'}).fill('My Natura Bass');await page.getByRole('listbox',{name:'Sounds and projects'}).getByRole('option',{name:/My Natura Bass/}).click();await expect(page.getByRole('textbox',{name:'Preset name',exact:true})).toHaveValue('My Natura Bass');
 });
 test('a complete project exports imports and round trips through the engine',async({page})=>{
