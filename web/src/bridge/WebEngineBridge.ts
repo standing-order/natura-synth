@@ -66,6 +66,7 @@ export class WebEngineBridge implements EngineBridge {
   private requests=new Map<number,{resolve:(text:string)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
   private editorRequests=new Map<number,{resolve:(values:Float64Array|undefined)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
   private editorWorker?:Worker;private rejectEditor?: (cause:Error)=>void;
+  private editorSerial=0;
   private recordingWorker?:Worker;private recordingPoll?:ReturnType<typeof setInterval>;
   private rejectRecording?:(cause:Error)=>void;private rejectRecordingReady?:(cause:Error)=>void;
   private recordingResult?:Promise<Blob>;private finishRecording?:()=>void;
@@ -74,7 +75,7 @@ export class WebEngineBridge implements EngineBridge {
   constructor(private readonly onError: (message: string) => void = () => {}) {}
   private documentJob(request:Record<string,unknown>):Promise<{text:string;snapshot:Float64Array}>{return new Promise((resolve,reject)=>{
     const url=new URL(libraryWorkerUrl,import.meta.url);url.searchParams.set('run',String(++this.requestId));const worker=new Worker(url,{type:'module',credentials:'same-origin'});const timeout=setTimeout(()=>{worker.terminate();reject(Error('The document worker timed out.'));},30000);
-    const finish=()=>{clearTimeout(timeout);worker.terminate();};worker.onmessage=({data})=>{finish();if(data.ok)resolve(data);else reject(Error(data.error));};worker.onerror=event=>{event.preventDefault();finish();reject(Error('The document worker stopped.'));};worker.postMessage(request);
+    const finish=()=>{clearTimeout(timeout);worker.terminate();};worker.onmessage=({data})=>{finish();if(data.ok)resolve(data);else reject(Error(data.error));};worker.onerror=event=>{event.preventDefault();finish();reject(Error('The document worker stopped.'));};try{worker.postMessage({...request,...(request.metadata?{metadata:JSON.parse(JSON.stringify(request.metadata))}:{})});}catch(cause){finish();reject(cause);}
   });}
   async library():Promise<LibraryEntry[]>{
     if(!this.factoryIndex){const response=await fetch('/presets/index.json');if(!response.ok)throw Error('The factory library could not be loaded.');this.factoryIndex=await response.json() as LibraryEntry[];}
@@ -82,13 +83,13 @@ export class WebEngineBridge implements EngineBridge {
     return [...this.factoryIndex,...(await storage.records()).map(record=>record.entry)].map(entry=>({...entry,...annotations[entry.id]}));
   }
   private async soundText(id:string):Promise<string>{const entry=(await this.library()).find(e=>e.id===id);if(!entry)throw Error('This sound is not in the library.');if(entry.factory){const response=await fetch(entry.url!);if(!response.ok)throw Error('The factory preset could not be loaded.');return response.text();}const saved=await storage.record(id);if(!saved)throw Error('This document is no longer in browser storage.');return saved.text;}
-  async loadSound(id:string,withPattern:boolean):Promise<SoundMetadata>{const metadata=await this.importDocument(await this.soundText(id),withPattern);await this.annotateSound(id,{lastUsed:Date.now()});return metadata;}
+  async loadSound(id:string,withPattern:boolean):Promise<SoundMetadata>{const entry=(await this.library()).find(e=>e.id===id);const metadata=await this.importDocument(await this.soundText(id),withPattern);await this.annotateSound(id,{lastUsed:Date.now()});return {...metadata,favorite:entry?.favorite??metadata.favorite,rating:entry?.rating??metadata.rating};}
   async importDocument(text:string,withPattern:boolean):Promise<SoundMetadata>{
     const result=await this.documentJob({action:'read',text});const document=JSON.parse(result.text) as {format:string;metadata:SoundMetadata};await this.editorRequest('document',{values:result.snapshot,project:document.format==='naturaproj',withPattern});this.rangeDirty=true;return document.metadata;
   }
   private async encodedDocument(project:boolean,metadata:SoundMetadata):Promise<{text:string;snapshot:Float64Array}>{return this.documentJob({action:'write',snapshot:await this.snapshot(),project,metadata});}
   async saveDocument(project:boolean,metadata:SoundMetadata):Promise<LibraryEntry>{
-    if(metadata.id.startsWith('factory-'))throw Error('Factory presets are read-only. Use Save As.');const result=await this.encodedDocument(project,metadata);const canonical=JSON.parse(result.text) as {metadata:SoundMetadata};const entry={...canonical.metadata,project,factory:false,lastUsed:Date.now()};await storage.putRecords([{id:entry.id,text:result.text,entry}]);return entry;
+    if(metadata.id.startsWith('factory-'))throw Error('Factory presets are read-only. Use Save As.');const result=await this.encodedDocument(project,metadata);const canonical=JSON.parse(result.text) as {metadata:SoundMetadata;midiScope:number};const entry={...canonical.metadata,project,factory:false,lastUsed:Date.now()};await storage.putRecords([{id:entry.id,text:result.text,entry}]);if(!project)await this.editorRequest('identity',{scope:canonical.midiScope});return entry;
   }
   async exportDocument(project:boolean,metadata:SoundMetadata):Promise<Blob>{const result=await this.encodedDocument(project,metadata);return new Blob([result.text],{type:'application/json'});}
   async annotateSound(id:string,changes:{favorite?:boolean;rating?:number;lastUsed?:number}):Promise<void>{const annotations=await storage.setting<Record<string,object>>('annotations')??{};annotations[id]={...annotations[id],...changes};await storage.setSetting('annotations',annotations);}
@@ -101,6 +102,9 @@ export class WebEngineBridge implements EngineBridge {
   requestPersistentStorage():Promise<boolean>{return storage.persist();}
   async captureCompare(slot:0|1):Promise<void>{this.compareSlots[slot]=await this.snapshot();}
   async recallCompare(slot:0|1):Promise<void>{const values=this.compareSlots[slot];if(!values)throw Error('Capture this compare slot first.');await this.editorRequest('document',{values,project:false,withPattern:false});this.rangeDirty=true;}
+  async enableEvolve(enabled:boolean):Promise<void>{if(enabled&&(!this.compareSlots[0]||!this.compareSlots[1]))throw Error('Capture both A and B before enabling Evolve.');await this.editorRequest('evolve',{enabled,parents:this.compareSlots});this.rangeDirty=true;}
+  async applySound(child:PatternChild,metadata:SoundMetadata,keep:boolean):Promise<void>{if(keep){const encoded=await this.documentJob({action:'write',snapshot:child.snapshot,project:false,metadata});const canonical=JSON.parse(encoded.text) as {metadata:SoundMetadata};await storage.putRecords([{id:canonical.metadata.id,text:encoded.text,entry:{...canonical.metadata,factory:false,project:false,lastUsed:Date.now()}}]);}else{await this.editorRequest('document',{values:child.snapshot,project:false,withPattern:false});this.rangeDirty=true;}}
+  async generateSounds(kind:0|1|2,parentB:string,amount:number,locks:number,perParameter:boolean,kept:PatternChild[],progress:(text:string)=>void):Promise<SelectionResult>{let left:Float64Array|undefined,right:Float64Array|undefined;if(kind===1){if(parentB==='compare'){left=this.compareSlots[0];right=this.compareSlots[1];if(!left||!right)throw Error('Capture both compare slots or choose a library parent.');}else right=(await this.documentJob({action:'read',text:await this.soundText(parentB)})).snapshot;}const result=await this.editorJob({type:'sounds',kind,left,right,amount,locks,perParameter,kept:kept.map(c=>c.snapshot)},progress);if(!result.children||!result.parent)throw Error('No sound passed the fitness check.');return {children:result.children,parent:result.parent,rejected:result.rejected??0};}
   benchmark(trials: number, progress: (completed: number, total: number) => void,quick=false): Promise<BenchmarkReport> {
     if (this.powered) return Promise.reject(new Error('Turn POWER off before measuring offline performance.'));
     if (!Number.isInteger(trials) || trials < 1 || trials > 7) return Promise.reject(new Error('Choose 1–7 benchmark trials.'));
@@ -295,12 +299,12 @@ export class WebEngineBridge implements EngineBridge {
   private async snapshot():Promise<Float64Array>{const data=await this.editorRequest('snapshot');if(!data)throw Error('The engine snapshot was empty.');return data;}
   async importMidi(bytes:Uint8Array,pattern:number):Promise<void>{await this.editorRequest('midi',{bytes,pattern});}
   async applyPattern(child:PatternChild,pattern:number):Promise<void>{await this.editorRequest('pattern',{values:child.snapshot,pattern});}
-  cancelEditorJob():void{this.editorWorker?.terminate();this.editorWorker=undefined;this.rejectEditor?.(new Error('Operation cancelled.'));this.rejectEditor=undefined;}
+  cancelEditorJob():void{++this.editorSerial;this.editorWorker?.terminate();this.editorWorker=undefined;this.rejectEditor?.(new Error('Operation cancelled.'));this.rejectEditor=undefined;}
   private async editorJob(request:Record<string,unknown>,progress:(text:string)=>void=()=>{}):Promise<{blob?:Blob;children?:PatternChild[];parent?:PatternChild['stats'];rejected?:number}>{
-    this.cancelEditorJob();const snapshot=await this.snapshot();
+    this.cancelEditorJob();const serial=this.editorSerial,snapshot=await this.snapshot();if(serial!==this.editorSerial)throw Error('Operation cancelled.');
     return new Promise((resolve,reject)=>{const url=new URL(editorWorkerUrl,import.meta.url);url.searchParams.set('run',String(++this.requestId));const worker=new Worker(url,{type:'module',credentials:'same-origin'});this.editorWorker=worker;this.rejectEditor=reject;
       const finish=()=>{worker.terminate();if(this.editorWorker===worker){this.editorWorker=undefined;this.rejectEditor=undefined;}};
-      worker.onmessage=({data})=>{if(data.type==='progress')progress(`Rendering ${Math.round(Math.min(100,data.frames/data.contentFrames*100))}% and effect tails`);if(data.type==='selection-progress')progress(`Checked ${data.completed}/8 children · ${data.rejected} rejected`);if(data.type==='complete'){finish();resolve(data);}if(data.type==='error'){finish();reject(new Error(data.message));}};
+      worker.onmessage=({data})=>{if(data.type==='progress')progress(`Rendering ${Math.round(Math.min(100,data.frames/data.contentFrames*100))}% and effect tails`);if(data.type==='selection-progress')progress(`Checked ${data.completed}/${data.total} children · ${data.rejected} rejected`);if(data.type==='complete'){finish();resolve(data);}if(data.type==='error'){finish();reject(new Error(data.message));}};
       worker.onerror=event=>{event.preventDefault();finish();reject(new Error('The offline engine stopped. Reload and try again.'));};worker.postMessage({...request,snapshot,rate:this.context!.sampleRate,seed:crypto.getRandomValues(new Uint32Array(1))[0]});
     });
   }

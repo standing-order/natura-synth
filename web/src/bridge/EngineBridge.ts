@@ -49,6 +49,9 @@ export interface EngineBridge {
   requestPersistentStorage():Promise<boolean>;
   captureCompare(slot:0|1):Promise<void>;
   recallCompare(slot:0|1):Promise<void>;
+  generateSounds(kind:0|1|2,parentB:string,amount:number,locks:number,perParameter:boolean,kept:PatternChild[],progress:(text:string)=>void):Promise<SelectionResult>;
+  applySound(child:PatternChild,metadata:SoundMetadata,keep:boolean):Promise<void>;
+  enableEvolve(enabled:boolean):Promise<void>;
   benchmark(trials: number, progress: (completed: number, total: number) => void,quick?:boolean): Promise<BenchmarkReport>;
   cancelBenchmark(): void;
   setPower(enabled: boolean): Promise<AudioStatus>;

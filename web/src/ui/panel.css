@@ -22,6 +22,7 @@
 .preset-bank {display:flex;align-items:center;gap:var(--space-xs);}
 .preset-lcd {position:relative;width:var(--size-lcd-width);height:var(--size-lcd-height);border:var(--size-rule) solid var(--color-line);border-radius:var(--radius-button);background:var(--color-lcd);}
 .instrument .preset-lcd select {height:100%;width:100%;min-height:0;border:0;background:none;font:var(--size-preset) var(--font-mono);color:var(--color-active);padding:0 var(--space-sm);}
+.instrument .preset-lcd .preset-name {height:100%;width:100%;min-height:0;border:0;background:none;font:var(--size-preset) var(--font-mono);color:var(--color-active);padding:0 var(--space-sm);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;text-align:left;}
 .lcd-live {position:absolute;inset:0;display:flex;align-items:center;background:var(--color-lcd);color:var(--color-active);padding:var(--space-xs) var(--space-sm);font:var(--size-small) var(--font-mono);pointer-events:none;}
 .top-macros {display:flex;gap:var(--space-sm);margin-left:auto;}
 .top-macros .hardware,.top-dna .hardware {width:calc(var(--size-knob-s) + var(--size-control));}

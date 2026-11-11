@@ -17,6 +17,8 @@
   import SequencerPanel from './SequencerPanel.svelte';
   import CompactSequencer from './CompactSequencer.svelte';
   import KeyboardStrip from './KeyboardStrip.svelte';
+  import LibraryPanel from './LibraryPanel.svelte';
+  import type {SoundMetadata} from '../store/library';
   import './panel.css';
   import './organic-oscillators.css';
   const bridge=new WebEngineBridge(message=>error=message);
@@ -31,6 +33,14 @@
   let values=$state.raw<number[]>(parameters.map(p=>Number(p.default)));
   let powered=$state(false),pending=$state(false),error=$state(''),status=$state('Flip POWER to start the instrument.'),details=$state('No audio device opened');
   let patches=$state<readonly BasicPatch[]>([]),keys=$state<readonly AuditionKey[]>([]),selectedPatch=$state(0),octave=$state(3);
+  let currentSound=$state<SoundMetadata>({id:'',name:'First Light',author:'DJ Natural Selection',category:'Bass',tags:[],description:'A useful starting sound.',rating:0,favorite:false,parentIds:[],createdAt:'',needsListeningReview:true});
+  let libraryPanel=$state<LibraryPanel>();
+  let compareSounds=$state<(SoundMetadata|undefined)[]>([]);
+  let libraryMode=$state(false);
+  function libraryCurrent(metadata:SoundMetadata){currentSound=metadata;libraryMode=true;}
+  async function previousNext(delta:number){try{if(!libraryMode){loadPatch((selectedPatch+patches.length+delta)%patches.length);return;}const sounds=(await bridge.library()).filter(e=>!e.project),at=sounds.findIndex(e=>e.id===currentSound.id);if(sounds.length)libraryCurrent(await bridge.loadSound(sounds[(at+sounds.length+delta)%sounds.length].id,false));}catch(cause){error=cause instanceof Error?cause.message:String(cause);}}
+  async function libraryAction(action:'save'|'saveAs'){activeTab='BROWSER';await tick();await libraryPanel?.save(action==='saveAs');}
+  async function dropFile(event:DragEvent){event.preventDefault();const file=event.dataTransfer?.files[0];if(!file||!file.name.match(/\.(natura|naturaproj|zip)$/i))return;activeTab='BROWSER';await tick();await libraryPanel?.importFile(file);}
   const tabs=['MOD','LFO','SEQ','ARP','VOICE','FX','TUNE','BROWSER'] as const;
   let topModal=$state('');
   let activeTab=$state<typeof tabs[number]>('SEQ'),theme=$state('classic'),zoom=$state('fit'),scale=$state(1),phone=$state(false),reduceMotion=$state(false),systemMotion=$state(false),welcomeDismissed=false;
@@ -59,7 +69,7 @@
   const format=(index:number)=>{const p=parameters[index];return p.name.toUpperCase()+' '+values[index].toLocaleString(undefined,{maximumFractionDigits:2})+(p.unit?' '+p.unit:'');};
   function panic(){compact?.releaseLocks();safe(()=>{bridge.panic();keyboardStrip?.reset();});}
   async function togglePower(){pending=true;error='';try{if(powered)keyboardStrip?.reset();const audio=await bridge.setPower(!powered);powered=audio.powered;patches=bridge.getPatches();keys=bridge.getKeyboardBank(octave);status=powered?'Ready. Play the keys or press Play.':'Audio is off';details=audio.sampleRate.toLocaleString()+' Hz · '+audio.latencyMs.toFixed(1)+' ms reported output latency';if(!powered){midiInputs=[];midiOutputs=[];midiId='';midiOutputId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{pending=false;}}
-  function loadPatch(at:number){safe(()=>{values=Array.from(bridge.loadPatch(at));selectedPatch=at;});}
+  function loadPatch(at:number){safe(()=>{values=Array.from(bridge.loadPatch(at));selectedPatch=at;libraryMode=false;currentSound={...currentSound,id:'',name:patches[at]?.name??'Init',description:patches[at]?.description??'',parentIds:[]};});}
   async function connectMidi(){devicePending=true;try{midiInputs=await bridge.connectMidi();midiId=midiInputs[0]?.id??'';midiOutputs=bridge.getMidiOutputs();midiStatus='MIDI connected';error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   async function connectInput(){devicePending=true;try{inputStatus=await bridge.connectInput();inputConnected=true;error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   async function exportMidi(){try{const text=await bridge.exportMappings(),url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='natura-midi.naturamidi';link.click();URL.revokeObjectURL(url);}catch(cause){error=String(cause);}}
@@ -118,6 +128,7 @@
 {#snippet bank(ids:readonly string[],className='',size:'l'|'m'|'s'='m',large:string[]=[],small:string[]=[])}
   <ControlBank {ids} {values} {change} {begin} {end} {configure} {assign} {registerMod} {size} {large} {small} {className} labels={macroLabels}/>
 {/snippet}
+<svelte:window ondragover={(event)=>{if(event.dataTransfer?.types.includes('Files'))event.preventDefault();}} ondrop={dropFile}/>
 <main aria-hidden={topModal?true:undefined} class="panel-workspace" class:phone style={'--panel-scale:'+scale}>
   {#if !phone}<h1 class="sr-only">NATURA</h1>{/if}
   {#if phone}<div class="bigger-screen"><img src="/brand/symbol-bone.svg" alt=""/><h1>Natura needs a bigger screen</h1><p>Open Natura Synth on a desktop or laptop. The panel needs at least 960 × 600 pixels.</p><p>Survival of the Fattest.</p>{#if powered}<button disabled={pending} onclick={togglePower}>Turn sound off</button>{/if}</div>{/if}
@@ -126,8 +137,8 @@
       <div class="metal-trim"></div>
       <header class="top-bar">
         <button class="brand-lockup" aria-label="About Natura Synth" onclick={()=>show(aboutDialog)}><img src={'/brand/wordmark-'+(theme==='highContrast'?'white':'bone')+'.svg'} alt="NATURA"/><small>by DJ NATURAL SELECTION</small></button>
-        <div class="preset-bank"><button aria-label="Previous patch" disabled={!powered} onclick={()=>loadPatch((selectedPatch+patches.length-1)%patches.length)}>‹</button><div class="preset-lcd"><select aria-label="Basic patch" value={selectedPatch} disabled={!powered} onchange={(event)=>loadPatch(Number(event.currentTarget.value))}>{#if !patches.length}<option value={0}>First Light</option>{/if}{#each patches as patch}<option value={patch.index}>{patch.name}</option>{/each}</select>{#if lcdIndex!==null}<output class="lcd-live" aria-live="off">{format(lcdIndex)}</output>{/if}</div><button aria-label="Next patch" disabled={!powered} onclick={()=>loadPatch((selectedPatch+1)%patches.length)}>›</button></div>
-        <button class="bank-button" onclick={()=>activeTab='BROWSER'}>SOUNDS</button>
+        <div class="preset-bank"><button aria-label="Previous patch" disabled={!powered} onclick={()=>previousNext(-1)}>‹</button><div class="preset-lcd">{#if libraryMode}<button class="preset-name" aria-label="Browse presets" onclick={()=>activeTab='BROWSER'}>{currentSound.name}</button>{:else}<select aria-label="Basic patch" value={selectedPatch} disabled={!powered} onchange={(event)=>loadPatch(Number(event.currentTarget.value))}>{#if !patches.length}<option value={0}>First Light</option>{/if}{#each patches as patch}<option value={patch.index}>{patch.name}</option>{/each}</select>{/if}{#if lcdIndex!==null}<output class="lcd-live" aria-live="off">{format(lcdIndex)}</output>{/if}</div><button aria-label="Next patch" disabled={!powered} onclick={()=>previousNext(1)}>›</button></div>
+        <button class="bank-button" aria-label="Open preset browser" onclick={()=>activeTab='BROWSER'}>SOUNDS</button><button disabled={!powered} onclick={()=>libraryAction('save')}>SAVE</button>
         <div class="top-macros">{#each [1,2,3,4] as number}{@render bank(['macro'+number+'.value'],'','s')}{/each}</div>
         {@render bank(['voice.dna'],'top-dna','s')}
         <div class="output-hud"><span>OUTPUT</span><div class="output-meter"><i bind:this={outputMeter}></i></div><i class="clip-led" role="img" bind:this={clipLed} aria-label="No clip"></i></div>
@@ -161,7 +172,7 @@
           {:else if activeTab==='ARP'}<div class="arp-deck">{@render bank(parameters.filter(p=>p.group==='Arpeggiator').map(p=>p.id),'deck-knobs','s')}<button disabled={!powered} onclick={()=>safe(()=>bridge.captureChord())}>Capture chord</button><p>{sequenceState?.chord.length?'Captured intervals: '+sequenceState.chord.join(', '):'Hold a chord, then Capture. Enable Chord memory to transpose it.'}</p></div>
           {:else if activeTab==='VOICE'}<div class="voice-deck">{#each ['Voice','DNA','Filter 2'] as group}<section><h3>{group.toUpperCase()}</h3>{@render bank(parameters.filter(p=>(p.group===group&&p.id!=='voice.dna'&&p.id!=='master.reference')||group==='Voice'&&['controllers.wheel','osc.reset','osc3.lowrate','osc1.pitch','osc2.pitch','osc3.pitch','filterenv.velocity','ampenv.velocity','controllers.pitchdepth','controllers.filterdepth','amp.level'].includes(p.id)).map(p=>p.id),'deck-knobs','s')}</section>{/each}</div>
           {:else if activeTab==='TUNE'}<h3>TUNING &amp; EXPRESSION</h3>{@render bank(parameters.filter(p=>p.group==='MIDI'||p.id==='master.reference').map(p=>p.id),'deck-knobs','s')}
-          {:else}<div class="sound-browser"><section><h3>ORIGINAL SOUNDS</h3><p>{patches.find(p=>p.index===selectedPatch)?.description??'Flip POWER to browse and audition the sounds.'}</p><div class="sound-list">{#each patches as patch}<button disabled={!powered} aria-pressed={selectedPatch===patch.index} onclick={()=>loadPatch(patch.index)}>{patch.name}</button>{/each}</div><button disabled={!powered} onclick={()=>safe(()=>bridge.playDemo())}>Play phrase</button><button disabled={!powered} onclick={()=>safe(panic)}>All notes off</button></section><section><h3>LISTENING STUDIES</h3><p>Ten effects studies and five groove studies use the same live engine.</p><button onclick={()=>activeTab='FX'}>Effects studies</button><button onclick={()=>{activeTab='SEQ';openEditor(0);}}>Sequencer studies</button><a href="/renders/m5/index.html" target="_blank" rel="noreferrer">Open the listening room ↗</a><a href="/renders/m5/INDEX.md" target="_blank" rel="noreferrer">Render index ↗</a></section></div>{/if}
+          {:else}<LibraryPanel {bridge} {powered} {values} current={currentSound} onCurrent={libraryCurrent} bind:this={libraryPanel} bind:slots={compareSounds}/>{/if}
         </div>
       </div>
       <KeyboardStrip wheel={values[index('controllers.wheel')]} {bridge} {powered} {keys} {registerKey} {safe} {octave} bind:this={keyboardStrip}/>
