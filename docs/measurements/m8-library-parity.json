@@ -1,0 +1,647 @@
+{
+  "sourceCommit": "9edfc35728a5b4ece13b5a9c1847c0d6f18855c8",
+  "engineSha256": "a488a085f56133147d2b96eacd0e4a0ac8848d53b0a378afa81d99aaddffbc20",
+  "memoryBytes": 67108864,
+  "canonical": [
+    {
+      "file": "web/public/presets/factory-00.natura",
+      "sha256": "bde77998389d3650cce085e8ebb9652da5153dc237dd358a7f3d08f4b1378f8a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-01.natura",
+      "sha256": "97fe5a475e79725cd01a8e2332fe38e3c1b78c4fae10d2260df615eba94b8120",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-02.natura",
+      "sha256": "beb7bfe0047a2dc7053cec475e95672a751b066fd19e0f39108dd02cce7c9ec5",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-03.natura",
+      "sha256": "6ab4e1360f5d9bc2f02ae1450b31ce26e491bba32fa75c823616472088cb47bf",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-04.natura",
+      "sha256": "848b6d5d42cb7537cece86b51be039b6b20843bbda6604981220c1d837976f1f",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-05.natura",
+      "sha256": "07e2524d11a2109d1f06cf398eab0bc89be5fa17434f456afc3dbfd00faa5775",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-06.natura",
+      "sha256": "39b7c2859cc13a15f45ce6658f4348855775a7ac0d78bd21884c789870903b54",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-07.natura",
+      "sha256": "ce0c4ab6e8ed614c25359e7812437f769855e8b851ff4941f10a35bce3076058",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-08.natura",
+      "sha256": "7dafed8bfec6549e0dba6191843432850411c28c72eb3b610fab74dcd878620c",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-09.natura",
+      "sha256": "2e477ce343b19e2ea761d557935d4c225f2c53bdc209e6bc14827b8412f41943",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-10.natura",
+      "sha256": "24769669a5bcef00ca385c8ff30692fbe3a8f6cec97737faec7287b35333c28a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-11.natura",
+      "sha256": "a61837839d17804fa8aa6da328618ccca7ec69c93205c45c6e94767006e0f62e",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-12.natura",
+      "sha256": "f1639679687f7b862bd070b4f6b7770f198fee4b077ebf4b2ff416378931db62",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-13.natura",
+      "sha256": "1751092b2a8bb38c54ff7a20047e6ce570abfa81398ee678547f2f528482aaa6",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-14.natura",
+      "sha256": "195b8b05d9a7c84dc3f3d7886176abe293b7c88f50223daf41f2ae418095df89",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-15.natura",
+      "sha256": "1bb06eb49747361b6023c2a0faa3ba3275239e33c72ab87e8241d6cdba133c9a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-16.natura",
+      "sha256": "4313b6a990b17860ff3a59ecaeaa7265065515c5ef827395b8b2288fdc9d688a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-17.natura",
+      "sha256": "e93d17dc7958f911b9de2769cc222c2e082f05ed2d45655c53e0ef888ace1af4",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-18.natura",
+      "sha256": "55fbda12bef5d7cb405bb6095e5b0d5f224d58b08e9e4f2a81f503e05ed1919e",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-19.natura",
+      "sha256": "04d20be97b0d757f239592e3aa922782ca7df252bd33fb2669d192573eea213a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-20.natura",
+      "sha256": "fb39fbaf8736d5dffeb4ee4e2a3fe99274a43b90e0c804a62789c18cd371f968",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-21.natura",
+      "sha256": "df383d5c2f4524a3433f4034bf00ff6e647e7cfc9cf37bde378283a339048bf9",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-22.natura",
+      "sha256": "2a48f7fcaaff23e47aea388ea57d2720f8ecaf53bd67fcf94dff77f967dec806",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-23.natura",
+      "sha256": "836d1161f59a7da2a0ca91269d5a0aab6a238b061b6eaf8e6b1d67a86203f5f3",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-24.natura",
+      "sha256": "28d673456cd572ac958ab03f392b01a684461c46f3afcb26cba39ff8c79acdd7",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-25.natura",
+      "sha256": "830079c41e7d1d079c80b48a75d0b671f4c62815f2a35fee0c5fa827eac20a69",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-26.natura",
+      "sha256": "ddaece9abdf5f7afd8ea2d6068ee2b6687c469392270b1ce62742a6e45ec6cbb",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-27.natura",
+      "sha256": "d1d2f557cc43dc43edabd1703dd97de9bd3051a90cd96c18cdd5f5ee510d4ca8",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-28.natura",
+      "sha256": "2d494a31e0fd1cc9c5a5ec6c545a7b0af43099606779667de0da684b03b61f1d",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-29.natura",
+      "sha256": "ecad5d561e406479ae737b655646c878a646201fc06434b784f6126b867a2706",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-30.natura",
+      "sha256": "d1d6ed88b6a1b5a97743a89733c464db81196e5f39ce5ad36ae569455c0b80a9",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-31.natura",
+      "sha256": "a6d8820026ef0eee2dd9f992aa2eb7d2301d9961d5f15928b5b32c0eb416ba64",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-32.natura",
+      "sha256": "7975a03743dbfa0c47401eab4668b65f2904840279e161c2a0ea3e524666fa9e",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-33.natura",
+      "sha256": "e2abd597b297c9b10d82ae9e5393a93f9ad79ea2b8f08f4a268cab7e055fc69e",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-34.natura",
+      "sha256": "7268cbf66e84a75a4c79ed11555897180b7bd99dae4591626ab34752ca3a2907",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-35.natura",
+      "sha256": "38a427a2be0dc69d29da1cf026e06de779894a6396faaa0c9ce7236ab86ae399",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-36.natura",
+      "sha256": "600ba3de66d4382cdfccfe3ef34a2cd4e8800b2d9a783c20ed469d0a717e3a94",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-37.natura",
+      "sha256": "678e5eda08f9909374a693528eb90f9632334c0c0202e7d4d17323769fcde3ea",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-38.natura",
+      "sha256": "7e862da11454c3d1c3909281d63ef2f04a73417bb598cd4732dfa1155caa3087",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-39.natura",
+      "sha256": "1e22f27a1a672e0564e6aeddb4374de9cc5507baddcddf319d7612bea473a2d0",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-40.natura",
+      "sha256": "4482002e26f0ea7f2523be5135776860b5ea7397dae7ef091fff06c9479ab538",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-41.natura",
+      "sha256": "c0bf4d1b41ed4b13584b1e5b0209f8007142de42a903fc3527e1926c18047d48",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-42.natura",
+      "sha256": "e12f686369db5d060e021f6d275a4a917cc0b149564e99d6b5f6800c7cba1865",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-43.natura",
+      "sha256": "5c6930a7c418ef18bb43f4c1f8f6ab4843dd7916b14a727f631db09922242861",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-44.natura",
+      "sha256": "89649fd0f256867cb792623c81e8fdc31d191a8dfd9dd42d4af9c1d46155dad6",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-45.natura",
+      "sha256": "8637f5141e47be7b2ef96ae2983440edf47c683c2f54cbd8417e75bd6005ee4f",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-46.natura",
+      "sha256": "8674daf4acfaa2c20116dd8efcd72e4d4b2806129de13fec0c05b22ce136f3ab",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-47.natura",
+      "sha256": "b1f2f28f2d6c3841cda9698c6535a97b2240f6efefb96ea74e8ee279e1f317cb",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-48.natura",
+      "sha256": "97bc13ca9081b3108f4cf1e63f6f389d38dd3857686a39a9c8fd8b70239caa00",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-49.natura",
+      "sha256": "b114509d057b907984407491cc1f6cbcc75efc073bd594a39a3416a8812743c3",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-50.natura",
+      "sha256": "6570fad015a6fad5f1a9d3930d294ae32d30afc4266abafc965992d3d80995d3",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-51.natura",
+      "sha256": "820667868fa44557006be0001ee64c68cad6d5da172cbe5a11b47e1309d6926b",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-52.natura",
+      "sha256": "04be07afac3f68eff7fc31fff5d49f8f21f1a78a20cc48bea18c6865cc74f6cd",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-53.natura",
+      "sha256": "7691718dff2b30abe00a8c0a5fc1a3c8e346752ce83a0314b7411a2bbdebbe73",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-54.natura",
+      "sha256": "3d7f6d6c7dc066e75e1a6486975d9030ab03b8d00bb5b8b6ebc67af8a90df29d",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-55.natura",
+      "sha256": "45ee3931129cf2d6e46077a77a9c3b391197e5f793d93788d80c8613a6a21a02",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-56.natura",
+      "sha256": "49500887093e3306c75ca6119bec66e6aa29b6773b85db3b1c3382fa6a5ef814",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-57.natura",
+      "sha256": "a9455a0efe833ed82a059883569188550a48b404f131db53344fc767831d9159",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-58.natura",
+      "sha256": "a006d0ab9e5977f8d64ac56b04148bad28bb614afc1ee8b433f9cd34735d89d2",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-59.natura",
+      "sha256": "eb39619eb66e0edd302367e7d0f8175518c8c7d167ac9fac987b75719507d2e8",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-60.natura",
+      "sha256": "22a0e3617813ace58bdd9de6efd559f470e5d1daa511e96421258f382ef666ea",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-61.natura",
+      "sha256": "a5b1450bc985aa5465916e70b564f864f20232e44fd3b3b22f024a9878786184",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-62.natura",
+      "sha256": "480bfb9defa4e4fe0678a49d88876a83c50a5017812588e4896395d250b60ba0",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/presets/factory-63.natura",
+      "sha256": "c40c6e5659e204d705265f5b786c3029fc57fe98d14e7315418aaca661173adc",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/document-v0.natura",
+      "sha256": "1462ef1263f8ad1bb65a2a978ec0e5a0ec6563fd55eac26a0e4444f5b382becb",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v1.natura",
+      "sha256": "1462ef1263f8ad1bb65a2a978ec0e5a0ec6563fd55eac26a0e4444f5b382becb",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v2.natura",
+      "sha256": "b6daa34127554af07bb5bc8d9d1c6d32dfabb6ed0c3c40148a759ecbe64a22f7",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v3.natura",
+      "sha256": "a592f80551387885a5fcc4a83d4b27e3bc58abdeb212befde025b05ad80c56da",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v4.natura",
+      "sha256": "ff3c19df4a4fd01414dc0bdcfc017960fe3a4b40287ff4be081a0158aef99cb1",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v5.natura",
+      "sha256": "0f382be2bafc50dc8a5f9e88f6fb5b9eb530392b3fd02bad950cc005c13672cc",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v6.natura",
+      "sha256": "65c0313da47d057e9bc50dda475f5b5c948bcc4a44351b2f7f6410bdb0357730",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v7.natura",
+      "sha256": "b69f85ca784ef252b5dd362d1ef9b6ffe99ac33537adf9989bc398bec82c5a7e",
+      "bitIdentical": true
+    },
+    {
+      "file": "tests/fixtures/documents/parameters-v8.natura",
+      "sha256": "bddef33420d6dbf8741d5cb2519e90f5f01187f4b1b0fb0e91c40973f8e043b1",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/evolve-habitat.naturaproj",
+      "sha256": "eba81ee7248637c55fa89cd513c174a6771424cee49ba4bd771f7a2d7dcf18ca",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-1.naturaproj",
+      "sha256": "c1a143bc4679b82270e24dd4f61107e43783bdfb5cfb88ef8ac3805cb2a07d03",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-2.naturaproj",
+      "sha256": "a6d13372197a58fc886372fb5dd42cde11b75725a3f5e7e51dc0978eb94f96fe",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-3.naturaproj",
+      "sha256": "64a142576be711db1afc99f17f47b1fb3e3dca31c98ff0f59a11d13b35fa4479",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-4.naturaproj",
+      "sha256": "d86ce7fa0f78efbf9c0685a8d2eabc3ccba7c6bc00f5a134f7e69528b6a54063",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-5.naturaproj",
+      "sha256": "a0b297043caeb3ebd0bd29016c7bffe89dd0f3ce3f1523243eb837abbaac5795",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-6.naturaproj",
+      "sha256": "bd3d7b9d9b2021a968bec4db90e8e1ab228ccfb0328c3a6c9d89bcd69f4e89af",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-7.naturaproj",
+      "sha256": "a22f9745eb1c285a6e5d149d13bc3b96021c19152241d657638aebd6d33a6bba",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-child-8.naturaproj",
+      "sha256": "90d3d61c8a481b3f2534eaacdfe20c38d88bb6a9740b9dbfcfe21e5e2d1407df",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-parent-a.naturaproj",
+      "sha256": "e4f0cea04df1e21c517a80bfc0809b72d4cb1fcd77748441e28750b6cb0e147a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/pattern-parent-b.naturaproj",
+      "sha256": "400602f510cff3e2551f2c300927edc109a0e35193cfa0e03103818f41dd5f88",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-1.natura",
+      "sha256": "a19e111c1c002b710937cc185b3f6428917c01142fe6ee3576b1f95ab9bd9d3a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-2.natura",
+      "sha256": "1a998743dbb21403f20d668e484f899d7796a154b7c6e48ef82ca86d8b50d8a7",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-3.natura",
+      "sha256": "20ebbb9986403d6478cc87ff62ac90bbfc7e377fe10ba9cbe611edf6177d88ab",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-4.natura",
+      "sha256": "aa51c2ea81ac5e6f4101879adec77fda5abc71f17a5519b5f9888502512ca7bf",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-5.natura",
+      "sha256": "0793b9bb9bea1e8d0342433ab875d2a293f5097d1f1b46297f2843859cdcdd66",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-6.natura",
+      "sha256": "9f199a3255dceb12cebcc1ef15ec595d00dde45ce28287cf693f3a50ad11ec5d",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-7.natura",
+      "sha256": "66367697c2ad8dc84bad18af62ec45e9f582101045018fb2ceff2cc7a1a7f189",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-child-8.natura",
+      "sha256": "bc1338bd1985f8de5483c8eb7dbc82b80c94445ce813718834c9b28a9ad458ec",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-parent-a.natura",
+      "sha256": "bde77998389d3650cce085e8ebb9652da5153dc237dd358a7f3d08f4b1378f8a",
+      "bitIdentical": true
+    },
+    {
+      "file": "web/public/renders/m8/sound-parent-b.natura",
+      "sha256": "7dafed8bfec6549e0dba6191843432850411c28c72eb3b610fab74dcd878620c",
+      "bitIdentical": true
+    }
+  ],
+  "audio": [
+    {
+      "file": "evolve-habitat.wav",
+      "frames": 283715,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "b22a047bcc6873f38a6e3feb3baa4a3fcb3b8fd87d250e83ae9d91c319a159fc"
+    },
+    {
+      "file": "pattern-child-1.wav",
+      "frames": 161057,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "0452c63d76e59f3404640faab2de7ddc556f1afd580d07a3d25d1c36118a5f12"
+    },
+    {
+      "file": "pattern-child-2.wav",
+      "frames": 162721,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "23b14a5244c19257a15af438ea410c85898bd0c0866b50b0400139dab2e1d7aa"
+    },
+    {
+      "file": "pattern-child-3.wav",
+      "frames": 161185,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "d7fdf29ca7de3ae5dd233d3f628f08c3d627df31fd410f2fdb2abe64adef61ad"
+    },
+    {
+      "file": "pattern-child-4.wav",
+      "frames": 162593,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "65d31a28ec5850c3266e0043c338a69585b810c1c3859cc93335eb292831b068"
+    },
+    {
+      "file": "pattern-child-5.wav",
+      "frames": 161057,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "3ab2283563e7a8c4723b9df49a1cae1becea12a3c531389784971190db5eaa3f"
+    },
+    {
+      "file": "pattern-child-6.wav",
+      "frames": 160929,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "c182b1284f24c363d16ef5a9a9765859a1b53e643ebb8f371ea57cc69c55ba9d"
+    },
+    {
+      "file": "pattern-child-7.wav",
+      "frames": 160929,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "f1d34d7f37007a96528750b2adec0f4f364ab09c528731fa4cf63c2771610708"
+    },
+    {
+      "file": "pattern-child-8.wav",
+      "frames": 160289,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "dc638a9f37797726b2c6505104549b6e6b2a0f4eadb3047fd7ccd28bc67d6806"
+    },
+    {
+      "file": "pattern-parent-a.wav",
+      "frames": 160417,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "0afa2244b598defff4d738a62566b52b133f4dad01210c972cede7bbdd185f12"
+    },
+    {
+      "file": "pattern-parent-b.wav",
+      "frames": 162721,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "a3adb6e0ec8bb2def7866188cacf4a18047019dc42436a298676331fe02c9a6e"
+    },
+    {
+      "file": "sound-child-1.wav",
+      "frames": 135089,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be"
+    },
+    {
+      "file": "sound-child-2.wav",
+      "frames": 134833,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "7ad75dc8c843cfd27a2a120a9317d81b07fd06efdf65cfaaa2acc890e425b00b"
+    },
+    {
+      "file": "sound-child-3.wav",
+      "frames": 134833,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "9580d1c8b4ef3ae1b3e1a348f9a9ef5442e7a7180af098b7f065b5a5b5fb2655"
+    },
+    {
+      "file": "sound-child-4.wav",
+      "frames": 134833,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "3b78219d13387d3b0d6f33004cb78b28c29e29d5bfb2eef4cfebe8d5ca83157e"
+    },
+    {
+      "file": "sound-child-5.wav",
+      "frames": 135089,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be"
+    },
+    {
+      "file": "sound-child-6.wav",
+      "frames": 134833,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "3b78219d13387d3b0d6f33004cb78b28c29e29d5bfb2eef4cfebe8d5ca83157e"
+    },
+    {
+      "file": "sound-child-7.wav",
+      "frames": 134833,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "4bb980b075c8e88ee2f7696df3a86f797c860cbf6c7cc08e57f0d4a59aa512e9"
+    },
+    {
+      "file": "sound-child-8.wav",
+      "frames": 134833,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "3b78219d13387d3b0d6f33004cb78b28c29e29d5bfb2eef4cfebe8d5ca83157e"
+    },
+    {
+      "file": "sound-parent-a.wav",
+      "frames": 135089,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be"
+    },
+    {
+      "file": "sound-parent-b.wav",
+      "frames": 126921,
+      "bitIdentical": true,
+      "nullRms": 0,
+      "worstDifference": 0,
+      "sha256": "33fa9e1d45b6003f8888779bc3b256028a7cc9b8fc50881478f32341b8811ae4"
+    }
+  ]
+}

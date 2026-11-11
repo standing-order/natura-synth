@@ -1,5 +1,13 @@
 # Natura Synth DSP measurements
 
+## Milestone 8 measurements · 2026-11-10
+
+Factory C3/velocity-100 and demo gates: 64 presets, 128 auditions; peak minimum -11.99428 dBFS, pre-limiter maximum -1.50000 dBFS, mean DC maximum 0.00234733 FS, category deviation maximum 2.74281 LU. All four macros produce measured render differences; the fixed registry preserves real preset identities. The original stereo 48 kHz K-weighted meter follows [ITU-R BS.1770-5 Annex 1](https://www.itu.int/rec/R-REC-BS.1770/en), with both 400 ms/75%-overlap gates. A stereo 1 kHz sine at 0.1 peak measures -20 LKFS within 0.05. Automated measurements never substitute for individual producer approval.
+
+EVOLVE continuous/discrete/route, new-note glide, macro/matrix control and clocked arp paths are portable C++. Filter-mode transitions measure -70.2628 dBFS above 8 kHz; the maximum selection-trim stress reaches 3.95 FS before the limiter, below +12 dBFS. No allocation is observed during the callback guard, including parent changes and morph transitions. Canonical file/PCM24 native-WASM parity is 94/21 byte-identical cases with zero difference and fixed 64 MiB linear memory. Public parameters store real percent for EVOLVE and a separate smoothed gain trim for matched sounds.
+
+Native CPU on Apple M3: 2.45241% mono and 21.79180% musical full-FX sequence, with 2.953% / 0.570% matched changes versus the saved M7 executable. The new mono-parent EVOLVE lock study measures 3.56681%. Three sequential alternating trials use 48 kHz High 4x, ten warm-up plus sixty measured audio seconds, seed 123. The full-FX fixture has 4–8 changing voices. Raw binary hashes, all trials, fitness, parity and render hashes are in the M8 measurement files and render index. M1/physical playback and the five-percent UI budget remain open.
+
 ## Milestone 5 effects measurements
 
 Native C++ measurements use deterministic seed 123 unless the case supplies a separate fixed seed. FX histories allocate and page-touch during prepare; rendering, mode/order changes, FX bypass, patch changes and panic allocate zero memory. The audio module uses a fixed 64 MiB heap and no memory growth; the device-clock adapter remains 64 KiB. The 170 M4 definitions retain every field; schema 6 appends 58 effect controls.
