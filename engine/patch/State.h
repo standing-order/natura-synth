@@ -7,6 +7,9 @@ inline bool mergeSound(Session& live,const Session& sound,bool withPattern)noexc
   live.plan=sound.plan;live.effects=sound.effects;live.seed=sound.seed;live.patch=sound.patch;live.morph=sound.morph;live.mappingScope=sound.mappingScope;
   for(auto& m:live.mappings)if(m.scope==sound.mappingScope)m={};
   for(const auto& m:sound.mappings)if(m.parameter<parameters.size()&&m.scope==sound.mappingScope){bool copied=false;for(auto& slot:live.mappings)if(slot.parameter==mod::noDestination){slot=m;copied=true;break;}if(!copied)return false;}
-  if(withPattern)live.patterns[live.pattern]=sound.patterns[sound.pattern];return true;
+  if(withPattern){
+    live.patterns[live.pattern]=sound.patterns[sound.pattern];
+  }
+  return true;
 }
 }

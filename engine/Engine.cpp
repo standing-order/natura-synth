@@ -210,7 +210,8 @@ bool Engine::setMacroTarget(unsigned macro,unsigned slot,unsigned destination,do
   if(destination!=mod::noDestination&&(destination>=parameters.size()||!std::isfinite(low)||!std::isfinite(high)))return false;
   const double anchor=destination<parameters.size()?mod::normalized(destination,target(destination)):0;
   if(!pendingPlan_.setMacro(macro,slot,destination,destination<parameters.size()?mod::normalized(destination,low):0,destination<parameters.size()?mod::normalized(destination,high):1,anchor))return false;
-  if(morph_.active)syncMorphMacro(macro,slot);planDirty_=true;++stateRevision_;return true;
+  if(morph_.active){syncMorphMacro(macro,slot);}
+  planDirty_=true;++stateRevision_;return true;
 }
 bool Engine::assignMacro(unsigned macro,unsigned destination)noexcept {
   if(macro>=mod::macroCount||destination>=parameters.size()||!parameters[destination].modulatable)return false;
@@ -479,7 +480,8 @@ bool Engine::applyPrepared(const Session& s,bool project,bool withPattern)noexce
 }
 bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled)noexcept {
   if(recorder_.armed)return false;
-  if(morph_.active)updateMorph();oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;
+  if(morph_.active){updateMorph();}
+  oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;
   beginEdit();captureSession(prepared_);prepared_.morph.active=enabled;
   if(enabled){prepared_.morph.a=selection::snapshotSound(a);prepared_.morph.b=selection::snapshotSound(b);prepared_.values[index(Param::selection_evolve)]=0;}
   restoreSession(prepared_);if(enabled)selection::morphValues(morph_,0,values_,morphValues_);const auto& live=enabled?morphValues_:values_;bank_.remap(oldBank_,Topology::from(live),live);bank_.setPlan(enabled?morphPlan_:pendingPlan_);planDirty_=topologyDirty_=false;crossfade_=crossfadeLength_;endEdit();return true;
@@ -504,7 +506,12 @@ void Engine::bakeMorph()noexcept {
 bool Engine::setSoundScope(unsigned scope)noexcept {if(!scope)return false;auto mappings=learn_.mappings;for(auto& m:mappings)if(m.scope==mappingScope_)m.scope=scope;learn_.restore(mappings);mappingScope_=scope;++stateRevision_;return true;}
 bool Engine::morphControl(unsigned p)const noexcept {
   if(p>=index(Param::matrix1_amount)&&p<index(Param::matrix1_amount)+mod::slots)return pendingPlan_.routes[p-index(Param::matrix1_amount)].destination==index(Param::selection_evolve);
-  if(p>=index(Param::macro1_value)&&p<index(Param::macro1_value)+mod::macroCount)for(const auto& target:pendingPlan_.macros[p-index(Param::macro1_value)])if(target.destination==index(Param::selection_evolve))return true;return false;
+  if(p>=index(Param::macro1_value)&&p<index(Param::macro1_value)+mod::macroCount){
+    for(const auto& target:pendingPlan_.macros[p-index(Param::macro1_value)]){
+      if(target.destination==index(Param::selection_evolve))return true;
+    }
+  }
+  return false;
 }
 void Engine::syncMorphRoute(unsigned slot)noexcept {morph_.a.plan.routes[slot]=morph_.b.plan.routes[slot]=pendingPlan_.routes[slot];morph_.a.plan.compile();morph_.b.plan.compile();morphPlan_=selection::morphPlan(morph_);morphAmount_=-1;morphEpoch_=0;}
 void Engine::syncMorphMacro(unsigned macro,unsigned slot)noexcept {morph_.a.plan.macros[macro][slot]=morph_.b.plan.macros[macro][slot]=pendingPlan_.macros[macro][slot];morph_.a.plan.compile();morph_.b.plan.compile();morphPlan_=selection::morphPlan(morph_);morphAmount_=-1;morphEpoch_=0;}

@@ -20,6 +20,10 @@ The **21 original 48 kHz / Ultra 8x / stereo PCM24 renders** contain two sound p
 
 Open/inherited: M1 and low-end reference hardware; prior UI CPU observations above five percent; physical audio/MIDI/MPE/clock-loopback and display checks; full authenticated hosted automation; Scala/MTS prerequisites; final visual and individual sound approval. Preserve all earlier Linux virtual-output failures; the accepted automated gate is the headless engine clock. Files are bounded at 2 MiB, library ZIP restore accepts Natura's uncompressed STORE form, and the 64-mapping registry refuses overflow. External input requires master recording; offline jobs reject either external morph parent. M9 retains complete documentation/PWA/Settings and final visual work remains deferred to the finishing stages. No shipped stubs or TODOs; no Phase 2 work.
 
+### Deferred
+
+The reference hardware, physical-device, hosted-automation and human approval items above remain open. M9 owns complete documentation, PWA and Settings; final visual work remains deferred to the finishing stages. The first Linux CI attempt rejected four misleading-indentation warnings; braces/line breaks correct them with **identical native and WASM executable hashes**, so the measured audio and CPU evidence is unchanged. The next exact-source CI run is the release gate.
+
 Stop after the milestone report and wait for the owner's next “continue”.
 
 ## Milestone 7 · Advanced sequencer and capture
