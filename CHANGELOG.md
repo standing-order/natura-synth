@@ -22,10 +22,12 @@ Notable changes are grouped by release using Added, Changed and Fixed. Preview r
 
 - Initial M9 candidate: [660d4f6 preview](https://natura-synth-5qzj9a9dj-campus-chaos.vercel.app/), 2026-11-11.
 - Complete-reference candidate: [M9 branch preview](https://natura-synth-git-codex-m9-docs-offline-campus-chaos.vercel.app/), 2026-11-11. Replaces all remaining label-only descriptions and repeated tips; no sound or timing change.
+- Help-focus correction: the same branch preview, 2026-11-11. Prevents the embedded guide from triggering global panic while retaining app-blur safety.
 - Recipe-accuracy candidate: the same branch preview, 2026-11-11. Clarifies protected preset clock/quality and corrects held-chord, adjacent-slide and lock-region instructions against the existing sequencer.
 
 ### Fixed
 
+- Entering Help preserves held MIDI/computer notes; key releases inside the guide reach the engine and genuine app blur retains panic behavior.
 - Load with pattern restores the demo's sequencer-enable state; ordinary sound loading still keeps the active rhythm.
 - Guide selector labels and Escape handling remain usable inside the Help dialog.
 

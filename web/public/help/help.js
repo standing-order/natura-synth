@@ -7,3 +7,6 @@ const index=guides.flatMap(g=>{const template=document.createElement('template')
 search.addEventListener('input',()=>{const query=search.value.trim().toLowerCase();results.replaceChildren();if(query.length<2){count.textContent=query?'Type at least two characters.':'';return;}const matches=index.filter(item=>(item.title+' '+item.text).toLowerCase().includes(query));count.textContent=matches.length+' matches'+(matches.length>40?' (showing first 40)':'');for(const item of matches.slice(0,40)){const link=document.createElement('a');link.href='#'+item.guide+'/'+item.section;link.textContent=item.title;const detail=document.createElement('small');const at=item.text.toLowerCase().indexOf(query);detail.textContent=item.text.slice(Math.max(0,at-40),Math.max(0,at-40)+160);link.append(detail);results.append(link);}});
 
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&window.parent!==window){event.preventDefault();window.parent.postMessage({type:'natura-close-help'},location.origin);}});
+
+window.addEventListener('keyup',event=>{if(window.parent!==window)window.parent.postMessage({type:'natura-help-keyup',code:event.code},location.origin);});
+window.addEventListener('blur',()=>{if(window.parent!==window)window.parent.postMessage({type:'natura-help-focus-check'},location.origin);});
