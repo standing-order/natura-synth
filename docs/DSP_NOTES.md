@@ -1,12 +1,14 @@
 # Natura Synth DSP measurements
 
-## Milestone 8 measurements · 2026-11-10
+## Milestone 8 measurements · 2026-11-10 to 2026-11-11
 
 Factory C3/velocity-100 and demo gates: 64 presets, 128 auditions; peak minimum -11.99428 dBFS, pre-limiter maximum -1.50000 dBFS, mean DC maximum 0.00234733 FS, category deviation maximum 2.74281 LU. All four macros produce measured render differences; the fixed registry preserves real preset identities. The original stereo 48 kHz K-weighted meter follows [ITU-R BS.1770-5 Annex 1](https://www.itu.int/rec/R-REC-BS.1770/en), with both 400 ms/75%-overlap gates. A stereo 1 kHz sine at 0.1 peak measures -20 LKFS within 0.05. Automated measurements never substitute for individual producer approval.
 
 EVOLVE continuous/discrete/route, new-note glide, macro/matrix control and clocked arp paths are portable C++. Filter-mode transitions measure -70.2628 dBFS above 8 kHz; the maximum selection-trim stress reaches 3.95 FS before the limiter, below +12 dBFS. No allocation is observed during the callback guard, including parent changes and morph transitions. Canonical file/PCM24 native-WASM parity is 94/21 byte-identical cases with zero difference and fixed 64 MiB linear memory. Public parameters store real percent for EVOLVE and a separate smoothed gain trim for matched sounds.
 
 Native CPU on Apple M3: 2.45241% mono and 21.79180% musical full-FX sequence, with 2.953% / 0.570% matched changes versus the saved M7 executable. The new mono-parent EVOLVE lock study measures 3.56681%. Three sequential alternating trials use 48 kHz High 4x, ten warm-up plus sixty measured audio seconds, seed 123. The full-FX fixture has 4–8 changing voices. Raw binary hashes, all trials, fitness, parity and render hashes are in the M8 measurement files and render index. M1/physical playback and the five-percent UI budget remain open.
+
+M8 host MIDI calibration: the Linux MessagePort failure retains a maximum 525.664308 ms lead with 2.902494 ms reported device latency and stable 20.816327–20.839002 ms pulse intervals. A controlled stale-startup/low-latency case reproduces 502.403356 ms before the host fix. Fresh calibration at the first port timestamp and independent 32 ms device observations pass 16 serial local cases across four browsers: stale/low-latency leads 73.481669–102.618131 ms and maximum interval error over all cases 0.067007 ms, against unchanged positive-lead, latency-plus-250-ms and 1-ms limits. The initial every-poll observation variant's 2.896857 ms interval miss remains retained. MIDI delivery still runs every 8 ms and all correlation arithmetic remains in C++. This is device I/O lifecycle work; native/audio-WASM hashes and the DSP/CPU measurements above are unchanged. Raw data: measurements/m8-midi-epoch.json.
 
 ## Milestone 5 effects measurements
 

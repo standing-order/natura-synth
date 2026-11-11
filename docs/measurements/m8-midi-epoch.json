@@ -1,0 +1,165 @@
+{
+  "cases": 16,
+  "staleEpochCases": 8,
+  "staleLeadMinMs": 73.48166855652744,
+  "staleLeadMaxMs": 102.61813100474637,
+  "maximumIntervalErrorMs": 0.06700680272145476,
+  "casesRaw": [
+    {
+      "fallback": false,
+      "staleEpoch": false,
+      "deviceLatencyMs": 293.80498866213156,
+      "observations": 56,
+      "leadMin": 375.8635884963296,
+      "leadMax": 389.7643361505079,
+      "maximumIntervalErrorMs": 0.01724197354527135
+    },
+    {
+      "fallback": true,
+      "staleEpoch": false,
+      "deviceLatencyMs": 293.80498866213156,
+      "observations": 58,
+      "leadMin": 375.72352628249064,
+      "leadMax": 389.5696671860178,
+      "maximumIntervalErrorMs": 0.017188820310668262
+    },
+    {
+      "fallback": false,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 57,
+      "leadMin": 84.83103690807184,
+      "leadMax": 101.95248245527546,
+      "maximumIntervalErrorMs": 0.06700680272100001
+    },
+    {
+      "fallback": true,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 56,
+      "leadMin": 83.93577950652889,
+      "leadMax": 99.84797119297355,
+      "maximumIntervalErrorMs": 0.06134033565497887
+    },
+    {
+      "fallback": false,
+      "staleEpoch": false,
+      "deviceLatencyMs": 279.00225,
+      "observations": 63,
+      "leadMin": 89.72936276949667,
+      "leadMax": 101.97402863379784,
+      "maximumIntervalErrorMs": 0.06700680272100001
+    },
+    {
+      "fallback": true,
+      "staleEpoch": false,
+      "deviceLatencyMs": 279.00225,
+      "observations": 63,
+      "leadMin": 86.26800920842106,
+      "leadMax": 99.73639455782336,
+      "maximumIntervalErrorMs": 0.06700680272145476
+    },
+    {
+      "fallback": false,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 63,
+      "leadMin": 87.78337868480708,
+      "leadMax": 98.61571428571415,
+      "maximumIntervalErrorMs": 0.056382372996569785
+    },
+    {
+      "fallback": true,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 63,
+      "leadMin": 73.48166855652744,
+      "leadMax": 99.84138321995488,
+      "maximumIntervalErrorMs": 0.06700680272145476
+    },
+    {
+      "fallback": false,
+      "staleEpoch": false,
+      "deviceLatencyMs": 276.0997732426304,
+      "observations": 57,
+      "leadMin": 88.45856332056064,
+      "leadMax": 101.61929599940868,
+      "maximumIntervalErrorMs": 0.017666999158183927
+    },
+    {
+      "fallback": true,
+      "staleEpoch": false,
+      "deviceLatencyMs": 276.0997732426304,
+      "observations": 57,
+      "leadMin": 78.74774693135305,
+      "leadMax": 102.51313294369584,
+      "maximumIntervalErrorMs": 0.01751274821420523
+    },
+    {
+      "fallback": false,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 57,
+      "leadMin": 84.61125933315361,
+      "leadMax": 102.61813100474637,
+      "maximumIntervalErrorMs": 0.01742321876857389
+    },
+    {
+      "fallback": true,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 58,
+      "leadMin": 86.48642947457893,
+      "leadMax": 102.11750952883767,
+      "maximumIntervalErrorMs": 0.01773194670234446
+    },
+    {
+      "fallback": false,
+      "staleEpoch": false,
+      "deviceLatencyMs": 293.80498866213156,
+      "observations": 57,
+      "leadMin": 372.5631011478072,
+      "leadMax": 389.98759305014164,
+      "maximumIntervalErrorMs": 0.017156042117068893
+    },
+    {
+      "fallback": true,
+      "staleEpoch": false,
+      "deviceLatencyMs": 293.80498866213156,
+      "observations": 59,
+      "leadMin": 369.37439989007544,
+      "leadMax": 389.34140249281927,
+      "maximumIntervalErrorMs": 0.017091820657089585
+    },
+    {
+      "fallback": false,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 57,
+      "leadMin": 88.49066437381043,
+      "leadMax": 102.11279198626607,
+      "maximumIntervalErrorMs": 0.06700680272100001
+    },
+    {
+      "fallback": true,
+      "staleEpoch": true,
+      "deviceLatencyMs": 2.9024943310657596,
+      "observations": 57,
+      "leadMin": 87.90739251913055,
+      "leadMax": 99.34072547099413,
+      "maximumIntervalErrorMs": 0.055668934240809875
+    }
+  ],
+  "beforeFixMaximumLeadMs": 502.4033560090702,
+  "ciObservedMaximumLeadMs": 525.6643083900226,
+  "ciReportedLatencyMs": 2.9024943310657596,
+  "limits": "positive lead; lead < reported latency + 250 ms; maximum interval error <= 1 ms. All unchanged.",
+  "sourceParent": "e4cc47f65b1ced33684455f14f79d9a159d18e3f",
+  "method": "16 serial local browser checks: Chromium, installed Chrome, Firefox and WebKit; original device reports and a low-latency 128-frame host with a stale 400 ms startup calibration; both shared and MessagePort paths; painting paused. The real C++ mapper is used throughout. All original limits remain unchanged.",
+  "sourceHashes": {
+    "web/src/bridge/WebEngineBridge.ts": "61608b383f1c100e0c77e4dbbf066ac6cb78eeb5713722381e3975b9446add66",
+    "tests/e2e/sequencer.spec.ts": "e6b4453439ac2916328ef352aeb6ccd4b7f04c0a5519a8028f7e05f8215f2cf0",
+    "web/public/engine/natura-clock.wasm": "30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4",
+    "web/public/engine/natura-wasm.wasm": "a488a085f56133147d2b96eacd0e4a0ac8848d53b0a378afa81d99aaddffbc20"
+  }
+}

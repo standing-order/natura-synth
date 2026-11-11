@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## 2026-11-11 · M8 MIDI port calibration and test harness
+
+The final Linux gate exposed a WebKit MessagePort run with 490.038–525.664 ms output leads despite 2.902 ms reported latency. Its pulse intervals remained 20.816–20.839 ms. Retain the failure; do not increase the latency-plus-250-ms or 1-ms jitter limits. A low-latency stale-startup calibration fixture reproduces a 502.403 ms lead with the real C++ mapper. Select a fresh valid device/context epoch before a newly opened port's first timestamp, while its queue is empty. Once timestamps have been announced, retain the C++ mapper's bounded correction and outlier rejection; never reset the epoch mid-port or clamp outgoing timestamps. The MIDI service observes the device independently of painting at 32 ms intervals and delivers already generated C++ events every 8 ms. No musical clock, pulse generation or timestamp arithmetic moves to TypeScript. The first every-poll observation version retained a 2.897 ms local interval error; reducing unnecessary audio-graph queries preserves the separate delivery cadence. The corrected 16-case local matrix passes with at most 0.067007 ms interval error; the eight stale/low-latency cases have 73.482–102.618 ms positive leads. Raw observations and source hashes are in measurements/m8-midi-epoch.json. Audio/clock WASM and native audio binaries are unchanged.
+
+The original natural-device tests remain alongside the two new startup-epoch cases. A separate first Linux comparison run completed every assertion at 30.518 s but exceeded its 30 s overall harness limit. Batch discovery of visible overlay-close controls, retain their original close priority and recheck each selected button before clicking; avoid six independent hidden-control round trips on every pass. No test deadline, assertion or acceptance threshold is relaxed. All failed CI and local traces remain retained. No dependency is added.
+
 ## 2026-11-10 · M8 plan and file boundary
 
 The owner authorized continuing after M7. Reread SPEC 2, 7, 8.3–8.4, 11 and 12.2. Build M8 only: portable versioned JSON, library/browser and backups, A/B, sound selection/Evolve and 64 recipe presets. Keep the normal preview query-free and visual design deferred. Experimental oscillator studies remain opt-in review links only.

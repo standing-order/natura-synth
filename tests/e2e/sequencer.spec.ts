@@ -61,20 +61,32 @@ test('stale positive device anchors use one calibrated fallback epoch',async({pa
   const result=await page.evaluate(()=>{const clocks=(window as any).__staleMidi.filter((e:any)=>e.bytes[0]===0xf8);return {leads:clocks.map((e:any)=>e.timestamp-e.received),intervals:clocks.slice(1).map((e:any,i:number)=>e.timestamp-clocks[i].timestamp)};});await test.info().attach('stale-anchor-clock.json',{body:JSON.stringify(result),contentType:'application/json'});expect(Math.min(...result.leads)).toBeGreaterThan(0);expect(Math.max(...result.leads)).toBeLessThan(250);expect(Math.max(...result.intervals.map((n:number)=>Math.abs(n-1000/48)))).toBeLessThanOrEqual(1);
 });
 
-for(const fallback of [false,true])test(`MIDI delivery continues while UI painting is paused (${fallback?'MessagePort':'shared ring'})`,async({page})=>{
-  await page.addInitScript(({fallback})=>{
+for(const staleEpoch of [false,true])for(const fallback of [false,true])test(`MIDI delivery continues while UI painting is paused (${fallback?'MessagePort':'shared ring'})${staleEpoch?' after startup epoch changes':''}`,async({page})=>{
+  await page.addInitScript(({fallback,staleEpoch})=>{
     if(fallback)Object.defineProperty(window,'crossOriginIsolated',{value:false});
-    const NativeContext=AudioContext;Object.assign(window,{AudioContext:class extends NativeContext{constructor(options?:AudioContextOptions){super(options);(window as any).__independentContext=this;}getOutputTimestamp(){(window as any).__independentTimestampReads++;return super.getOutputTimestamp();}}});
+    // Keep the real C++ mapper, but seed it with a previously valid startup epoch.
+    // The epoch settles before a MIDI port opens, while painting stays paused.
+    (window as any).__startupClockShift=staleEpoch?0.4:0;(window as any).__clockEpochCalls=[];
+    const NativeInstance=WebAssembly.Instance;
+    Object.defineProperty(WebAssembly,'Instance',{value:new Proxy(NativeInstance,{construct(target,args){
+      const instance=Reflect.construct(target,args) as WebAssembly.Instance,exports=instance.exports;
+      if(typeof exports.natura_clock_observe!=='function')return instance;
+      return new Proxy(instance,{get(target,key){if(key==='exports')return {...exports,natura_clock_observe:(ms:number,seconds:number)=>{(window as any).__clockEpochCalls.push({type:'observe',ms,seconds,shift:(window as any).__startupClockShift});return (exports.natura_clock_observe as (ms:number,seconds:number)=>void)(ms+1000*(window as any).__startupClockShift,seconds);},natura_clock_timestamp:(frame:number)=>{const result=(exports.natura_clock_timestamp as (frame:number)=>number)(frame);(window as any).__clockEpochCalls.push({type:'timestamp',frame,result});return result;}};return Reflect.get(target,key,target);}});
+    }})});
+    const NativeContext=AudioContext;Object.assign(window,{AudioContext:class extends NativeContext{constructor(options?:AudioContextOptions){super(options);(window as any).__independentContext=this;}get baseLatency(){return staleEpoch?128/this.sampleRate:super.baseLatency;}get outputLatency(){return staleEpoch?0:super.outputLatency;}getOutputTimestamp(){(window as any).__independentTimestampReads++;return super.getOutputTimestamp();}}});
     const nativeFrame=requestAnimationFrame.bind(window);
     window.requestAnimationFrame=callback=>nativeFrame(function wait(time){if((window as any).__pauseMidiPaint)nativeFrame(wait);else callback(time);});
     const sent:any[]=[];const output={id:'independent-clock',name:'Independent clock sink',state:'connected',open:async()=>{},close:async()=>{},send:(bytes:Iterable<number>,timestamp:number)=>sent.push({bytes:Array.from(bytes),timestamp,received:performance.now()})};
     Object.assign(window,{__independentMidi:sent,__pauseMidiPaint:false,__independentTimestampReads:0});Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map(),outputs:new Map([['independent-clock',output]]),onstatechange:null})});
-  },{fallback});
+  },{fallback,staleEpoch});
   await power(page);const quietReads=await page.evaluate(()=>(window as any).__independentTimestampReads);await page.waitForTimeout(120);expect(await page.evaluate(()=>(window as any).__independentTimestampReads)).toBe(quietReads);
+  // Simulate a stale startup context epoch settling before a MIDI port opens.
+  // Stop painting in the same turn so device correlation must work independently.
+  if(staleEpoch)await page.evaluate(()=>{(window as any).__startupClockShift=0;(window as any).__pauseMidiPaint=true;});
   await settings(page);await page.getByRole('button',{name:'Connect MIDI',exact:true}).click();await page.getByRole('combobox',{name:'MIDI clock output',exact:true}).selectOption('independent-clock');await page.getByRole('combobox',{name:'Send MIDI clock',exact:true}).selectOption('1');
   await page.getByRole('button',{name:'Play',exact:true}).evaluate(button=>{(window as any).__pauseMidiPaint=true;(button as HTMLButtonElement).click();});
   await expect.poll(()=>page.evaluate(()=>(window as any).__independentMidi.filter((e:any)=>e.bytes[0]===0xf8).length)).toBeGreaterThan(48);
-  const result=await page.evaluate(()=>{const sent=(window as any).__independentMidi,clocks=sent.filter((e:any)=>e.bytes[0]===0xf8),context=(window as any).__independentContext;return {paused:(window as any).__pauseMidiPaint,deviceLatencyMs:1000*((context.baseLatency||0)+(context.outputLatency||0)),start:sent.filter((e:any)=>e.bytes[0]===0xfa).length,leads:clocks.map((e:any)=>e.timestamp-e.received),intervals:clocks.slice(1).map((e:any,i:number)=>e.timestamp-clocks[i].timestamp)};});
-  await test.info().attach('paint-independent-midi.json',{body:JSON.stringify(result),contentType:'application/json'});expect(result.paused).toBe(true);expect(result.start).toBe(1);expect(Math.min(...result.leads)).toBeGreaterThan(0);expect(Math.max(...result.leads)).toBeLessThan(result.deviceLatencyMs+250);expect(Math.max(...result.intervals.map((n:number)=>Math.abs(n-1000/48)))).toBeLessThanOrEqual(1);
+  const result=await page.evaluate(()=>{const sent=(window as any).__independentMidi,clocks=sent.filter((e:any)=>e.bytes[0]===0xf8),context=(window as any).__independentContext;return {epochCalls:(window as any).__clockEpochCalls,paused:(window as any).__pauseMidiPaint,deviceLatencyMs:1000*((context.baseLatency||0)+(context.outputLatency||0)),start:sent.filter((e:any)=>e.bytes[0]===0xfa).length,leads:clocks.map((e:any)=>e.timestamp-e.received),intervals:clocks.slice(1).map((e:any,i:number)=>e.timestamp-clocks[i].timestamp)};});
+  console.log('MIDI_EPOCH',JSON.stringify({fallback,staleEpoch,deviceLatencyMs:result.deviceLatencyMs,observations:result.epochCalls.filter((call:any)=>call.type==='observe').length,leadMin:Math.min(...result.leads),leadMax:Math.max(...result.leads),maximumIntervalErrorMs:Math.max(...result.intervals.map((value:number)=>Math.abs(value-1000/48)))}));await test.info().attach('paint-independent-midi.json',{body:JSON.stringify(result),contentType:'application/json'});expect(result.paused).toBe(true);expect(result.start).toBe(1);expect(Math.min(...result.leads)).toBeGreaterThan(0);expect(Math.max(...result.leads)).toBeLessThan(result.deviceLatencyMs+250);expect(Math.max(...result.intervals.map((n:number)=>Math.abs(n-1000/48)))).toBeLessThanOrEqual(1);
   await page.evaluate(()=>(window as any).__pauseMidiPaint=false);await flipPower(page);await expect(page.getByRole('switch',{name:'POWER'})).toHaveAttribute('aria-checked','false');const count=await page.evaluate(()=>(window as any).__independentMidi.filter((e:any)=>e.bytes[0]===0xf8).length);await page.waitForTimeout(160);expect(await page.evaluate(()=>(window as any).__independentMidi.filter((e:any)=>e.bytes[0]===0xf8).length)).toBe(count);
 });

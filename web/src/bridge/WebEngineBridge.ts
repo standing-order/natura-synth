@@ -15,6 +15,8 @@ export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private clockMapper?:WebAssembly.Exports&{_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_reset:()=>void;natura_clock_observe:(milliseconds:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number;natura_clock_anchor_valid:(ms:number,seconds:number,now:number,current:number,base:number,output:number)=>number};
   private clockUsesOutputTimestamp=false;
+  private midiEpochAnnounced=false;
+  private midiObservationAt=0;
   private node?: AudioWorkletNode;
   private commandRing?: Ring;
   private telemetryRing?: Ring;
@@ -334,16 +336,19 @@ export class WebEngineBridge implements EngineBridge {
   getMidiOutputs():readonly {id:string;name:string}[]{return Array.from(this.midiAccess?.outputs?.values()??[]).map(p=>({id:p.id,name:p.name||'MIDI output'}));}
   selectMidiOutput(id:string):void {
     this.stopMidiPolling();
-    this.stopMidiNow();this.lastMidiStartTime=0;this.clearMidiQueue();if(this.midiOutput)void this.midiOutput.close();this.midiOutput=undefined;
+    this.stopMidiNow();this.lastMidiStartTime=0;this.clearMidiQueue();if(this.midiOutput)void this.midiOutput.close();this.midiOutput=undefined;this.midiEpochAnnounced=false;
     if(!id)return;const output=this.midiAccess?.outputs?.get(id);if(!output)throw new Error('That MIDI output is no longer available.');
     this.midiOutput=output;void output.open().then(()=>{if(this.midiOutput===output)this.startMidiPolling();}).catch(()=>{if(this.midiOutput===output){this.stopMidiPolling();this.midiOutput=undefined;this.onError('The MIDI output could not be opened.');}});
   }
   private stopMidiPolling():void {if(this.midiPoll!==undefined){clearInterval(this.midiPoll);this.midiPoll=undefined;}}
   private startMidiPolling():void {
-    this.stopMidiPolling();
+    this.stopMidiPolling();this.midiObservationAt=0;
     // Deliver already timestamped C++ events independently of UI painting.
     // This timer never generates pulses, tempo, notes or musical timestamps.
     this.midiPoll=setInterval(()=>{
+      // Keep host observations near 30 Hz, independently of painting.
+      // Avoid taking the host audio graph lock on every delivery poll.
+      const now=performance.now();if(now-this.midiObservationAt>=32){this.observeDeviceClock();this.midiObservationAt=now;}
       if(this.midiRing)this.drainMidiOutput();
       else this.node?.port.postMessage({type:'midi-read'});
     },8);
@@ -354,6 +359,16 @@ export class WebEngineBridge implements EngineBridge {
     if(!this.midiOutput||!this.context)return;
     try {
       const status=event[1];if(status===0){this.clearMidiQueue();return;}
+      if(!this.midiEpochAnnounced){
+        // POWER may precede opening this port by seconds. Select a fresh host
+        // epoch before its first timestamp, while its output queue is empty.
+        // Once announced, only the C++ mapper's bounded correction may move it.
+        const stamp=this.context.getOutputTimestamp();this.clockUsesOutputTimestamp=this.validDeviceAnchor(stamp);
+        this.clockMapper!.natura_clock_reset();
+        if(this.clockUsesOutputTimestamp)this.clockMapper!.natura_clock_observe(stamp.performanceTime!,stamp.contextTime!);
+        else this.clockMapper!.natura_clock_observe(performance.now(),this.context.currentTime);
+        this.midiEpochAnnounced=true;
+      }
       // Device-I/O conversion only: the C++ engine supplied the absolute frame.
       const time=this.clockMapper!.natura_clock_timestamp(event[0]);
       this.midiBytes[0]=status;this.midiBytes[1]=event[2];this.midiBytes[2]=event[3];
@@ -506,9 +521,9 @@ export class WebEngineBridge implements EngineBridge {
     }
   }
   readTelemetry(into: Float64Array): boolean {
-    // Device correlation is needed for an active output, not UI meters.
-    // Avoid unnecessary host graph-lock queries while only audio is playing.
-    if(this.midiOutput)this.observeDeviceClock();this.drainMidiOutput();
+    // MIDI has its own delivery/correlation service. Painting may also drain
+    // ready events, but never controls observation of the host device clock.
+    this.drainMidiOutput();
     if (this.telemetryRing) {
       let received = false;
       while (this.telemetryRing.read(into)) received = true;
