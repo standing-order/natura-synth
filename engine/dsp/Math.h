@@ -55,6 +55,9 @@ inline double soft(double x) noexcept {
   const double x2 = x*x;
   return x * (27 + x2) / (27 + 9*x2);
 }
+// Transparent below +10.88 dBFS; asymptotically below the +12 dBFS safety
+// ceiling. Shared by dry and effects paths before measuring their limiters.
+inline double limiterInput(double value)noexcept {const double a=std::abs(value);return a>3.5?(value<0?-1:1)*(3.5+.45*soft((a-3.5)/.45)):value;}
 inline double softDerivative(double x) noexcept {
   if (std::abs(x) >= 3) return 0;
   const double x2 = x*x, r = (9-x2)/(9+3*x2);

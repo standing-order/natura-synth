@@ -3,8 +3,10 @@
 #include <cmath>
 #include <string>
 #include <string_view>
-#include <sstream>
-#include <locale>
+#include <cstdlib>
+#if defined(__APPLE__) || defined(__linux__) || defined(_WIN32)
+#include <locale.h>
+#endif
 #include <utility>
 #include <vector>
 namespace natura::json {
@@ -48,7 +50,16 @@ private:
     const auto start=at_;if(c=='-')++at_;if(at_==input_.size())return false;if(input_[at_]=='0')++at_;else{if(input_[at_]<'1'||input_[at_]>'9')return false;while(at_<input_.size()&&input_[at_]>='0'&&input_[at_]<='9')++at_;}
     if(at_<input_.size()&&input_[at_]=='.'){++at_;const auto first=at_;while(at_<input_.size()&&input_[at_]>='0'&&input_[at_]<='9')++at_;if(first==at_)return false;}
     if(at_<input_.size()&&(input_[at_]=='e'||input_[at_]=='E')){++at_;if(at_<input_.size()&&(input_[at_]=='+'||input_[at_]=='-'))++at_;const auto first=at_;while(at_<input_.size()&&input_[at_]>='0'&&input_[at_]<'9'+1)++at_;if(first==at_)return false;}
-    double n=0;std::istringstream stream(std::string(input_.substr(start,at_-start)));stream.imbue(std::locale::classic());stream>>n;if(stream.fail()||!stream.eof()||!std::isfinite(n))return false;v=Value(n);return true;
+    const std::string token(input_.substr(start,at_-start));char* end=nullptr;double n=0;
+#if defined(_WIN32)
+    static _locale_t numericLocale=_create_locale(LC_NUMERIC,"C");if(!numericLocale)return false;n=_strtod_l(token.c_str(),&end,numericLocale);
+#elif defined(__APPLE__) || defined(__linux__)
+    static locale_t numericLocale=newlocale(LC_NUMERIC_MASK,"C",nullptr);if(!numericLocale)return false;n=strtod_l(token.c_str(),&end,numericLocale);
+#else
+    // Standalone WASM's libc has the fixed C numeric locale.
+    n=std::strtod(token.c_str(),&end);
+#endif
+    if(end!=token.c_str()+token.size()||!std::isfinite(n))return false;v=Value(n);return true;
   }
   std::string_view input_;std::size_t at_{},nodes_{};
 };

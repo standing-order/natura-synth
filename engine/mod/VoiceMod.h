@@ -45,9 +45,10 @@ public:
     if((control_++&15)==0){
       target_.fill(0);
       for(unsigned i=0;i<slots;i++){const auto& r=plan.routes[i];if(!r.source||r.destination>=parameters.size()||((audioSource(r.source)||audioSource(r.via))&&audioDestination(r.destination)))continue;
-        target_[r.destination]+=contribution(r,sources,p[index(Param::matrix1_amount)+i])*parameters[r.destination].modSpan;
+        target_[r.destination]+=contribution(r,sources,plan.blending?plan.amountsA[i]*(1-plan.blendT):p[index(Param::matrix1_amount)+i])*parameters[r.destination].modSpan;
       }
-      for(unsigned m=0;m<macroCount;m++)for(const auto& t:plan.macros[m])if(t.destination<parameters.size())target_[t.destination]+=t.low+(t.high-t.low)*sources[static_cast<unsigned>(Source::Macro1)+m]-t.anchor;
+      for(unsigned m=0;m<macroCount;m++)for(const auto& t:plan.macros[m])if(t.destination<parameters.size())target_[t.destination]+=(t.low+(t.high-t.low)*sources[static_cast<unsigned>(Source::Macro1)+m]-t.anchor)*(plan.blending?1-plan.blendT:1);
+      if(plan.blending){for(unsigned i=0;i<slots;i++){const auto& r=plan.alternateRoutes[i];if(!r.source||r.destination>=parameters.size()||((audioSource(r.source)||audioSource(r.via))&&audioDestination(r.destination)))continue;target_[r.destination]+=contribution(r,sources,plan.amountsB[i]*plan.blendT)*parameters[r.destination].modSpan;}for(unsigned m=0;m<macroCount;m++)for(const auto& t:plan.alternateMacros[m])if(t.destination<parameters.size())target_[t.destination]+=(t.low+(t.high-t.low)*sources[static_cast<unsigned>(Source::Macro1)+m]-t.anchor)*plan.blendT;}
       for(unsigned j=0;j<plan.destinationCount;j++){const auto d=plan.destinations[j];step_[d]=(target_[d]-offset_[d])/16;}
     }
     for(unsigned j=0;j<plan.destinationCount;j++){const auto d=plan.destinations[j];offset_[d]+=step_[d];if(base_[d]!=p[d]){base_[d]=p[d];normalized_[d]=normalized(d,p[d]);}const double value=normalized_[d]+offset_[d];if(!epoch||lastOutput_[d]!=value){lastOutput_[d]=value;physicalOutput_[d]=physical(d,value);}effective[d]=physicalOutput_[d];}
@@ -57,7 +58,8 @@ public:
     sources[static_cast<unsigned>(Source::Osc3)]=oscillator;sources[static_cast<unsigned>(Source::Noise)]=noise;
     // Restore only the audio-rate destinations before summing all matching slots.
     for(unsigned j=0;j<plan.destinationCount;j++){const auto d=plan.destinations[j];if(audioDestination(d))audioOffset_[d]=0;}
-    for(unsigned i=0;i<slots;i++){const auto& r=plan.routes[i];if(!r.source||r.destination>=parameters.size()||!audioDestination(r.destination)||!(audioSource(r.source)||audioSource(r.via)))continue;audioOffset_[r.destination]+=contribution(r,sources,p[index(Param::matrix1_amount)+i])*parameters[r.destination].modSpan;}
+    for(unsigned i=0;i<slots;i++){const auto& r=plan.routes[i];if(!r.source||r.destination>=parameters.size()||!audioDestination(r.destination)||!(audioSource(r.source)||audioSource(r.via)))continue;audioOffset_[r.destination]+=contribution(r,sources,plan.blending?plan.amountsA[i]*(1-plan.blendT):p[index(Param::matrix1_amount)+i])*parameters[r.destination].modSpan;}
+    if(plan.blending)for(unsigned i=0;i<slots;i++){const auto& r=plan.alternateRoutes[i];if(!r.source||r.destination>=parameters.size()||!audioDestination(r.destination)||!(audioSource(r.source)||audioSource(r.via)))continue;audioOffset_[r.destination]+=contribution(r,sources,plan.amountsB[i]*plan.blendT)*parameters[r.destination].modSpan;}
     for(unsigned j=0;j<plan.destinationCount;j++){const auto d=plan.destinations[j];if(audioDestination(d))effective[d]=physical(d,normalized_[d]+offset_[d]+audioOffset_[d]);}
   }
 private:

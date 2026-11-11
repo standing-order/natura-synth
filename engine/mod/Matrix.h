@@ -38,7 +38,12 @@ struct Plan {
   std::array<Route,slots> routes{};
   std::array<std::array<MacroTarget,macroTargets>,macroCount> macros{};
   std::array<std::array<char,labelBytes+1>,macroCount> labels{};
-  std::array<unsigned,slots+macroCount*macroTargets> destinations{};
+  // Alternate genes are a prepared runtime projection for Evolve. Canonical
+  // documents store its two parents, never this compiled projection.
+  std::array<Route,slots> alternateRoutes{};
+  std::array<std::array<MacroTarget,macroTargets>,macroCount> alternateMacros{};
+  std::array<double,slots> amountsA{},amountsB{};bool blending{};double blendT{};
+  std::array<unsigned,(slots+macroCount*macroTargets)*2> destinations{};
   unsigned destinationCount{};std::uint32_t sourceMask{};bool active{},audio{};unsigned movingShapeMask{};
   Plan()noexcept {for(unsigned i=0;i<macroCount;i++){labels[i][0]='M';labels[i][1]='A';labels[i][2]='C';labels[i][3]='R';labels[i][4]='O';labels[i][5]=' ';labels[i][6]=static_cast<char>('1'+i);}}
   void compile()noexcept {
@@ -50,6 +55,7 @@ struct Plan {
       audio|=(audioSource(r.source)||audioSource(r.via))&&audioDestination(r.destination);
     }
     for(const auto& macro:macros)for(const auto& t:macro)if(t.destination<parameters.size()){active=true;add(t.destination);}
+    if(blending){for(const auto& r:alternateRoutes)if(r.source&&r.destination<parameters.size()){active=true;sourceMask|=(1u<<r.source)|(1u<<r.via);add(r.destination);audio|=(audioSource(r.source)||audioSource(r.via))&&audioDestination(r.destination);}for(const auto& macro:alternateMacros)for(const auto& t:macro)if(t.destination<parameters.size()){active=true;add(t.destination);}}
   }
   bool setRoute(unsigned slot,unsigned source,unsigned destination,unsigned via,unsigned shape)noexcept {
     if(slot>=slots||source>=sourceCount||via>=sourceCount||shape>=curveCount||(source&&destination!=noDestination&&(destination>=parameters.size()||!parameters[destination].modulatable)))return false;

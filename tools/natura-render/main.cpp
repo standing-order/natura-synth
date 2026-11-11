@@ -5,6 +5,7 @@
 #include "seq/MidiPattern.h"
 #include "io/Export.h"
 #include "io/Wav.h"
+#include "patch/Document.h"
 #include <algorithm>
 #include <bit>
 #include <chrono>
@@ -24,11 +25,12 @@ void u32(std::ofstream& s,std::uint32_t v){u16(s,v&65535);u16(s,v>>16);}
 int main(int argc,char** argv){
   static_assert(std::endian::native==std::endian::little);
   unsigned rate=48000,block=128,patch=0,factor=8,seed=1,note=48,sequence=~0u,effect=~0u;double seconds=6,warmup=0,stopAt=-1;
-  std::string wav,raw,rawRight,midiIn,midiOut;bool song=false,offline=false,benchmark=false,diagnostic=false,demo=false,qualitySet=false,fadeOut=false;
+  std::string wav,raw,rawRight,midiIn,midiOut,documentFile;bool song=false,offline=false,benchmark=false,diagnostic=false,demo=false,qualitySet=false,fadeOut=false,seedSet=false;unsigned bars=4;
   std::vector<std::pair<unsigned,float>> overrides;
   for(int i=1;i<argc;i++){
     const std::string arg=argv[i];
     if(arg=="--song"){song=true;continue;}
+    if(arg=="--init"){patch=0;continue;}
     if(arg=="--offline"){offline=true;continue;}
     if(arg=="--benchmark"){benchmark=true;continue;}
     if(arg=="--catalog"){
@@ -50,10 +52,12 @@ int main(int argc,char** argv){
       else if(arg=="--fx")effect=std::stoul(value);
       else if(arg=="--stop-at")stopAt=std::stod(value);
       else if(arg=="--patch")patch=std::stoul(value);
-      else if(arg=="--seed")seed=std::stoul(value);
+      else if(arg=="--seed"){seed=std::stoul(value);seedSet=true;}
+      else if(arg=="--preset"||arg=="--project")documentFile=value;
+      else if(arg=="--bars")bars=std::stoul(value);
       else if(arg=="--note")note=std::stoul(value);
       else if(arg=="--quality"){if(value!="eco" && value!="high" && value!="ultra")return 1;factor=value=="ultra"?8:value=="eco"?2:4;qualitySet=true;}
-      else if(arg=="--midi-in")midiIn=value;
+      else if(arg=="--midi-in"||arg=="--midi")midiIn=value;
       else if(arg=="--midi-out")midiOut=value;
       else if(arg=="--out")wav=value;
       else if(arg=="--raw")raw=value;
@@ -72,6 +76,7 @@ int main(int argc,char** argv){
   if(benchmark&&!qualitySet)factor=4;
   natura::Engine engine;if(!engine.prepare(rate,factor) || !(effect!=~0u?engine.loadEffectFixture(effect):sequence==~0u?engine.loadBasicPatch(patch):engine.loadSequence(sequence)))return 1;
   if(song&&!engine.loadSongFixture())return 1;
+  if(!documentFile.empty()){std::ifstream input(documentFile,std::ios::binary);if(!input)return 1;std::string text(natura::json::Parser::maximumBytes+1,'\0');input.read(text.data(),text.size());const auto count=input.gcount();if(count>static_cast<std::streamsize>(natura::json::Parser::maximumBytes))return 1;text.resize(count);auto document=std::make_unique<natura::patch::Document>();std::string error;if(!natura::patch::Documents::read(text,*document,error)){std::cerr<<error<<'\n';return 1;}if(!engine.restoreSession(document->session))return 1;if(document->project||demo){sequence=document->session.pattern;song=document->session.songMode;}if(!seedSet)seed=document->session.seed;if(qualitySet)engine.setParameter(natura::index(natura::Param::quality_mode),factor==8?2:factor==2?0:1);}
   for(const auto& [id,value]:overrides)if(!engine.setParameter(id,value))return 1;
   if(diagnostic)engine.setParameter(natura::index(natura::Param::test_enabled),1);
   engine.setSeed(seed);
@@ -80,7 +85,7 @@ int main(int argc,char** argv){
   if(offline){
     if(wav.empty())return 1;
     static natura::Session source;engine.captureSession(source);if(!engine.prepare(rate,8)||!engine.restoreSession(source))return 1;
-    natura::io::Export exporter;if(!exporter.begin(engine,song,4,rate))return 1;
+    natura::io::Export exporter;if(!exporter.begin(engine,song,bars,rate))return 1;
     std::ofstream output(wav,std::ios::binary);std::array<std::uint8_t,natura::Engine::maxBlock*6> bytes{};output.write(reinterpret_cast<const char*>(bytes.data()),44);unsigned count=0;double peak=0;const auto started=std::chrono::steady_clock::now();
     while((count=exporter.render(engine,block))){peak=std::max<double>(peak,engine.peak());const auto size=natura::io::wavBlock(bytes.data(),engine.left(),engine.right(),count);output.write(reinterpret_cast<const char*>(bytes.data()),size);}
     if(exporter.truncated()||!natura::io::wavHeader(bytes.data(),rate,exporter.frames()))return 1;output.seekp(0);output.write(reinterpret_cast<const char*>(bytes.data()),44);if(!output)return 1;

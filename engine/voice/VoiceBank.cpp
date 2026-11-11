@@ -154,10 +154,10 @@ Stereo VoiceBank::frame(const Values& p,const std::array<Performance,channels>& 
   if(get(p,Param::mixer_fifth_enabled)>0&&get(p,Param::mixer_fifth)>0&&get(p,Param::input_source)>0){input=input_.tick(external,topology_.factor);inputRunning_=true;}
   else if(inputRunning_){input_.reset();inputRunning_=false;}
   const auto& masterValues=plan_.active?voices_[referenceVoice_].effective(p):p;
-  const double drive=get(masterValues,Param::master_drive),gain=1+drive*0.6,compensation=drive>0?1/(1+drive*0.1):1,wet=std::min(drive,1.0),volume=get(masterValues,Param::master_volume),limiter=get(p,Param::master_limiter);
+  const double drive=get(masterValues,Param::master_drive),gain=1+drive*0.6,compensation=drive>0?1/(1+drive*0.1):1,wet=std::min(drive,1.0),volume=get(masterValues,Param::master_volume)*get(masterValues,Param::selection_gain),limiter=get(p,Param::master_limiter);
   if(preFx&&!rawRunning_){rawLeft_.reset();rawRight_.reset();}rawRunning_=preFx!=nullptr;
   constexpr double ceiling=0.9660508789898133;
-  const auto master=[&](double sample){if(drive>0)sample+=(dsp::soft(sample*gain)*compensation-sample)*wet;sample*=volume;preLimiterPeak_=std::max(preLimiterPeak_,std::abs(sample));if(limiter>0){const double limited=ceiling*dsp::soft(sample/ceiling);sample=limiter==1?limited:sample+(limited-sample)*limiter;}return sample;};
+  const auto master=[&](double sample){if(drive>0)sample+=(dsp::soft(sample*gain)*compensation-sample)*wet;sample=dsp::limiterInput(sample*volume);preLimiterPeak_=std::max(preLimiterPeak_,std::abs(sample));if(limiter>0){const double limited=ceiling*dsp::soft(sample/ceiling);sample=limiter==1?limited:sample+(limited-sample)*limiter;}return sample;};
   bool mono=true;
   for(unsigned sub=0;sub<topology_.factor;sub++){
     double l=0,r=0;

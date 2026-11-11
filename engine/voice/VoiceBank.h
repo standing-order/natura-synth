@@ -46,6 +46,7 @@ public:
   void setSequenceGain(double gain)noexcept{if(gain==sequenceGainTarget_)return;sequenceGainTarget_=gain;sequenceGainFrames_=std::max(1u,static_cast<unsigned>(rate_*.01));sequenceGainStep_=(gain-sequenceGain_)/sequenceGainFrames_;}
   void setPlan(const mod::Plan& plan)noexcept {plan_=plan;for(auto& voice:voices_)voice.invalidateModulation();}
   const mod::Plan& plan()const noexcept{return plan_;}
+  void setMorphAmount(double t)noexcept{plan_.blendT=t;}
   double modulationValue(unsigned i,const Values& base)const noexcept {return voices_[referenceVoice_].modulationValue(i,base);}
   double modulationSource(unsigned i)const noexcept{return i<mod::sourceCount?voices_[referenceVoice_].sources()[i]:0;}
 private:

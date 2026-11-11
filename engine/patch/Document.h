@@ -1,6 +1,7 @@
 #pragma once
 #include "Json.h"
 #include "../SessionCodec.h"
+#include "State.h"
 namespace natura::patch {
 struct Metadata {
   std::string id,name{"Untitled"},author{"DJ Natural Selection"},category{"Bass"},description,createdAt;
@@ -17,6 +18,8 @@ public:
     V root=V::map();root.set("format",V(d.project?std::string_view("naturaproj"):std::string_view("natura")));root.set("schemaVersion",V(double(schemaVersion)));root.set("parameterSchemaVersion",V(double(parameterSchemaVersion)));root.set("metadata",metadata(d.metadata));
     V p=V::map();for(unsigned i=0;i<parameters.size();i++){V value=V::map();value.set("value",V(d.session.values[i]));value.set("unit",V(parameterUnits[i]));p.set(parameters[i].id,std::move(value));}root.set("parameters",std::move(p));root.set("modMatrix",plan(d.session.plan));root.set("effects",numbers(d.session.effects));root.set("seed",V(double(d.session.seed)));root.set("basicPatch",V(double(d.session.patch)));
     root.set("hasDemo",V(d.demo));root.set("selectedPattern",V(double(d.session.pattern)));root.set("chord",numbers(d.session.chord));root.set("chordCount",V(double(d.session.chordCount)));
+    root.set("midiScope",V(double(d.session.mappingScope)));
+    V morph;if(d.session.morph.active){morph=V::map();morph.set("a",soundJson(d.session.morph.a));morph.set("b",soundJson(d.session.morph.b));}root.set("evolveParents",std::move(morph));
     V patterns=V::list();if(d.project)for(const auto& pattern:d.session.patterns)patterns.array.push_back(patternJson(pattern));else patterns.array.push_back(patternJson(d.session.patterns[d.session.pattern]));root.set("patterns",std::move(patterns));
     if(d.project){V song=V::map();song.set("count",V(double(d.session.song.count)));song.set("loop",V(d.session.song.loop));song.set("mode",V(d.session.songMode));V entries=V::list();for(const auto& e:d.session.song.entries){V a=V::list();a.array={V(double(e.pattern)),V(double(e.repeats)),V(double(e.transpose))};entries.array.push_back(std::move(a));}song.set("entries",std::move(entries));root.set("song",std::move(song));}
     V maps=V::list();for(const auto& m:d.session.mappings){V map=V::list();map.array={V(m.parameter<parameters.size()?parameters[m.parameter].id:std::string_view{}),V(double(m.cc)),V(double(m.channel)),V(double(m.scope)),V(m.low),V(m.high)};maps.array.push_back(std::move(map));}root.set("midiMappings",std::move(maps));return json::write(root);
@@ -35,6 +38,8 @@ public:
     const auto* patterns=root.get("patterns");if(!patterns||patterns->type!=V::Array||patterns->array.size()!=(d.project?seq::patternCount:1))return fail("Invalid pattern bank.");for(unsigned i=0;i<patterns->array.size();i++)if(!readPattern(patterns->array[i],d.session.patterns[d.project?i:d.session.pattern]))return fail("Invalid demo or project pattern.");
     if(d.project){const auto* song=root.get("song");if(!song||!integer(song->get("count"),d.session.song.count)||!boolean(song->get("loop"),d.session.song.loop)||!boolean(song->get("mode"),d.session.songMode))return fail("Invalid song.");const auto* entries=song->get("entries");if(!entries||entries->type!=V::Array||entries->array.size()!=seq::songEntries)return fail("Invalid song entries.");for(unsigned i=0;i<seq::songEntries;i++){std::array<int,3> a{};if(!readNumbers(&entries->array[i],a)||a[0]<0||a[1]<0)return fail("Invalid song entry.");d.session.song.entries[i]={unsigned(a[0]),unsigned(a[1]),a[2]};}}
     const auto* maps=root.get("midiMappings");if(!maps||maps->type!=V::Array||maps->array.size()!=mod::learnMappings)return fail("Invalid MIDI mappings.");for(unsigned i=0;i<mod::learnMappings;i++){const auto& a=maps->array[i];auto& m=d.session.mappings[i];if(a.type!=V::Array||a.array.size()!=6||!destination(&a.array[0],m.parameter)||!integer(&a.array[1],m.cc)||!integer(&a.array[2],m.channel)||!integer(&a.array[3],m.scope)||a.array[4].type!=V::Number||a.array[5].type!=V::Number)return fail("Invalid MIDI mapping.");m.low=a.array[4].number;m.high=a.array[5].number;}
+    if(const auto* morph=root.get("evolveParents");morph&&morph->type!=V::Null){d.session.morph.active=true;if(!readSound(morph->get("a"),d.session.morph.a)||!readSound(morph->get("b"),d.session.morph.b))return fail("Invalid Evolve parents.");}
+    if(const auto* scope=root.get("midiScope");scope&&!integer(scope,d.session.mappingScope))return fail("Invalid MIDI scope.");
     if(!SessionCodec::validate(d.session))return fail("State is outside the engine's supported ranges.");error.clear();return true;
   }
   static unsigned find(std::string_view id){for(unsigned i=0;i<parameters.size();i++)if(parameters[i].id==id)return i;return parameters.size();}
@@ -46,6 +51,8 @@ public:
   }
   static V metadata(const Metadata& m){V v=V::map();for(const auto& pair:{std::pair{"id",&m.id},{"name",&m.name},{"author",&m.author},{"category",&m.category},{"description",&m.description},{"createdAt",&m.createdAt}})v.set(pair.first,V(*pair.second));for(const auto& pair:{std::pair{"tags",&m.tags},{"parentIds",&m.parentIds}}){V a=V::list();for(const auto& s:*pair.second)a.array.emplace_back(std::string_view(s));v.set(pair.first,std::move(a));}v.set("rating",V(double(m.rating)));v.set("favorite",V(m.favorite));v.set("needsListeningReview",V(m.needsListeningReview));return v;}
 private:
+  static V soundJson(const selection::Sound& s){V v=V::map(),params=V::map();for(unsigned i=0;i<parameters.size();i++)params.set(parameters[i].id,V(s.values[i]));v.set("parameters",std::move(params));v.set("modMatrix",plan(s.plan));v.set("effects",numbers(s.effects));return v;}
+  static bool readSound(const V* v,selection::Sound& s){if(!v)return false;const auto* params=v->get("parameters");if(!params||params->type!=V::Object||params->object.size()!=parameters.size()||!readPlan(v->get("modMatrix"),s.plan)||!readNumbers(v->get("effects"),s.effects))return false;for(const auto& item:params->object){const unsigned i=find(item.first);if(i>=parameters.size()||item.second.type!=V::Number||item.second.number<parameters[i].minimum||item.second.number>parameters[i].maximum)return false;s.values[i]=item.second.number;}std::array<bool,fx::moduleCount> seen{};for(unsigned i=0;i<s.effects.size();i++){const auto n=s.effects[i];if(n>=fx::moduleCount||seen[n]||(i>=fx::movableCount&&n!=i))return false;seen[n]=true;}return true;}
   template<class T>static bool integer(const V* v,T& output){if(!v||v->type!=V::Number||!std::isfinite(v->number)||std::trunc(v->number)!=v->number||v->number<std::numeric_limits<T>::lowest()||v->number>std::numeric_limits<T>::max())return false;output=static_cast<T>(v->number);return true;}
   static bool boolean(const V* v,bool& b){if(!v||v->type!=V::Boolean)return false;b=v->number!=0;return true;}
   template<class T,std::size_t N>static V numbers(const std::array<T,N>& values){V v=V::list();for(auto n:values){if constexpr(std::is_same_v<T,bool>)v.array.emplace_back(n);else v.array.emplace_back(double(n));}return v;}
@@ -61,7 +68,6 @@ private:
 // A preset replaces sound only. Clock, running pattern and global mappings
 // remain owned by the project; its demo is loaded only on explicit request.
 inline void mergePreset(Session& live,const Document& preset,bool withPattern){
-  for(unsigned i=0;i<parameters.size();i++)if(!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq.")&&parameters[i].id!="quality.mode")live.values[i]=preset.session.values[i];live.plan=preset.session.plan;live.effects=preset.session.effects;live.seed=preset.session.seed;live.patch=preset.session.patch;
-  if(withPattern&&preset.demo)live.patterns[live.pattern]=preset.session.patterns[preset.session.pattern];
+  mergeSound(live,preset.session,withPattern&&preset.demo);
 }
 }

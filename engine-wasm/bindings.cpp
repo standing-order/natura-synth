@@ -5,6 +5,7 @@
 #include "seq/MidiPattern.h"
 #include "OfflineHost.h"
 #include "patch/Document.h"
+#include "selection/SoundHost.h"
 namespace {
 natura::Engine engine;natura::OfflineHost editor;std::array<char,natura::mod::stateBytes> state;
 constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
@@ -15,6 +16,7 @@ std::array<double,seqWidth> seqState{};
 std::array<double,256*4> midiOutput{};
 natura::seq::MidiFile midiFile; natura::seq::Sequencer midiScratch;
 std::array<char,natura::json::Parser::maximumBytes> documentBytes{};natura::patch::Document document;std::string documentError;
+natura::selection::SoundHost sounds;
 unsigned documentOutput(std::string_view text){if(text.size()>documentBytes.size())return 0;std::memcpy(documentBytes.data(),text.data(),text.size());return text.size();}
 constexpr auto noteNames=[] {std::array<std::array<char,8>,128> names{};constexpr auto pitch=natura::seq::rootNames;for(unsigned n=0;n<128;n++){unsigned at=0;for(unsigned i=0;pitch[n%12][i];i++)names[n][at++]=pitch[n%12][i];if(n<12){names[n][at++]='-';names[n][at++]='1';}else names[n][at++]=static_cast<char>('0'+n/12-1);}return names;}();
 }
@@ -131,8 +133,20 @@ char* natura_document_buffer(){return documentBytes.data();}
 unsigned natura_document_capacity(){return documentBytes.size();}
 unsigned natura_document_read(unsigned size){if(size>documentBytes.size()||!natura::patch::Documents::read({documentBytes.data(),size},document,documentError))return 0;editor.staging=document.session;return documentOutput(natura::patch::Documents::write(document));}
 unsigned natura_document_error(){return documentOutput(documentError);}
-unsigned natura_document_write(unsigned size,unsigned project,unsigned metadataBytes){if(!editor.read(size)||metadataBytes>documentBytes.size())return 0;natura::json::Value meta;natura::json::Parser parser;if(!parser.read({documentBytes.data(),metadataBytes},meta)||!natura::patch::Documents::readMetadata(&meta,document.metadata))return 0;document.session=editor.staging;document.project=project!=0;document.demo=true;return documentOutput(natura::patch::Documents::write(document));}
+unsigned natura_document_write(unsigned size,unsigned project,unsigned metadataBytes){if(!editor.read(size)||metadataBytes>documentBytes.size())return 0;natura::json::Value meta;natura::json::Parser parser;if(!parser.read({documentBytes.data(),metadataBytes},meta)||!natura::patch::Documents::readMetadata(&meta,document.metadata))return 0;document.session=editor.staging;document.project=project!=0;document.demo=true;if(!document.project){const auto old=document.session.mappingScope,next=natura::patch::scopeId(document.metadata.id);for(auto& m:document.session.mappings)if(m.scope==old)m.scope=next;else m={};document.session.mappingScope=next;}editor.staging=document.session;return documentOutput(natura::patch::Documents::write(document));}
+int natura_sound_identity(unsigned scope){return engine.setSoundScope(scope);}
 int natura_document_apply(unsigned size,unsigned project,unsigned withPattern){return editor.read(size)&&engine.applyPrepared(editor.staging,project!=0,withPattern!=0);}
+int natura_sound_base(unsigned size){if(!editor.read(size))return 0;natura::selection::flattenSound(editor.staging,sounds.base);editor.staging=sounds.base;return 1;}
+int natura_sound_second(unsigned size){if(!editor.read(size))return 0;natura::selection::flattenSound(editor.staging,sounds.second);return 1;}
+int natura_sound_parent(unsigned slot,unsigned size){return editor.read(size)&&sounds.parent(slot,editor.staging);}
+int natura_sound_candidate(unsigned kind,unsigned kept,double amount,unsigned locks,unsigned perParameter,unsigned seed){return sounds.candidate(editor.staging,kind,kept,amount,locks,perParameter!=0,seed);}
+int natura_sound_fitness(unsigned rate){return sounds.fitness.begin(engine,editor.staging,rate);}
+unsigned natura_sound_render(){return sounds.fitness.render(engine);}
+double natura_sound_value(unsigned kind){return sounds.fitness.value(kind);}
+int natura_sound_match(double rms){return sounds.fitness.match(editor.staging,rms);}
+int natura_sound_matched(double rms){return sounds.fitness.matched(rms);}
+int natura_evolve_parent(unsigned size,unsigned slot){if(slot>1||!editor.read(size))return 0;if(slot)sounds.second=editor.staging;else sounds.base=editor.staging;return 1;}
+int natura_evolve_enable(unsigned enabled){return engine.enableEvolve(sounds.base,sounds.second,enabled!=0);}
 unsigned natura_snapshot_export(){return editor.snapshot(engine);}
 int natura_snapshot_import(unsigned size){return editor.read(size)&&engine.restoreSession(editor.staging);}
 int natura_pattern_apply(unsigned size,unsigned pattern){return editor.read(size)&&editor.applyPattern(engine,pattern);}

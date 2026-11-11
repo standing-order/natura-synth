@@ -12,8 +12,7 @@ public:
       for(unsigned i=0;i<2;i++){
         // Guard and measure the actual oversampled limiter input, including
         // interpolation overshoot. Transparent below +10.88 dBFS.
-        const double sign=samples[i]<0?-1:1,a=std::abs(samples[i]);
-        if(a>3.5)samples[i]=sign*(3.5+.45*dsp::soft((a-3.5)/.45));
+        samples[i]=dsp::limiterInput(samples[i]);
         peak_=std::max(peak_,std::abs(samples[i]));
         const double clipped=.9660508789898133*dsp::soft(samples[i]/.9660508789898133);samples[i]+=limiter*(clipped-samples[i]);
       }

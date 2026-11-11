@@ -98,6 +98,8 @@ public:
   void captureSession(Session& into)const noexcept;
   bool restoreSession(const Session& from)noexcept;
   bool applyPrepared(const Session& from,bool project,bool withPattern)noexcept;
+  bool enableEvolve(const Session& a,const Session& b,bool enabled)noexcept;
+  bool setSoundScope(unsigned scope)noexcept;
   void beginEdit()noexcept{history_.begin([&](Session& s){captureSession(s);});}
   void endEdit()noexcept{const auto undo=history_.undoCount(),redo=history_.redoCount();history_.end([&](Session& s){captureSession(s);});if(undo!=history_.undoCount()||redo!=history_.redoCount())++sequenceRevision_;}
   bool undo()noexcept;bool redo()noexcept;
@@ -168,7 +170,11 @@ private:
   std::array<Event,256> forecastEvents_{};unsigned forecastEventCount_{};bool forecasting_{},applyingTempo_{};
   seq::Editor editor_{};seq::Recorder recorder_{};seq::Song song_{};seq::SongPlayer songPlayer_{};
   History history_{};unsigned seed_{1};bool songMode_{},restoring_{},recordTake_{},pendingPatchEdit_{};
+  unsigned mappingScope_{1};
   Session prepared_{};
+  selection::Morph morph_{};mod::Plan morphPlan_{};Values morphValues_{};std::uint64_t morphEpoch_{},morphOutputEpoch_{1};double morphAmount_{-1};bool morphSide_{};
+  void updateMorph()noexcept;
+  void bakeMorph()noexcept;
   std::uint64_t lockEditSteps_{};unsigned lockEditPattern_{};
 };
 }
