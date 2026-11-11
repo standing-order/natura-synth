@@ -63,6 +63,7 @@ export class WebEngineBridge implements EngineBridge {
   private readonly pendingTargets=new Map<number,{sequence:number;target:ModulationState['macros'][number]['targets'][number]}>();
   private storedMappingRevision=0;
   private requestId=0;
+  private readonly documentRun=crypto.randomUUID();
   private requests=new Map<number,{resolve:(text:string)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
   private editorRequests=new Map<number,{resolve:(values:Float64Array|undefined)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
   private editorWorker?:Worker;private rejectEditor?: (cause:Error)=>void;
@@ -74,7 +75,8 @@ export class WebEngineBridge implements EngineBridge {
   private factoryIndex?:LibraryEntry[];
   constructor(private readonly onError: (message: string) => void = () => {}) {}
   private documentJob(request:Record<string,unknown>):Promise<{text:string;snapshot:Float64Array}>{return new Promise((resolve,reject)=>{
-    const url=new URL(libraryWorkerUrl,import.meta.url);url.searchParams.set('run',String(++this.requestId));const worker=new Worker(url,{type:'module',credentials:'same-origin'});const timeout=setTimeout(()=>{worker.terminate();reject(Error('The document worker timed out.'));},30000);
+    // WebKit can retain an aborted module load across reloads under COEP.
+    const url=new URL(libraryWorkerUrl,import.meta.url);url.searchParams.set('run',`${this.documentRun}-${++this.requestId}`);const worker=new Worker(url,{type:'module',credentials:'same-origin'});const timeout=setTimeout(()=>{worker.terminate();reject(Error('The document worker timed out.'));},30000);
     const finish=()=>{clearTimeout(timeout);worker.terminate();};worker.onmessage=({data})=>{finish();if(data.ok)resolve(data);else reject(Error(data.error));};worker.onerror=event=>{event.preventDefault();finish();reject(Error('The document worker stopped.'));};try{worker.postMessage({...request,...(request.metadata?{metadata:JSON.parse(JSON.stringify(request.metadata))}:{})});}catch(cause){finish();reject(cause);}
   });}
   async library():Promise<LibraryEntry[]>{
@@ -85,9 +87,9 @@ export class WebEngineBridge implements EngineBridge {
   private async soundText(id:string):Promise<string>{const entry=(await this.library()).find(e=>e.id===id);if(!entry)throw Error('This sound is not in the library.');if(entry.factory){const response=await fetch(entry.url!);if(!response.ok)throw Error('The factory preset could not be loaded.');return response.text();}const saved=await storage.record(id);if(!saved)throw Error('This document is no longer in browser storage.');return saved.text;}
   async loadSound(id:string,withPattern:boolean):Promise<SoundMetadata>{const entry=(await this.library()).find(e=>e.id===id);const metadata=await this.importDocument(await this.soundText(id),withPattern);await this.annotateSound(id,{lastUsed:Date.now()});return {...metadata,favorite:entry?.favorite??metadata.favorite,rating:entry?.rating??metadata.rating};}
   async importDocument(text:string,withPattern:boolean):Promise<SoundMetadata>{
-    const result=await this.documentJob({action:'read',text});const document=JSON.parse(result.text) as {format:string;metadata:SoundMetadata};await this.editorRequest('document',{values:result.snapshot,project:document.format==='naturaproj',withPattern});this.rangeDirty=true;return document.metadata;
+    const result=await this.documentJob({action:'read',text});const document=JSON.parse(result.text) as {format:string;metadata:SoundMetadata};await this.editorRequest('document',{values:result.snapshot,project:document.format==='naturaproj',withPattern});this.rangeDirty=true;return {...document.metadata,project:document.format==='naturaproj'};
   }
-  private async encodedDocument(project:boolean,metadata:SoundMetadata):Promise<{text:string;snapshot:Float64Array}>{return this.documentJob({action:'write',snapshot:await this.snapshot(),project,metadata});}
+  private async encodedDocument(project:boolean,metadata:SoundMetadata):Promise<{text:string;snapshot:Float64Array}>{const portable={...metadata};delete portable.project;return this.documentJob({action:'write',snapshot:await this.snapshot(),project,metadata:portable});}
   async saveDocument(project:boolean,metadata:SoundMetadata):Promise<LibraryEntry>{
     if(metadata.id.startsWith('factory-'))throw Error('Factory presets are read-only. Use Save As.');const result=await this.encodedDocument(project,metadata);const canonical=JSON.parse(result.text) as {metadata:SoundMetadata;midiScope:number};const entry={...canonical.metadata,project,factory:false,lastUsed:Date.now()};await storage.putRecords([{id:entry.id,text:result.text,entry}]);if(!project)await this.editorRequest('identity',{scope:canonical.midiScope});return entry;
   }

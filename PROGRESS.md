@@ -22,6 +22,8 @@ Open/inherited: M1 and low-end reference hardware; prior UI CPU observations abo
 
 ### Deferred
 
+Save and Save As preserve the loaded document's preset/project kind; imported projects retain their patterns and settings when saved to the browser library. The final library review covers all six workflows in Chromium, Firefox, WebKit and installed Chrome. The initial full local sweep retained **249/256 passes**, followed by **18/24** in the focused review: startup import probes acted before POWER readiness, WebKit reused failed worker URLs across reloads, and two failures came from overlapping test commands sharing an output directory. The host now gives document workers a fresh page-lifecycle identity; actions wait for actual POWER completion and subsequent runs use separate output directories. Failure logs/traces remain in ignored local diagnostics. The exact-source CI and final local sweep establish the release result; no assertion or timing threshold was relaxed.
+
 The reference hardware, physical-device, hosted-automation and human approval items above remain open. M9 owns complete documentation, PWA and Settings; final visual work remains deferred to the finishing stages. The first Linux CI attempt rejected four misleading-indentation warnings; braces/line breaks correct them with **identical native and WASM executable hashes**, so the measured audio and CPU evidence is unchanged. The next exact-source CI run is the release gate.
 
 Stop after the milestone report and wait for the owner's next “continue”.
