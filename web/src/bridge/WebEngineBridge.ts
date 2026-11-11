@@ -10,7 +10,7 @@ import { parameters, type ParameterId } from '../generated/parameters';
 import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH,STATE_OFFSET,TIMING_OFFSET,MIDI_WIDTH } from '../audio/ring';
 import { modulation } from '../generated/modulation';
 import { sequencer } from '../generated/sequencer';
-import type { EngineBridge, AudioStatus, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState,PatternChild,SelectionResult } from './EngineBridge';
+import type { EngineBridge, AudioStatus, AudioDiagnostics, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState,PatternChild,SelectionResult } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private clockMapper?:WebAssembly.Exports&{_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_reset:()=>void;natura_clock_observe:(milliseconds:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number;natura_clock_anchor_valid:(ms:number,seconds:number,now:number,current:number,base:number,output:number)=>number};
@@ -25,6 +25,9 @@ export class WebEngineBridge implements EngineBridge {
   private fresh = false;
   private lastRequest = 0;
   private powered = false;
+  private observedFrames=0;
+  private observedGaps=0;
+  private observedErrors=0;
   private patches: BasicPatch[] = [];
   private keys: AuditionKey[] = [];
   private keyboardBanks:AuditionKey[][]=[];
@@ -201,6 +204,7 @@ export class WebEngineBridge implements EngineBridge {
     }
   }
   async setPower(enabled: boolean): Promise<AudioStatus> {
+    if(enabled)this.cancelBenchmark();
     if(!enabled&&this.recordingWorker)throw Error('Stop and save the audio recording before turning POWER off.');
     if (enabled && !this.context) {
       // Creation happens synchronously inside initialize(), preserving the gesture.
@@ -485,11 +489,32 @@ export class WebEngineBridge implements EngineBridge {
     if (this.midiAccess) this.midiAccess.onstatechange = null;
     this.midiInput = undefined; this.midiAccess = undefined;this.lastMidiStartTime=0; this.panic();
   }
-  async connectInput(): Promise<string> {
+  audioDiagnostics():AudioDiagnostics {
+    const context=this.context as (AudioContext & {setSinkId?:(id:string)=>Promise<void>;sinkId?:string})|undefined;
+    return {state:context?.state??'closed',quality:this.values.get('quality.mode')??0,sampleRate:context?.sampleRate??0,
+      baseLatencyMs:context&&Number.isFinite(context.baseLatency)?context.baseLatency*1000:null,
+      outputLatencyMs:context&&Number.isFinite(context.outputLatency)?context.outputLatency*1000:null,
+      canSelectOutput:!!context&&typeof context.setSinkId==='function',outputId:context?.sinkId??'',inputConnected:!!this.stream,
+      frames:this.observedFrames,quantumGaps:this.observedGaps,eventErrors:this.observedErrors};
+  }
+  async audioDevices():Promise<readonly {id:string;name:string;kind:'audioinput'|'audiooutput'}[]> {
+    if(!navigator.mediaDevices?.enumerateDevices)throw Error('Device listing is unavailable. Use your operating system audio settings.');
+    const devices=await navigator.mediaDevices.enumerateDevices();
+    return devices.filter((d):d is MediaDeviceInfo & {kind:'audioinput'|'audiooutput'}=>d.kind==='audioinput'||d.kind==='audiooutput').map(d=>({id:d.deviceId,name:d.label||(d.kind==='audioinput'?'Audio input':'Audio output'),kind:d.kind}));
+  }
+  async selectAudioOutput(id:string):Promise<void> {
+    const context=this.context as (AudioContext & {setSinkId?:(id:string)=>Promise<void>})|undefined;
+    if(!context?.setSinkId)throw Error('Output selection is unavailable here. Use your operating system audio settings.');
+    if(this.powered)throw Error('Turn POWER off before changing output.');
+    await context.setSinkId(id);
+    // A different sink has a different clock epoch. Calibrate on the next POWER gesture.
+    this.midiEpochAnnounced=false;
+  }
+  async connectInput(deviceId?:string): Promise<string> {
     if (!this.powered || !this.node || !this.context) throw new Error('Turn POWER on before connecting audio input.');
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('Audio input is unavailable in this browser.');
     this.disconnectInput();
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false,...(deviceId?{deviceId:{exact:deviceId}}:{}) }, video: false });
     if (!this.powered || !this.context || !this.node) { stream.getTracks().forEach(track => track.stop()); throw new Error('POWER was turned off before the input connected.'); }
     this.stream = stream;
     try { this.source = this.context.createMediaStreamSource(stream); this.source.connect(this.node); }
@@ -502,6 +527,7 @@ export class WebEngineBridge implements EngineBridge {
     this.stream?.getTracks().forEach(track => { track.onended = null; track.stop(); }); this.stream = undefined;
   }
   private acceptTelemetry(into: Float64Array): void {
+    this.observedFrames=into[0];this.observedGaps=into[44];this.observedErrors=into[38]+into[STATE_OFFSET+3];
     if(!this.sequenceRequestPending&&performance.now()-this.sequenceRequestTime>100&&(this.sequenceState?.revision!==into[TIMING_OFFSET+5]||this.sequenceState.sequence<this.lastSequenceCommand)){
       this.sequenceRequestPending=true;this.sequenceRequestTime=performance.now();this.node?.port.postMessage({type:'sequence-state'});
     }

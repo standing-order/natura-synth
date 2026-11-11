@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-11T21:41:43.771Z",
+  "sourceCommit": "c65558102ae90dc6659186a122d1c4b3c50045b6",
+  "referenceCommit": "3ba8e692025ebe3a55ad059079eb775a54527400",
+  "host": "Apple M3",
+  "arch": "arm64",
+  "platform": "darwin",
+  "method": "Sequential alternating process CPU / audio time; 48 kHz High 4x, seed 123; 10 warm-up plus 60 measured seconds; three trials per fixture/version. No concurrent local builds, browser tests or renders. Full FX is the unchanged 4–8-voice musical sequence; not constant-held-eight, AudioWorklet or M1 acceptance.",
+  "binaries": {
+    "previous": {
+      "path": ".tools/m8-reference-build/natura-render",
+      "sha256": "327f62aba04096564ce8cfaad95f802089b97b1619d7345a5bfb5ffb0d90a8e0"
+    },
+    "current": {
+      "path": "build/native/natura-render",
+      "sha256": "21dd09e5c09194c37831c9540df16647fd290120000a1961b76d5eee3485430a"
+    }
+  },
+  "trials": [
+    {
+      "fixture": "mono",
+      "trial": 0,
+      "which": "previous",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 1.39834,
+      "cpuSeconds": 1.39824,
+      "oneCorePercent": 2.33041,
+      "oversampling": 4
+    },
+    {
+      "fixture": "mono",
+      "trial": 0,
+      "which": "current",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 1.40684,
+      "cpuSeconds": 1.4027,
+      "oneCorePercent": 2.33783,
+      "oversampling": 4
+    },
+    {
+      "fixture": "mono",
+      "trial": 1,
+      "which": "previous",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 1.39721,
+      "cpuSeconds": 1.39721,
+      "oneCorePercent": 2.32869,
+      "oversampling": 4
+    },
+    {
+      "fixture": "mono",
+      "trial": 1,
+      "which": "current",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 1.399,
+      "cpuSeconds": 1.39831,
+      "oneCorePercent": 2.33052,
+      "oversampling": 4
+    },
+    {
+      "fixture": "mono",
+      "trial": 2,
+      "which": "previous",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 1.3912,
+      "cpuSeconds": 1.39118,
+      "oneCorePercent": 2.31863,
+      "oversampling": 4
+    },
+    {
+      "fixture": "mono",
+      "trial": 2,
+      "which": "current",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 1.39915,
+      "cpuSeconds": 1.39915,
+      "oneCorePercent": 2.33193,
+      "oversampling": 4
+    },
+    {
+      "fixture": "full-fx",
+      "trial": 0,
+      "which": "previous",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 12.2501,
+      "cpuSeconds": 12.2334,
+      "oneCorePercent": 20.389,
+      "oversampling": 4
+    },
+    {
+      "fixture": "full-fx",
+      "trial": 0,
+      "which": "current",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 12.4683,
+      "cpuSeconds": 12.4192,
+      "oneCorePercent": 20.6986,
+      "oversampling": 4
+    },
+    {
+      "fixture": "full-fx",
+      "trial": 1,
+      "which": "previous",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 12.4589,
+      "cpuSeconds": 12.4519,
+      "oneCorePercent": 20.7531,
+      "oversampling": 4
+    },
+    {
+      "fixture": "full-fx",
+      "trial": 1,
+      "which": "current",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 12.3,
+      "cpuSeconds": 12.2967,
+      "oneCorePercent": 20.4945,
+      "oversampling": 4
+    },
+    {
+      "fixture": "full-fx",
+      "trial": 2,
+      "which": "previous",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 12.46,
+      "cpuSeconds": 12.4378,
+      "oneCorePercent": 20.7296,
+      "oversampling": 4
+    },
+    {
+      "fixture": "full-fx",
+      "trial": 2,
+      "which": "current",
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 12.3349,
+      "cpuSeconds": 12.3347,
+      "oneCorePercent": 20.5578,
+      "oversampling": 4
+    }
+  ],
+  "medians": {
+    "mono": {
+      "previous": 2.32869,
+      "current": 2.33193,
+      "changePercent": 0.1391340195560531
+    },
+    "full-fx": {
+      "previous": 20.7296,
+      "current": 20.5578,
+      "changePercent": -0.8287665946279721
+    }
+  }
+}

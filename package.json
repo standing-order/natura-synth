@@ -1,16 +1,16 @@
 {
   "name": "natura-synth",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "generate": "node tools/gen-params/index.mjs && node tools/gen-tokens/index.mjs",
-    "generate:check": "npm run generate && git diff --exit-code -- engine/generated web/src/generated docs/PARAMETERS.md brand/logo web/public/brand web/public/favicon.svg",
+    "generate": "node tools/gen-params/index.mjs && node tools/gen-tokens/index.mjs && node tools/docs/build-help.mjs",
+    "generate:check": "npm run generate && git diff --exit-code -- engine/generated web/src/generated docs/PARAMETERS.md brand/logo web/public/brand web/public/favicon.svg docs/PRESET_GUIDE.md docs/recipes docs/guide-blocks.json web/public/help",
     "dev": "vite --config web/vite.config.ts",
-    "build": "npm run generate && vite build --config web/vite.config.ts && node tools/package-ui-review.mjs",
+    "build": "npm run generate && vite build --config web/vite.config.ts && node tools/package-offline.mjs && node tools/package-ui-review.mjs",
     "check": "svelte-check --workspace web --tsconfig ./tsconfig.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -18,7 +18,8 @@
     "licenses": "node tools/check-licenses.mjs",
     "benchmark:core": "node tools/benchmark-core.mjs",
     "test:soak": "node tools/soak.mjs",
-    "capture:panel": "node tools/capture-panel.mjs"
+    "capture:panel": "node tools/capture-panel.mjs",
+    "docs:check": "node tools/docs/check-docs.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",

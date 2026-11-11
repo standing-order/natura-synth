@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,readdirSync,statSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root='web/dist';
+const walk=dir=>readdirSync(dir).flatMap(name=>{const path=dir+'/'+name;return statSync(path).isDirectory()?walk(path):[path];});
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const entries=walk(root).filter(path=>!path.includes('/renders/')&&!path.includes('/ui-review/')&&!path.endsWith('/sw.js')&&!path.endsWith('/offline-manifest.json')&&!path.endsWith('.map')).map(path=>{const data=readFileSync(path);return {url:path.slice(root.length),sha256:hash(data),bytes:data.length};}).sort((a,b)=>a.url.localeCompare(b.url));
+for(const path of ['/index.html','/engine/natura-wasm.wasm','/engine/natura-clock.wasm','/help/index.html','/presets/index.json'])if(!entries.some(e=>e.url===path))throw Error('Missing offline prerequisite: '+path);
+const version=hash(JSON.stringify(entries)).slice(0,20),cacheName='natura-offline-'+version;
+writeFileSync(root+'/offline-manifest.json',JSON.stringify({version,cacheName,bytes:entries.reduce((n,e)=>n+e.bytes,0),entries},null,2)+'\n');
+const template=readFileSync('tools/offline-worker.js','utf8').replace('__OFFLINE_MANIFEST__',JSON.stringify({version,cacheName,entries}));
+writeFileSync(root+'/sw.js',template);
+console.log(`Offline package ${version}: ${entries.length} files, ${entries.reduce((n,e)=>n+e.bytes,0)} bytes`);

@@ -38,6 +38,7 @@ jobs:
       - name: Build standalone SIMD WASM and web app
         run: bash tools/build-preview.sh
       - run: npm run check
+      - run: npm run docs:check
       - run: npm test
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Provide a real audio backend for headless Firefox
@@ -78,6 +79,7 @@ jobs:
             renders/m6/native-poly-cpu.json
             renders/m7/export-parity.json
             renders/m8/library-parity.json
+            renders/m9/document-parity.json
             test-results/
             web/dist/
   soak:

@@ -22,7 +22,7 @@ GitHub Actions runs complete Foundation verification. The Vercel Git integration
 
 Vercel automatically assigned the project's first deployment to production despite its preview build. That initial deployment was removed after an explicit preview replacement was verified. The project retains Vercel Authentication protection. Use an explicit preview environment, and inspect the returned environment before reporting a link.
 
-For authenticated browser checks, use vercel curl to obtain a temporary automation cookie and keep it in ignored .tools/ files. PREVIEW_STORAGE_STATE can point Playwright at an ignored storage state; never commit that file. Ordinary visits still require the owner's Vercel sign-in.
+For authenticated browser checks, use normal Vercel sign-in through an available interactive browser. Earlier automation-bypass and saved-authentication attempts were rejected by automatic approval review; do not retry them without explicit authorization. Keep site protection unchanged. Until normal hosted interaction can be checked, report that limitation separately from local automation and deployment metadata.
 
 ## M9 offline release behavior
 

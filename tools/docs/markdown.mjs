@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 // Deliberately bounded renderer for trusted repository Markdown. All source text is escaped.
 export const escape=text=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export const slug=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -31,3 +32,9 @@ export function html(markdown){let counter=0;return blocks(markdown).map(b=>{
  if(b.type==='code')return '<pre><code>'+escape(b.text)+'</code></pre>';
  return '<hr>';
 }).join('\n');}
+
+export function expand(path,stack=[]){
+ if(!/^[A-Za-z0-9_/-]+\.md$/.test(path)||path.startsWith('/')||path.split('/').includes('..'))throw Error('Help includes must stay in docs Markdown');
+ if(stack.includes(path)||stack.length>=16)throw Error('Recursive help include');
+ return readFileSync('docs/'+path,'utf8').replace(/<!-- include:([A-Z_a-z0-9./-]+) -->/g,(_,name)=>expand(name,[...stack,path]));
+}

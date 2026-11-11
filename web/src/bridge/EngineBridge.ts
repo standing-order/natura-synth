@@ -6,6 +6,11 @@ export interface AudioStatus {
   latencyMs: number;
   transport: 'SharedArrayBuffer' | 'MessagePort';
 }
+export interface AudioDiagnostics {
+  state: string; quality:number; sampleRate: number; baseLatencyMs: number | null; outputLatencyMs: number | null;
+  canSelectOutput: boolean; outputId: string; inputConnected: boolean;
+  frames: number; quantumGaps: number; eventErrors: number;
+}
 export interface BasicPatch {
   index: number;
   name: string;
@@ -72,7 +77,10 @@ export interface EngineBridge {
   connectMidi(): Promise<readonly {id: string; name: string}[]>;
   selectMidi(id: string): void;
   disconnectMidi(): void;
-  connectInput(): Promise<string>;
+  audioDiagnostics(): AudioDiagnostics;
+  audioDevices(): Promise<readonly {id:string;name:string;kind:'audioinput'|'audiooutput'}[]>;
+  selectAudioOutput(id:string): Promise<void>;
+  connectInput(deviceId?:string): Promise<string>;
   disconnectInput(): void;
   readTelemetry(into: Float64Array): boolean;
   dispose(): Promise<void>;

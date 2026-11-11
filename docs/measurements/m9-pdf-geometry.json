@@ -1,0 +1,47 @@
+{
+  "tool": "Poppler raster + pypdf text + pdfplumber geometry",
+  "results": [
+    {
+      "id": "quick-start",
+      "pages": 2,
+      "textPages": 2,
+      "outOfBoundsWords": 0
+    },
+    {
+      "id": "user-manual",
+      "pages": 62,
+      "textPages": 62,
+      "outOfBoundsWords": 0
+    },
+    {
+      "id": "sound-design-guide",
+      "pages": 15,
+      "textPages": 15,
+      "outOfBoundsWords": 0
+    },
+    {
+      "id": "groove-guide",
+      "pages": 10,
+      "textPages": 10,
+      "outOfBoundsWords": 0
+    },
+    {
+      "id": "preset-guide",
+      "pages": 14,
+      "textPages": 14,
+      "outOfBoundsWords": 0
+    },
+    {
+      "id": "midi-implementation",
+      "pages": 1,
+      "textPages": 1,
+      "outOfBoundsWords": 0
+    },
+    {
+      "id": "tester-guide",
+      "pages": 1,
+      "textPages": 1,
+      "outOfBoundsWords": 0
+    }
+  ]
+}

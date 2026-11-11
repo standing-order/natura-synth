@@ -62,9 +62,9 @@ Open a guide from Help while audio plays if you need a reference. Help does not 
 
 An oscillator repeats a waveform. The waveform determines its harmonic spectrum; the filter removes or emphasizes parts of that spectrum. Start with one source so you can hear the effect of each change.
 
-**OSC 1 range** selects footage, an octave-based pitch register. Choose its waveform with **OSC 1 waveform**. **OSC 1 pulse width** changes a pulse wave's duty cycle; it does not reshape every wave. Match the corresponding controls on OSC 2 and OSC 3 to compare timbres. Detune OSC 2 or 3 slightly for slow beating, the rise and fall caused by nearby frequencies.
+**OSC 1 range** selects footage, an octave-based pitch register. Choose its waveform with **OSC 1 shape**. **OSC 1 pulse width** changes a pulse wave's duty cycle; it does not reshape every wave. Match the corresponding controls on OSC 2 and OSC 3 to compare timbres. Detune OSC 2 or 3 slightly for slow beating, the rise and fall caused by nearby frequencies.
 
-Hard sync resets one oscillator from another. Enable **OSC 2 sync**, then vary the slave tuning to change harmonic color while the master holds the fundamental. Frequency modulation changes pitch at audio rate; begin with a small amount because large values create broad sidebands.
+Hard sync resets one oscillator from another. Enable **OSC 2 hard sync**, then vary the slave tuning to change harmonic color while the master holds the fundamental. Frequency modulation changes pitch at audio rate; begin with a small amount because large values create broad sidebands.
 
 OSC 3 can leave keyboard tracking for low-frequency use. Check its tracking switch and low-rate setting if it no longer follows the keyboard. Phase reset provides repeatable attacks; free-running phase gives successive notes a different starting relationship. DNA can add further variation, so reduce it when comparing exact settings.
 

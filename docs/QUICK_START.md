@@ -20,7 +20,7 @@ A preset stores a sound and an optional demo. A project stores the full workspac
 
 ## Keep your first idea
 
-1. Open **SEQ > Expand sequencer > Recording & export**. Choose **Record audio**. Play for a few seconds, then choose **Stop and save WAV**. This records the master output at your device's rate, including live playing and external audio.
+1. Open **SEQ > Step editor > Recording & export**. Choose **Record audio**. Play for a few seconds, then choose **Stop and save WAV**. This records the master output at your device's rate, including live playing and external audio.
 2. To render a programmed phrase instead, choose **Current pattern**, set **Loop bars**, and choose **Export WAV**. Offline export uses Ultra quality and includes the release and effect tails. It cannot capture a live microphone; use Record audio for that.
 3. Open **SOUNDS**. Enter a name and choose **Save project to library**. Choose **Export project** too. Keep the downloaded `.naturaproj` outside the browser. **Save As** makes another version; ordinary Save updates your user entry.
 4. Choose **Back up library** after a session. Browser data belongs to this preview address and profile. Another deployment address has another library. Downloaded projects and library ZIP backups let you move your work.

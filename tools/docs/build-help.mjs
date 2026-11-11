@@ -1,8 +1,8 @@
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
-import {html,slug} from './markdown.mjs';
+import {html,slug,expand} from './markdown.mjs';
 await import('./prepare-guides.mjs');
 const definitions=[['QUICK_START','Quick Start'],['USER_MANUAL','User Manual'],['SOUND_DESIGN_GUIDE','Sound Design Guide'],['GROOVE_GUIDE','Groove Guide'],['PRESET_GUIDE','Preset Guide'],['MIDI_IMPLEMENTATION','MIDI Implementation Chart'],['TESTER_GUIDE','Tester Guide']];
-export function expand(path,stack=[]){if(stack.includes(path))throw Error('Recursive help include');return readFileSync('docs/'+path,'utf8').replace(/<!-- include:([A-Z_a-z0-9./-]+) -->/g,(_,name)=>expand(name,[...stack,path]));}
+
 const docs=definitions.map(([file,title])=>({id:slug(file),file,title,markdown:expand(file+'.md')}));
 mkdirSync('web/public/help',{recursive:true});
 const tokens=JSON.parse(readFileSync('brand/tokens.json'));

@@ -309,3 +309,9 @@
 
 .hardware-section,.top-bar,.transport-bar,.keyboard-strip,.deck {contain:layout paint;will-change:transform;}
 .main-panel:before {will-change:transform;}
+
+.system-settings{padding:var(--space-lg);border:var(--size-rule) solid var(--color-line);margin-block:var(--space-lg)}
+.system-settings h3{margin-block:var(--space-lg) var(--space-sm)}.system-settings p{max-width:var(--size-content)}
+.system-settings button{margin:var(--space-xs)}.system-settings select,.system-settings textarea{display:block;max-width:100%;width:100%;margin-block:var(--space-sm)}
+.system-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--layout-controls-min),1fr));gap:var(--space-sm)}.system-values div{padding:var(--space-sm);background:var(--color-panel)}.system-values dd{margin:0;font-family:var(--font-mono)}
+.manual-dialog{width:var(--layout-settings-width);height:calc(100vh - var(--space-section));max-width:calc(100vw - var(--space-xl));overflow:hidden}.manual-dialog iframe{border:0;width:100%;height:calc(100% - var(--size-control));background:var(--color-panel)}

@@ -13,6 +13,7 @@ Full portable npm license/copyright notices are bundled in docs/licenses/npm-not
 | CMake | 4.4.4 locally, >=3.24 supported | BSD-3-Clause; Copyright Kitware and contributors |
 | Ninja | 1.13.2 locally | Apache-2.0; Copyright Google and contributors |
 | ReportLab (PDF authoring only) | 4.4.9 | BSD-3-Clause; Copyright ReportLab Inc.; upstream license in bundled runtime |
+| pdfplumber (PDF geometry only) | 0.11.9 | MIT; Copyright pdfplumber contributors; bundled verification tool |
 | pypdf (PDF verification only) | 6.10.0 | BSD-3-Clause; Copyright pypdf contributors; bundled authoring tool |
 | Sharp (icon/screenshot authoring only) | 0.35.5 | Apache-2.0; Copyright Sharp contributors; bundled authoring tool |
 | fontTools (font conversion only) | 4.60.2 | MIT; Copyright fontTools authors; existing OFL fonts retain their original notices |
