@@ -4,7 +4,7 @@ Natura Synth · eight tonal studies and a breeding exercise
 
 ## Listen before you edit
 
-You build a sound by choosing a source, shaping its spectrum and controlling its lifetime. Start quietly. Save a project before a recipe so your existing patterns stay safe. Each downloadable recipe restores all settings, routes, macros and its demo. The printed tables highlight the controls that matter; the file is the complete reproducible source.
+You build a sound by choosing a source, shaping its spectrum and controlling its lifetime. Start quietly. Save a project before a recipe so your existing patterns stay safe. Each downloadable recipe restores its sound, routes and macros. Enable Load with pattern for its demo; your clock, meter and quality remain current. The printed tables highlight the controls that matter; the file is the complete reproducible source.
 
 Open SOUNDS, import a recipe, enable Load with pattern when wanted and play. You can also reproduce the table from its named factory parent. Use Cmd/Ctrl-click to type exact values. A stored normalized value can be displayed as a percentage; follow the unit in the parameter reference. Stop between comparisons and use the same listening volume.
 
@@ -146,7 +146,7 @@ Import Surf for the darker comparison. Pink noise and a slower rise create a bro
 
 ## Surf: control the swell
 
-Use the supplied Surf file for its complete state. Hold through the attack, release, then wait for the tail. If the texture sounds pitched, inspect matrix routes and emphasis before adding more noise. A resonant filter can imprint pitch even when every oscillator is off.
+Use the supplied Surf file for its complete sound state. Hold through the attack, release, then wait for the tail. If the texture sounds pitched, inspect matrix routes and emphasis before adding more noise. A resonant filter can imprint pitch even when every oscillator is off.
 
 <!-- include:recipes/surf.md -->
 

@@ -21,7 +21,7 @@ for(const recipe of recipes){
  const important=[...new Set(['voice.mode','osc1.range','osc1.shape','osc2.range','osc2.shape','osc2.tune','osc2.sync','mixer.osc1','mixer.osc2','mixer.osc3','mixer.noise','filter.cutoff','filter.emphasis','filter.contour','filterenv.attack','filterenv.decay','filterenv.sustain','ampenv.attack','ampenv.decay','ampenv.sustain','ampenv.release',...ids])];
  const display=(p,v)=>p.options?.find(o=>o.value===v)?.label??String(Number(v.toPrecision(6)))+(p.unit?' '+p.unit:'');
  const table='| Control | Setting |\n| --- | --- |\n'+important.map(id=>{const p=byId.get(id);return '| '+p.name+' | '+display(p,original.parameters[id].value)+' |';}).join('\n');
- const body=`### Exact settings: ${recipe.name}\n\nStart from factory ${String(recipe.factory).padStart(2,'0')}. Open the supplied preset to restore every value, route, macro and demo; the table highlights the tone controls.\n\n[Open recipe file](/help/recipes/${filename}) · [Hear the native render](/renders/m9/${recipe.id}.wav)\n\n${table}\n\nListen for: ${recipe.listen}\n`;
+ const body=`### Exact settings: ${recipe.name}\n\nStart from factory ${String(recipe.factory).padStart(2,'0')}. Import the preset for its sound, routes and macros; enable Load with pattern for the demo. Preset loading keeps your clock, meter and quality. The native WAV uses ${original.parameters['clock.tempo'].value} BPM and Ultra quality. The table highlights the tone controls.\n\n[Open recipe file](/help/recipes/${filename}) · [Hear the native render](/renders/m9/${recipe.id}.wav)\n\n${table}\n\nListen for: ${recipe.listen}\n`;
  writeFileSync('docs/recipes/'+recipe.id+'.md',body);
 }
 writeFileSync('docs/recipes/index.json',JSON.stringify(recipes,null,2)+'\n');

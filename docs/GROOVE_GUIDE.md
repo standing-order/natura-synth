@@ -16,20 +16,23 @@ After each exercise, export a `.naturaproj` and a WAV. The project keeps editabl
 
 ## 1. Acid line: notes and articulation
 
-Choose an empty pattern. Set Length to 16, Division to 1/16, Direction to Forward, Scale to Chromatic and root C. Enable steps 1, 3, 5, 7, 9, 11, 13 and 15. Leave the other steps off. Set velocity 100 and gate 60 on enabled steps.
+Choose an empty pattern. Set Length to 16, Division to 1/16, Direction to Forward, Scale to Chromatic and root C. Enable steps 1, 3, 4, 5, 7, 9, 10, 11, 13, 15 and 16. Leave the other steps off. Set velocity 100 and gate 60 on enabled steps.
 
 | Step | MIDI note | Outgoing Slide | Accent |
 | --- | --- | --- | --- |
 | 1 | 36 | Off | On |
 | 3 | 36 | On | Off |
+| 4 | 43 | Off | Off |
 | 5 | 43 | Off | Off |
 | 7 | 39 | Off | On |
 | 9 | 36 | On | Off |
+| 10 | 48 | Off | Off |
 | 11 | 48 | Off | On |
 | 13 | 43 | Off | Off |
 | 15 | 39 | On | Off |
+| 16 | 36 | Off | Off |
 
-Press Play. Listen to the unmodified line first. Increase Sequencer slide time until the connected movement is clear, then reduce it until the destination arrives with purpose. A slide belongs to the outgoing step. A tie alone keeps articulation connected without forcing the same pitch glide.
+Press Play. Listen to the unmodified line first. Increase Sequencer slide time until the connected movement is clear, then reduce it until the destination arrives with purpose. A slide belongs to the outgoing step. Its next step must play: an empty step releases the connection. A tie alone keeps articulation connected without forcing the same pitch glide.
 
 <!-- page -->
 
@@ -71,7 +74,7 @@ The lengths 16, 5 and 7 realign after 560 sixteenth steps. You do not need to wa
 
 ## Polymeter arp: add a second grid
 
-Keep the unequal modulation lanes. Change the note step into a chord, or capture a chord from held notes. Enable the arp, choose Up, an eighth-note division, gate 55 and two octaves. Keep latch off for the first comparison.
+Keep the unequal modulation lanes. Enable pattern Poly. Enter MIDI 48, 52 and 55 on all sixteen steps, with gate 100. Turn Tie on for steps 1–15 and leave step 16 untied. This sustains the chord long enough for the slower arp to develop. Enable the arp, choose Up, an eighth-note division, gate 55 and two octaves. Keep latch off for the first comparison.
 
 The sequencer's held notes feed the arp. The arp does not rewrite the stored note lane. Listen to how its slower attacks cross the five- and seven-step movements. Try As Played or Down while keeping the same notes. Change one ordering rule at a time.
 
@@ -87,7 +90,7 @@ Save the rhythm study before replacing its sound. Load Primordial Soup and captu
 
 Listen near the middle. Continuous parameters interpolate, while switches change at halfway. Different matrix routes fade between the parents. If a region becomes too loud or too dark, choose parents with closer levels and roles before trying to fix it with many locks.
 
-Use a fresh 16-step pattern with one poly chord on step 1: MIDI 48, 55 and 60, gate 100. Extend articulation with ties where needed so the pad can sustain through the phrase. A slow attack may hide short notes; check the chord with a long held screen-key audition first.
+Use a fresh 16-step pattern and enable Poly. Enter the same chord on every step: MIDI 48, 55 and 60, gate 100. Turn Tie on for steps 1–15 and leave step 16 untied so the pad sustains through the phrase. A slow attack may hide short notes; check the chord with a long held screen-key audition first.
 
 Keep both parents in the saved project. A sound-only file or an exported WAV is not a replacement for the complete editable morph. This exercise uses self-contained parents so an offline export can render it. If you use external audio in either parent, choose Record audio instead.
 
@@ -95,11 +98,11 @@ Keep both parents in the saved project. A sound-only file or an exported WAV is 
 
 ## Evolving pad: lock the journey
 
-Assign a free lock slot to EVOLVE. Set values at steps 1, 5, 9 and 13 to 0%, 33%, 67% and 100%. Enable the corresponding steps or maintain the desired articulation in your note lane. Confirm the displayed parameter's units before typing; EVOLVE is stored as a percentage.
+Assign a free lock slot to EVOLVE. Use Shift-click to select steps 1–4 and set their lock to 0%. Set steps 5–8 to 33%, steps 9–12 to 67% and steps 13–16 to 100%. Lock every step in each region; an unlocked step immediately returns to the base. Keep the tied chord from the previous page. Confirm the displayed parameter's units before typing; EVOLVE is stored as a percentage.
 
 Press Play and listen to each target transition. Parameter smoothing removes abrupt numerical jumps, but large musical changes can still be audible. Add more intermediate locks if the phrase needs smaller steps, or use a smoothed modulation lane for a continuous journey.
 
-Leave one later step unlocked and listen to the return to the base. This is useful when you want the next cycle to start from a known point. Stop also restores the base. Avoid an ordinary sound-knob edit while evaluating the morph: it commits the current projected sound. Undo can restore the Evolve state.
+Now clear the lock on step 16 and listen to the return to the base. This is useful when you want the next cycle to start from a known point. Stop also restores the base. Avoid an ordinary sound-knob edit while evaluating the morph: it commits the current projected sound. Undo can restore the Evolve state.
 
 Export two bars as WAV with its natural tail and save the project. Compare held texture, attack and release. The M8 Evolve Habitat study offers a preserved native reference; your new parent combination remains a separate creative judgment.
 

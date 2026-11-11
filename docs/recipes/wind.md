@@ -1,6 +1,6 @@
 ### Exact settings: Wind from noise
 
-Start from factory 54. Open the supplied preset to restore every value, route, macro and demo; the table highlights the tone controls.
+Start from factory 54. Import the preset for its sound, routes and macros; enable Load with pattern for the demo. Preset loading keeps your clock, meter and quality. The native WAV uses 112 BPM and Ultra quality. The table highlights the tone controls.
 
 [Open recipe file](/help/recipes/wind.natura) · [Hear the native render](/renders/m9/wind.wav)
 
