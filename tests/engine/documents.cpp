@@ -93,3 +93,20 @@ TEST_CASE("Notes started during Evolve use the blended glide settings","[m8][evo
 TEST_CASE("Evolve's arpeggiator genes reach the portable clocked note path","[m8][evolve][timing]"){
   auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));auto a=std::make_unique<Session>(),b=std::make_unique<Session>();engine->captureSession(*a);*b=*a;b->values[index(Param::arp_enabled)]=1;b->values[index(Param::arp_octaves)]=2;REQUIRE(engine->enableEvolve(*a,*b,true));engine->setPower(true);engine->setParameter(index(Param::selection_evolve),parameters[index(Param::selection_evolve)].maximum);for(unsigned i=0;i<10;i++)engine->render(128);for(unsigned note:{48u,52u,55u})engine->noteOn(note,100);for(unsigned at=0;at<18001;){const auto count=std::min(128u,18001-at);REQUIRE(engine->render(count));at+=count;}CHECK(engine->note()==60);CHECK(engine->eventErrors()==0);
 }
+
+TEST_CASE("Loading a demo restores its sequencer enable while sound-only loading preserves it","[documents][m9]"){
+  auto live=std::make_unique<Session>();auto document=std::make_unique<patch::Document>();patch::Documents::initialize(*document);
+  document->demo=true;document->session.values[index(Param::seq_enabled)]=1;
+  live->values[index(Param::seq_enabled)]=0;patch::mergePreset(*live,*document,false);CHECK(live->values[index(Param::seq_enabled)]==0);
+  patch::mergePreset(*live,*document,true);CHECK(live->values[index(Param::seq_enabled)]==1);
+}
+TEST_CASE("Every published sound guide recipe loads and produces finite audible PCM","[documents][m9]"){
+  const auto root=std::filesystem::path(__FILE__).parent_path().parent_path().parent_path();auto document=std::make_unique<patch::Document>();auto engine=std::make_unique<Engine>();unsigned count=0;
+  for(const auto& entry:std::filesystem::directory_iterator(root/"web/public/help/recipes")){
+    if(entry.path().extension()!=".natura"){continue;}INFO(entry.path().filename().string());std::ifstream file(entry.path());std::string text((std::istreambuf_iterator<char>(file)),{}),error;
+    REQUIRE(patch::Documents::read(text,*document,error));REQUIRE(engine->prepare(48000));REQUIRE(engine->restoreSession(document->session));engine->setPower(true);REQUIRE(engine->transport(Engine::Transport::Restart));double peak=0;
+    for(unsigned block=0;block<750;block++){REQUIRE(engine->render(128));for(unsigned frame=0;frame<128;frame++){const auto l=engine->left()[frame],r=engine->right()[frame];REQUIRE(std::isfinite(l));REQUIRE(std::isfinite(r));peak=std::max(peak,std::max(std::abs(double(l)),std::abs(double(r))));}}
+    CHECK(peak>.001);CHECK(peak<1);CHECK(engine->eventErrors()==0);++count;
+  }
+  CHECK(count==8);
+}

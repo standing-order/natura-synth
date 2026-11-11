@@ -9,6 +9,7 @@ inline bool mergeSound(Session& live,const Session& sound,bool withPattern)noexc
   for(const auto& m:sound.mappings)if(m.parameter<parameters.size()&&m.scope==sound.mappingScope){bool copied=false;for(auto& slot:live.mappings)if(slot.parameter==mod::noDestination){slot=m;copied=true;break;}if(!copied)return false;}
   if(withPattern){
     live.patterns[live.pattern]=sound.patterns[sound.pattern];
+    live.values[index(Param::seq_enabled)]=sound.values[index(Param::seq_enabled)];
   }
   return true;
 }
