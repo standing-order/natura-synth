@@ -232,5 +232,5 @@ Generated from params/parameters.json. Only implemented controls are exposed. Gr
 | fx.comp.release | Comp release | 10 to 1000 ms | 120 | Comp release. Changes are smoothed in the portable engine. |
 | fx.comp.makeup | Comp makeup | -12 to 18 dB | 0 | Comp makeup. Changes are smoothed in the portable engine. |
 | fx.comp.mix | Comp mix | 0 to 100 % | 100 | Comp mix. Changes are smoothed in the portable engine. |
-| selection.evolve | Evolve | 0 to 1 % | 0 | Morphs from the captured Parent A to Parent B, including continuous values and modulation routes. Capture A and B, enable Evolve, then lock this control per step or assign modulation. |
+| selection.evolve | Evolve | 0 to 100 % | 0 | Morphs from the captured Parent A to Parent B, including continuous values and modulation routes. Capture A and B, enable Evolve, then lock this control per step or assign modulation. |
 | selection.gain | Selection level trim | 0.03125 to 8  | 1 | Stores the portable loudness match for a selected sound without changing master volume. Set automatically by the offline sound fitness check. |

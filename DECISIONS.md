@@ -20,6 +20,8 @@ Factory macro audit: every recipe's Timbre, Contour, Motion and Tail targets an 
 
 The actual measured output is the factory normalization authority: rerender after the saved float trim and make bounded corrections for limiter nonlinearity; never loosen the -12/-1 dBFS peak or 3 LU category gates. Evolve's projected sound values also feed new notes, glide, pedal release, priority and arp settings, while clock/swing targets remain owned by the transport. Live wheel input remains a performance control. Dedicated glide and clocked-arp tests prevent a rendered morph from falling back to its base sound on the next note. The final release uses these paths unchanged in native and WASM.
 
+EVOLVE is introduced at 0–100 real percent in parameter schema 8, so typed values, saved units and the readout agree. C++ converts it to a normalized interpolation factor using the generated parameter definition. This new ID had not shipped in a preview; all 228 previously shipped definitions remain unchanged. The final schema-8 fixtures retain their values and migrate without loss.
+
 ## 2026-11-09 · Visual approval deferred; continue development into M7
 
 The owner said the visual design is still not right and explicitly requested continuing the development steps, then revisiting visual design at the end. Treat every current visual treatment as provisional. Defer final M6 visual-baseline approval and the wider brand/panel redesign to the Phase 1 polish/dial-in review (M9/M10). This owner instruction authorizes proceeding to M7 despite that visual gate; it does not mark the design approved, relax accessibility/contrast or performance requirements, or authorize Phase 2. Preserve the current functional UI and optional studies without further aesthetic iteration.

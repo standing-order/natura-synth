@@ -70,7 +70,7 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   engine.beginEdit();accepted &= engine.sequenceCommand(26,0,0,48,0,0,0);engine.endEdit();
   accepted &= engine.undo();accepted &= engine.redo();
   static natura::Session prepared;engine.captureSession(prepared);accepted &= engine.applyPrepared(prepared,false,false);accepted &= engine.undo();
-  static natura::Session morphParent;morphParent=prepared;morphParent.values[natura::index(natura::Param::filter_mode)]=3;accepted &= engine.enableEvolve(prepared,morphParent,true);accepted &= engine.setParameter(natura::index(natura::Param::selection_evolve),1);accepted &= engine.render(1024);accepted &= engine.setParameter(natura::index(natura::Param::selection_evolve),0);accepted &= engine.render(1024);accepted &= engine.enableEvolve(prepared,morphParent,false);
+  static natura::Session morphParent;morphParent=prepared;morphParent.values[natura::index(natura::Param::filter_mode)]=3;accepted &= engine.enableEvolve(prepared,morphParent,true);accepted &= engine.setParameter(natura::index(natura::Param::selection_evolve),natura::parameters[natura::index(natura::Param::selection_evolve)].maximum);accepted &= engine.render(1024);accepted &= engine.setParameter(natura::index(natura::Param::selection_evolve),0);accepted &= engine.render(1024);accepted &= engine.enableEvolve(prepared,morphParent,false);
   accepted &= engine.sequenceCommand(15,0,0,4,0,0,0);accepted &= engine.sequenceCommand(16,0,4,0,0,0,0);
   accepted &= engine.sequenceCommand(17,0,3,0,8,100,42);
   accepted &= engine.loadSongFixture();accepted &= engine.sequenceCommand(14,1,0,0,100,0,0);accepted &= engine.transport(natura::Engine::Transport::Restart);

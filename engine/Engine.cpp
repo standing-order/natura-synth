@@ -475,7 +475,7 @@ bool Engine::applyPrepared(const Session& s,bool project,bool withPattern)noexce
   beginEdit();captureSession(prepared_);
   if(project)prepared_=s;else if(!patch::mergeSound(prepared_,s,withPattern)){endEdit();return false;}
   oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;
-  restoreSession(prepared_);if(morph_.active)selection::morphValues(morph_,values_[index(Param::selection_evolve)],values_,morphValues_);bank_.remap(oldBank_,Topology::from(morph_.active?morphValues_:targets_),soundValues());bank_.setPlan(morph_.active?morphPlan_:pendingPlan_);topologyDirty_=planDirty_=false;endEdit();return true;
+  restoreSession(prepared_);if(morph_.active)selection::morphValues(morph_,mod::normalized(index(Param::selection_evolve),values_[index(Param::selection_evolve)]),values_,morphValues_);bank_.remap(oldBank_,Topology::from(morph_.active?morphValues_:targets_),soundValues());bank_.setPlan(morph_.active?morphPlan_:pendingPlan_);topologyDirty_=planDirty_=false;endEdit();return true;
 }
 bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled)noexcept {
   if(recorder_.armed)return false;
@@ -486,7 +486,7 @@ bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled)noexcep
 }
 void Engine::updateMorph()noexcept {
   if(!morph_.active)return;
-  const double t=std::clamp(bank_.modulationValue(index(Param::selection_evolve),values_),0.,1.);
+  const double t=mod::normalized(index(Param::selection_evolve),bank_.modulationValue(index(Param::selection_evolve),values_));
   const bool switchSide=!crossfade_&&morphSide_!=(t>=.5);
   if(morphEpoch_!=valueEpoch_||morphAmount_!=t||switchSide){
     if(switchSide&&morphAmount_>=0){oldBank_=bank_;oldValues_=morphValues_;oldValueEpoch_=morphOutputEpoch_;oldExpressions_=expressions_;}

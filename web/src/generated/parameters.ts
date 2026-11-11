@@ -7298,7 +7298,7 @@ export const parameters = [
     "name": "Evolve",
     "shortName": "EVOLVE",
     "min": 0,
-    "max": 1,
+    "max": 100,
     "skew": 1,
     "default": 0,
     "unit": "%",
