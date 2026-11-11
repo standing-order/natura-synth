@@ -1,236 +1,2039 @@
 # Parameter reference
 
-Generated from params/parameters.json. Only implemented controls are exposed. Group order follows the signal flow; shipped IDs remain stable.
+Generated from params/parameters.json. Every implemented parameter has a name, stored range, default, description and tip. Choice labels include their stored values.
 
-| ID | Name | Range | Default | Description and tip |
-| --- | --- | --- | --- | --- |
-| test.frequency | Test frequency | 20 to 2000 Hz | 220 | Sets the foundation diagnostic sine tone frequency. Use 220 Hz to check the audio path before testing other pitches. |
-| master.volume | Master volume | 0 to 1  | 0.2 | Sets the output level from silence to unity gain. Start quietly and raise your interface level gradually. |
-| test.enabled | Diagnostic tone | 0 to 1  | 0 | Switches the diagnostic sine into the output through a smoothed crossfade. Turn this off to hear the mono voice. |
-| osc1.range | OSC 1 range | 0 to 4  | 2 | Selects oscillator footage; each step changes one octave. 8′ follows the played note without an octave shift. |
-| osc1.shape | OSC 1 shape | 0 to 5  | 2 | Morphs between six waveform detents. At pulse-width centre, the last three detents are 50%, 30% and 10% duty. |
-| osc1.width | OSC 1 pulse width | 0.05 to 0.95  | 0.5 | Sweeps pulse duty around the shape detent; centre preserves its nominal width. Both ends reach 5% and 95% duty in every pulse shape. |
-| osc2.range | OSC 2 range | 0 to 4  | 2 | Selects oscillator footage; each step changes one octave. 8′ follows the played note without an octave shift. |
-| osc2.shape | OSC 2 shape | 0 to 5  | 2 | Morphs between six waveform detents. At pulse-width centre, the last three detents are 50%, 30% and 10% duty. |
-| osc2.width | OSC 2 pulse width | 0.05 to 0.95  | 0.5 | Sweeps pulse duty around the shape detent; centre preserves its nominal width. Both ends reach 5% and 95% duty in every pulse shape. |
-| osc2.tune | OSC 2 frequency | -7 to 7 st | 0 | Offsets this oscillator by up to seven semitones in either direction. Small fractional offsets add beating between oscillators. |
-| osc3.range | OSC 3 range | 0 to 5  | 2 | Selects oscillator footage; each step changes one octave. LO uses the separate low-rate control. |
-| osc3.shape | OSC 3 shape | 0 to 5  | 0 | Morphs between six waveform detents. At pulse-width centre, the last three detents are 50%, 30% and 10% duty. |
-| osc3.width | OSC 3 pulse width | 0.05 to 0.95  | 0.5 | Sweeps pulse duty around the shape detent; centre preserves its nominal width. Both ends reach 5% and 95% duty in every pulse shape. |
-| osc3.tune | OSC 3 frequency | -7 to 7 st | 0 | Offsets this oscillator by up to seven semitones in either direction. Small fractional offsets add beating between oscillators. |
-| osc2.sync | OSC 2 hard sync | 0 to 1  | 0 | Resets oscillator two at the exact fractional wrap time of oscillator one. Raise OSC 2 frequency while holding a note for sync harmonics. |
-| osc1.fm | OSC 1 through-zero FM | 0 to 4 index | 0 | Applies linear frequency modulation from oscillator three, including negative instantaneous frequency. An index above one crosses through zero frequency. |
-| osc3.keyboard | OSC 3 keyboard | 0 to 1  | 1 | Lets oscillator three follow played notes; off holds its pitch at the tuning reference. Turn it off for a fixed-pitch modulation source. |
-| osc3.lowrate | OSC 3 low rate | 0.1 to 30 Hz | 3 | Sets oscillator three frequency when its range is LO. Choose LO in OSC 3 range before adjusting this rate. |
-| osc.reset | Reset oscillator phase | 0 to 1  | 0 | Restarts oscillator phases on non-legato note-on. Leave off for free-running phase relationships. |
-| mixer.osc1 | Mixer OSC 1 | 0 to 10  | 4 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
-| mixer.osc1.enabled | OSC 1 on | 0 to 1  | 1 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
-| mixer.osc2 | Mixer OSC 2 | 0 to 10  | 0 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
-| mixer.osc2.enabled | OSC 2 on | 0 to 1  | 1 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
-| mixer.osc3 | Mixer OSC 3 | 0 to 10  | 0 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
-| mixer.osc3.enabled | OSC 3 on | 0 to 1  | 1 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
-| mixer.noise | Mixer Noise | 0 to 10  | 0 | Sets this source level from zero to ten before mixer saturation. Levels around four are restrained; higher settings add drive. |
-| mixer.noise.enabled | Noise on | 0 to 1  | 0 | Enables this source in the saturating mixer. Its level is smoothed to keep switching quiet. |
-| noise.color | Noise color | 0 to 1  | 0 | Chooses broadband white noise or a darker three-band pink-noise approximation. Enable the Noise mixer channel to hear it. |
-| filter.cutoff | Cutoff | 20 to 20000 Hz | 1600 | Sets the four-pole ladder pole frequency on a logarithmic control. Use the contour amount to open it during each note. |
-| filter.emphasis | Emphasis | 0 to 10  | 1 | Feeds the ladder output back into its input; self-oscillation begins near 8.5. Bass compensation restores weight as resonance rises. |
-| filter.contour | Filter contour amount | -8 to 8 oct | 2 | Sets bipolar depth of the filter contour in octaves. Negative values close the filter during the attack. |
-| filter.keytrack | Filter key track | 0 to 1  | 0 | Moves filter pitch with played notes, anchored at A4. Full tracking with Cutoff at the A4 reference follows the keyboard. |
-| filter.drive | Filter drive | 0 to 10  | 0 | Raises input level into the nonlinear ladder stages. Higher settings add compression and harmonics. |
-| filter.basscomp | Bass compensation | 0 to 1  | 0.5 | Restores the ladder low-end gain lost to resonance; 0.5 is fifty percent compensation. Raise it for a heavier resonant bass. |
-| filter.mode | Ladder mode | 0 to 3  | 0 | Selects four-pole lowpass, two-pole lowpass, bandpass or highpass pole mixing. LP24 is the classic core sound. |
-| filterenv.attack | Filter contour Attack | 0.0005 to 10 s | 0.01 | Sets the RC-shaped rise to full contour level. Shapes cutoff through Filter contour amount. |
-| filterenv.decay | Filter contour Decay | 0.001 to 20 s | 0.25 | Sets the exponential fall from the peak to sustain. Shapes cutoff through Filter contour amount. |
-| filterenv.release | Filter contour Release | 0.001 to 20 s | 0.25 | Sets the exponential fall to silence after note-off. Shapes cutoff through Filter contour amount. |
-| filterenv.sustain | Filter contour Sustain | 0 to 1  | 0.3 | Sets the held contour level from zero to one. Set zero for a one-shot pluck. |
-| filterenv.releasetie | Filter contour R = D | 0 to 1  | 0 | Uses Decay time for Release while enabled. Useful for a simple pluck with matching decay and tail. |
-| filterenv.velocity | Filter contour Velocity | 0 to 1  | 0 | Scales contour depth with note velocity from zero to full sensitivity. Shapes cutoff through Filter contour amount. |
-| ampenv.attack | Loudness contour Attack | 0.0005 to 10 s | 0.01 | Sets the RC-shaped rise to full contour level. Shapes the note loudness. |
-| ampenv.decay | Loudness contour Decay | 0.001 to 20 s | 0.25 | Sets the exponential fall from the peak to sustain. Shapes the note loudness. |
-| ampenv.release | Loudness contour Release | 0.001 to 20 s | 0.25 | Sets the exponential fall to silence after note-off. Shapes the note loudness. |
-| ampenv.sustain | Loudness contour Sustain | 0 to 1  | 0.8 | Sets the held contour level from zero to one. Set zero for a one-shot pluck. |
-| ampenv.releasetie | Loudness contour R = D | 0 to 1  | 0 | Uses Decay time for Release while enabled. Useful for a simple pluck with matching decay and tail. |
-| ampenv.velocity | Loudness contour Velocity | 0 to 1  | 0.6 | Scales contour depth with note velocity from zero to full sensitivity. Shapes the note loudness. |
-| voice.priority | Note priority | 0 to 2  | 0 | Chooses the most recent, lowest or highest held note in the mono voice. Vintage gives the lowest note priority. |
-| voice.glide | Glide | 0 to 10 s | 0 | Sets the duration of the curved pitch transition to a new note. At zero the note changes immediately. |
-| voice.glidemode | Glide mode | 0 to 1  | 0 | Chooses fixed glide duration or duration proportional to pitch distance. Constant rate uses the Glide time per octave. |
-| voice.glidelegato | Legato-only glide | 0 to 1  | 0 | Applies glide only when another note is already held. Use overlapping notes for connected lines. |
-| voice.retrigger | Contour trigger | 0 to 1  | 0 | Chooses retriggering on each selected note or connected legato contours. Legato keeps the envelope open while notes overlap. |
-| master.tune | Master tune | -100 to 100 cents | 0 | Offsets all oscillator pitches in cents. One hundred cents is one semitone. |
-| master.reference | A4 reference | 415 to 466 Hz | 440 | Sets the reference frequency of note A4. The default reference is 440 Hz. |
-| master.drive | Master drive | 0 to 10  | 0 | Drives an oversampled output saturation stage before master volume. Use it to thicken the complete voice. |
-| master.limiter | Safety limiter | 0 to 1  | 1 | Enables the oversampled soft safety limiter and final -0.3 dBFS guard. Leave it enabled for normal listening. |
-| voice.curve | Contour curve | 0 to 2  | 0 | Chooses the shape of both ADSR contours without changing their displayed duration. Analog is rounded; Linear uses straight ramps; Snappy has a sharper front and faster early decay. |
-| voice.mode | Voice mode | 0 to 3  | 0 | Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack. Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack. |
-| voice.polyphony | Polyphony | 1 to 16 notes | 8 | Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices. Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices. |
-| unison.enabled | Poly unison | 0 to 1  | 0 | Adds a unison stack to every Poly note. Unison mode always uses the stack. Adds a unison stack to every Poly note. Unison mode always uses the stack. |
-| unison.count | Unison voices | 1 to 8 voices | 4 | Chooses the number of oscillating voices per stacked note. Chooses the number of oscillating voices per stacked note. |
-| unison.detune | Unison detune | 0 to 50 cents | 12 | Spreads stacked pitches around the played note with a curved distribution. Spreads stacked pitches around the played note with a curved distribution. |
-| voice.spread | Stereo spread | 0 to 1  | 0.5 | Spreads poly and unison voices across the stereo field. Spreads poly and unison voices across the stereo field. |
-| voice.dna | DNA | 0 to 1  | 0.35 | Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences. Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences. |
-| dna.tuning | Tuning mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
-| dna.drift | Slow drift | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
-| dna.filter | Filter mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
-| dna.envelope | Contour mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
-| dna.vca | VCA mismatch | 0 to 1  | 1 | Scales this part of the global DNA amount. Scales this part of the global DNA amount. |
-| dna.asymmetry | Wave asymmetry | 0 to 1  | 0.5 | Adds a slight waveform asymmetry, scaled by DNA. Adds a slight waveform asymmetry, scaled by DNA. |
-| dna.curvature | Saw curvature | 0 to 1  | 0 | Adds capacitor-like saw droop, scaled by DNA. Adds capacitor-like saw droop, scaled by DNA. |
-| quality.mode | Quality | 0 to 2  | 1 | Chooses whole-voice oversampling; a 10 ms transition preserves held notes. Chooses whole-voice oversampling; a 10 ms transition preserves held notes. |
-| mixer.fifth | Feedback / input level | 0 to 10  | 0 | Sets the fifth mixer channel level before saturation. Sets the fifth mixer channel level before saturation. |
-| mixer.fifth.enabled | Feedback / input on | 0 to 1  | 0 | Enables the fifth mixer channel. Enables the fifth mixer channel. |
-| input.source | Fifth channel source | 0 to 1  | 0 | Selects a bounded post-filter feedback tap or connected external audio. Selects a bounded post-filter feedback tap or connected external audio. |
-| filter2.cutoff | Filter 2 cutoff | 20 to 20000 Hz | 1800 | Sets the secondary filter frequency. Sets the secondary filter frequency. |
-| filter2.resonance | Filter 2 resonance | 0 to 10  | 0 | Raises the secondary filter resonance. Raises the secondary filter resonance. |
-| filter2.keytrack | Filter 2 key track | 0 to 1  | 0 | Sets secondary filter keyboard tracking, anchored at A4. Sets secondary filter keyboard tracking, anchored at A4. |
-| filter2.mode | Filter 2 mode | 0 to 3  | 0 | Chooses the secondary state-variable filter response. Chooses the secondary state-variable filter response. |
-| filter2.routing | Filter 2 routing | 0 to 2  | 0 | Places Filter 2 after the ladder or blends its parallel path equally with the ladder. Places Filter 2 after the ladder or blends its parallel path equally with the ladder. |
-| midi.mpe | MPE mode | 0 to 1  | 0 | Enables MPE zones. The lower zone defaults to fifteen member channels; the upper zone is optional. Uses channel 1 as the zone master and following channels for independent note expression. |
-| midi.members | MPE member channels | 0 to 15  | 15 | Sets the lower-zone member channel count. Sets the lower-zone member channel count. |
-| midi.bendup | Pitch bend up | 0 to 24 st | 2 | Sets the global pitch-wheel range. Sets the global pitch-wheel range. |
-| midi.benddown | Pitch bend down | 0 to 24 st | 2 | Sets the global pitch-wheel range. Sets the global pitch-wheel range. |
-| midi.mpebend | MPE note bend | 0 to 96 st | 48 | Sets the default per-member pitch range; MIDI RPN 0 can override it. Sets the default per-member pitch range; MIDI RPN 0 can override it. |
-| midi.pressure | Pressure response | 0 to 1  | 0.5 | Scales pressure-driven amplifier expression for each note. Scales pressure-driven amplifier expression for each note. |
-| midi.slide | MPE slide depth | 0 to 4 oct | 2 | Sets per-note CC74 cutoff movement around its neutral centre. Sets per-note CC74 cutoff movement around its neutral centre. |
-| midi.velocitycurve | Velocity curve | 0 to 3  | 1 | Shapes incoming MIDI velocity in the engine. Shapes incoming MIDI velocity in the engine. |
-| midi.fixedvelocity | Fixed velocity | 1 to 127  | 100 | Sets the Fixed velocity curve value. Sets the Fixed velocity curve value. |
-| audition.loop | Loop demo phrase | 0 to 1  | 0 | Repeats the fixed C++ audition phrase; All notes off stops it. Repeats the fixed C++ audition phrase; All notes off stops it. |
-| midi.uppermembers | Upper MPE members | 0 to 15  | 0 | Number of upper-zone MPE member channels below manager channel 16. Zero disables the upper zone. The lower zone defaults to fifteen members. Zones never overlap. |
-| osc1.pitch | Oscillator 1 pitch | -48 to 48 st | 0 | Oscillator 1 pitch. Double-click to restore the default. |
-| osc2.pitch | Oscillator 2 pitch | -48 to 48 st | 0 | Oscillator 2 pitch. Double-click to restore the default. |
-| osc3.pitch | Oscillator 3 pitch | -48 to 48 st | 0 | Oscillator 3 pitch. Double-click to restore the default. |
-| amp.level | Voice amplitude | 0 to 1  | 1 | Voice amplitude. Double-click to restore the default. |
-| voice.pan | Voice pan | -1 to 1  | 0 | Voice pan. Double-click to restore the default. |
-| lfo1.rate | LFO 1 rate | 0.01 to 50 Hz | 1 | LFO 1 rate. Double-click to restore the default. |
-| lfo1.shape | LFO 1 shape | 0 to 6  | 0 | LFO 1 shape. Double-click to restore the default. |
-| lfo1.sync | LFO 1 tempo sync | 0 to 1  | 0 | LFO 1 tempo sync. Double-click to restore the default. |
-| lfo1.division | LFO 1 division | 0 to 29  | 15 | LFO 1 division. Double-click to restore the default. |
-| lfo1.fade | LFO 1 fade-in | 0 to 10 s | 0 | LFO 1 fade-in. Double-click to restore the default. |
-| lfo1.phase | LFO 1 phase | 0 to 1  | 0 | LFO 1 phase. Double-click to restore the default. |
-| lfo1.bipolar | LFO 1 bipolar | 0 to 1  | 1 | LFO 1 bipolar. Double-click to restore the default. |
-| lfo1.trigger | LFO 1 trigger | 0 to 2  | 2 | LFO 1 trigger. Double-click to restore the default. |
-| lfo1.depth | LFO 1 depth | 0 to 1  | 1 | LFO 1 depth. Double-click to restore the default. |
-| lfo2.rate | LFO 2 rate | 0.01 to 50 Hz | 1 | LFO 2 rate. Double-click to restore the default. |
-| lfo2.shape | LFO 2 shape | 0 to 6  | 0 | LFO 2 shape. Double-click to restore the default. |
-| lfo2.sync | LFO 2 tempo sync | 0 to 1  | 0 | LFO 2 tempo sync. Double-click to restore the default. |
-| lfo2.division | LFO 2 division | 0 to 29  | 15 | LFO 2 division. Double-click to restore the default. |
-| lfo2.fade | LFO 2 fade-in | 0 to 10 s | 0 | LFO 2 fade-in. Double-click to restore the default. |
-| lfo2.phase | LFO 2 phase | 0 to 1  | 0 | LFO 2 phase. Double-click to restore the default. |
-| lfo2.bipolar | LFO 2 bipolar | 0 to 1  | 1 | LFO 2 bipolar. Double-click to restore the default. |
-| lfo2.trigger | LFO 2 trigger | 0 to 2  | 2 | LFO 2 trigger. Double-click to restore the default. |
-| lfo2.depth | LFO 2 depth | 0 to 1  | 1 | LFO 2 depth. Double-click to restore the default. |
-| modenv.attack | Mod envelope attack | 0.001 to 10 s | 0.01 | Mod envelope attack. Double-click to restore the default. |
-| modenv.decay | Mod envelope decay | 0.001 to 10 s | 0.2 | Mod envelope decay. Double-click to restore the default. |
-| modenv.sustain | Mod envelope sustain | 0 to 1  | 0.5 | Mod envelope sustain. Double-click to restore the default. |
-| modenv.release | Mod envelope release | 0.001 to 10 s | 0.2 | Mod envelope release. Double-click to restore the default. |
-| modenv.loop | Mod envelope loop | 0 to 1  | 0 | Mod envelope loop. Double-click to restore the default. |
-| modenv.curve | Mod envelope curve | 0 to 2  | 0 | Mod envelope curve. Double-click to restore the default. |
-| controllers.mix | Mod Mix | 0 to 1  | 0 | Blends oscillator three into noise for classic wheel-controlled modulation. Double-click to restore the default. |
-| controllers.osc | Oscillator modulation | 0 to 1  | 0 | Oscillator modulation. Double-click to restore the default. |
-| controllers.filter | Filter modulation | 0 to 1  | 0 | Filter modulation. Double-click to restore the default. |
-| controllers.pitchdepth | Classic pitch depth | 0 to 12 st | 2 | Classic pitch depth. Double-click to restore the default. |
-| controllers.filterdepth | Classic filter depth | 0 to 4 oct | 2 | Classic filter depth. Double-click to restore the default. |
-| controllers.wheel | Mod wheel | 0 to 1  | 0 | Mod wheel. Double-click to restore the default. |
-| macro1.value | Macro 1 | 0 to 1  | 0 | Macro 1. Double-click to restore the default. |
-| macro2.value | Macro 2 | 0 to 1  | 0 | Macro 2. Double-click to restore the default. |
-| macro3.value | Macro 3 | 0 to 1  | 0 | Macro 3. Double-click to restore the default. |
-| macro4.value | Macro 4 | 0 to 1  | 0 | Macro 4. Double-click to restore the default. |
-| matrix1.amount | Slot 1 amount | -1 to 1  | 0 | Slot 1 amount. Double-click to restore the default. |
-| matrix2.amount | Slot 2 amount | -1 to 1  | 0 | Slot 2 amount. Double-click to restore the default. |
-| matrix3.amount | Slot 3 amount | -1 to 1  | 0 | Slot 3 amount. Double-click to restore the default. |
-| matrix4.amount | Slot 4 amount | -1 to 1  | 0 | Slot 4 amount. Double-click to restore the default. |
-| matrix5.amount | Slot 5 amount | -1 to 1  | 0 | Slot 5 amount. Double-click to restore the default. |
-| matrix6.amount | Slot 6 amount | -1 to 1  | 0 | Slot 6 amount. Double-click to restore the default. |
-| matrix7.amount | Slot 7 amount | -1 to 1  | 0 | Slot 7 amount. Double-click to restore the default. |
-| matrix8.amount | Slot 8 amount | -1 to 1  | 0 | Slot 8 amount. Double-click to restore the default. |
-| matrix9.amount | Slot 9 amount | -1 to 1  | 0 | Slot 9 amount. Double-click to restore the default. |
-| matrix10.amount | Slot 10 amount | -1 to 1  | 0 | Slot 10 amount. Double-click to restore the default. |
-| matrix11.amount | Slot 11 amount | -1 to 1  | 0 | Slot 11 amount. Double-click to restore the default. |
-| matrix12.amount | Slot 12 amount | -1 to 1  | 0 | Slot 12 amount. Double-click to restore the default. |
-| matrix13.amount | Slot 13 amount | -1 to 1  | 0 | Slot 13 amount. Double-click to restore the default. |
-| matrix14.amount | Slot 14 amount | -1 to 1  | 0 | Slot 14 amount. Double-click to restore the default. |
-| matrix15.amount | Slot 15 amount | -1 to 1  | 0 | Slot 15 amount. Double-click to restore the default. |
-| matrix16.amount | Slot 16 amount | -1 to 1  | 0 | Slot 16 amount. Double-click to restore the default. |
-| clock.tempo | Tempo reference | 20 to 300 BPM | 120 | Tempo reference. Double-click to restore the default. |
-| clock.numerator | Meter numerator | 1 to 16  | 4 | Meter numerator. Double-click to restore the default. |
-| clock.denominator | Meter denominator | 0 to 3  | 1 | Meter denominator. Double-click to restore the default. |
-| clock.swing | Swing | 50 to 75  | 50 | Delays alternate swing subdivisions, preserving each pair. Adjust while the transport plays to hear the result. |
-| clock.swingdivision | Swing subdivision | 0 to 1  | 0 | Chooses sixteenth or eighth swing. Adjust while the transport plays to hear the result. |
-| clock.metronome | Metronome | 0 to 1  | 0 | Enables the synthesized beat click. Adjust while the transport plays to hear the result. |
-| clock.clicklevel | Metronome level | 0 to 1  | 0.2 | Sets the synthesized metronome level. Adjust while the transport plays to hear the result. |
-| clock.countin | Count-in | 0 to 1  | 0 | Previews one bar of count-in clicks before the pattern starts. Adjust while the transport plays to hear the result. |
-| clock.source | Clock source | 0 to 1  | 0 | Selects the internal clock or incoming MIDI clock. Adjust while the transport plays to hear the result. |
-| clock.send | Send MIDI clock | 0 to 1  | 0 | Sends 24 clock pulses per quarter and transport messages. Adjust while the transport plays to hear the result. |
-| seq.enabled | Sequencer | 0 to 1  | 0 | Routes the playing pattern to the voices or arpeggiator. Adjust while the transport plays to hear the result. |
-| seq.accent | Accent amount | 0 to 1  | 0.3 | Raises accented velocity and filter contour. Adjust while the transport plays to hear the result. |
-| seq.transpose | Keyboard transpose | 0 to 1  | 0 | Uses held keys to transpose relative to C3. Adjust while the transport plays to hear the result. |
-| seq.latch | Transpose latch | 0 to 1  | 0 | Retains keyboard transposition after release. Adjust while the transport plays to hear the result. |
-| arp.enabled | Arpeggiator | 0 to 1  | 0 | Arpeggiates held notes or sequencer chords. Adjust while the transport plays to hear the result. |
-| arp.mode | Arpeggiator mode | 0 to 5  | 0 | Selects note traversal. Adjust while the transport plays to hear the result. |
-| arp.octaves | Arpeggiator octaves | 1 to 4  | 1 | Repeats the held notes across octaves. Adjust while the transport plays to hear the result. |
-| arp.division | Arpeggiator rate | 0 to 8  | 2 | Selects a synchronized note division. Adjust while the transport plays to hear the result. |
-| arp.gate | Arpeggiator gate | 0 to 100  | 65 | Sets the note duration as a percentage of the arp step. Adjust while the transport plays to hear the result. |
-| arp.latch | Arpeggiator latch | 0 to 1  | 0 | Keeps the last chord after releasing its keys. Adjust while the transport plays to hear the result. |
-| arp.swing | Arpeggiator swing | 50 to 75  | 50 | Sets the arp swing when global following is disabled. Adjust while the transport plays to hear the result. |
-| arp.globalswing | Follow global swing | 0 to 1  | 1 | Uses the transport swing for the arpeggiator. Adjust while the transport plays to hear the result. |
-| arp.chordmemory | Chord memory | 0 to 1  | 0 | Transposes the captured chord from a single key. Adjust while the transport plays to hear the result. |
-| seq.slidetime | Sequencer slide time | 5 to 500 ms | 80 | Sets per-step slide duration without changing the voice glide control. Adjust while the transport plays to hear the result. |
-| fx.bypass | FX Bypass | 0 to 1  | 0 | FX Bypass. Changes are smoothed in the portable engine. |
-| fx.drive.enabled | Drive enabled | 0 to 1  | 0 | Drive enabled. Changes are smoothed in the portable engine. |
-| fx.drive.mode | Drive character | 0 to 3  | 0 | Drive character. Changes are smoothed in the portable engine. |
-| fx.drive.amount | Drive amount | 0 to 24 dB | 6 | Drive amount. Changes are smoothed in the portable engine. |
-| fx.drive.tone | Drive tone | 0 to 100 % | 60 | Drive tone. Changes are smoothed in the portable engine. |
-| fx.drive.mix | Drive mix | 0 to 100 % | 100 | Drive mix. Changes are smoothed in the portable engine. |
-| fx.drive.output | Drive output | -18 to 12 dB | 0 | Drive output. Changes are smoothed in the portable engine. |
-| fx.ensemble.enabled | Ensemble enabled | 0 to 1  | 0 | Ensemble enabled. Changes are smoothed in the portable engine. |
-| fx.ensemble.mode | Ensemble character | 0 to 2  | 2 | Ensemble character. Changes are smoothed in the portable engine. |
-| fx.ensemble.rate | Ensemble rate | 0.05 to 5 Hz | 0.6 | Ensemble rate. Changes are smoothed in the portable engine. |
-| fx.ensemble.depth | Ensemble depth | 0 to 100 % | 50 | Ensemble depth. Changes are smoothed in the portable engine. |
-| fx.ensemble.width | Ensemble width | 0 to 100 % | 80 | Ensemble width. Changes are smoothed in the portable engine. |
-| fx.ensemble.mix | Ensemble mix | 0 to 100 % | 35 | Ensemble mix. Changes are smoothed in the portable engine. |
-| fx.phaser.enabled | Phaser enabled | 0 to 1  | 0 | Phaser enabled. Changes are smoothed in the portable engine. |
-| fx.phaser.stages | Phaser stages | 0 to 2  | 1 | Phaser stages. Changes are smoothed in the portable engine. |
-| fx.phaser.rate | Phaser rate | 0.03 to 8 Hz | 0.3 | Phaser rate. Changes are smoothed in the portable engine. |
-| fx.phaser.sync | Phaser sync | 0 to 1  | 0 | Phaser sync. Changes are smoothed in the portable engine. |
-| fx.phaser.division | Phaser division | 0 to 8  | 6 | Phaser division. Changes are smoothed in the portable engine. |
-| fx.phaser.depth | Phaser depth | 0 to 100 % | 70 | Phaser depth. Changes are smoothed in the portable engine. |
-| fx.phaser.feedback | Phaser feedback | -90 to 90 % | 20 | Phaser feedback. Changes are smoothed in the portable engine. |
-| fx.phaser.spread | Phaser spread | 0 to 180 deg | 45 | Phaser spread. Changes are smoothed in the portable engine. |
-| fx.phaser.quadrature | Phaser quadrature | 0 to 1  | 1 | Phaser quadrature. Changes are smoothed in the portable engine. |
-| fx.phaser.mix | Phaser mix | 0 to 100 % | 35 | Phaser mix. Changes are smoothed in the portable engine. |
-| fx.delay.enabled | Delay enabled | 0 to 1  | 0 | Delay enabled. Changes are smoothed in the portable engine. |
-| fx.delay.mode | Delay character | 0 to 2  | 0 | Delay character. Changes are smoothed in the portable engine. |
-| fx.delay.time | Delay time | 5 to 2000 ms | 375 | Delay time. Changes are smoothed in the portable engine. |
-| fx.delay.sync | Delay sync | 0 to 1  | 0 | Delay sync. Changes are smoothed in the portable engine. |
-| fx.delay.division | Delay division | 0 to 8  | 6 | Delay division. Changes are smoothed in the portable engine. |
-| fx.delay.feedback | Delay feedback | 0 to 115 % | 40 | Delay feedback. Changes are smoothed in the portable engine. |
-| fx.delay.pingpong | Delay ping-pong | 0 to 1  | 1 | Delay ping-pong. Changes are smoothed in the portable engine. |
-| fx.delay.highpass | Delay loop high-pass | 10 to 2000 Hz | 80 | Delay loop high-pass. Changes are smoothed in the portable engine. |
-| fx.delay.lowpass | Delay loop low-pass | 500 to 20000 Hz | 8000 | Delay loop low-pass. Changes are smoothed in the portable engine. |
-| fx.delay.duck | Delay ducking | 0 to 100 % | 20 | Delay ducking. Changes are smoothed in the portable engine. |
-| fx.delay.mix | Delay mix | 0 to 100 % | 25 | Delay mix. Changes are smoothed in the portable engine. |
-| fx.reverb.enabled | Reverb enabled | 0 to 1  | 0 | Reverb enabled. Changes are smoothed in the portable engine. |
-| fx.reverb.mode | Reverb character | 0 to 2  | 0 | Reverb character. Changes are smoothed in the portable engine. |
-| fx.reverb.springs | Reverb spring count | 2 to 3  | 3 | Reverb spring count. Changes are smoothed in the portable engine. |
-| fx.reverb.size | Reverb size / tension | 0 to 100 % | 50 | Reverb size / tension. Changes are smoothed in the portable engine. |
-| fx.reverb.decay | Reverb decay | 0.2 to 20 s | 2.5 | Reverb decay. Changes are smoothed in the portable engine. |
-| fx.reverb.predelay | Reverb pre-delay | 0 to 250 ms | 20 | Reverb pre-delay. Changes are smoothed in the portable engine. |
-| fx.reverb.damping | Reverb damping | 0 to 100 % | 50 | Reverb damping. Changes are smoothed in the portable engine. |
-| fx.reverb.width | Reverb width | 0 to 100 % | 80 | Reverb width. Changes are smoothed in the portable engine. |
-| fx.reverb.mix | Reverb mix | 0 to 100 % | 20 | Reverb mix. Changes are smoothed in the portable engine. |
-| fx.eq.enabled | EQ enabled | 0 to 1  | 0 | EQ enabled. Changes are smoothed in the portable engine. |
-| fx.eq.low | EQ low shelf | -12 to 12 dB | 0 | EQ low shelf. Changes are smoothed in the portable engine. |
-| fx.eq.midfreq | EQ mid frequency | 150 to 8000 Hz | 1000 | EQ mid frequency. Changes are smoothed in the portable engine. |
-| fx.eq.mid | EQ mid gain | -12 to 12 dB | 0 | EQ mid gain. Changes are smoothed in the portable engine. |
-| fx.eq.high | EQ high shelf | -12 to 12 dB | 0 | EQ high shelf. Changes are smoothed in the portable engine. |
-| fx.eq.highpass | EQ high-pass | 10 to 1000 Hz | 20 | EQ high-pass. Changes are smoothed in the portable engine. |
-| fx.eq.lowpass | EQ low-pass | 2000 to 20000 Hz | 20000 | EQ low-pass. Changes are smoothed in the portable engine. |
-| fx.eq.mix | EQ mix | 0 to 100 % | 100 | EQ mix. Changes are smoothed in the portable engine. |
-| fx.comp.enabled | Comp enabled | 0 to 1  | 0 | Comp enabled. Changes are smoothed in the portable engine. |
-| fx.comp.threshold | Comp threshold | -60 to 0 dB | -18 | Comp threshold. Changes are smoothed in the portable engine. |
-| fx.comp.ratio | Comp ratio | 1 to 20 :1 | 3 | Comp ratio. Changes are smoothed in the portable engine. |
-| fx.comp.attack | Comp attack | 0.1 to 100 ms | 10 | Comp attack. Changes are smoothed in the portable engine. |
-| fx.comp.release | Comp release | 10 to 1000 ms | 120 | Comp release. Changes are smoothed in the portable engine. |
-| fx.comp.makeup | Comp makeup | -12 to 18 dB | 0 | Comp makeup. Changes are smoothed in the portable engine. |
-| fx.comp.mix | Comp mix | 0 to 100 % | 100 | Comp mix. Changes are smoothed in the portable engine. |
-| selection.evolve | Evolve | 0 to 100 % | 0 | Morphs from the captured Parent A to Parent B, including continuous values and modulation routes. Capture A and B, enable Evolve, then lock this control per step or assign modulation. |
-| selection.gain | Selection level trim | 0.03125 to 8  | 1 | Stores the portable loudness match for a selected sound without changing master volume. Set automatically by the offline sound fitness check. |
+### OSC 1 range · osc1.range
+
+Oscillator 1 | Range: 0 to 4 | Default: 2.
+
+Selects oscillator footage; each step changes one octave.
+
+Tip: 8′ follows the played note without an octave shift.
+
+Choices: 0 = 32′; 1 = 16′; 2 = 8′; 3 = 4′; 4 = 2′.
+
+### OSC 1 shape · osc1.shape
+
+Oscillator 1 | Range: 0 to 5 | Default: 2.
+
+Morphs between six waveform detents.
+
+Tip: At pulse-width centre, the last three detents are 50%, 30% and 10% duty.
+
+### OSC 1 pulse width · osc1.width
+
+Oscillator 1 | Range: 0.05 to 0.95 | Default: 0.5.
+
+Sweeps pulse duty around the shape detent; centre preserves its nominal width.
+
+Tip: Both ends reach 5% and 95% duty in every pulse shape.
+
+### OSC 1 through-zero FM · osc1.fm
+
+Oscillator 1 | Range: 0 to 4 index | Default: 0 index.
+
+Applies linear frequency modulation from oscillator three, including negative instantaneous frequency.
+
+Tip: An index above one crosses through zero frequency.
+
+### OSC 2 range · osc2.range
+
+Oscillator 2 | Range: 0 to 4 | Default: 2.
+
+Selects oscillator footage; each step changes one octave.
+
+Tip: 8′ follows the played note without an octave shift.
+
+Choices: 0 = 32′; 1 = 16′; 2 = 8′; 3 = 4′; 4 = 2′.
+
+### OSC 2 shape · osc2.shape
+
+Oscillator 2 | Range: 0 to 5 | Default: 2.
+
+Morphs between six waveform detents.
+
+Tip: At pulse-width centre, the last three detents are 50%, 30% and 10% duty.
+
+### OSC 2 pulse width · osc2.width
+
+Oscillator 2 | Range: 0.05 to 0.95 | Default: 0.5.
+
+Sweeps pulse duty around the shape detent; centre preserves its nominal width.
+
+Tip: Both ends reach 5% and 95% duty in every pulse shape.
+
+
+<!-- page -->
+
+### OSC 2 frequency · osc2.tune
+
+Oscillator 2 | Range: -7 to 7 st | Default: 0 st.
+
+Offsets this oscillator by up to seven semitones in either direction.
+
+Tip: Small fractional offsets add beating between oscillators.
+
+### OSC 2 hard sync · osc2.sync
+
+Oscillator 2 | Range: 0 to 1 | Default: 0.
+
+Resets oscillator two at the exact fractional wrap time of oscillator one.
+
+Tip: Raise OSC 2 frequency while holding a note for sync harmonics.
+
+### OSC 3 range · osc3.range
+
+Oscillator 3 | Range: 0 to 5 | Default: 2.
+
+Selects oscillator footage; each step changes one octave.
+
+Tip: LO uses the separate low-rate control.
+
+Choices: 0 = 32′; 1 = 16′; 2 = 8′; 3 = 4′; 4 = 2′; 5 = LO.
+
+### OSC 3 shape · osc3.shape
+
+Oscillator 3 | Range: 0 to 5 | Default: 0.
+
+Morphs between six waveform detents.
+
+Tip: At pulse-width centre, the last three detents are 50%, 30% and 10% duty.
+
+### OSC 3 pulse width · osc3.width
+
+Oscillator 3 | Range: 0.05 to 0.95 | Default: 0.5.
+
+Sweeps pulse duty around the shape detent; centre preserves its nominal width.
+
+Tip: Both ends reach 5% and 95% duty in every pulse shape.
+
+### OSC 3 frequency · osc3.tune
+
+Oscillator 3 | Range: -7 to 7 st | Default: 0 st.
+
+Offsets this oscillator by up to seven semitones in either direction.
+
+Tip: Small fractional offsets add beating between oscillators.
+
+### OSC 3 keyboard · osc3.keyboard
+
+Oscillator 3 | Range: 0 to 1 | Default: 1.
+
+Lets oscillator three follow played notes; off holds its pitch at the tuning reference.
+
+Tip: Turn it off for a fixed-pitch modulation source.
+
+
+<!-- page -->
+
+### OSC 3 low rate · osc3.lowrate
+
+Oscillator 3 | Range: 0.1 to 30 Hz | Default: 3 Hz.
+
+Sets oscillator three frequency when its range is LO.
+
+Tip: Choose LO in OSC 3 range before adjusting this rate.
+
+### Mixer OSC 1 · mixer.osc1
+
+Mixer | Range: 0 to 10 | Default: 4.
+
+Sets this source level from zero to ten before mixer saturation.
+
+Tip: Levels around four are restrained; higher settings add drive.
+
+### OSC 1 on · mixer.osc1.enabled
+
+Mixer | Range: 0 to 1 | Default: 1.
+
+Enables this source in the saturating mixer.
+
+Tip: Its level is smoothed to keep switching quiet.
+
+### Mixer OSC 2 · mixer.osc2
+
+Mixer | Range: 0 to 10 | Default: 0.
+
+Sets this source level from zero to ten before mixer saturation.
+
+Tip: Levels around four are restrained; higher settings add drive.
+
+### OSC 2 on · mixer.osc2.enabled
+
+Mixer | Range: 0 to 1 | Default: 1.
+
+Enables this source in the saturating mixer.
+
+Tip: Its level is smoothed to keep switching quiet.
+
+### Mixer OSC 3 · mixer.osc3
+
+Mixer | Range: 0 to 10 | Default: 0.
+
+Sets this source level from zero to ten before mixer saturation.
+
+Tip: Levels around four are restrained; higher settings add drive.
+
+### OSC 3 on · mixer.osc3.enabled
+
+Mixer | Range: 0 to 1 | Default: 1.
+
+Enables this source in the saturating mixer.
+
+Tip: Its level is smoothed to keep switching quiet.
+
+
+<!-- page -->
+
+### Mixer Noise · mixer.noise
+
+Mixer | Range: 0 to 10 | Default: 0.
+
+Sets this source level from zero to ten before mixer saturation.
+
+Tip: Levels around four are restrained; higher settings add drive.
+
+### Noise on · mixer.noise.enabled
+
+Mixer | Range: 0 to 1 | Default: 0.
+
+Enables this source in the saturating mixer.
+
+Tip: Its level is smoothed to keep switching quiet.
+
+### Noise color · noise.color
+
+Mixer | Range: 0 to 1 | Default: 0.
+
+Chooses broadband white noise or a darker three-band pink-noise approximation.
+
+Tip: Enable the Noise mixer channel to hear it.
+
+Choices: 0 = White; 1 = Pink.
+
+### Feedback / input level · mixer.fifth
+
+Mixer | Range: 0 to 10 | Default: 0.
+
+Sets the fifth mixer channel level before saturation.
+
+Tip: Sets the fifth mixer channel level before saturation.
+
+### Feedback / input on · mixer.fifth.enabled
+
+Mixer | Range: 0 to 1 | Default: 0.
+
+Enables the fifth mixer channel.
+
+Tip: Enables the fifth mixer channel.
+
+### Cutoff · filter.cutoff
+
+Ladder filter | Range: 20 to 20000 Hz | Default: 1600 Hz.
+
+Sets the four-pole ladder pole frequency on a logarithmic control.
+
+Tip: Use the contour amount to open it during each note.
+
+### Emphasis · filter.emphasis
+
+Ladder filter | Range: 0 to 10 | Default: 1.
+
+Feeds the ladder output back into its input; self-oscillation begins near 8.5.
+
+Tip: Bass compensation restores weight as resonance rises.
+
+
+<!-- page -->
+
+### Filter contour amount · filter.contour
+
+Ladder filter | Range: -8 to 8 oct | Default: 2 oct.
+
+Sets bipolar depth of the filter contour in octaves.
+
+Tip: Negative values close the filter during the attack.
+
+### Filter key track · filter.keytrack
+
+Ladder filter | Range: 0 to 1 | Default: 0.
+
+Moves filter pitch with played notes, anchored at A4.
+
+Tip: Full tracking with Cutoff at the A4 reference follows the keyboard.
+
+Choices: 0 = Off; 0.3333333333333333 = 1/3; 0.6666666666666666 = 2/3; 1 = Full.
+
+### Filter drive · filter.drive
+
+Ladder filter | Range: 0 to 10 | Default: 0.
+
+Raises input level into the nonlinear ladder stages.
+
+Tip: Higher settings add compression and harmonics.
+
+### Bass compensation · filter.basscomp
+
+Ladder filter | Range: 0 to 1 | Default: 0.5.
+
+Restores the ladder low-end gain lost to resonance; 0.5 is fifty percent compensation.
+
+Tip: Raise it for a heavier resonant bass.
+
+### Ladder mode · filter.mode
+
+Ladder filter | Range: 0 to 3 | Default: 0.
+
+Selects four-pole lowpass, two-pole lowpass, bandpass or highpass pole mixing.
+
+Tip: LP24 is the classic core sound.
+
+Choices: 0 = LP24; 1 = LP12; 2 = BP; 3 = HP.
+
+### Filter 2 cutoff · filter2.cutoff
+
+Filter 2 | Range: 20 to 20000 Hz | Default: 1800 Hz.
+
+Sets the secondary filter frequency.
+
+Tip: Sets the secondary filter frequency.
+
+### Filter 2 resonance · filter2.resonance
+
+Filter 2 | Range: 0 to 10 | Default: 0.
+
+Raises the secondary filter resonance.
+
+Tip: Raises the secondary filter resonance.
+
+
+<!-- page -->
+
+### Filter 2 key track · filter2.keytrack
+
+Filter 2 | Range: 0 to 1 | Default: 0.
+
+Sets secondary filter keyboard tracking, anchored at A4.
+
+Tip: Sets secondary filter keyboard tracking, anchored at A4.
+
+### Filter 2 mode · filter2.mode
+
+Filter 2 | Range: 0 to 3 | Default: 0.
+
+Chooses the secondary state-variable filter response.
+
+Tip: Chooses the secondary state-variable filter response.
+
+Choices: 0 = LP; 1 = BP; 2 = HP; 3 = Notch.
+
+### Filter 2 routing · filter2.routing
+
+Filter 2 | Range: 0 to 2 | Default: 0.
+
+Places Filter 2 after the ladder or blends its parallel path equally with the ladder.
+
+Tip: Places Filter 2 after the ladder or blends its parallel path equally with the ladder.
+
+Choices: 0 = Off; 1 = Series; 2 = Parallel.
+
+### Filter contour Attack · filterenv.attack
+
+Filter contour | Range: 0.0005 to 10 s | Default: 0.01 s.
+
+Sets the RC-shaped rise to full contour level.
+
+Tip: Shapes cutoff through Filter contour amount.
+
+### Filter contour Decay · filterenv.decay
+
+Filter contour | Range: 0.001 to 20 s | Default: 0.25 s.
+
+Sets the exponential fall from the peak to sustain.
+
+Tip: Shapes cutoff through Filter contour amount.
+
+### Filter contour Release · filterenv.release
+
+Filter contour | Range: 0.001 to 20 s | Default: 0.25 s.
+
+Sets the exponential fall to silence after note-off.
+
+Tip: Shapes cutoff through Filter contour amount.
+
+### Filter contour Sustain · filterenv.sustain
+
+Filter contour | Range: 0 to 1 | Default: 0.3.
+
+Sets the held contour level from zero to one.
+
+Tip: Set zero for a one-shot pluck.
+
+
+<!-- page -->
+
+### Filter contour R = D · filterenv.releasetie
+
+Filter contour | Range: 0 to 1 | Default: 0.
+
+Uses Decay time for Release while enabled.
+
+Tip: Useful for a simple pluck with matching decay and tail.
+
+### Filter contour Velocity · filterenv.velocity
+
+Filter contour | Range: 0 to 1 | Default: 0.
+
+Scales contour depth with note velocity from zero to full sensitivity.
+
+Tip: Shapes cutoff through Filter contour amount.
+
+### Loudness contour Attack · ampenv.attack
+
+Loudness contour | Range: 0.0005 to 10 s | Default: 0.01 s.
+
+Sets the RC-shaped rise to full contour level.
+
+Tip: Shapes the note loudness.
+
+### Loudness contour Decay · ampenv.decay
+
+Loudness contour | Range: 0.001 to 20 s | Default: 0.25 s.
+
+Sets the exponential fall from the peak to sustain.
+
+Tip: Shapes the note loudness.
+
+### Loudness contour Release · ampenv.release
+
+Loudness contour | Range: 0.001 to 20 s | Default: 0.25 s.
+
+Sets the exponential fall to silence after note-off.
+
+Tip: Shapes the note loudness.
+
+### Loudness contour Sustain · ampenv.sustain
+
+Loudness contour | Range: 0 to 1 | Default: 0.8.
+
+Sets the held contour level from zero to one.
+
+Tip: Set zero for a one-shot pluck.
+
+### Loudness contour R = D · ampenv.releasetie
+
+Loudness contour | Range: 0 to 1 | Default: 0.
+
+Uses Decay time for Release while enabled.
+
+Tip: Useful for a simple pluck with matching decay and tail.
+
+
+<!-- page -->
+
+### Loudness contour Velocity · ampenv.velocity
+
+Loudness contour | Range: 0 to 1 | Default: 0.6.
+
+Scales contour depth with note velocity from zero to full sensitivity.
+
+Tip: Shapes the note loudness.
+
+### Reset oscillator phase · osc.reset
+
+Voice | Range: 0 to 1 | Default: 0.
+
+Restarts oscillator phases on non-legato note-on.
+
+Tip: Leave off for free-running phase relationships.
+
+### Note priority · voice.priority
+
+Voice | Range: 0 to 2 | Default: 0.
+
+Chooses the most recent, lowest or highest held note in the mono voice.
+
+Tip: Vintage gives the lowest note priority.
+
+Choices: 0 = Last; 1 = Vintage (Low); 2 = High.
+
+### Glide mode · voice.glidemode
+
+Voice | Range: 0 to 1 | Default: 0.
+
+Chooses fixed glide duration or duration proportional to pitch distance.
+
+Tip: Constant rate uses the Glide time per octave.
+
+Choices: 0 = Constant time; 1 = Constant rate.
+
+### Legato-only glide · voice.glidelegato
+
+Voice | Range: 0 to 1 | Default: 0.
+
+Applies glide only when another note is already held.
+
+Tip: Use overlapping notes for connected lines.
+
+### Contour trigger · voice.retrigger
+
+Voice | Range: 0 to 1 | Default: 0.
+
+Chooses retriggering on each selected note or connected legato contours.
+
+Tip: Legato keeps the envelope open while notes overlap.
+
+Choices: 0 = Multi; 1 = Legato.
+
+### A4 reference · master.reference
+
+Voice | Range: 415 to 466 Hz | Default: 440 Hz.
+
+Sets the reference frequency of note A4.
+
+Tip: The default reference is 440 Hz.
+
+
+<!-- page -->
+
+### Contour curve · voice.curve
+
+Voice | Range: 0 to 2 | Default: 0.
+
+Chooses the shape of both ADSR contours without changing their displayed duration.
+
+Tip: Analog is rounded; Linear uses straight ramps; Snappy has a sharper front and faster early decay.
+
+Choices: 0 = Analog; 1 = Linear; 2 = Snappy.
+
+### Voice mode · voice.mode
+
+Voice | Range: 0 to 3 | Default: 0.
+
+Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack.
+
+Tip: Chooses one priority voice, legato contours, polyphonic notes or a mono unison stack.
+
+Choices: 0 = Mono; 1 = Legato; 2 = Poly; 3 = Unison.
+
+### Polyphony · voice.polyphony
+
+Voice | Range: 1 to 16 notes | Default: 8 notes.
+
+Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices.
+
+Tip: Sets the note capacity in Poly; enabled stacks share a maximum of 32 physical voices.
+
+Choices: 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15; 16 = 16.
+
+### Poly unison · unison.enabled
+
+Voice | Range: 0 to 1 | Default: 0.
+
+Adds a unison stack to every Poly note. Unison mode always uses the stack.
+
+Tip: Adds a unison stack to every Poly note. Unison mode always uses the stack.
+
+### Unison voices · unison.count
+
+Voice | Range: 1 to 8 voices | Default: 4 voices.
+
+Chooses the number of oscillating voices per stacked note.
+
+Tip: Chooses the number of oscillating voices per stacked note.
+
+Choices: 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8.
+
+### Unison detune · unison.detune
+
+Voice | Range: 0 to 50 cents | Default: 12 cents.
+
+Spreads stacked pitches around the played note with a curved distribution.
+
+Tip: Spreads stacked pitches around the played note with a curved distribution.
+
+### Stereo spread · voice.spread
+
+Voice | Range: 0 to 1 | Default: 0.5.
+
+Spreads poly and unison voices across the stereo field.
+
+Tip: Spreads poly and unison voices across the stereo field.
+
+
+<!-- page -->
+
+### Voice pan · voice.pan
+
+Voice | Range: -1 to 1 | Default: 0.
+
+Voice pan.
+
+Tip: Double-click to restore the default.
+
+### DNA · voice.dna
+
+DNA | Range: 0 to 1 | Default: 0.35.
+
+Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.
+
+Tip: Scales seeded tuning mismatch, slow drift, filter, contour and amplifier differences.
+
+### Tuning mismatch · dna.tuning
+
+DNA | Range: 0 to 1 | Default: 1.
+
+Scales this part of the global DNA amount.
+
+Tip: Scales this part of the global DNA amount.
+
+### Slow drift · dna.drift
+
+DNA | Range: 0 to 1 | Default: 1.
+
+Scales this part of the global DNA amount.
+
+Tip: Scales this part of the global DNA amount.
+
+### Filter mismatch · dna.filter
+
+DNA | Range: 0 to 1 | Default: 1.
+
+Scales this part of the global DNA amount.
+
+Tip: Scales this part of the global DNA amount.
+
+### Contour mismatch · dna.envelope
+
+DNA | Range: 0 to 1 | Default: 1.
+
+Scales this part of the global DNA amount.
+
+Tip: Scales this part of the global DNA amount.
+
+### VCA mismatch · dna.vca
+
+DNA | Range: 0 to 1 | Default: 1.
+
+Scales this part of the global DNA amount.
+
+Tip: Scales this part of the global DNA amount.
+
+
+<!-- page -->
+
+### Wave asymmetry · dna.asymmetry
+
+DNA | Range: 0 to 1 | Default: 0.5.
+
+Adds a slight waveform asymmetry, scaled by DNA.
+
+Tip: Adds a slight waveform asymmetry, scaled by DNA.
+
+### Saw curvature · dna.curvature
+
+DNA | Range: 0 to 1 | Default: 0.
+
+Adds capacitor-like saw droop, scaled by DNA.
+
+Tip: Adds capacitor-like saw droop, scaled by DNA.
+
+### MPE mode · midi.mpe
+
+MIDI | Range: 0 to 1 | Default: 0.
+
+Enables MPE zones. The lower zone defaults to fifteen member channels; the upper zone is optional.
+
+Tip: Uses channel 1 as the zone master and following channels for independent note expression.
+
+### MPE member channels · midi.members
+
+MIDI | Range: 0 to 15 | Default: 15.
+
+Sets the lower-zone member channel count.
+
+Tip: Sets the lower-zone member channel count.
+
+Choices: 0 = 0; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15.
+
+### MPE note bend · midi.mpebend
+
+MIDI | Range: 0 to 96 st | Default: 48 st.
+
+Sets the default per-member pitch range; MIDI RPN 0 can override it.
+
+Tip: Sets the default per-member pitch range; MIDI RPN 0 can override it.
+
+### Pressure response · midi.pressure
+
+MIDI | Range: 0 to 1 | Default: 0.5.
+
+Scales pressure-driven amplifier expression for each note.
+
+Tip: Scales pressure-driven amplifier expression for each note.
+
+### MPE slide depth · midi.slide
+
+MIDI | Range: 0 to 4 oct | Default: 2 oct.
+
+Sets per-note CC74 cutoff movement around its neutral centre.
+
+Tip: Sets per-note CC74 cutoff movement around its neutral centre.
+
+
+<!-- page -->
+
+### Velocity curve · midi.velocitycurve
+
+MIDI | Range: 0 to 3 | Default: 1.
+
+Shapes incoming MIDI velocity in the engine.
+
+Tip: Shapes incoming MIDI velocity in the engine.
+
+Choices: 0 = Soft; 1 = Linear; 2 = Hard; 3 = Fixed.
+
+### Fixed velocity · midi.fixedvelocity
+
+MIDI | Range: 1 to 127 | Default: 100.
+
+Sets the Fixed velocity curve value.
+
+Tip: Sets the Fixed velocity curve value.
+
+### Upper MPE members · midi.uppermembers
+
+MIDI | Range: 0 to 15 | Default: 0.
+
+Number of upper-zone MPE member channels below manager channel 16. Zero disables the upper zone.
+
+Tip: The lower zone defaults to fifteen members. Zones never overlap.
+
+Choices: 0 = 0; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15.
+
+### Fifth channel source · input.source
+
+Input | Range: 0 to 1 | Default: 0.
+
+Selects a bounded post-filter feedback tap or connected external audio.
+
+Tip: Selects a bounded post-filter feedback tap or connected external audio.
+
+Choices: 0 = Feedback; 1 = External audio.
+
+### Master volume · master.volume
+
+Output | Range: 0 to 1 | Default: 0.2.
+
+Sets the output level from silence to unity gain.
+
+Tip: Start quietly and raise your interface level gradually.
+
+### Master drive · master.drive
+
+Output | Range: 0 to 10 | Default: 0.
+
+Drives an oversampled output saturation stage before master volume.
+
+Tip: Use it to thicken the complete voice.
+
+### Safety limiter · master.limiter
+
+Output | Range: 0 to 1 | Default: 1.
+
+Enables the oversampled soft safety limiter and final -0.3 dBFS guard.
+
+Tip: Leave it enabled for normal listening.
+
+
+<!-- page -->
+
+### Quality · quality.mode
+
+Output | Range: 0 to 2 | Default: 1.
+
+Chooses whole-voice oversampling; a 10 ms transition preserves held notes.
+
+Tip: Chooses whole-voice oversampling; a 10 ms transition preserves held notes.
+
+Choices: 0 = Eco · 2x; 1 = High · 4x; 2 = Ultra · 8x.
+
+### Voice amplitude · amp.level
+
+Output | Range: 0 to 1 | Default: 1.
+
+Voice amplitude.
+
+Tip: Double-click to restore the default.
+
+### Test frequency · test.frequency
+
+Diagnostics | Range: 20 to 2000 Hz | Default: 220 Hz.
+
+Sets the foundation diagnostic sine tone frequency.
+
+Tip: Use 220 Hz to check the audio path before testing other pitches.
+
+### Diagnostic tone · test.enabled
+
+Diagnostics | Range: 0 to 1 | Default: 0.
+
+Switches the diagnostic sine into the output through a smoothed crossfade.
+
+Tip: Turn this off to hear the mono voice.
+
+### Loop demo phrase · audition.loop
+
+Diagnostics | Range: 0 to 1 | Default: 0.
+
+Repeats the fixed C++ audition phrase; All notes off stops it.
+
+Tip: Repeats the fixed C++ audition phrase; All notes off stops it.
+
+### Glide · voice.glide
+
+Controllers | Range: 0 to 10 s | Default: 0 s.
+
+Sets the duration of the curved pitch transition to a new note.
+
+Tip: At zero the note changes immediately.
+
+### Master tune · master.tune
+
+Controllers | Range: -100 to 100 cents | Default: 0 cents.
+
+Offsets all oscillator pitches in cents.
+
+Tip: One hundred cents is one semitone.
+
+
+<!-- page -->
+
+### Pitch bend up · midi.bendup
+
+Controllers | Range: 0 to 24 st | Default: 2 st.
+
+Sets the global pitch-wheel range.
+
+Tip: Sets the global pitch-wheel range.
+
+### Pitch bend down · midi.benddown
+
+Controllers | Range: 0 to 24 st | Default: 2 st.
+
+Sets the global pitch-wheel range.
+
+Tip: Sets the global pitch-wheel range.
+
+### Mod Mix · controllers.mix
+
+Controllers | Range: 0 to 1 | Default: 0.
+
+Blends oscillator three into noise for classic wheel-controlled modulation.
+
+Tip: Double-click to restore the default.
+
+### Oscillator modulation · controllers.osc
+
+Controllers | Range: 0 to 1 | Default: 0.
+
+Oscillator modulation.
+
+Tip: Double-click to restore the default.
+
+### Filter modulation · controllers.filter
+
+Controllers | Range: 0 to 1 | Default: 0.
+
+Filter modulation.
+
+Tip: Double-click to restore the default.
+
+### Classic pitch depth · controllers.pitchdepth
+
+Controllers | Range: 0 to 12 st | Default: 2 st.
+
+Classic pitch depth.
+
+Tip: Double-click to restore the default.
+
+### Classic filter depth · controllers.filterdepth
+
+Controllers | Range: 0 to 4 oct | Default: 2 oct.
+
+Classic filter depth.
+
+Tip: Double-click to restore the default.
+
+
+<!-- page -->
+
+### Mod wheel · controllers.wheel
+
+Controllers | Range: 0 to 1 | Default: 0.
+
+Mod wheel.
+
+Tip: Double-click to restore the default.
+
+### LFO 1 rate · lfo1.rate
+
+LFO 1 | Range: 0.01 to 50 Hz | Default: 1 Hz.
+
+LFO 1 rate.
+
+Tip: Double-click to restore the default.
+
+### LFO 1 shape · lfo1.shape
+
+LFO 1 | Range: 0 to 6 | Default: 0.
+
+LFO 1 shape.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = Sine; 1 = Triangle; 2 = Saw Up; 3 = Saw Down; 4 = Square; 5 = Sample and Hold; 6 = Smooth Random.
+
+### LFO 1 tempo sync · lfo1.sync
+
+LFO 1 | Range: 0 to 1 | Default: 0.
+
+LFO 1 tempo sync.
+
+Tip: Double-click to restore the default.
+
+### LFO 1 division · lfo1.division
+
+LFO 1 | Range: 0 to 29 | Default: 15.
+
+LFO 1 division.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = 8 bars; 1 = 8 bars dotted; 2 = 8 bars triplet; 3 = 4 bars; 4 = 4 bars dotted; 5 = 4 bars triplet; 6 = 2 bars; 7 = 2 bars dotted; 8 = 2 bars triplet; 9 = 1 bar; 10 = 1 bar dotted; 11 = 1 bar triplet; 12 = 1/2; 13 = 1/2 dotted; 14 = 1/2 triplet; 15 = 1/4; 16 = 1/4 dotted; 17 = 1/4 triplet; 18 = 1/8; 19 = 1/8 dotted; 20 = 1/8 triplet; 21 = 1/16; 22 = 1/16 dotted; 23 = 1/16 triplet; 24 = 1/32; 25 = 1/32 dotted; 26 = 1/32 triplet; 27 = 1/64; 28 = 1/64 dotted; 29 = 1/64 triplet.
+
+### LFO 1 fade-in · lfo1.fade
+
+LFO 1 | Range: 0 to 10 s | Default: 0 s.
+
+LFO 1 fade-in.
+
+Tip: Double-click to restore the default.
+
+### LFO 1 phase · lfo1.phase
+
+LFO 1 | Range: 0 to 1 | Default: 0.
+
+LFO 1 phase.
+
+Tip: Double-click to restore the default.
+
+
+<!-- page -->
+
+### LFO 1 bipolar · lfo1.bipolar
+
+LFO 1 | Range: 0 to 1 | Default: 1.
+
+LFO 1 bipolar.
+
+Tip: Double-click to restore the default.
+
+### LFO 1 trigger · lfo1.trigger
+
+LFO 1 | Range: 0 to 2 | Default: 2.
+
+LFO 1 trigger.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = Free; 1 = Key; 2 = Global.
+
+### LFO 1 depth · lfo1.depth
+
+LFO 1 | Range: 0 to 1 | Default: 1.
+
+LFO 1 depth.
+
+Tip: Double-click to restore the default.
+
+### LFO 2 rate · lfo2.rate
+
+LFO 2 | Range: 0.01 to 50 Hz | Default: 1 Hz.
+
+LFO 2 rate.
+
+Tip: Double-click to restore the default.
+
+### LFO 2 shape · lfo2.shape
+
+LFO 2 | Range: 0 to 6 | Default: 0.
+
+LFO 2 shape.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = Sine; 1 = Triangle; 2 = Saw Up; 3 = Saw Down; 4 = Square; 5 = Sample and Hold; 6 = Smooth Random.
+
+### LFO 2 tempo sync · lfo2.sync
+
+LFO 2 | Range: 0 to 1 | Default: 0.
+
+LFO 2 tempo sync.
+
+Tip: Double-click to restore the default.
+
+### LFO 2 division · lfo2.division
+
+LFO 2 | Range: 0 to 29 | Default: 15.
+
+LFO 2 division.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = 8 bars; 1 = 8 bars dotted; 2 = 8 bars triplet; 3 = 4 bars; 4 = 4 bars dotted; 5 = 4 bars triplet; 6 = 2 bars; 7 = 2 bars dotted; 8 = 2 bars triplet; 9 = 1 bar; 10 = 1 bar dotted; 11 = 1 bar triplet; 12 = 1/2; 13 = 1/2 dotted; 14 = 1/2 triplet; 15 = 1/4; 16 = 1/4 dotted; 17 = 1/4 triplet; 18 = 1/8; 19 = 1/8 dotted; 20 = 1/8 triplet; 21 = 1/16; 22 = 1/16 dotted; 23 = 1/16 triplet; 24 = 1/32; 25 = 1/32 dotted; 26 = 1/32 triplet; 27 = 1/64; 28 = 1/64 dotted; 29 = 1/64 triplet.
+
+
+<!-- page -->
+
+### LFO 2 fade-in · lfo2.fade
+
+LFO 2 | Range: 0 to 10 s | Default: 0 s.
+
+LFO 2 fade-in.
+
+Tip: Double-click to restore the default.
+
+### LFO 2 phase · lfo2.phase
+
+LFO 2 | Range: 0 to 1 | Default: 0.
+
+LFO 2 phase.
+
+Tip: Double-click to restore the default.
+
+### LFO 2 bipolar · lfo2.bipolar
+
+LFO 2 | Range: 0 to 1 | Default: 1.
+
+LFO 2 bipolar.
+
+Tip: Double-click to restore the default.
+
+### LFO 2 trigger · lfo2.trigger
+
+LFO 2 | Range: 0 to 2 | Default: 2.
+
+LFO 2 trigger.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = Free; 1 = Key; 2 = Global.
+
+### LFO 2 depth · lfo2.depth
+
+LFO 2 | Range: 0 to 1 | Default: 1.
+
+LFO 2 depth.
+
+Tip: Double-click to restore the default.
+
+### Mod envelope attack · modenv.attack
+
+Mod Envelope | Range: 0.001 to 10 s | Default: 0.01 s.
+
+Mod envelope attack.
+
+Tip: Double-click to restore the default.
+
+### Mod envelope decay · modenv.decay
+
+Mod Envelope | Range: 0.001 to 10 s | Default: 0.2 s.
+
+Mod envelope decay.
+
+Tip: Double-click to restore the default.
+
+
+<!-- page -->
+
+### Mod envelope sustain · modenv.sustain
+
+Mod Envelope | Range: 0 to 1 | Default: 0.5.
+
+Mod envelope sustain.
+
+Tip: Double-click to restore the default.
+
+### Mod envelope release · modenv.release
+
+Mod Envelope | Range: 0.001 to 10 s | Default: 0.2 s.
+
+Mod envelope release.
+
+Tip: Double-click to restore the default.
+
+### Mod envelope loop · modenv.loop
+
+Mod Envelope | Range: 0 to 1 | Default: 0.
+
+Mod envelope loop.
+
+Tip: Double-click to restore the default.
+
+### Mod envelope curve · modenv.curve
+
+Mod Envelope | Range: 0 to 2 | Default: 0.
+
+Mod envelope curve.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = Exponential; 1 = Linear; 2 = Snappy.
+
+### Macro 1 · macro1.value
+
+Macros | Range: 0 to 1 | Default: 0.
+
+Macro 1.
+
+Tip: Double-click to restore the default.
+
+### Macro 2 · macro2.value
+
+Macros | Range: 0 to 1 | Default: 0.
+
+Macro 2.
+
+Tip: Double-click to restore the default.
+
+### Macro 3 · macro3.value
+
+Macros | Range: 0 to 1 | Default: 0.
+
+Macro 3.
+
+Tip: Double-click to restore the default.
+
+
+<!-- page -->
+
+### Macro 4 · macro4.value
+
+Macros | Range: 0 to 1 | Default: 0.
+
+Macro 4.
+
+Tip: Double-click to restore the default.
+
+### Slot 1 amount · matrix1.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 1 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 2 amount · matrix2.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 2 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 3 amount · matrix3.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 3 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 4 amount · matrix4.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 4 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 5 amount · matrix5.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 5 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 6 amount · matrix6.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 6 amount.
+
+Tip: Double-click to restore the default.
+
+
+<!-- page -->
+
+### Slot 7 amount · matrix7.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 7 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 8 amount · matrix8.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 8 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 9 amount · matrix9.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 9 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 10 amount · matrix10.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 10 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 11 amount · matrix11.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 11 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 12 amount · matrix12.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 12 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 13 amount · matrix13.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 13 amount.
+
+Tip: Double-click to restore the default.
+
+
+<!-- page -->
+
+### Slot 14 amount · matrix14.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 14 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 15 amount · matrix15.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 15 amount.
+
+Tip: Double-click to restore the default.
+
+### Slot 16 amount · matrix16.amount
+
+Matrix | Range: -1 to 1 | Default: 0.
+
+Slot 16 amount.
+
+Tip: Double-click to restore the default.
+
+### Tempo reference · clock.tempo
+
+Clock Reference | Range: 20 to 300 BPM | Default: 120 BPM.
+
+Tempo reference.
+
+Tip: Double-click to restore the default.
+
+### Meter numerator · clock.numerator
+
+Clock Reference | Range: 1 to 16 | Default: 4.
+
+Meter numerator.
+
+Tip: Double-click to restore the default.
+
+### Meter denominator · clock.denominator
+
+Clock Reference | Range: 0 to 3 | Default: 1.
+
+Meter denominator.
+
+Tip: Double-click to restore the default.
+
+Choices: 0 = 2; 1 = 4; 2 = 8; 3 = 16.
+
+### Oscillator 1 pitch · osc1.pitch
+
+Oscillators | Range: -48 to 48 st | Default: 0 st.
+
+Oscillator 1 pitch.
+
+Tip: Double-click to restore the default.
+
+
+<!-- page -->
+
+### Oscillator 2 pitch · osc2.pitch
+
+Oscillators | Range: -48 to 48 st | Default: 0 st.
+
+Oscillator 2 pitch.
+
+Tip: Double-click to restore the default.
+
+### Oscillator 3 pitch · osc3.pitch
+
+Oscillators | Range: -48 to 48 st | Default: 0 st.
+
+Oscillator 3 pitch.
+
+Tip: Double-click to restore the default.
+
+### Swing · clock.swing
+
+Transport | Range: 50 to 75 | Default: 50.
+
+Delays alternate swing subdivisions, preserving each pair.
+
+Tip: Adjust while the transport plays to hear the result.
+
+### Swing subdivision · clock.swingdivision
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Chooses sixteenth or eighth swing.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Sixteenths; 1 = Eighths.
+
+### Metronome · clock.metronome
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Enables the synthesized beat click.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Metronome level · clock.clicklevel
+
+Transport | Range: 0 to 1 | Default: 0.2.
+
+Sets the synthesized metronome level.
+
+Tip: Adjust while the transport plays to hear the result.
+
+### Count-in · clock.countin
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Previews one bar of count-in clicks before the pattern starts.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = One bar.
+
+
+<!-- page -->
+
+### Clock source · clock.source
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Selects the internal clock or incoming MIDI clock.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Internal; 1 = MIDI.
+
+### Send MIDI clock · clock.send
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Sends 24 clock pulses per quarter and transport messages.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Sequencer · seq.enabled
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Routes the playing pattern to the voices or arpeggiator.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Accent amount · seq.accent
+
+Transport | Range: 0 to 1 | Default: 0.3.
+
+Raises accented velocity and filter contour.
+
+Tip: Adjust while the transport plays to hear the result.
+
+### Keyboard transpose · seq.transpose
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Uses held keys to transpose relative to C3.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Transpose latch · seq.latch
+
+Transport | Range: 0 to 1 | Default: 0.
+
+Retains keyboard transposition after release.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Sequencer slide time · seq.slidetime
+
+Transport | Range: 5 to 500 ms | Default: 80 ms.
+
+Sets per-step slide duration without changing the voice glide control.
+
+Tip: Adjust while the transport plays to hear the result.
+
+
+<!-- page -->
+
+### Arpeggiator · arp.enabled
+
+Arpeggiator | Range: 0 to 1 | Default: 0.
+
+Arpeggiates held notes or sequencer chords.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Arpeggiator mode · arp.mode
+
+Arpeggiator | Range: 0 to 5 | Default: 0.
+
+Selects note traversal.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Up; 1 = Down; 2 = Up/Down; 3 = As Played; 4 = Random; 5 = Chord.
+
+### Arpeggiator octaves · arp.octaves
+
+Arpeggiator | Range: 1 to 4 | Default: 1.
+
+Repeats the held notes across octaves.
+
+Tip: Adjust while the transport plays to hear the result.
+
+### Arpeggiator rate · arp.division
+
+Arpeggiator | Range: 0 to 8 | Default: 2.
+
+Selects a synchronized note division.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = 1/32; 1 = 1/32 T; 2 = 1/16; 3 = 1/16 T; 4 = 1/8; 5 = 1/8 T; 6 = 1/4; 7 = 1/4 T; 8 = 1/2.
+
+### Arpeggiator gate · arp.gate
+
+Arpeggiator | Range: 0 to 100 | Default: 65.
+
+Sets the note duration as a percentage of the arp step.
+
+Tip: Adjust while the transport plays to hear the result.
+
+### Arpeggiator latch · arp.latch
+
+Arpeggiator | Range: 0 to 1 | Default: 0.
+
+Keeps the last chord after releasing its keys.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Arpeggiator swing · arp.swing
+
+Arpeggiator | Range: 50 to 75 | Default: 50.
+
+Sets the arp swing when global following is disabled.
+
+Tip: Adjust while the transport plays to hear the result.
+
+
+<!-- page -->
+
+### Follow global swing · arp.globalswing
+
+Arpeggiator | Range: 0 to 1 | Default: 1.
+
+Uses the transport swing for the arpeggiator.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### Chord memory · arp.chordmemory
+
+Arpeggiator | Range: 0 to 1 | Default: 0.
+
+Transposes the captured chord from a single key.
+
+Tip: Adjust while the transport plays to hear the result.
+
+Choices: 0 = Off; 1 = On.
+
+### FX Bypass · fx.bypass
+
+FX Rack | Range: 0 to 1 | Default: 0.
+
+Fades new input around the effects rack while existing delay and reverb tails finish.
+
+Tip: Compare the chain at matched loudness; use POWER or All notes off to end a runaway tail.
+
+### Drive enabled · fx.drive.enabled
+
+FX Drive | Range: 0 to 1 | Default: 0.
+
+Enables Drive through a smoothed transition.
+
+Tip: Compare Drive at matched level; existing stored tails can continue after disabling a time-based effect.
+
+### Drive character · fx.drive.mode
+
+FX Drive | Range: 0 to 3 | Default: 0.
+
+Selects the Tube, Transistor, Tape or Fuzz nonlinear drive character.
+
+Tip: Choose a character first, then set Amount and match the output level.
+
+Choices: 0 = Tube; 1 = Transistor; 2 = Tape; 3 = Fuzz.
+
+### Drive amount · fx.drive.amount
+
+FX Drive | Range: 0 to 24 dB | Default: 6 dB.
+
+Raises the signal driven into the oversampled nonlinear stage.
+
+Tip: Use small amounts for body and larger amounts for pronounced saturation.
+
+### Drive tone · fx.drive.tone
+
+FX Drive | Range: 0 to 100 % | Default: 60 %.
+
+Shapes the brightness of the driven signal.
+
+Tip: Darken the tone if additional harmonics mask the fundamental.
+
+
+<!-- page -->
+
+### Drive mix · fx.drive.mix
+
+FX Drive | Range: 0 to 100 % | Default: 100 %.
+
+Blends the Drive processed signal with its input.
+
+Tip: Start with a low wet mix and compare the full phrase before increasing it.
+
+### Drive output · fx.drive.output
+
+FX Drive | Range: -18 to 12 dB | Default: 0 dB.
+
+Trims the level leaving Drive after its automatic gain compensation.
+
+Tip: Match bypass loudness before judging the added color.
+
+### Ensemble enabled · fx.ensemble.enabled
+
+FX Ensemble | Range: 0 to 1 | Default: 0.
+
+Enables Ensemble through a smoothed transition.
+
+Tip: Compare Ensemble at matched level; existing stored tails can continue after disabling a time-based effect.
+
+### Ensemble character · fx.ensemble.mode
+
+FX Ensemble | Range: 0 to 2 | Default: 2.
+
+Selects the chorus or three-phase Strings ensemble character.
+
+Tip: Use Strings for a broad sustained texture and compare it on a held chord.
+
+Choices: 0 = Chorus I; 1 = Chorus II; 2 = Strings.
+
+### Ensemble rate · fx.ensemble.rate
+
+FX Ensemble | Range: 0.05 to 5 Hz | Default: 0.6 Hz.
+
+Sets the speed of the ensemble delay modulation.
+
+Tip: Slow rates give a broad drift; fast rates make the movement more obvious.
+
+### Ensemble depth · fx.ensemble.depth
+
+FX Ensemble | Range: 0 to 100 % | Default: 50 %.
+
+Sets the excursion of the ensemble modulated delay lines.
+
+Tip: Reduce depth if the pitch movement obscures the chord.
+
+### Ensemble width · fx.ensemble.width
+
+FX Ensemble | Range: 0 to 100 % | Default: 80 %.
+
+Sets the stereo spread of the ensemble voices.
+
+Tip: Check the sound in mono when using a wide setting.
+
+
+<!-- page -->
+
+### Ensemble mix · fx.ensemble.mix
+
+FX Ensemble | Range: 0 to 100 % | Default: 35 %.
+
+Blends the Ensemble processed signal with its input.
+
+Tip: Start with a low wet mix and compare the full phrase before increasing it.
+
+### Phaser enabled · fx.phaser.enabled
+
+FX Phaser | Range: 0 to 1 | Default: 0.
+
+Enables Phaser through a smoothed transition.
+
+Tip: Compare Phaser at matched level; existing stored tails can continue after disabling a time-based effect.
+
+### Phaser stages · fx.phaser.stages
+
+FX Phaser | Range: 0 to 2 | Default: 1.
+
+Selects how many all-pass stages produce the phaser notches.
+
+Tip: More stages give a denser set of moving cancellations.
+
+Choices: 0 = 4 stages; 1 = 8 stages; 2 = 12 stages.
+
+### Phaser rate · fx.phaser.rate
+
+FX Phaser | Range: 0.03 to 8 Hz | Default: 0.3 Hz.
+
+Sets the phaser sweep speed when tempo sync is off.
+
+Tip: Use a slow sweep to hear the full motion across a sustained note.
+
+### Phaser sync · fx.phaser.sync
+
+FX Phaser | Range: 0 to 1 | Default: 0.
+
+Locks the phaser sweep to the engine clock instead of its free rate.
+
+Tip: Select a division after enabling sync and compare several complete bars.
+
+### Phaser division · fx.phaser.division
+
+FX Phaser | Range: 0 to 8 | Default: 6.
+
+Chooses the musical duration of the synchronized phaser cycle.
+
+Tip: This setting controls sweep speed only when Phaser sync is enabled.
+
+Choices: 0 = 1/32; 1 = 1/32 triplet; 2 = 1/16; 3 = 1/16 triplet; 4 = 1/8; 5 = 1/8 triplet; 6 = 1/4; 7 = 1/4 triplet; 8 = 1/2.
+
+### Phaser depth · fx.phaser.depth
+
+FX Phaser | Range: 0 to 100 % | Default: 70 %.
+
+Sets how far the phaser sweeps its filter frequencies.
+
+Tip: Begin with moderate depth so the dry note stays recognizable.
+
+
+<!-- page -->
+
+### Phaser feedback · fx.phaser.feedback
+
+FX Phaser | Range: -90 to 90 % | Default: 20 %.
+
+Feeds part of the phaser output back into its stage network.
+
+Tip: Raise slowly; feedback emphasizes the moving peaks.
+
+### Phaser spread · fx.phaser.spread
+
+FX Phaser | Range: 0 to 180 deg | Default: 45 deg.
+
+Offsets the stereo phaser sweep phases.
+
+Tip: A larger spread widens the motion; compare with a narrow setting.
+
+### Phaser quadrature · fx.phaser.quadrature
+
+FX Phaser | Range: 0 to 1 | Default: 1.
+
+Enables the phaser stereo quadrature phase relationship.
+
+Tip: Compare with the switch off while holding the same chord.
+
+### Phaser mix · fx.phaser.mix
+
+FX Phaser | Range: 0 to 100 % | Default: 35 %.
+
+Blends the Phaser processed signal with its input.
+
+Tip: Start with a low wet mix and compare the full phrase before increasing it.
+
+### Delay enabled · fx.delay.enabled
+
+FX Delay | Range: 0 to 1 | Default: 0.
+
+Enables Delay through a smoothed transition.
+
+Tip: Compare Delay at matched level; existing stored tails can continue after disabling a time-based effect.
+
+### Delay character · fx.delay.mode
+
+FX Delay | Range: 0 to 2 | Default: 0.
+
+Selects Tape, BBD or Digital delay character and retiming behavior.
+
+Tip: Tape retiming bends pitch; BBD and Digital crossfade stationary read heads.
+
+Choices: 0 = Tape; 1 = BBD; 2 = Digital.
+
+### Delay time · fx.delay.time
+
+FX Delay | Range: 5 to 2000 ms | Default: 375 ms.
+
+Sets the free delay time when delay sync is disabled.
+
+Tip: Use tempo sync when repeats must follow the musical grid.
+
+
+<!-- page -->
+
+### Delay sync · fx.delay.sync
+
+FX Delay | Range: 0 to 1 | Default: 0.
+
+Makes the delay time follow the clock and selected division.
+
+Tip: Turn sync off before editing free milliseconds.
+
+### Delay division · fx.delay.division
+
+FX Delay | Range: 0 to 8 | Default: 6.
+
+Selects the repeat interval as a musical clock division.
+
+Tip: Triplet divisions create a different relationship to a straight sixteenth pattern.
+
+Choices: 0 = 1/32; 1 = 1/32 triplet; 2 = 1/16; 3 = 1/16 triplet; 4 = 1/8; 5 = 1/8 triplet; 6 = 1/4; 7 = 1/4 triplet; 8 = 1/2.
+
+### Delay feedback · fx.delay.feedback
+
+FX Delay | Range: 0 to 115 % | Default: 40 %.
+
+Returns delayed signal to the bounded nonlinear feedback loop.
+
+Tip: Values above unity can sustain oscillation; reduce feedback or use All notes off to stop it.
+
+### Delay ping-pong · fx.delay.pingpong
+
+FX Delay | Range: 0 to 1 | Default: 1.
+
+Alternates delayed repeats between the stereo channels.
+
+Tip: Use a stereo monitoring path to judge the left-right movement.
+
+### Delay loop high-pass · fx.delay.highpass
+
+FX Delay | Range: 10 to 2000 Hz | Default: 80 Hz.
+
+Removes low frequencies from the delay feedback loop.
+
+Tip: Raise it to keep repeating bass energy from accumulating.
+
+### Delay loop low-pass · fx.delay.lowpass
+
+FX Delay | Range: 500 to 20000 Hz | Default: 8000 Hz.
+
+Removes high frequencies from the delay feedback loop.
+
+Tip: Lower it for progressively darker repeats.
+
+### Delay ducking · fx.delay.duck
+
+FX Delay | Range: 0 to 100 % | Default: 20 %.
+
+Reduces the delayed signal while the incoming sound is active.
+
+Tip: Add ducking to keep fresh attacks clear without removing the later repeats.
+
+
+<!-- page -->
+
+### Delay mix · fx.delay.mix
+
+FX Delay | Range: 0 to 100 % | Default: 25 %.
+
+Blends the Delay processed signal with its input.
+
+Tip: Start with a low wet mix and compare the full phrase before increasing it.
+
+### Reverb enabled · fx.reverb.enabled
+
+FX Reverb | Range: 0 to 1 | Default: 0.
+
+Enables Reverb through a smoothed transition.
+
+Tip: Compare Reverb at matched level; existing stored tails can continue after disabling a time-based effect.
+
+### Reverb character · fx.reverb.mode
+
+FX Reverb | Range: 0 to 2 | Default: 0.
+
+Chooses Spring, Plate or Hall reverb topology.
+
+Tip: Compare each on a short dry note before adjusting its decay.
+
+Choices: 0 = Spring; 1 = Plate; 2 = Hall.
+
+### Reverb spring count · fx.reverb.springs
+
+FX Reverb | Range: 2 to 3 | Default: 3.
+
+Selects the number of dispersive arms in Spring mode.
+
+Tip: This choice affects Spring; choose that character before comparing it.
+
+Choices: 2 = 2 springs; 3 = 3 springs.
+
+### Reverb size / tension · fx.reverb.size
+
+FX Reverb | Range: 0 to 100 % | Default: 50 %.
+
+Changes the reverb geometry or the spring tension character.
+
+Tip: Listen to the density and color as well as the apparent room size.
+
+### Reverb decay · fx.reverb.decay
+
+FX Reverb | Range: 0.2 to 20 s | Default: 2.5 s.
+
+Sets how long the reverb energy takes to decay.
+
+Tip: Check the final tail after Stop before recording the next phrase.
+
+### Reverb pre-delay · fx.reverb.predelay
+
+FX Reverb | Range: 0 to 250 ms | Default: 20 ms.
+
+Delays the reverb onset relative to the dry sound.
+
+Tip: A short gap can separate the original attack from the diffuse tail.
+
+
+<!-- page -->
+
+### Reverb damping · fx.reverb.damping
+
+FX Reverb | Range: 0 to 100 % | Default: 50 %.
+
+Controls high-frequency loss inside the reverberating network.
+
+Tip: Use more damping for a darker tail that leaves room for bright notes.
+
+### Reverb width · fx.reverb.width
+
+FX Reverb | Range: 0 to 100 % | Default: 80 %.
+
+Sets the stereo width of the reverberated signal.
+
+Tip: Compare a wide tail in mono before saving a performance sound.
+
+### Reverb mix · fx.reverb.mix
+
+FX Reverb | Range: 0 to 100 % | Default: 20 %.
+
+Blends the Reverb processed signal with its input.
+
+Tip: Start with a low wet mix and compare the full phrase before increasing it.
+
+### EQ enabled · fx.eq.enabled
+
+FX EQ | Range: 0 to 1 | Default: 0.
+
+Enables EQ through a smoothed transition.
+
+Tip: Compare EQ at matched level; existing stored tails can continue after disabling a time-based effect.
+
+### EQ low shelf · fx.eq.low
+
+FX EQ | Range: -12 to 12 dB | Default: 0 dB.
+
+Boosts or cuts the low-frequency shelf.
+
+Tip: Cut overlapping bass energy before compensating with extra treble.
+
+### EQ mid frequency · fx.eq.midfreq
+
+FX EQ | Range: 150 to 8000 Hz | Default: 1000 Hz.
+
+Sets the center frequency of the mid-band EQ.
+
+Tip: Sweep the frequency with a modest cut to locate an unwanted resonance.
+
+### EQ mid gain · fx.eq.mid
+
+FX EQ | Range: -12 to 12 dB | Default: 0 dB.
+
+Boosts or cuts the EQ mid band at its selected frequency.
+
+Tip: Match output loudness when comparing a boost.
+
+
+<!-- page -->
+
+### EQ high shelf · fx.eq.high
+
+FX EQ | Range: -12 to 12 dB | Default: 0 dB.
+
+Boosts or cuts the high-frequency shelf.
+
+Tip: Use a small lift for air and compare against excessive hiss.
+
+### EQ high-pass · fx.eq.highpass
+
+FX EQ | Range: 10 to 1000 Hz | Default: 20 Hz.
+
+Removes frequencies below the output EQ high-pass cutoff.
+
+Tip: Raise it gently when low-frequency material has no role in the arrangement.
+
+### EQ low-pass · fx.eq.lowpass
+
+FX EQ | Range: 2000 to 20000 Hz | Default: 20000 Hz.
+
+Removes frequencies above the output EQ low-pass cutoff.
+
+Tip: Use it to soften a bright chain after the other effects.
+
+### EQ mix · fx.eq.mix
+
+FX EQ | Range: 0 to 100 % | Default: 100 %.
+
+Blends the EQ processed signal with its input.
+
+Tip: Start with a low wet mix and compare the full phrase before increasing it.
+
+### Comp enabled · fx.comp.enabled
+
+FX Comp | Range: 0 to 1 | Default: 0.
+
+Enables Comp through a smoothed transition.
+
+Tip: Compare Comp at matched level; existing stored tails can continue after disabling a time-based effect.
+
+### Comp threshold · fx.comp.threshold
+
+FX Comp | Range: -60 to 0 dB | Default: -18 dB.
+
+Sets the level above which the stereo-linked compressor reduces gain.
+
+Tip: Lower the threshold until compression becomes audible, then ease it back.
+
+### Comp ratio · fx.comp.ratio
+
+FX Comp | Range: 1 to 20 :1 | Default: 3 :1.
+
+Sets the strength of gain reduction above the compressor threshold.
+
+Tip: Use a gentle ratio for level control before trying a stronger effect.
+
+
+<!-- page -->
+
+### Comp attack · fx.comp.attack
+
+FX Comp | Range: 0.1 to 100 ms | Default: 10 ms.
+
+Sets how quickly compressor gain reduction responds to rising level.
+
+Tip: A slower attack preserves more of the initial transient.
+
+### Comp release · fx.comp.release
+
+FX Comp | Range: 10 to 1000 ms | Default: 120 ms.
+
+Sets how quickly compressor gain reduction recovers after a peak.
+
+Tip: Listen for unwanted pumping between notes.
+
+### Comp makeup · fx.comp.makeup
+
+FX Comp | Range: -12 to 18 dB | Default: 0 dB.
+
+Adds output gain after compression.
+
+Tip: Match the bypass loudness so extra level does not bias the comparison.
+
+### Comp mix · fx.comp.mix
+
+FX Comp | Range: 0 to 100 % | Default: 100 %.
+
+Blends the Comp processed signal with its input.
+
+Tip: Start with a low wet mix and compare the full phrase before increasing it.
+
+### Evolve · selection.evolve
+
+Natural Selection | Range: 0 to 100 % | Default: 0 %.
+
+Morphs from the captured Parent A to Parent B, including continuous values and modulation routes.
+
+Tip: Capture A and B, enable Evolve, then lock this control per step or assign modulation.
+
+### Selection level trim · selection.gain
+
+Natural Selection | Range: 0.03125 to 8 | Default: 1.
+
+Stores the portable loudness match for a selected sound without changing master volume.
+
+Tip: Set automatically by the offline sound fitness check.

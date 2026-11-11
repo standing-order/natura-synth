@@ -1,6 +1,8 @@
 import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parameters } from '../../web/src/generated/parameters';
+const documentation=JSON.parse(readFileSync('tests/fixtures/m9-documentation.json','utf8'));
+const documented=(old:Record<string,unknown>)=>{const edit=documentation[old.id as string];if(!edit)return old;expect(old.description).toBe(edit.before.description);expect(old.tip).toBe(edit.before.tip);return {...old,...edit.after};};
 const panelLabels=JSON.parse(readFileSync('tests/fixtures/m6-short-labels.json','utf8'));
 const panelVersion=(old:Record<string,unknown>)=>{const label=panelLabels[old.id as string];if(!label)return old;expect(old.shortName).toBe(label.before);return {...old,shortName:label.after};};
 it('preserves every shipped M1 parameter ID range default and index',()=>{
@@ -36,6 +38,8 @@ it('schema 7 changes only declared panel labels, retaining full names and sound 
 
 it('schema 8 preserves all shipped sound identities and explicitly adds genetics metadata and Evolve',()=>{
   const previous=JSON.parse(readFileSync('tests/fixtures/m7-parameter-ids.json','utf8'));
-  for(let i=0;i<previous.length;i++){const current={...parameters[i],mutation:previous[i].mutation};expect(current).toEqual(previous[i]);expect(parameters[i].mutation.enabled).toBe(previous[i].id.match(/^osc[123]\.range$/)?true:previous[i].mutation.enabled);}
+  for(let i=0;i<previous.length;i++){const current={...parameters[i],mutation:previous[i].mutation};expect(current).toEqual(documented(previous[i]));expect(parameters[i].mutation.enabled).toBe(previous[i].id.match(/^osc[123]\.range$/)?true:previous[i].mutation.enabled);}
   expect(parameters.length).toBe(230);expect(parameters[228].id).toBe('selection.evolve');expect(parameters[229].id).toBe('selection.gain');
 });
+
+it('M9 replaces only the explicitly reviewed effect descriptions and tips',()=>{expect(Object.keys(documentation)).toHaveLength(58);for(const [id,edit] of Object.entries(documentation) as [string,{after:{description:string;tip:string}}][]){const p=parameters.find(p=>p.id===id)!;expect(p.description).toBe(edit.after.description);expect(p.tip).toBe(edit.after.tip);expect(p.description.length).toBeGreaterThan(30);}});

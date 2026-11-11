@@ -1,0 +1,582 @@
+{
+  "fx.bypass": {
+    "before": {
+      "description": "FX Bypass.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Fades new input around the effects rack while existing delay and reverb tails finish.",
+      "tip": "Compare the chain at matched loudness; use POWER or All notes off to end a runaway tail."
+    }
+  },
+  "fx.drive.enabled": {
+    "before": {
+      "description": "Drive enabled.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables Drive through a smoothed transition.",
+      "tip": "Compare Drive at matched level; existing stored tails can continue after disabling a time-based effect."
+    }
+  },
+  "fx.drive.mode": {
+    "before": {
+      "description": "Drive character.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Selects the Tube, Transistor, Tape or Fuzz nonlinear drive character.",
+      "tip": "Choose a character first, then set Amount and match the output level."
+    }
+  },
+  "fx.drive.amount": {
+    "before": {
+      "description": "Drive amount.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Raises the signal driven into the oversampled nonlinear stage.",
+      "tip": "Use small amounts for body and larger amounts for pronounced saturation."
+    }
+  },
+  "fx.drive.tone": {
+    "before": {
+      "description": "Drive tone.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Shapes the brightness of the driven signal.",
+      "tip": "Darken the tone if additional harmonics mask the fundamental."
+    }
+  },
+  "fx.drive.mix": {
+    "before": {
+      "description": "Drive mix.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Blends the Drive processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it."
+    }
+  },
+  "fx.drive.output": {
+    "before": {
+      "description": "Drive output.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Trims the level leaving Drive after its automatic gain compensation.",
+      "tip": "Match bypass loudness before judging the added color."
+    }
+  },
+  "fx.ensemble.enabled": {
+    "before": {
+      "description": "Ensemble enabled.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables Ensemble through a smoothed transition.",
+      "tip": "Compare Ensemble at matched level; existing stored tails can continue after disabling a time-based effect."
+    }
+  },
+  "fx.ensemble.mode": {
+    "before": {
+      "description": "Ensemble character.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Selects the chorus or three-phase Strings ensemble character.",
+      "tip": "Use Strings for a broad sustained texture and compare it on a held chord."
+    }
+  },
+  "fx.ensemble.rate": {
+    "before": {
+      "description": "Ensemble rate.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the speed of the ensemble delay modulation.",
+      "tip": "Slow rates give a broad drift; fast rates make the movement more obvious."
+    }
+  },
+  "fx.ensemble.depth": {
+    "before": {
+      "description": "Ensemble depth.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the excursion of the ensemble modulated delay lines.",
+      "tip": "Reduce depth if the pitch movement obscures the chord."
+    }
+  },
+  "fx.ensemble.width": {
+    "before": {
+      "description": "Ensemble width.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the stereo spread of the ensemble voices.",
+      "tip": "Check the sound in mono when using a wide setting."
+    }
+  },
+  "fx.ensemble.mix": {
+    "before": {
+      "description": "Ensemble mix.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Blends the Ensemble processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it."
+    }
+  },
+  "fx.phaser.enabled": {
+    "before": {
+      "description": "Phaser enabled.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables Phaser through a smoothed transition.",
+      "tip": "Compare Phaser at matched level; existing stored tails can continue after disabling a time-based effect."
+    }
+  },
+  "fx.phaser.stages": {
+    "before": {
+      "description": "Phaser stages.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Selects how many all-pass stages produce the phaser notches.",
+      "tip": "More stages give a denser set of moving cancellations."
+    }
+  },
+  "fx.phaser.rate": {
+    "before": {
+      "description": "Phaser rate.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the phaser sweep speed when tempo sync is off.",
+      "tip": "Use a slow sweep to hear the full motion across a sustained note."
+    }
+  },
+  "fx.phaser.sync": {
+    "before": {
+      "description": "Phaser sync.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Locks the phaser sweep to the engine clock instead of its free rate.",
+      "tip": "Select a division after enabling sync and compare several complete bars."
+    }
+  },
+  "fx.phaser.division": {
+    "before": {
+      "description": "Phaser division.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Chooses the musical duration of the synchronized phaser cycle.",
+      "tip": "This setting controls sweep speed only when Phaser sync is enabled."
+    }
+  },
+  "fx.phaser.depth": {
+    "before": {
+      "description": "Phaser depth.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets how far the phaser sweeps its filter frequencies.",
+      "tip": "Begin with moderate depth so the dry note stays recognizable."
+    }
+  },
+  "fx.phaser.feedback": {
+    "before": {
+      "description": "Phaser feedback.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Feeds part of the phaser output back into its stage network.",
+      "tip": "Raise slowly; feedback emphasizes the moving peaks."
+    }
+  },
+  "fx.phaser.spread": {
+    "before": {
+      "description": "Phaser spread.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Offsets the stereo phaser sweep phases.",
+      "tip": "A larger spread widens the motion; compare with a narrow setting."
+    }
+  },
+  "fx.phaser.quadrature": {
+    "before": {
+      "description": "Phaser quadrature.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables the phaser stereo quadrature phase relationship.",
+      "tip": "Compare with the switch off while holding the same chord."
+    }
+  },
+  "fx.phaser.mix": {
+    "before": {
+      "description": "Phaser mix.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Blends the Phaser processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it."
+    }
+  },
+  "fx.delay.enabled": {
+    "before": {
+      "description": "Delay enabled.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables Delay through a smoothed transition.",
+      "tip": "Compare Delay at matched level; existing stored tails can continue after disabling a time-based effect."
+    }
+  },
+  "fx.delay.mode": {
+    "before": {
+      "description": "Delay character.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Selects Tape, BBD or Digital delay character and retiming behavior.",
+      "tip": "Tape retiming bends pitch; BBD and Digital crossfade stationary read heads."
+    }
+  },
+  "fx.delay.time": {
+    "before": {
+      "description": "Delay time.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the free delay time when delay sync is disabled.",
+      "tip": "Use tempo sync when repeats must follow the musical grid."
+    }
+  },
+  "fx.delay.sync": {
+    "before": {
+      "description": "Delay sync.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Makes the delay time follow the clock and selected division.",
+      "tip": "Turn sync off before editing free milliseconds."
+    }
+  },
+  "fx.delay.division": {
+    "before": {
+      "description": "Delay division.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Selects the repeat interval as a musical clock division.",
+      "tip": "Triplet divisions create a different relationship to a straight sixteenth pattern."
+    }
+  },
+  "fx.delay.feedback": {
+    "before": {
+      "description": "Delay feedback.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Returns delayed signal to the bounded nonlinear feedback loop.",
+      "tip": "Values above unity can sustain oscillation; reduce feedback or use All notes off to stop it."
+    }
+  },
+  "fx.delay.pingpong": {
+    "before": {
+      "description": "Delay ping-pong.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Alternates delayed repeats between the stereo channels.",
+      "tip": "Use a stereo monitoring path to judge the left-right movement."
+    }
+  },
+  "fx.delay.highpass": {
+    "before": {
+      "description": "Delay loop high-pass.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Removes low frequencies from the delay feedback loop.",
+      "tip": "Raise it to keep repeating bass energy from accumulating."
+    }
+  },
+  "fx.delay.lowpass": {
+    "before": {
+      "description": "Delay loop low-pass.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Removes high frequencies from the delay feedback loop.",
+      "tip": "Lower it for progressively darker repeats."
+    }
+  },
+  "fx.delay.duck": {
+    "before": {
+      "description": "Delay ducking.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Reduces the delayed signal while the incoming sound is active.",
+      "tip": "Add ducking to keep fresh attacks clear without removing the later repeats."
+    }
+  },
+  "fx.delay.mix": {
+    "before": {
+      "description": "Delay mix.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Blends the Delay processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it."
+    }
+  },
+  "fx.reverb.enabled": {
+    "before": {
+      "description": "Reverb enabled.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables Reverb through a smoothed transition.",
+      "tip": "Compare Reverb at matched level; existing stored tails can continue after disabling a time-based effect."
+    }
+  },
+  "fx.reverb.mode": {
+    "before": {
+      "description": "Reverb character.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Chooses Spring, Plate or Hall reverb topology.",
+      "tip": "Compare each on a short dry note before adjusting its decay."
+    }
+  },
+  "fx.reverb.springs": {
+    "before": {
+      "description": "Reverb spring count.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Selects the number of dispersive arms in Spring mode.",
+      "tip": "This choice affects Spring; choose that character before comparing it."
+    }
+  },
+  "fx.reverb.size": {
+    "before": {
+      "description": "Reverb size / tension.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Changes the reverb geometry or the spring tension character.",
+      "tip": "Listen to the density and color as well as the apparent room size."
+    }
+  },
+  "fx.reverb.decay": {
+    "before": {
+      "description": "Reverb decay.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets how long the reverb energy takes to decay.",
+      "tip": "Check the final tail after Stop before recording the next phrase."
+    }
+  },
+  "fx.reverb.predelay": {
+    "before": {
+      "description": "Reverb pre-delay.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Delays the reverb onset relative to the dry sound.",
+      "tip": "A short gap can separate the original attack from the diffuse tail."
+    }
+  },
+  "fx.reverb.damping": {
+    "before": {
+      "description": "Reverb damping.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Controls high-frequency loss inside the reverberating network.",
+      "tip": "Use more damping for a darker tail that leaves room for bright notes."
+    }
+  },
+  "fx.reverb.width": {
+    "before": {
+      "description": "Reverb width.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the stereo width of the reverberated signal.",
+      "tip": "Compare a wide tail in mono before saving a performance sound."
+    }
+  },
+  "fx.reverb.mix": {
+    "before": {
+      "description": "Reverb mix.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Blends the Reverb processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it."
+    }
+  },
+  "fx.eq.enabled": {
+    "before": {
+      "description": "EQ enabled.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables EQ through a smoothed transition.",
+      "tip": "Compare EQ at matched level; existing stored tails can continue after disabling a time-based effect."
+    }
+  },
+  "fx.eq.low": {
+    "before": {
+      "description": "EQ low shelf.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Boosts or cuts the low-frequency shelf.",
+      "tip": "Cut overlapping bass energy before compensating with extra treble."
+    }
+  },
+  "fx.eq.midfreq": {
+    "before": {
+      "description": "EQ mid frequency.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the center frequency of the mid-band EQ.",
+      "tip": "Sweep the frequency with a modest cut to locate an unwanted resonance."
+    }
+  },
+  "fx.eq.mid": {
+    "before": {
+      "description": "EQ mid gain.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Boosts or cuts the EQ mid band at its selected frequency.",
+      "tip": "Match output loudness when comparing a boost."
+    }
+  },
+  "fx.eq.high": {
+    "before": {
+      "description": "EQ high shelf.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Boosts or cuts the high-frequency shelf.",
+      "tip": "Use a small lift for air and compare against excessive hiss."
+    }
+  },
+  "fx.eq.highpass": {
+    "before": {
+      "description": "EQ high-pass.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Removes frequencies below the output EQ high-pass cutoff.",
+      "tip": "Raise it gently when low-frequency material has no role in the arrangement."
+    }
+  },
+  "fx.eq.lowpass": {
+    "before": {
+      "description": "EQ low-pass.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Removes frequencies above the output EQ low-pass cutoff.",
+      "tip": "Use it to soften a bright chain after the other effects."
+    }
+  },
+  "fx.eq.mix": {
+    "before": {
+      "description": "EQ mix.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Blends the EQ processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it."
+    }
+  },
+  "fx.comp.enabled": {
+    "before": {
+      "description": "Comp enabled.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Enables Comp through a smoothed transition.",
+      "tip": "Compare Comp at matched level; existing stored tails can continue after disabling a time-based effect."
+    }
+  },
+  "fx.comp.threshold": {
+    "before": {
+      "description": "Comp threshold.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the level above which the stereo-linked compressor reduces gain.",
+      "tip": "Lower the threshold until compression becomes audible, then ease it back."
+    }
+  },
+  "fx.comp.ratio": {
+    "before": {
+      "description": "Comp ratio.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets the strength of gain reduction above the compressor threshold.",
+      "tip": "Use a gentle ratio for level control before trying a stronger effect."
+    }
+  },
+  "fx.comp.attack": {
+    "before": {
+      "description": "Comp attack.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets how quickly compressor gain reduction responds to rising level.",
+      "tip": "A slower attack preserves more of the initial transient."
+    }
+  },
+  "fx.comp.release": {
+    "before": {
+      "description": "Comp release.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Sets how quickly compressor gain reduction recovers after a peak.",
+      "tip": "Listen for unwanted pumping between notes."
+    }
+  },
+  "fx.comp.makeup": {
+    "before": {
+      "description": "Comp makeup.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Adds output gain after compression.",
+      "tip": "Match the bypass loudness so extra level does not bias the comparison."
+    }
+  },
+  "fx.comp.mix": {
+    "before": {
+      "description": "Comp mix.",
+      "tip": "Changes are smoothed in the portable engine."
+    },
+    "after": {
+      "description": "Blends the Comp processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it."
+    }
+  }
+}

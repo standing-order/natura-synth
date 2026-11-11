@@ -67,3 +67,11 @@ The --fx INDEX option loads one of ten portable effects fixtures. --stop-at SECO
 Device-clock regression coverage rejects positive but stale output anchors, verifies a bounded context fallback and preserves already-announced timestamps through large observation outliers. MIDI input selection is idempotent for the connected ID. These are I/O correlation and receiver lifecycle tests; they do not replace physical MIDI or the M1 check.
 
 CI separates native, functional/parity and soak jobs. Download effects-native-results, effects-results and effects-soak-results to collect the complete report. The fresh soak job keeps the same 600-second, 48 kHz High, eight-voice full-FX fixture, default output buffer and engine-clock policy. Its report includes a fixed eight-event watchdog history: kind 1 is a between-callback discontinuity, kind 2 a host-frame change inside a callback. A repeated frame followed by catch-up still counts two errors. Event-history objects are requested outside process().
+
+## M9 guides and PWA
+
+`npm run build` regenerates params/tokens/help, builds Vite, then emits a SHA-256 offline manifest and service worker. Every help page, seven PDFs, all 64 factory sounds, fonts, workers and both WASM binaries must exist. Do not package a new worker from partial output. `npm run docs:check` checks all 230 parameter descriptions/tips, the 64-preset guide, current PDF/source hashes and required page lengths. It is part of CI.
+
+PDFs are committed release artifacts. Reauthor with the permissive bundled ReportLab/pypdf runtime and existing OFL fonts as described in tools/docs/README.md, then render every page with Poppler. Vercel and ordinary CI need no Python document libraries. `node tools/render-documentation.mjs` validates the eight recipe documents through the native engine and creates the M9 listening archive. `node tools/parity-library.mjs` compares both document canonicalization and every guide WAV with the standalone WASM engine.
+
+Use a production preview (`npm exec vite preview -- --config web/vite.config.ts --port 5174`) for offline testing. A development Vite server has no release service worker. After a release update, save, close every Natura window and reopen; this is deliberate lifecycle behavior, not a stalled build.

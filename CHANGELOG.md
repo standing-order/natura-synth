@@ -1,5 +1,28 @@
 # Changelog
 
+Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
+
+## [0.9.0] - 2026-11-11 - Docs and offline preview
+
+### Added
+
+- Searchable built-in help and seven Markdown/PDF guides: Quick Start, User Manual with all 230 parameters, Sound Design, Groove, all 64 presets, MIDI chart and Tester Guide.
+- Eight original native sound-design recipe renders and downloadable source presets.
+- Installable PWA with a verified static cache, disconnected playback/help/files/benchmark, cache repair and updates that wait for all sessions to close.
+- Settings for measured base/output latency, device rate and capability-based audio input/output selection, silent offline CPU observations and privacy-conscious Copy system info.
+- IndexedDB display-preference storage with migration and a startup mirror.
+
+### Changed
+
+- Replace 58 placeholder effect descriptions/tips with practical text in the single parameter source. Preserve every sound identity/range/default and all non-prose metadata.
+- Extend native/WASM parity and browser coverage to guide recipes, failed installs, cache eviction/repair and safe worker updates.
+- Keep final visual design, M1 reference and physical-device/listening approval open.
+
+### Fixed
+
+- Load with pattern restores the demo's sequencer-enable state; ordinary sound loading still keeps the active rhythm.
+- Guide selector labels and Escape handling remain usable inside the Help dialog.
+
 ## [0.1.0] performance follow-up · 2026-11-08
 
 - Silent eight-patch worker benchmark, cancellation/retry and downloadable reports with exact engine hashes.

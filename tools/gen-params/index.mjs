@@ -1,13 +1,14 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const source = JSON.parse(readFileSync('params/parameters.json', 'utf8'));
 const params = source.parameters;
+mkdirSync('web/src/generated',{recursive:true});writeFileSync('web/src/generated/schema.ts','// Generated. Do not edit.\nexport const parameterSchemaVersion = '+source.schemaVersion+';\n');
 const groups = source.groupOrder;
 if (!Array.isArray(groups) || new Set(groups).size !== groups.length || params.some(p=>!groups.includes(p.group))) throw Error('Invalid parameter group order');
 const ids = new Set();
 for (const p of params) {
   if (ids.has(p.id) || !/^[a-z][a-z0-9.]+$/.test(p.id)) throw Error('Invalid or duplicate ID: ' + p.id);
   ids.add(p.id);
-  if (!p.description || !p.tip || p.shortName.length > 8 || !p.name || !p.displayFormat ||
+  if (typeof p.description!=='string' || !p.description.trim() || typeof p.tip!=='string' || !p.tip.trim() || p.shortName.length > 8 || !p.name || !p.displayFormat ||
       !(p.min < p.max) || p.default < p.min || p.default > p.max ||
       !Number.isFinite(p.default) || !(p.skew > 0) || p.smoothingMs < 5 || p.smoothingMs > 20 ||
       typeof p.automatable !== 'boolean' || typeof p.learnable !== 'boolean' || typeof p.mutation?.enabled !== 'boolean' || (p.options&&p.options.some(o=>!Number.isFinite(o.value)||!o.label))) throw Error('Invalid metadata: ' + p.id);
@@ -83,7 +84,15 @@ inline constexpr unsigned index(Param p) { return static_cast<unsigned>(p); }
 inline constexpr const Parameter& definition(Param p) { return parameters[index(p)]; }
 }
 `);
-save('docs/PARAMETERS.md', '# Parameter reference\n\nGenerated from params/parameters.json. Only implemented controls are exposed. Group order follows the signal flow; shipped IDs remain stable.\n\n| ID | Name | Range | Default | Description and tip |\n| --- | --- | --- | --- | --- |\n' + params.map(p => `| ${p.id} | ${p.name} | ${p.min} to ${p.max} ${p.unit} | ${p.default} | ${p.description} ${p.tip} |`).join('\n') + '\n');
+const ordered=groups.flatMap(group=>params.filter(p=>p.group===group));
+let reference='# Parameter reference\n\nGenerated from params/parameters.json. Every implemented parameter has a name, stored range, default, description and tip. Choice labels include their stored values.\n\n';
+for(const [i,p] of ordered.entries()){
+  if(i&&i%7===0)reference+='\n<!-- page -->\n\n';
+  reference+='### '+p.name+' · '+p.id+'\n\n'+p.group+' | Range: '+p.min+' to '+p.max+(p.unit?' '+p.unit:'')+' | Default: '+p.default+(p.unit?' '+p.unit:'')+'.\n\n'+p.description+'\n\nTip: '+p.tip+'\n\n';
+  if(p.options)reference+='Choices: '+p.options.map(o=>o.value+' = '+o.label).join('; ')+'.\n\n';
+}
+save('docs/PARAMETERS.md',reference.trimEnd()+'\n');
+
 const fx=source.effects;
 if(fx){
   if(fx.modules.length!==7||fx.movable!==5||fx.modules.some(m=>m.parameters.some(id=>!ids.has(id))))throw Error('Invalid effects metadata');

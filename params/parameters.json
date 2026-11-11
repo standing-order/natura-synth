@@ -98,28 +98,28 @@
         "span": 0.18
       },
       "description": "Selects oscillator footage; each step changes one octave.",
-      "tip": "8\u2032 follows the played note without an octave shift.",
+      "tip": "8′ follows the played note without an octave shift.",
       "kind": "choice",
       "options": [
         {
           "value": 0,
-          "label": "32\u2032"
+          "label": "32′"
         },
         {
           "value": 1,
-          "label": "16\u2032"
+          "label": "16′"
         },
         {
           "value": 2,
-          "label": "8\u2032"
+          "label": "8′"
         },
         {
           "value": 3,
-          "label": "4\u2032"
+          "label": "4′"
         },
         {
           "value": 4,
-          "label": "2\u2032"
+          "label": "2′"
         }
       ],
       "modulatable": false,
@@ -216,28 +216,28 @@
         "span": 0.18
       },
       "description": "Selects oscillator footage; each step changes one octave.",
-      "tip": "8\u2032 follows the played note without an octave shift.",
+      "tip": "8′ follows the played note without an octave shift.",
       "kind": "choice",
       "options": [
         {
           "value": 0,
-          "label": "32\u2032"
+          "label": "32′"
         },
         {
           "value": 1,
-          "label": "16\u2032"
+          "label": "16′"
         },
         {
           "value": 2,
-          "label": "8\u2032"
+          "label": "8′"
         },
         {
           "value": 3,
-          "label": "4\u2032"
+          "label": "4′"
         },
         {
           "value": 4,
-          "label": "2\u2032"
+          "label": "2′"
         }
       ],
       "modulatable": false,
@@ -368,23 +368,23 @@
       "options": [
         {
           "value": 0,
-          "label": "32\u2032"
+          "label": "32′"
         },
         {
           "value": 1,
-          "label": "16\u2032"
+          "label": "16′"
         },
         {
           "value": 2,
-          "label": "8\u2032"
+          "label": "8′"
         },
         {
           "value": 3,
-          "label": "4\u2032"
+          "label": "4′"
         },
         {
           "value": 4,
-          "label": "2\u2032"
+          "label": "2′"
         },
         {
           "value": 5,
@@ -2277,15 +2277,15 @@
       "options": [
         {
           "value": 0,
-          "label": "Eco \u00b7 2x"
+          "label": "Eco · 2x"
         },
         {
           "value": 1,
-          "label": "High \u00b7 4x"
+          "label": "High · 4x"
         },
         {
           "value": 2,
-          "label": "Ultra \u00b7 8x"
+          "label": "Ultra · 8x"
         }
       ],
       "modulatable": false,
@@ -5500,8 +5500,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "FX Bypass.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Fades new input around the effects rack while existing delay and reverb tails finish.",
+      "tip": "Compare the chain at matched loudness; use POWER or All notes off to end a runaway tail.",
       "group": "FX Rack",
       "modulatable": false,
       "modScope": "global",
@@ -5525,8 +5525,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Drive enabled.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables Drive through a smoothed transition.",
+      "tip": "Compare Drive at matched level; existing stored tails can continue after disabling a time-based effect.",
       "group": "FX Drive",
       "modulatable": false,
       "modScope": "global",
@@ -5550,8 +5550,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Drive character.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Selects the Tube, Transistor, Tape or Fuzz nonlinear drive character.",
+      "tip": "Choose a character first, then set Amount and match the output level.",
       "group": "FX Drive",
       "modulatable": false,
       "modScope": "global",
@@ -5598,8 +5598,8 @@
         ],
         "span": 0.18
       },
-      "description": "Drive amount.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Raises the signal driven into the oversampled nonlinear stage.",
+      "tip": "Use small amounts for body and larger amounts for pronounced saturation.",
       "group": "FX Drive",
       "modulatable": true,
       "modScope": "global",
@@ -5628,8 +5628,8 @@
         ],
         "span": 0.18
       },
-      "description": "Drive tone.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Shapes the brightness of the driven signal.",
+      "tip": "Darken the tone if additional harmonics mask the fundamental.",
       "group": "FX Drive",
       "modulatable": true,
       "modScope": "global",
@@ -5658,8 +5658,8 @@
         ],
         "span": 0.18
       },
-      "description": "Drive mix.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Blends the Drive processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it.",
       "group": "FX Drive",
       "modulatable": true,
       "modScope": "global",
@@ -5688,8 +5688,8 @@
         ],
         "span": 0.18
       },
-      "description": "Drive output.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Trims the level leaving Drive after its automatic gain compensation.",
+      "tip": "Match bypass loudness before judging the added color.",
       "group": "FX Drive",
       "modulatable": true,
       "modScope": "global",
@@ -5713,8 +5713,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Ensemble enabled.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables Ensemble through a smoothed transition.",
+      "tip": "Compare Ensemble at matched level; existing stored tails can continue after disabling a time-based effect.",
       "group": "FX Ensemble",
       "modulatable": false,
       "modScope": "global",
@@ -5738,8 +5738,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Ensemble character.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Selects the chorus or three-phase Strings ensemble character.",
+      "tip": "Use Strings for a broad sustained texture and compare it on a held chord.",
       "group": "FX Ensemble",
       "modulatable": false,
       "modScope": "global",
@@ -5782,8 +5782,8 @@
         ],
         "span": 0.18
       },
-      "description": "Ensemble rate.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the speed of the ensemble delay modulation.",
+      "tip": "Slow rates give a broad drift; fast rates make the movement more obvious.",
       "group": "FX Ensemble",
       "modulatable": true,
       "modScope": "global",
@@ -5813,8 +5813,8 @@
         ],
         "span": 0.18
       },
-      "description": "Ensemble depth.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the excursion of the ensemble modulated delay lines.",
+      "tip": "Reduce depth if the pitch movement obscures the chord.",
       "group": "FX Ensemble",
       "modulatable": true,
       "modScope": "global",
@@ -5843,8 +5843,8 @@
         ],
         "span": 0.18
       },
-      "description": "Ensemble width.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the stereo spread of the ensemble voices.",
+      "tip": "Check the sound in mono when using a wide setting.",
       "group": "FX Ensemble",
       "modulatable": true,
       "modScope": "global",
@@ -5873,8 +5873,8 @@
         ],
         "span": 0.18
       },
-      "description": "Ensemble mix.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Blends the Ensemble processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it.",
       "group": "FX Ensemble",
       "modulatable": true,
       "modScope": "global",
@@ -5898,8 +5898,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Phaser enabled.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables Phaser through a smoothed transition.",
+      "tip": "Compare Phaser at matched level; existing stored tails can continue after disabling a time-based effect.",
       "group": "FX Phaser",
       "modulatable": false,
       "modScope": "global",
@@ -5923,8 +5923,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Phaser stages.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Selects how many all-pass stages produce the phaser notches.",
+      "tip": "More stages give a denser set of moving cancellations.",
       "group": "FX Phaser",
       "modulatable": false,
       "modScope": "global",
@@ -5967,8 +5967,8 @@
         ],
         "span": 0.18
       },
-      "description": "Phaser rate.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the phaser sweep speed when tempo sync is off.",
+      "tip": "Use a slow sweep to hear the full motion across a sustained note.",
       "group": "FX Phaser",
       "modulatable": true,
       "modScope": "global",
@@ -5993,8 +5993,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Phaser sync.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Locks the phaser sweep to the engine clock instead of its free rate.",
+      "tip": "Select a division after enabling sync and compare several complete bars.",
       "group": "FX Phaser",
       "modulatable": false,
       "modScope": "global",
@@ -6018,8 +6018,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Phaser division.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Chooses the musical duration of the synchronized phaser cycle.",
+      "tip": "This setting controls sweep speed only when Phaser sync is enabled.",
       "group": "FX Phaser",
       "modulatable": false,
       "modScope": "global",
@@ -6086,8 +6086,8 @@
         ],
         "span": 0.18
       },
-      "description": "Phaser depth.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets how far the phaser sweeps its filter frequencies.",
+      "tip": "Begin with moderate depth so the dry note stays recognizable.",
       "group": "FX Phaser",
       "modulatable": true,
       "modScope": "global",
@@ -6116,8 +6116,8 @@
         ],
         "span": 0.18
       },
-      "description": "Phaser feedback.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Feeds part of the phaser output back into its stage network.",
+      "tip": "Raise slowly; feedback emphasizes the moving peaks.",
       "group": "FX Phaser",
       "modulatable": true,
       "modScope": "global",
@@ -6146,8 +6146,8 @@
         ],
         "span": 0.18
       },
-      "description": "Phaser spread.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Offsets the stereo phaser sweep phases.",
+      "tip": "A larger spread widens the motion; compare with a narrow setting.",
       "group": "FX Phaser",
       "modulatable": true,
       "modScope": "global",
@@ -6171,8 +6171,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Phaser quadrature.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables the phaser stereo quadrature phase relationship.",
+      "tip": "Compare with the switch off while holding the same chord.",
       "group": "FX Phaser",
       "modulatable": false,
       "modScope": "global",
@@ -6201,8 +6201,8 @@
         ],
         "span": 0.18
       },
-      "description": "Phaser mix.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Blends the Phaser processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it.",
       "group": "FX Phaser",
       "modulatable": true,
       "modScope": "global",
@@ -6226,8 +6226,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Delay enabled.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables Delay through a smoothed transition.",
+      "tip": "Compare Delay at matched level; existing stored tails can continue after disabling a time-based effect.",
       "group": "FX Delay",
       "modulatable": false,
       "modScope": "global",
@@ -6251,8 +6251,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Delay character.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Selects Tape, BBD or Digital delay character and retiming behavior.",
+      "tip": "Tape retiming bends pitch; BBD and Digital crossfade stationary read heads.",
       "group": "FX Delay",
       "modulatable": false,
       "modScope": "global",
@@ -6295,8 +6295,8 @@
         ],
         "span": 0.18
       },
-      "description": "Delay time.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the free delay time when delay sync is disabled.",
+      "tip": "Use tempo sync when repeats must follow the musical grid.",
       "group": "FX Delay",
       "modulatable": true,
       "modScope": "global",
@@ -6321,8 +6321,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Delay sync.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Makes the delay time follow the clock and selected division.",
+      "tip": "Turn sync off before editing free milliseconds.",
       "group": "FX Delay",
       "modulatable": false,
       "modScope": "global",
@@ -6346,8 +6346,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Delay division.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Selects the repeat interval as a musical clock division.",
+      "tip": "Triplet divisions create a different relationship to a straight sixteenth pattern.",
       "group": "FX Delay",
       "modulatable": false,
       "modScope": "global",
@@ -6414,8 +6414,8 @@
         ],
         "span": 0.18
       },
-      "description": "Delay feedback.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Returns delayed signal to the bounded nonlinear feedback loop.",
+      "tip": "Values above unity can sustain oscillation; reduce feedback or use All notes off to stop it.",
       "group": "FX Delay",
       "modulatable": true,
       "modScope": "global",
@@ -6439,8 +6439,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Delay ping-pong.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Alternates delayed repeats between the stereo channels.",
+      "tip": "Use a stereo monitoring path to judge the left-right movement.",
       "group": "FX Delay",
       "modulatable": false,
       "modScope": "global",
@@ -6469,8 +6469,8 @@
         ],
         "span": 0.18
       },
-      "description": "Delay loop high-pass.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Removes low frequencies from the delay feedback loop.",
+      "tip": "Raise it to keep repeating bass energy from accumulating.",
       "group": "FX Delay",
       "modulatable": true,
       "modScope": "global",
@@ -6500,8 +6500,8 @@
         ],
         "span": 0.18
       },
-      "description": "Delay loop low-pass.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Removes high frequencies from the delay feedback loop.",
+      "tip": "Lower it for progressively darker repeats.",
       "group": "FX Delay",
       "modulatable": true,
       "modScope": "global",
@@ -6531,8 +6531,8 @@
         ],
         "span": 0.18
       },
-      "description": "Delay ducking.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Reduces the delayed signal while the incoming sound is active.",
+      "tip": "Add ducking to keep fresh attacks clear without removing the later repeats.",
       "group": "FX Delay",
       "modulatable": true,
       "modScope": "global",
@@ -6561,8 +6561,8 @@
         ],
         "span": 0.18
       },
-      "description": "Delay mix.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Blends the Delay processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it.",
       "group": "FX Delay",
       "modulatable": true,
       "modScope": "global",
@@ -6586,8 +6586,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Reverb enabled.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables Reverb through a smoothed transition.",
+      "tip": "Compare Reverb at matched level; existing stored tails can continue after disabling a time-based effect.",
       "group": "FX Reverb",
       "modulatable": false,
       "modScope": "global",
@@ -6611,8 +6611,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Reverb character.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Chooses Spring, Plate or Hall reverb topology.",
+      "tip": "Compare each on a short dry note before adjusting its decay.",
       "group": "FX Reverb",
       "modulatable": false,
       "modScope": "global",
@@ -6650,8 +6650,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Reverb spring count.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Selects the number of dispersive arms in Spring mode.",
+      "tip": "This choice affects Spring; choose that character before comparing it.",
       "group": "FX Reverb",
       "modulatable": false,
       "modScope": "global",
@@ -6690,8 +6690,8 @@
         ],
         "span": 0.18
       },
-      "description": "Reverb size / tension.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Changes the reverb geometry or the spring tension character.",
+      "tip": "Listen to the density and color as well as the apparent room size.",
       "group": "FX Reverb",
       "modulatable": true,
       "modScope": "global",
@@ -6720,8 +6720,8 @@
         ],
         "span": 0.18
       },
-      "description": "Reverb decay.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets how long the reverb energy takes to decay.",
+      "tip": "Check the final tail after Stop before recording the next phrase.",
       "group": "FX Reverb",
       "modulatable": true,
       "modScope": "global",
@@ -6751,8 +6751,8 @@
         ],
         "span": 0.18
       },
-      "description": "Reverb pre-delay.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Delays the reverb onset relative to the dry sound.",
+      "tip": "A short gap can separate the original attack from the diffuse tail.",
       "group": "FX Reverb",
       "modulatable": true,
       "modScope": "global",
@@ -6781,8 +6781,8 @@
         ],
         "span": 0.18
       },
-      "description": "Reverb damping.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Controls high-frequency loss inside the reverberating network.",
+      "tip": "Use more damping for a darker tail that leaves room for bright notes.",
       "group": "FX Reverb",
       "modulatable": true,
       "modScope": "global",
@@ -6811,8 +6811,8 @@
         ],
         "span": 0.18
       },
-      "description": "Reverb width.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the stereo width of the reverberated signal.",
+      "tip": "Compare a wide tail in mono before saving a performance sound.",
       "group": "FX Reverb",
       "modulatable": true,
       "modScope": "global",
@@ -6841,8 +6841,8 @@
         ],
         "span": 0.18
       },
-      "description": "Reverb mix.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Blends the Reverb processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it.",
       "group": "FX Reverb",
       "modulatable": true,
       "modScope": "global",
@@ -6866,8 +6866,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "EQ enabled.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables EQ through a smoothed transition.",
+      "tip": "Compare EQ at matched level; existing stored tails can continue after disabling a time-based effect.",
       "group": "FX EQ",
       "modulatable": false,
       "modScope": "global",
@@ -6896,8 +6896,8 @@
         ],
         "span": 0.18
       },
-      "description": "EQ low shelf.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Boosts or cuts the low-frequency shelf.",
+      "tip": "Cut overlapping bass energy before compensating with extra treble.",
       "group": "FX EQ",
       "modulatable": true,
       "modScope": "global",
@@ -6926,8 +6926,8 @@
         ],
         "span": 0.18
       },
-      "description": "EQ mid frequency.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the center frequency of the mid-band EQ.",
+      "tip": "Sweep the frequency with a modest cut to locate an unwanted resonance.",
       "group": "FX EQ",
       "modulatable": true,
       "modScope": "global",
@@ -6957,8 +6957,8 @@
         ],
         "span": 0.18
       },
-      "description": "EQ mid gain.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Boosts or cuts the EQ mid band at its selected frequency.",
+      "tip": "Match output loudness when comparing a boost.",
       "group": "FX EQ",
       "modulatable": true,
       "modScope": "global",
@@ -6987,8 +6987,8 @@
         ],
         "span": 0.18
       },
-      "description": "EQ high shelf.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Boosts or cuts the high-frequency shelf.",
+      "tip": "Use a small lift for air and compare against excessive hiss.",
       "group": "FX EQ",
       "modulatable": true,
       "modScope": "global",
@@ -7017,8 +7017,8 @@
         ],
         "span": 0.18
       },
-      "description": "EQ high-pass.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Removes frequencies below the output EQ high-pass cutoff.",
+      "tip": "Raise it gently when low-frequency material has no role in the arrangement.",
       "group": "FX EQ",
       "modulatable": true,
       "modScope": "global",
@@ -7048,8 +7048,8 @@
         ],
         "span": 0.18
       },
-      "description": "EQ low-pass.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Removes frequencies above the output EQ low-pass cutoff.",
+      "tip": "Use it to soften a bright chain after the other effects.",
       "group": "FX EQ",
       "modulatable": true,
       "modScope": "global",
@@ -7079,8 +7079,8 @@
         ],
         "span": 0.18
       },
-      "description": "EQ mix.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Blends the EQ processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it.",
       "group": "FX EQ",
       "modulatable": true,
       "modScope": "global",
@@ -7104,8 +7104,8 @@
         "enabled": false,
         "group": 5
       },
-      "description": "Comp enabled.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Enables Comp through a smoothed transition.",
+      "tip": "Compare Comp at matched level; existing stored tails can continue after disabling a time-based effect.",
       "group": "FX Comp",
       "modulatable": false,
       "modScope": "global",
@@ -7134,8 +7134,8 @@
         ],
         "span": 0.18
       },
-      "description": "Comp threshold.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the level above which the stereo-linked compressor reduces gain.",
+      "tip": "Lower the threshold until compression becomes audible, then ease it back.",
       "group": "FX Comp",
       "modulatable": true,
       "modScope": "global",
@@ -7164,8 +7164,8 @@
         ],
         "span": 0.18
       },
-      "description": "Comp ratio.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets the strength of gain reduction above the compressor threshold.",
+      "tip": "Use a gentle ratio for level control before trying a stronger effect.",
       "group": "FX Comp",
       "modulatable": true,
       "modScope": "global",
@@ -7194,8 +7194,8 @@
         ],
         "span": 0.18
       },
-      "description": "Comp attack.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets how quickly compressor gain reduction responds to rising level.",
+      "tip": "A slower attack preserves more of the initial transient.",
       "group": "FX Comp",
       "modulatable": true,
       "modScope": "global",
@@ -7225,8 +7225,8 @@
         ],
         "span": 0.18
       },
-      "description": "Comp release.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Sets how quickly compressor gain reduction recovers after a peak.",
+      "tip": "Listen for unwanted pumping between notes.",
       "group": "FX Comp",
       "modulatable": true,
       "modScope": "global",
@@ -7256,8 +7256,8 @@
         ],
         "span": 0.18
       },
-      "description": "Comp makeup.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Adds output gain after compression.",
+      "tip": "Match the bypass loudness so extra level does not bias the comparison.",
       "group": "FX Comp",
       "modulatable": true,
       "modScope": "global",
@@ -7286,8 +7286,8 @@
         ],
         "span": 0.18
       },
-      "description": "Comp mix.",
-      "tip": "Changes are smoothed in the portable engine.",
+      "description": "Blends the Comp processed signal with its input.",
+      "tip": "Start with a low wet mix and compare the full phrase before increasing it.",
       "group": "FX Comp",
       "modulatable": true,
       "modScope": "global",

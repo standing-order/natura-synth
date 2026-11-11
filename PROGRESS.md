@@ -1,5 +1,17 @@
 # Natura Synth progress
 
+## Milestone 9 · Docs and polish · In verification
+
+Version **0.9.0**, branch `codex/m9-docs-offline`. Authorized by the owner's “yep sounds good let's continue.” Reread SPEC 2/8/10/11/12. Phase 1 only; visual design remains deferred and normal preview URLs have no design query.
+
+Built: seven Markdown guides with searchable in-app HTML help and token-styled PDFs; generated full parameter and factory references; 58 reviewed FX prose replacements; eight exact sound-design recipe files and C++ PCM24 listening renders; verified PWA offline installation/repair and noninterrupting updates; measured latency, input/output capabilities, offline CPU and opt-in system info; IndexedDB display preferences with startup migration/recovery. The inherited Load with pattern silent-demo bug is corrected in C++; no DSP/scheduler algorithm changes.
+
+Current local checks: 230/230 parameter entries, 64/64 preset entries and seven current PDFs, **105 pages total** (2 / 62 / 15 / 10 / 14 / 1 / 1). Native M9 regressions pass **1,542,059 assertions / 2 cases**. Type checking has zero errors/warnings; 36 unit tests and 120 license checks pass. The first failed browser attempts and all traces remain in ignored .tools/m9-docs-first/second; label/worker-fixture defects and silent-demo behavior were corrected with the assertions retained. Final exact-source full browser/CI/parity/clock gates and deployment remain pending.
+
+### Deferred
+
+Inherited M1 and low-end reference hardware, previous UI CPU budget misses, physical output/MIDI/MPE/clock-loopback, full authenticated hosted interaction automation, installed-app OS integration/screen-reader review, Scala/MTS prerequisites, final visual approval, every factory sound's individual listening approval and final groove review remain open. Retain previous Linux virtual-output failures separately from the owner-selected headless engine-clock gate. No Phase 2 work. Do not mark complete before the final gates, deployed preview, rendered artifacts and measured report exist.
+
 ## Milestone 8 · Presets, projects and Natural Selection · Engineering review; reference checks open
 
 Version **0.8.0**, branch `codex/m8-presets-selection`. The owner authorized continuation and deferred visual design. The normal preview has **no experimental design query**. [Private preview](https://natura-synth-git-codex-m8-presets-selection-campus-chaos.vercel.app/) · [branch checks](https://github.com/standing-order/natura-synth/actions?query=branch%3Acodex%2Fm8-presets-selection).

@@ -23,3 +23,11 @@ GitHub Actions runs complete Foundation verification. The Vercel Git integration
 Vercel automatically assigned the project's first deployment to production despite its preview build. That initial deployment was removed after an explicit preview replacement was verified. The project retains Vercel Authentication protection. Use an explicit preview environment, and inspect the returned environment before reporting a link.
 
 For authenticated browser checks, use vercel curl to obtain a temporary automation cookie and keep it in ignored .tools/ files. PREVIEW_STORAGE_STATE can point Playwright at an ignored storage state; never commit that file. Ordinary visits still require the owner's Vercel sign-in.
+
+## M9 offline release behavior
+
+Deploy the complete build, including `sw.js`, `offline-manifest.json`, `manifest.webmanifest`, icons and `help/`. Retain the existing COOP/COEP headers. The worker copies original verified responses so offline navigation keeps cross-origin isolation. Its manifest changes with release bytes. Auth redirects and opaque/hash-mismatched responses fail installation and remove the partial cache; do not cache the Vercel sign-in page.
+
+A private preview requires a normal online sign-in on its first visit. Ready offline applies to the same address, browser and profile's local copy; a new deployment origin needs another complete download. This feature does not modify site access settings or authorize preview-bypass credentials. Continue normal CLI deployment/metadata checks only. Full authenticated hosted interaction automation remains open.
+
+An updated worker waits for every existing Natura client to close. Tell testers to save their project and recording, turn POWER off, close all app/tab windows and reopen. Never force a reload in a playing session. Settings > Repair offline files re-downloads missing cached assets with exact release-hash checks; it preserves projects. Browser/library ZIP exports remain essential because site storage may be cleared or evicted. Every preview deployment gets a CHANGELOG entry; keep failed CI/output observations in the engineering evidence.
