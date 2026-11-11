@@ -1,5 +1,76 @@
 # Human listening review
 
+## Milestone 8 · Factory bank needs individual listening review
+
+The owner authorized M8 continuation and deferred visual design. No individual factory-preset approval is inferred from earlier general positive feedback. All 64 recipes and their demo patterns pass the automated fitness gate; each still needs the owner’s listening verdict. Use the M8 review checklist and the twenty-one original listening renders. Record browser, output device, exact settings and a concrete observation for each change request.
+
+| Preset | Category | Macros | Review status |
+| --- | --- | --- | --- |
+| Tar Pit | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Survival Bass | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Root Pressure | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Basalt Heart | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Deep Burrow | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Subspecies | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Fossil Fuel | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Tectonic Weight | Bass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Apex Predator | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| Solar Spine | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| Amber Fang | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| Canopy Call | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| Iron Pollen | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| Bright Adaptation | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| Flint Signal | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| First Flight | Lead | Timbre, Contour, Motion, Tail | Needs listening review |
+| Primordial Soup | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Fern Cathedral | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Spore Cloud | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Moss Horizon | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Living Canopy | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Ancient Rain | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Slow Bloom | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Glacial Air | Pad | Timbre, Contour, Motion, Tail | Needs listening review |
+| Missing Link | Keys | Timbre, Contour, Motion, Tail | Needs listening review |
+| River Pebbles | Keys | Timbre, Contour, Motion, Tail | Needs listening review |
+| Seed Piano | Keys | Timbre, Contour, Motion, Tail | Needs listening review |
+| Amber Keys | Keys | Timbre, Contour, Motion, Tail | Needs listening review |
+| Copper Petal | Keys | Timbre, Contour, Motion, Tail | Needs listening review |
+| Mineral Bells | Keys | Timbre, Contour, Motion, Tail | Needs listening review |
+| Galapagos Pluck | Pluck | Timbre, Contour, Motion, Tail | Needs listening review |
+| Dew Point | Pluck | Timbre, Contour, Motion, Tail | Needs listening review |
+| Bristlecone | Pluck | Timbre, Contour, Motion, Tail | Needs listening review |
+| Seed Scatter | Pluck | Timbre, Contour, Motion, Tail | Needs listening review |
+| Acorn Spark | Pluck | Timbre, Contour, Motion, Tail | Needs listening review |
+| Glass Fern | Pluck | Timbre, Contour, Motion, Tail | Needs listening review |
+| Fossil Brass | Brass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Golden Horn | Brass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Copper Herd | Brass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Dawn Fanfare | Brass | Timbre, Contour, Motion, Tail | Needs listening review |
+| Mycelium Strings | Strings | Timbre, Contour, Motion, Tail | Needs listening review |
+| Silk Canopy | Strings | Timbre, Contour, Motion, Tail | Needs listening review |
+| Tidal Bow | Strings | Timbre, Contour, Motion, Tail | Needs listening review |
+| Vine Choir | Strings | Timbre, Contour, Motion, Tail | Needs listening review |
+| Cambrian Burst | Sequence | Timbre, Contour, Motion, Tail | Needs listening review |
+| Natural Born Groove | Sequence | Timbre, Contour, Motion, Tail | Needs listening review |
+| Spiral Colony | Sequence | Timbre, Contour, Motion, Tail | Needs listening review |
+| Night Pollinator | Sequence | Timbre, Contour, Motion, Tail | Needs listening review |
+| Root Circuit | Sequence | Timbre, Contour, Motion, Tail | Needs listening review |
+| Wild Recurrence | Sequence | Timbre, Contour, Motion, Tail | Needs listening review |
+| Pebble Strike | Percussion | Timbre, Contour, Motion, Tail | Needs listening review |
+| Hollow Log | Percussion | Timbre, Contour, Motion, Tail | Needs listening review |
+| Seed Rattle | Percussion | Timbre, Contour, Motion, Tail | Needs listening review |
+| Volcanic Drum | Percussion | Timbre, Contour, Motion, Tail | Needs listening review |
+| Meteor Dust | FX | Timbre, Contour, Motion, Tail | Needs listening review |
+| Electric Spores | FX | Timbre, Contour, Motion, Tail | Needs listening review |
+| Ice Fracture | FX | Timbre, Contour, Motion, Tail | Needs listening review |
+| Swarm Beacon | FX | Timbre, Contour, Motion, Tail | Needs listening review |
+| Erosion Field | FX | Timbre, Contour, Motion, Tail | Needs listening review |
+| Deep Time | Drone | Timbre, Contour, Motion, Tail | Needs listening review |
+| Mantle Drift | Drone | Timbre, Contour, Motion, Tail | Needs listening review |
+| Ocean Floor | Drone | Timbre, Contour, Motion, Tail | Needs listening review |
+| Still Organism | Drone | Timbre, Contour, Motion, Tail | Needs listening review |
+| Magnetic Earth | Drone | Timbre, Contour, Motion, Tail | Needs listening review |
+
 ## Milestone 6 · Panel review pending
 
 The owner approved the deployed Drive Mix correction and authorized M6 with "ok great. continue to the next step!" on 2026-11-09. The new [panel](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/) and [48-view gallery](https://natura-synth-git-codex-m6-panel-campus-chaos.vercel.app/renders/m6/index.html) await visual approval. All 396 native/WASM PCM hashes and five MIDI-file hashes match M5, so its ten WAVs remain the listening reference; no new M6 audio render is substituted.

@@ -4,7 +4,7 @@
 namespace natura::selection {
 struct Sound {std::array<double,parameters.size()> values{};mod::Plan plan{};std::array<unsigned,fx::moduleCount> effects{};bool operator==(const Sound&)const=default;};
 struct Morph {bool active{};Sound a{},b{};bool operator==(const Morph&)const=default;};
-inline bool morphParameter(unsigned i)noexcept{const auto id=parameters[i].id;return !id.starts_with("clock.")&&!id.starts_with("seq.")&&!id.starts_with("test.")&&!id.starts_with("midi.")&&id!="quality.mode"&&id!="master.volume"&&id!="master.reference"&&id!="master.tune"&&id!="selection.evolve";}
+inline bool morphParameter(unsigned i)noexcept{const auto id=parameters[i].id;return !id.starts_with("clock.")&&!id.starts_with("seq.")&&!id.starts_with("test.")&&!id.starts_with("midi.")&&id!="quality.mode"&&id!="master.volume"&&id!="master.reference"&&id!="master.tune"&&id!="controllers.wheel"&&id!="selection.evolve";}
 inline double interpolate(unsigned i,double a,double b,double amount)noexcept{return parameters[i].quantum>0?(amount<.5?a:b):a+(b-a)*amount;}
 inline bool requiresExternal(const std::array<double,parameters.size()>& values,const Morph& morph)noexcept {
   const auto source=index(Param::input_source),enabled=index(Param::mixer_fifth_enabled),level=index(Param::mixer_fifth);if(!morph.active)return values[source]>.5&&values[enabled]>.5&&values[level]>0;

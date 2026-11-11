@@ -173,12 +173,14 @@ private:
   History history_{};unsigned seed_{1};bool songMode_{},restoring_{},recordTake_{},pendingPatchEdit_{};
   unsigned mappingScope_{1};
   Session prepared_{};
-  selection::Morph morph_{};mod::Plan morphPlan_{};Values morphValues_{};std::uint64_t morphEpoch_{},morphOutputEpoch_{1};double morphAmount_{-1};bool morphSide_{};
+  selection::Morph morph_{};mod::Plan morphPlan_{};Values morphValues_{},morphArpValues_{};std::uint64_t morphEpoch_{},morphOutputEpoch_{1};double morphAmount_{-1};bool morphSide_{};
   void updateMorph()noexcept;
   void bakeMorph()noexcept;
   bool morphControl(unsigned parameter)const noexcept;
   void syncMorphRoute(unsigned slot)noexcept;
   void syncMorphMacro(unsigned macro,unsigned slot)noexcept;
+  const Values& soundValues()const noexcept{return morph_.active?morphValues_:values_;}
+  double soundTarget(unsigned parameter)const noexcept{return morph_.active&&selection::morphParameter(parameter)?morphValues_[parameter]:targets_[parameter];}
   std::uint64_t lockEditSteps_{};unsigned lockEditPattern_{};
 };
 }

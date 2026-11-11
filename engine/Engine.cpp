@@ -84,7 +84,7 @@ bool Engine::midiTimestamp(unsigned status,unsigned a,unsigned b,double stamp,do
 }
 bool Engine::keyboard(unsigned key,bool down) noexcept {
   if(key>=keyboardCodes.size())return false;
-  if(key==17){panelHold_=down;for(unsigned channel:{internal,17u}){bank_.pedal(channel,down||channels_[0].pedal,values_);oldBank_.pedal(channel,down||channels_[0].pedal,oldValues_);arp_.sustain(channel,down||channels_[0].pedal,targets_[index(Param::arp_latch)]>.5);}return true;}
+  if(key==17){panelHold_=down;for(unsigned channel:{internal,17u}){bank_.pedal(channel,down||channels_[0].pedal,soundValues());oldBank_.pedal(channel,down||channels_[0].pedal,oldValues_);arp_.sustain(channel,down||channels_[0].pedal,soundTarget(index(Param::arp_latch))>.5);}return true;}
   if(key>=keys_.size()){
     if(down){if(key==13)keyboardOctave_=std::max(0,keyboardOctave_-1);if(key==14)keyboardOctave_=std::min(8,keyboardOctave_+1);if(key==15)keyboardVelocity_=std::max(16u,keyboardVelocity_-std::min(16u,keyboardVelocity_));if(key==16)keyboardVelocity_=std::min(127u,keyboardVelocity_+16);}
     return true;
@@ -111,7 +111,7 @@ void Engine::configureZones() noexcept {
   if(low&&high&&low+high>14){if(zoneLastUpper_)low=high>=15?0:14-high;else high=low>=15?0:14-low;}
   if(targets_[index(Param::midi_mpe)]>0.5){targets_[index(Param::midi_members)]=low;targets_[index(Param::midi_uppermembers)]=high;baseTargets_[index(Param::midi_members)]=low;baseTargets_[index(Param::midi_uppermembers)]=high;}
   if(low==lowerMembers_&&high==upperMembers_)return;
-  bank_.allNotesOff();oldBank_.allNotesOff();channels_.fill({});lowerMembers_=low;upperMembers_=high;if(panelHold_)for(unsigned channel:{internal,17u}){bank_.pedal(channel,true,values_);arp_.sustain(channel,true,targets_[index(Param::arp_latch)]>.5);}expressionDirty_=true;
+  bank_.allNotesOff();oldBank_.allNotesOff();channels_.fill({});lowerMembers_=low;upperMembers_=high;if(panelHold_)for(unsigned channel:{internal,17u}){bank_.pedal(channel,true,soundValues());arp_.sustain(channel,true,soundTarget(index(Param::arp_latch))>.5);}expressionDirty_=true;
 }
 void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
   if(c>=channels_.size()){++eventErrors_;return;}
@@ -137,13 +137,13 @@ void Engine::controller(unsigned c,unsigned cc,unsigned v) noexcept {
   if(cc==11){ch.expression=v;}
   if(cc==10){ch.pan=v;}
   if(cc==74){ch.slide=v;}
-  if(cc==64){ch.pedal=v>=64;arp_.sustain(c,ch.pedal,targets_[index(Param::arp_latch)]>.5);bank_.pedal(c,ch.pedal,values_);if((c==0&&lowerMembers_)||(c==15&&upperMembers_))for(unsigned member=0;member<16;member++)if(manager(member)==static_cast<int>(c)){bank_.pedal(member,ch.pedal||channels_[member].pedal,values_);arp_.sustain(member,ch.pedal||channels_[member].pedal,targets_[index(Param::arp_latch)]>.5);}if(c==0)for(unsigned target:{internal,17u}){bank_.pedal(target,ch.pedal||panelHold_,values_);arp_.sustain(target,ch.pedal||panelHold_,targets_[index(Param::arp_latch)]>.5);}}
+  if(cc==64){ch.pedal=v>=64;arp_.sustain(c,ch.pedal,soundTarget(index(Param::arp_latch))>.5);bank_.pedal(c,ch.pedal,soundValues());if((c==0&&lowerMembers_)||(c==15&&upperMembers_))for(unsigned member=0;member<16;member++)if(manager(member)==static_cast<int>(c)){bank_.pedal(member,ch.pedal||channels_[member].pedal,soundValues());arp_.sustain(member,ch.pedal||channels_[member].pedal,soundTarget(index(Param::arp_latch))>.5);}if(c==0)for(unsigned target:{internal,17u}){bank_.pedal(target,ch.pedal||panelHold_,soundValues());arp_.sustain(target,ch.pedal||panelHold_,soundTarget(index(Param::arp_latch))>.5);}}
   if(cc==120||cc==123||cc==121){
     for(unsigned target=0;target<VoiceBank::channels;target++)if(target==c||(target<16&&manager(target)==static_cast<int>(c))||(target>=16&&c==0)){
       if(cc==120||cc==123)arp_.clearChannel(target);
       if(cc==120){bank_.channelPanic(target);oldBank_.channelPanic(target);}
-      if(cc==123)bank_.channelOff(target,values_);
-      if(cc==121){if(target<16)channels_[target]={};bank_.pedal(target,false,values_);arp_.sustain(target,false,targets_[index(Param::arp_latch)]>.5);}
+      if(cc==123)bank_.channelOff(target,soundValues());
+      if(cc==121){if(target<16)channels_[target]={};bank_.pedal(target,false,soundValues());arp_.sustain(target,false,soundTarget(index(Param::arp_latch))>.5);}
     }
   }
   Param mapped=Param::test_frequency;bool map=true;
@@ -258,7 +258,7 @@ bool Engine::render(std::size_t frames) noexcept {
   peak_=0;double sum=0;
   for(unsigned i=0;i<frames;i++){
     tickParameters();updateMorph();configureZones();
-    if(priorityDirty_){const auto priority=static_cast<unsigned>(std::round(targets_[index(Param::voice_priority)]));if(priority!=lastPriority_){lastPriority_=priority;bank_.priorityChanged(values_,targets_);}priorityDirty_=false;}
+    if(priorityDirty_){const auto priority=static_cast<unsigned>(std::round(soundTarget(index(Param::voice_priority))));if(priority!=lastPriority_){lastPriority_=priority;bank_.priorityChanged(soundValues(),morph_.active?morphValues_:targets_);}priorityDirty_=false;}
     if(!crossfade_&&topologyDirty_){const auto topology=Topology::from(morph_.active?morphValues_:targets_);if(!(bank_.topology()==topology))transition(topology);topologyDirty_=false;}
     if(!crossfade_&&planDirty_&&pendingPatch_==~0u){oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;bank_.setPlan(morph_.active?morphPlan_:pendingPlan_);crossfade_=crossfadeLength_;planDirty_=false;}
     if(looping_&&clock_>=nextDemo_){if(targets_[index(Param::audition_loop)]>0.5)scheduleDemo();else looping_=false;}
@@ -331,30 +331,30 @@ void Engine::performNote(unsigned note,unsigned v,unsigned channel,unsigned rele
   if(!countingIn())recorder_.note(sequencer_,transportClock_,note,v,channel);
   if(stepEntry_){if(v){sequencer_.edit(sequencer_.selected(),entryStep_,static_cast<unsigned>(seq::StepField::note),note);sequencer_.edit(sequencer_.selected(),entryStep_,static_cast<unsigned>(seq::StepField::velocity),v);sequencer_.edit(sequencer_.selected(),entryStep_,static_cast<unsigned>(seq::StepField::on),1);}return;}
   if(targets_[index(Param::seq_enabled)]>.5&&targets_[index(Param::seq_transpose)]>.5){transposeHeld_[channel][note]=v>0;if(v)sequencer_.transpose(static_cast<int>(note)-48);else if(targets_[index(Param::seq_latch)]<.5){int last=48;for(const auto& row:transposeHeld_)for(unsigned n=0;n<128;n++)if(row[n])last=static_cast<int>(n);sequencer_.transpose(last-48);}return;}
-  arp_.note(note,v,channel,targets_[index(Param::arp_latch)]>.5);
-  if(targets_[index(Param::arp_enabled)]>.5){if(v&&!transportClock_.running())transport(Transport::Continue);return;}
-  const auto play=[&](unsigned n){if(v)bank_.noteOn(n,velocity(v),channel,values_);else{if(expressionDirty_)updateExpressions();bank_.latchExpression(channel,n,expressions_[channel]);bank_.noteOff(n,channel,values_,releaseVelocity);}};
-  if(targets_[index(Param::arp_chordmemory)]>.5&&arp_.chordCount()){for(unsigned i=0;i<arp_.chordCount();i++){const auto n=static_cast<int>(note)+arp_.chord(i);if(n>=0&&n<128)play(static_cast<unsigned>(n));}}else play(note);
+  arp_.note(note,v,channel,soundTarget(index(Param::arp_latch))>.5);
+  if(soundTarget(index(Param::arp_enabled))>.5){if(v&&!transportClock_.running())transport(Transport::Continue);return;}
+  const auto play=[&](unsigned n){if(v)bank_.noteOn(n,velocity(v),channel,soundValues());else{if(expressionDirty_)updateExpressions();bank_.latchExpression(channel,n,expressions_[channel]);bank_.noteOff(n,channel,soundValues(),releaseVelocity);}};
+  if(soundTarget(index(Param::arp_chordmemory))>.5&&arp_.chordCount()){for(unsigned i=0;i<arp_.chordCount();i++){const auto n=static_cast<int>(note)+arp_.chord(i);if(n>=0&&n<128)play(static_cast<unsigned>(n));}}else play(note);
 }
-void Engine::arpEvent(seq::Event event)noexcept {if(event.kind==seq::Kind::On)bank_.noteOn(event.a,event.b,19,values_,event.slide?targets_[index(Param::seq_slidetime)]*.001:0,event.accent?targets_[index(Param::seq_accent)]:0);else if(event.kind==seq::Kind::Off)bank_.noteOff(event.a,19,values_);}
+void Engine::arpEvent(seq::Event event)noexcept {if(event.kind==seq::Kind::On)bank_.noteOn(event.a,event.b,19,soundValues(),event.slide?targets_[index(Param::seq_slidetime)]*.001:0,event.accent?targets_[index(Param::seq_accent)]:0);else if(event.kind==seq::Kind::Off)bank_.noteOff(event.a,19,soundValues());}
 void Engine::sequenceEvent(seq::Event event)noexcept {
   switch(event.kind){
-    case seq::Kind::On:if(arpEnabled_)arp_.note(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,false,event.accent,event.slide);else bank_.noteOn(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,values_,event.slide?targets_[index(Param::seq_slidetime)]*.001:0,event.accent?targets_[index(Param::seq_accent)]:0,event.legato);break;
-    case seq::Kind::Off:if(arpEnabled_)arp_.note(event.a,0,18,false);else bank_.noteOff(event.a,18,values_);break;
+    case seq::Kind::On:if(arpEnabled_)arp_.note(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,false,event.accent,event.slide);else bank_.noteOn(event.a,static_cast<unsigned>(std::clamp(event.b+(event.accent?targets_[index(Param::seq_accent)]*32:0),1.,127.)),18,soundValues(),event.slide?targets_[index(Param::seq_slidetime)]*.001:0,event.accent?targets_[index(Param::seq_accent)]:0,event.legato);break;
+    case seq::Kind::Off:if(arpEnabled_)arp_.note(event.a,0,18,false);else bank_.noteOff(event.a,18,soundValues());break;
     case seq::Kind::Step:recorder_.step(sequencer_,event.a,transportClock_.beat());for(unsigned i=0;i<activeLockCount_;i++)setEffectiveParameter(activeLocks_[i],static_cast<float>(baseTargets_[activeLocks_[i]]));activeLockCount_=0;break;
     case seq::Kind::Lock:if(activeLockCount_<seq::lockCount){activeLocks_[activeLockCount_]=event.a;activeLockValues_[activeLockCount_++]=event.value;setEffectiveParameter(event.a,static_cast<float>(event.value));}break;
     case seq::Kind::Lane:laneValues_[event.a]=event.value;bank_.setSequenceLane(event.a,event.value);break;
-    case seq::Kind::Pattern:if(event.a!=lockEditPattern_)lockEditSteps_=0;oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;bank_.channelPanic(18);crossfade_=crossfadeLength_;break;
+    case seq::Kind::Pattern:if(event.a!=lockEditPattern_)lockEditSteps_=0;oldBank_=bank_;oldValues_=soundValues();oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;bank_.channelPanic(18);crossfade_=crossfadeLength_;break;
   }
 }
 void Engine::timing()noexcept {
   bank_.setSequenceGain(sequencer_.patterns[sequencer_.selected()].get(seq::PatternField::gain));
-  const unsigned route=(targets_[index(Param::seq_enabled)]>.5&&targets_[index(Param::seq_transpose)]>.5?1u:0u)|(targets_[index(Param::arp_enabled)]>.5?2u:0u)|(targets_[index(Param::arp_chordmemory)]>.5?4u:0u)|(stepEntry_?8u:0u);
-  if(route!=lastInputRoute_){for(unsigned channel=0;channel<18;channel++){bank_.channelOff(channel,values_);oldBank_.channelOff(channel,oldValues_);if(stepEntry_)arp_.clearChannel(channel);}if(stepEntry_&&!arp_.hasNotes())arp_.release([&](seq::Event event){arpEvent(event);});transposeHeld_={};sequencer_.transpose(0);lastInputRoute_=route;}
+  const unsigned route=(targets_[index(Param::seq_enabled)]>.5&&targets_[index(Param::seq_transpose)]>.5?1u:0u)|(soundTarget(index(Param::arp_enabled))>.5?2u:0u)|(soundTarget(index(Param::arp_chordmemory))>.5?4u:0u)|(stepEntry_?8u:0u);
+  if(route!=lastInputRoute_){for(unsigned channel=0;channel<18;channel++){bank_.channelOff(channel,soundValues());oldBank_.channelOff(channel,oldValues_);if(stepEntry_)arp_.clearChannel(channel);}if(stepEntry_&&!arp_.hasNotes())arp_.release([&](seq::Event event){arpEvent(event);});transposeHeld_={};sequencer_.transpose(0);lastInputRoute_=route;}
 
-  const bool sequence=targets_[index(Param::seq_enabled)]>.5,arp=targets_[index(Param::arp_enabled)]>.5,send=targets_[index(Param::clock_send)]>.5;
+  const bool sequence=targets_[index(Param::seq_enabled)]>.5,arp=soundTarget(index(Param::arp_enabled))>.5,send=targets_[index(Param::clock_send)]>.5;
   if(sequence!=sequenceEnabled_){sequencer_.release([&](seq::Event e){sequenceEvent(e);});sequencer_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));sequenceEnabled_=sequence;if(sequence&&songMode_)songPlayer_.start(song_,sequencer_,std::max(sequenceStartBeat_,transportClock_.beat()),[&](seq::Event e){sequenceEvent(e);});}
-  if(arp!=arpEnabled_){arp_.clearChannel(18);arp_.release([&](seq::Event e){arpEvent(e);});bank_.channelOff(18,values_);bank_.channelOff(19,values_);arp_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));arpEnabled_=arp;
+  if(arp!=arpEnabled_){arp_.clearChannel(18);arp_.release([&](seq::Event e){arpEvent(e);});bank_.channelOff(18,soundValues());bank_.channelOff(19,soundValues());arp_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));arpEnabled_=arp;
     const auto& current=sequencer_.patterns[sequencer_.selected()].steps[sequencer_.step()];
     if(sequence)for(unsigned n=0;n<128;n++)if(sequencer_.active(n))sequenceEvent({seq::Kind::On,n,static_cast<unsigned>(current.get(seq::StepField::velocity)),0,false,current.get(seq::StepField::accent)>.5});
     if(arp&&arp_.hasNotes()&&!transportClock_.running())transport(Transport::Continue);
@@ -366,7 +366,7 @@ void Engine::timing()noexcept {
   if(targets_[index(Param::clock_source)]>.5&&transportClock_.lastPulse()!=~std::uint64_t{}&&clock_-transportClock_.lastPulse()>sampleRate_*2){runTransport(Transport::Stop);return;}
   if(songPlayer_.tick(song_,sequencer_,transportClock_,[&](seq::Event e){sequenceEvent(e);})){runTransport(Transport::Stop);return;}
   if(sequence)sequencer_.tick(transportClock_,targets_[index(Param::clock_swing)],targets_[index(Param::clock_swingdivision)]>.5,[&](seq::Event e){sequenceEvent(e);},transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)])));
-  if(arp)arp_.tick(transportClock_,targets_,[&](seq::Event e){arpEvent(e);});
+  if(arp)arp_.tick(transportClock_,morph_.active?morphArpValues_:targets_,[&](seq::Event e){arpEvent(e);});
   const double meterUnit=4.0/(2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)]));
   if(transportClock_.reached(nextClick_)){const double bar=transportClock_.bar(static_cast<unsigned>(targets_[index(Param::clock_numerator)]),2u<<static_cast<unsigned>(targets_[index(Param::clock_denominator)]));clickFrequency_=std::fmod(nextClick_+1e-8,bar)<1e-6?1500:1000;clickPhase_=0;clickEnvelope_=targets_[index(Param::clock_metronome)]>.5||countingIn()?1:0;nextClick_+=meterUnit;}
 
@@ -466,7 +466,7 @@ bool Engine::restoreSession(const Session& s)noexcept {
   pendingPlan_=s.plan;planDirty_=true;sequencer_.patterns=s.patterns;song_=s.song;
   sequencer_.changeAt(s.pattern,transportClock_.beat(),[&](seq::Event e){sequenceEvent(e);});
   for(unsigned i=0;i<fx::movableCount;i++)for(unsigned j=i;j<fx::movableCount;j++)if(effects_.order()[j]==s.effects[i]){if(j!=i)effects_.move(j,i);break;}
-  arp_.restoreChord(s.chord,s.chordCount);setSeed(s.seed);++sequenceRevision_;++stateRevision_;restoring_=false;return true;
+  arp_.restoreChord(s.chord,s.chordCount);setSeed(s.seed);priorityDirty_=true;++sequenceRevision_;++stateRevision_;restoring_=false;return true;
 }
 bool Engine::undo()noexcept {const auto* state=history_.undo();return state&&restoreSession(*state);}
 bool Engine::redo()noexcept {const auto* state=history_.redo();return state&&restoreSession(*state);}
@@ -475,7 +475,7 @@ bool Engine::applyPrepared(const Session& s,bool project,bool withPattern)noexce
   beginEdit();captureSession(prepared_);
   if(project)prepared_=s;else if(!patch::mergeSound(prepared_,s,withPattern)){endEdit();return false;}
   oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;
-  restoreSession(prepared_);bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);topologyDirty_=false;endEdit();return true;
+  restoreSession(prepared_);if(morph_.active)selection::morphValues(morph_,values_[index(Param::selection_evolve)],values_,morphValues_);bank_.remap(oldBank_,Topology::from(morph_.active?morphValues_:targets_),soundValues());bank_.setPlan(morph_.active?morphPlan_:pendingPlan_);topologyDirty_=planDirty_=false;endEdit();return true;
 }
 bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled)noexcept {
   if(recorder_.armed)return false;
@@ -492,7 +492,8 @@ void Engine::updateMorph()noexcept {
     if(switchSide&&morphAmount_>=0){oldBank_=bank_;oldValues_=morphValues_;oldValueEpoch_=morphOutputEpoch_;oldExpressions_=expressions_;}
     if(switchSide)morphSide_=t>=.5;
     selection::morphValues(morph_,t,values_,morphValues_);for(unsigned i=0;i<parameters.size();i++){if(morphControl(i))morphValues_[i]=values_[i];else if(selection::morphParameter(i)&&parameters[i].quantum>0)morphValues_[i]=morphSide_?morph_.b.values[i]:morph_.a.values[i];}morphEpoch_=valueEpoch_;
-    if(switchSide&&morphAmount_>=0){bank_.remap(oldBank_,Topology::from(morphValues_),morphValues_);bank_.setPlan(morphPlan_);crossfade_=crossfadeLength_;topologyDirty_=planDirty_=false;}
+    morphArpValues_=morphValues_;for(auto p:{Param::clock_swing,Param::clock_swingdivision,Param::clock_numerator,Param::clock_denominator})morphArpValues_[index(p)]=targets_[index(p)];
+    if(switchSide&&morphAmount_>=0){bank_.remap(oldBank_,Topology::from(morphValues_),morphValues_);bank_.priorityChanged(morphValues_,morphValues_);lastPriority_=static_cast<unsigned>(morphValues_[index(Param::voice_priority)]);crossfade_=crossfadeLength_;topologyDirty_=planDirty_=false;}
     if(morphAmount_<0||switchSide){topologyDirty_=true;const auto& order=morphSide_?morph_.b.effects:morph_.a.effects;for(unsigned i=0;i<fx::movableCount;i++)for(unsigned j=i;j<fx::movableCount;j++)if(effects_.order()[j]==order[i]){if(i!=j)effects_.move(j,i);break;}}
     morphAmount_=t;++morphOutputEpoch_;
   }bank_.setMorphAmount(t);
