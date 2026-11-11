@@ -6,6 +6,7 @@ namespace natura::selection {
 class SoundFitness {
 public:
   bool begin(Engine& engine,const Session& source,unsigned rate,bool demo=false){
+    if(requiresExternal(source.values,source.morph))return false;
     lufs_=rate==48000;if(lufs_)loudness_.reset();
     if(!engine.prepare(rate,4)||!engine.restoreSession(source))return false;
     engine.setParameter(index(Param::seq_enabled),demo?1:0);engine.setParameter(index(Param::clock_source),0);engine.setParameter(index(Param::clock_send),0);engine.setParameter(index(Param::clock_metronome),0);engine.setParameter(index(Param::clock_countin),0);engine.setPower(true);

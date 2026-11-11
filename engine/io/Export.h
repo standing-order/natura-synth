@@ -5,7 +5,7 @@ class Export {
 public:
   bool begin(Engine& engine,bool song,unsigned bars,unsigned rate)noexcept {
     if((!song&&(bars<seq::exportBarsMinimum||bars>seq::exportBarsMaximum))||(song&&!engine.song().count))return false;
-    if(engine.baseTarget(index(Param::input_source))>.5&&engine.baseTarget(index(Param::mixer_fifth_enabled))>.5&&engine.baseTarget(index(Param::mixer_fifth))>0)return false;
+    if(engine.requiresExternalInput())return false;
     const double beats=song?engine.song().beats(engine.sequencer().patterns):bars*engine.transportClock().bar(static_cast<unsigned>(engine.baseTarget(index(Param::clock_numerator))),2u<<static_cast<unsigned>(engine.baseTarget(index(Param::clock_denominator))));
     const auto content=static_cast<std::uint64_t>(std::llround(beats*rate*60/engine.baseTarget(index(Param::clock_tempo))));
     if(content+static_cast<std::uint64_t>(rate)*seq::exportTailMaximumSeconds>(0xffffffffull-36)/6)return false;

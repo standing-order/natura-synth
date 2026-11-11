@@ -57,7 +57,7 @@ test('C++ patch bank, held notes, demo phrase and panic work through EngineBridg
   await page.keyboard.up('Space');
   await expect.poll(async()=>Number(await page.getByTestId('voice-level').innerText())).toBe(0);
   await bank.selectOption('5');
-  await deck(page,'BROWSER');await page.getByRole('button',{name:'Play phrase',exact:true}).click();
+  await deck(page,'BROWSER');await page.getByRole('button',{name:'Play demo',exact:true}).click();
   await expect.poll(async()=>Number(await page.getByTestId('voice-level').innerText())).toBeGreaterThan(0.1);
   await page.getByRole('button',{name:'All notes off',exact:true}).click();
   await expect.poll(async()=>Number(await page.getByTestId('voice-level').innerText())).toBe(0);

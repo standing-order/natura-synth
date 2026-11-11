@@ -106,6 +106,7 @@ public:
   unsigned undoCount()const noexcept{return history_.undoCount();}unsigned redoCount()const noexcept{return history_.redoCount();}
   const seq::Song& song()const noexcept{return song_;}const seq::SongPlayer& songPlayer()const noexcept{return songPlayer_;}
   bool songMode()const noexcept{return songMode_;}const seq::Recorder& recorder()const noexcept{return recorder_;}
+  bool requiresExternalInput()const noexcept{return selection::requiresExternal(baseTargets_,morph_);}
 private:
   enum class Kind {Note,Midi,Transport,Tempo};
   struct Event {std::uint64_t frame;Kind kind;unsigned status,one,two;double pulseTimestamp{-1};};
@@ -175,6 +176,9 @@ private:
   selection::Morph morph_{};mod::Plan morphPlan_{};Values morphValues_{};std::uint64_t morphEpoch_{},morphOutputEpoch_{1};double morphAmount_{-1};bool morphSide_{};
   void updateMorph()noexcept;
   void bakeMorph()noexcept;
+  bool morphControl(unsigned parameter)const noexcept;
+  void syncMorphRoute(unsigned slot)noexcept;
+  void syncMorphMacro(unsigned macro,unsigned slot)noexcept;
   std::uint64_t lockEditSteps_{};unsigned lockEditPattern_{};
 };
 }

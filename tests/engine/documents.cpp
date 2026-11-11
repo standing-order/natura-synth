@@ -8,6 +8,7 @@
 #include <iostream>
 #include <catch2/catch_approx.hpp>
 #include "Spectrum.h"
+#include "io/Export.h"
 using namespace natura;
 TEST_CASE("Public project JSON retains every portable session field","[documents]"){
   auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));REQUIRE(engine->loadSongFixture());engine->render(512);
@@ -71,4 +72,15 @@ TEST_CASE("Every committed file migration fixture reads and canonicalizes withou
 }
 TEST_CASE("Maximum selection trim preserves the pre-limiter numeric safety ceiling","[m8][stability]"){
   auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));engine->loadBasicPatch(11);engine->setParameter(index(Param::master_volume),1);engine->setParameter(index(Param::selection_gain),parameters[index(Param::selection_gain)].maximum);engine->setParameter(index(Param::master_limiter),0);engine->setPower(true);engine->holdFixture();double peak=0;for(unsigned i=0;i<48000;i+=128){REQUIRE(engine->render(128));for(unsigned f=0;f<128;f++)CHECK(std::isfinite(engine->left()[f]));peak=std::max(peak,engine->preLimiterPeak());}CHECK(peak<=3.981071705535);for(double value:{-3.,-.3,0.,.3,3.})CHECK(dsp::limiterInput(value)==value);std::cout<<"M8_TRIM preLimiterPeak="<<peak<<'\n';
+}
+TEST_CASE("Offline jobs reject external input hidden in either Evolve parent","[m8][evolve]"){
+  auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));auto s=std::make_unique<Session>();engine->captureSession(*s);s->morph.active=true;s->morph.a=selection::sound(*s);s->morph.b=selection::sound(*s);s->morph.b.values[index(Param::input_source)]=1;s->morph.b.values[index(Param::mixer_fifth_enabled)]=1;s->morph.a.values[index(Param::mixer_fifth)]=2;s->morph.b.values[index(Param::mixer_fifth)]=0;REQUIRE(engine->restoreSession(*s));CHECK(engine->requiresExternalInput());io::Export exporter;CHECK_FALSE(exporter.begin(*engine,false,1,48000));selection::SoundFitness meter;CHECK_FALSE(meter.begin(*engine,*s,48000));
+}
+TEST_CASE("Project restoration changes clock source before restoring its tempo","[m8][documents][timing]"){
+  auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));auto s=std::make_unique<Session>(),restored=std::make_unique<Session>();engine->captureSession(*s);s->values[index(Param::clock_tempo)]=92;engine->setParameter(index(Param::clock_source),1);REQUIRE(engine->restoreSession(*s));engine->captureSession(*restored);CHECK(restored->values==s->values);
+  engine->setParameter(index(Param::clock_send),1);s->values[index(Param::clock_source)]=1;s->values[index(Param::clock_tempo)]=174;REQUIRE(engine->restoreSession(*s));engine->captureSession(*restored);CHECK(restored->values==s->values);
+}
+TEST_CASE("EVOLVE remains active when controlled by matrix and macro routes","[m8][evolve][modulation]"){
+  auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));auto a=std::make_unique<Session>(),b=std::make_unique<Session>(),state=std::make_unique<Session>();engine->captureSession(*a);*b=*a;a->values[index(Param::filter_cutoff)]=100;b->values[index(Param::filter_cutoff)]=1000;REQUIRE(engine->enableEvolve(*a,*b,true));REQUIRE(engine->assignModulation(static_cast<unsigned>(mod::Source::Constant),index(Param::selection_evolve)));REQUIRE(engine->setParameter(index(Param::matrix1_amount),.2f));engine->setPower(true);engine->noteOn(48,100);for(unsigned i=0;i<16;i++)engine->render(128);engine->captureSession(*state);CHECK(state->morph.active);CHECK(engine->modulationValue(index(Param::selection_evolve))==Catch::Approx(.2).margin(.001));CHECK(engine->modulationValue(index(Param::filter_cutoff))==Catch::Approx(280).margin(1));
+  REQUIRE(engine->setMacroTarget(0,0,index(Param::selection_evolve),0,.25));REQUIRE(engine->setParameter(index(Param::macro1_value),1));for(unsigned i=0;i<16;i++)engine->render(128);engine->captureSession(*state);CHECK(state->morph.active);CHECK(engine->modulationValue(index(Param::selection_evolve))==Catch::Approx(.45).margin(.001));
 }
