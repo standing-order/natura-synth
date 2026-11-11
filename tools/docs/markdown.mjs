@@ -5,7 +5,7 @@ export const slug=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^
 export function inline(text){
  const safe=escape(text);
  return safe.replace(/!\[([^\]]*)\]\(([^\s)]+)\)/g,(_,alt,url)=>/^guide-assets\//.test(url)?`<img src="/help/${url}" alt="${alt}" loading="lazy">`:alt)
- .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(_,label,url)=>/^(https:\/\/|\/|#|[A-Z_]+\.md)/.test(url)?`<a href="${url.endsWith('.md')?'/help/#'+slug(url.slice(0,-3)):url}">${label}</a>`:label)
+ .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(_,label,url)=>/^(https:\/\/|\/|#|[A-Z_]+\.md)/.test(url)?`<a href="${url.endsWith('.md')?'/help/#'+slug(url.slice(0,-3)):url}"${url.startsWith('#')||url.endsWith('.md')?'':' target="_blank" rel="noopener noreferrer"'}>${label}</a>`:label)
  .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
 }
 export function blocks(markdown){
