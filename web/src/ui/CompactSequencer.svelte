@@ -11,6 +11,8 @@
   const lanes=['note','velocity','gate','probability','ratchet','micro','condition','mod1','mod2','locks'];
   let names=$derived(powered?bridge.getNoteNames():[]);
   let current=$derived(patternState?.steps[selected]);let field=$derived(fields.indexOf(lane));
+  let entryEnabled=$state(false);
+  $effect(()=>{entryEnabled=patternState?.entryEnabled??false;});
   const register=(node:HTMLElement,index:number)=>{nodes.set(index,node);return{destroy:()=>nodes.delete(index)}};
   export function paint(data:Float64Array){for(const [index,node] of nodes){const playing=data[TIMING_OFFSET]===1&&data[TIMING_OFFSET+4]===index;const text=String(playing);if(node.dataset.playing!==text)node.dataset.playing=text;}}
   export function releaseLocks(){held=false;knobLocks=false;if(powered)safe(()=>bridge.lockSteps(0,[]));}
@@ -27,7 +29,7 @@
   <div class="compact-toolbar"><label>LANE<select aria-label="Sequencer lane" bind:value={lane}>{#each lanes as id}<option value={id}>{id.toUpperCase()}</option>{/each}</select></label>
     <div class="sequence-pages">{#each [0,1,2,3] as at}<button aria-pressed={page===at} onclick={()=>page=at}>Page {at+1}</button>{/each}</div>
     <button disabled={!powered} onclick={()=>copy=patternState?.pattern??null}>Copy</button><button disabled={!powered||copy===null} onclick={()=>safe(()=>bridge.copyPattern(copy!,patternState!.pattern))}>Paste</button><button disabled={!powered} onclick={()=>safe(()=>bridge.clearPattern(patternState!.pattern))}>Clear pattern</button>
-    <label class="inline-label"><input type="checkbox" aria-label="Step entry" disabled={!powered} checked={patternState?.entryEnabled??false} onchange={(event)=>safe(()=>bridge.setStepEntry(selected,event.currentTarget.checked))}/>STEP ENTRY</label>
+    <label class="inline-label"><input type="checkbox" aria-label="Step entry" disabled={!powered} bind:checked={entryEnabled} onchange={(event)=>safe(()=>bridge.setStepEntry(selected,event.currentTarget.checked))}/>STEP ENTRY</label>
     <label class="inline-label"><input type="checkbox" aria-label="Lock selected step with panel knobs" disabled={!powered} checked={knobLocks} onchange={(event)=>{knobLocks=event.currentTarget.checked;safe(()=>bridge.lockSteps(patternState!.pattern,knobLocks?[selected]:[]));}}/>LOCK KNOBS</label>
     <button onclick={()=>openEditor(selected)}>Step editor</button>
   </div>

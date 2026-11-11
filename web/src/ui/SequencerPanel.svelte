@@ -16,6 +16,8 @@
   const fields=Object.keys(sequencer.fields) as (keyof typeof sequencer.fields)[];
   const settingFields=Object.keys(sequencer.patternFields) as (keyof typeof sequencer.patternFields)[];
   let current=$derived(patternState?.steps[selected]);
+  let entryEnabled=$state(false);
+  $effect(()=>{entryEnabled=patternState?.entryEnabled??false;});
   let projects=$derived(powered?bridge.getSequenceFixtures():[]);
   let noteNames=$derived(powered?bridge.getNoteNames():[]);
   const lockable=parameters.map((p,i)=>({p,i})).filter(({p})=>p.automatable);
@@ -84,7 +86,7 @@
       {/each}
     </div>
     <div class="patch-row sequence-pages" aria-label="Step pages">{#each [0,1,2,3] as i}<button aria-pressed={page===i} onclick={()=>page=i}>Page {i+1}</button>{/each}
-      <label class="inline-label"><input type="checkbox" aria-label="Step entry" checked={patternState.entryEnabled} onchange={(e)=>safe(()=>bridge.setStepEntry(selected,e.currentTarget.checked))} />Step entry</label>
+      <label class="inline-label"><input type="checkbox" aria-label="Step entry" bind:checked={entryEnabled} onchange={(e)=>safe(()=>bridge.setStepEntry(selected,e.currentTarget.checked))} />Step entry</label>
       <button onpointerdown={()=>fill(true)} onpointerup={()=>fill(false)} onpointercancel={()=>fill(false)} onpointerleave={()=>fill(false)} onkeydown={(e)=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();fill(true);}}} onkeyup={(e)=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();fill(false);}}} onblur={()=>fill(false)}>Hold FILL</button>
     </div>
     <div class="patch-row">
