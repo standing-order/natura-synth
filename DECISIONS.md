@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## 2026-11-10 · M8 plan and file boundary
+
+The owner authorized continuing after M7. Reread SPEC 2, 7, 8.3–8.4, 11 and 12.2. Build M8 only: portable versioned JSON, library/browser and backups, A/B, sound selection/Evolve and 64 recipe presets. Keep the normal preview query-free and visual design deferred. Experimental oscillator studies remain opt-in review links only.
+
+Public preset/project files begin at schemaVersion 1; the older numeric checkpoint is private transport, not a published file schema. Parameter schema versions 1–7 are distinct from the document schema: legacy parameter sets migrate by retaining stable IDs and filling later controls from generated defaults, with fixtures for every version. Parsing, validation, migration, patch merging and sound genetics execute in C++; browser code transports validated documents and manages IndexedDB/files. JSON parsing and allocation run in a worker, never in process(). Real-time application uses bounded prepared state. No new dependency is planned.
+
+Factory sounds and offspring remain marked needs listening review. Automated fitness is evidence of safety and level, never human sound approval. Existing reference-hardware, CPU, physical-output, hosted-automation and visual gates remain open.
+
 ## 2026-11-09 · Visual approval deferred; continue development into M7
 
 The owner said the visual design is still not right and explicitly requested continuing the development steps, then revisiting visual design at the end. Treat every current visual treatment as provisional. Defer final M6 visual-baseline approval and the wider brand/panel redesign to the Phase 1 polish/dial-in review (M9/M10). This owner instruction authorizes proceeding to M7 despite that visual gate; it does not mark the design approved, relax accessibility/contrast or performance requirements, or authorize Phase 2. Preserve the current functional UI and optional studies without further aesthetic iteration.

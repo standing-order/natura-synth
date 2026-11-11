@@ -1,6 +1,7 @@
 #pragma once
 #include "seq/Song.h"
 #include "mod/Matrix.h"
+#include "mod/MidiLearn.h"
 #include "generated/Effects.h"
 #include <memory>
 #include <new>
@@ -12,6 +13,7 @@ struct Session {
   seq::Song song{};
   std::array<unsigned,fx::moduleCount> effects{};
   std::array<int,seq::chordNotes> chord{};unsigned chordCount{},pattern{},patch{},seed{1};
+  std::array<mod::Mapping,mod::learnMappings> mappings{};bool songMode{};
   bool operator==(const Session&)const=default;
 };
 // Storage is allocated once during prepare(). Gesture boundaries copy data;

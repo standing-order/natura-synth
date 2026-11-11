@@ -66,6 +66,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
         if(this.commands)for(let i=0;i<255&&this.commands.read(this.command);i++)this.apply(this.command);
         let ok=true,values:Float64Array|undefined;
         if(data.action==='snapshot'){const count=this.engine.natura_snapshot_export();values=new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),count).slice();ok=count>0;}
+        if(data.action==='document'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_document_apply(data.values.length,Number(data.project),Number(data.withPattern));}}
         if(data.action==='pattern'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_pattern_apply(data.values.length,data.pattern);}}
         if(data.action==='midi'){ok=data.bytes.length<=this.engine.natura_midi_file_capacity();if(ok){new Uint8Array(this.engine.memory.buffer,this.engine.natura_midi_file_buffer(),data.bytes.length).set(data.bytes);ok=!!this.engine.natura_pattern_midi_import(data.bytes.length,data.pattern);}}
         if(data.action==='record-start'){this.recordShared=!!data.buffer;this.recording=data.buffer?new PcmRing(data.buffer):createPcmRing(sampleRate,false);this.recording.store(2,1);}

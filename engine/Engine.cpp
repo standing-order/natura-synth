@@ -42,14 +42,14 @@ bool Engine::setParameter(unsigned i,float value) noexcept {
   for(unsigned slot=0;slot<activeLockCount_;slot++)if(activeLocks_[slot]==i)return true;
   return setEffectiveParameter(i,value);
 }
-bool Engine::setEffectiveParameter(unsigned i,float value)noexcept {
+bool Engine::setEffectiveParameter(unsigned i,double value)noexcept {
   if(i>=fx::firstParameter)effects_.invalidate();
   if(i>=parameters.size()||!std::isfinite(value))return false;
   if(parameters[i].quantum>0)value=static_cast<float>(std::round(value/parameters[i].quantum)*parameters[i].quantum);
   if(i==index(Param::voice_mode)||i==index(Param::voice_polyphony)||i==index(Param::unison_enabled)||i==index(Param::unison_count)||i==index(Param::quality_mode))topologyDirty_=true;
   if(i==index(Param::midi_mpe)||i==index(Param::midi_members)||i==index(Param::midi_uppermembers)){zoneDirty_=true;if(i!=index(Param::midi_mpe))zoneLastUpper_=i==index(Param::midi_uppermembers);}
   if(i==index(Param::voice_priority))priorityDirty_=true;
-  const auto& p=parameters[i];targets_[i]=std::clamp(value,p.minimum,p.maximum);expressionDirty_=true;
+  const auto& p=parameters[i];targets_[i]=std::clamp(value,double(p.minimum),double(p.maximum));expressionDirty_=true;
   if(!clock_&&!powerFrames_&&power_==0){values_[i]=targets_[i];++valueEpoch_;return true;}
   if(!remaining_[i])changing_[changingCount_++]=i;
   remaining_[i]=std::max(1u,static_cast<unsigned>(sampleRate_*p.smoothingMs*0.001));steps_[i]=(targets_[i]-values_[i])/remaining_[i];return true;
@@ -435,6 +435,7 @@ void Engine::forecastMidi()noexcept {
 }
 
 void Engine::captureSession(Session& s)const noexcept {
+  s.mappings=learn_.mappings;s.songMode=songMode_;
   s.values=baseTargets_;s.plan=pendingPlan_;s.patterns=sequencer_.patterns;s.song=song_;s.effects=effects_.order();s.pattern=sequencer_.selected();s.patch=patch_;s.seed=seed_;s.chordCount=arp_.chordCount();for(unsigned i=0;i<seq::chordNotes;i++)s.chord[i]=arp_.chord(i);
   s.values[index(Param::clock_tempo)]=static_cast<float>(target(index(Param::clock_tempo)));
   if(pendingPatch_<basicPatches.size()){s.patch=pendingPatch_;for(unsigned i=0;i<parameters.size();i++)if(i!=index(Param::quality_mode)&&!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq."))s.values[i]=queuedOverrides_[i]?queuedValues_[i]:basicValue(pendingPatch_,i);}
@@ -447,8 +448,9 @@ bool Engine::loadSongFixture()noexcept {
   setParameter(index(Param::fx_delay_enabled),1);setParameter(index(Param::fx_delay_mix),.16f);setParameter(index(Param::fx_reverb_enabled),1);setParameter(index(Param::fx_reverb_mix),.12f);songMode_=true;++sequenceRevision_;return true;
 }
 bool Engine::restoreSession(const Session& s)noexcept {
+  learn_.restore(s.mappings);songMode_=s.songMode;
   restoring_=true;patch_=s.patch;activeLockCount_=0;pendingPatch_=~0u;queuedOverrides_.fill(false);
-  for(unsigned i=0;i<parameters.size();i++)if(baseTargets_[i]!=s.values[i]||(i==index(Param::clock_tempo)&&static_cast<float>(target(i))!=static_cast<float>(s.values[i])))setParameter(i,static_cast<float>(s.values[i]));
+  for(unsigned i=0;i<parameters.size();i++)if(baseTargets_[i]!=s.values[i]||(i==index(Param::clock_tempo)&&static_cast<float>(target(i))!=static_cast<float>(s.values[i]))){setParameter(i,static_cast<float>(s.values[i]));if(i!=index(Param::clock_tempo)&&baseTargets_[i]!=s.values[i]){baseTargets_[i]=s.values[i];setEffectiveParameter(i,s.values[i]);}}
   pendingPlan_=s.plan;planDirty_=true;sequencer_.patterns=s.patterns;song_=s.song;
   sequencer_.changeAt(s.pattern,transportClock_.beat(),[&](seq::Event e){sequenceEvent(e);});
   for(unsigned i=0;i<fx::movableCount;i++)for(unsigned j=i;j<fx::movableCount;j++)if(effects_.order()[j]==s.effects[i]){if(j!=i)effects_.move(j,i);break;}
@@ -456,5 +458,16 @@ bool Engine::restoreSession(const Session& s)noexcept {
 }
 bool Engine::undo()noexcept {const auto* state=history_.undo();return state&&restoreSession(*state);}
 bool Engine::redo()noexcept {const auto* state=history_.redo();return state&&restoreSession(*state);}
+bool Engine::applyPrepared(const Session& s,bool project,bool withPattern)noexcept {
+  if(recorder_.armed)return false;
+  beginEdit();captureSession(prepared_);
+  if(project)prepared_=s;else{
+    for(unsigned i=0;i<parameters.size();i++)if(!parameters[i].id.starts_with("clock.")&&!parameters[i].id.starts_with("seq.")&&i!=index(Param::quality_mode))prepared_.values[i]=s.values[i];
+    prepared_.plan=s.plan;prepared_.effects=s.effects;prepared_.seed=s.seed;prepared_.patch=s.patch;
+    if(withPattern)prepared_.patterns[prepared_.pattern]=s.patterns[s.pattern];
+  }
+  oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;
+  restoreSession(prepared_);bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);topologyDirty_=false;endEdit();return true;
+}
 
 }

@@ -8,13 +8,14 @@ namespace natura {
 // are explicit, versioned and validated; there is no compiler-ABI struct dump.
 class SessionCodec {
 public:
-  static constexpr unsigned capacity=40000,version=2;
+  static constexpr unsigned capacity=42000,version=3;
   static unsigned write(const Session& session,double* output,unsigned size)noexcept {
     SessionCodec codec(output,size,false);codec.number(unsigned{version});codec.walk(const_cast<Session&>(session));return codec.ok_?codec.at_:0;
   }
   static bool read(Session& session,const double* input,unsigned size)noexcept {
-    SessionCodec codec(const_cast<double*>(input),size,true);unsigned header=0;codec.number(header);if(header!=version)return false;codec.walk(session);if(!codec.ok_||codec.at_!=size||!valid(session))return false;session.plan.compile();return true;
+    SessionCodec codec(const_cast<double*>(input),size,true);unsigned header=0;codec.number(header);if(header!=version&&header!=2)return false;codec.version_=header;codec.walk(session);if(!codec.ok_||codec.at_!=size||!valid(session))return false;session.plan.compile();return true;
   }
+  static bool validate(const Session& s)noexcept{return valid(s);}
 private:
   SessionCodec(double* data,unsigned size,bool reading)noexcept:data_(data),size_(size),reading_(reading){}
   template<class T>void number(T& value)noexcept {
@@ -31,6 +32,8 @@ private:
     for(auto& label:s.plan.labels)array(label);
     for(auto& p:s.patterns){array(p.values);array(p.lockParameters);for(auto& st:p.steps){array(st.values);array(st.notes);number(st.noteCount);array(st.lanes);array(st.locks);array(st.locked);}}
     number(s.song.count);number(s.song.loop);for(auto& e:s.song.entries){number(e.pattern);number(e.repeats);number(e.transpose);}
+    if(version_>=3){number(s.songMode);for(auto& m:s.mappings){number(m.parameter);number(m.cc);number(m.channel);number(m.scope);number(m.low);number(m.high);}}
+    else{s.songMode=false;s.mappings.fill({});}
   }
   static bool valid(const Session& s)noexcept {
     for(unsigned i=0;i<parameters.size();i++)if(s.values[i]<parameters[i].minimum||s.values[i]>parameters[i].maximum)return false;
@@ -52,8 +55,9 @@ private:
       }
     }
     for(unsigned i=0;i<s.song.count;i++){const auto& e=s.song.entries[i];if(e.pattern>=seq::patternCount||e.repeats<seq::songRepeatMinimum||e.repeats>seq::songRepeatMaximum||e.transpose<seq::songTransposeMinimum||e.transpose>seq::songTransposeMaximum)return false;}
+    for(const auto& m:s.mappings)if(m.parameter>mod::noDestination||m.cc>127||m.channel>16||m.scope>basicPatches.size()||!std::isfinite(m.low)||!std::isfinite(m.high)||m.low<0||m.low>1||m.high<0||m.high>1||(m.parameter<parameters.size()&&!parameters[m.parameter].learnable))return false;
     return true;
   }
-  double* data_;unsigned size_,at_{};bool reading_,ok_{true};
+  double* data_;unsigned size_,at_{},version_{version};bool reading_,ok_{true};
 };
 }

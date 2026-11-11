@@ -1,5 +1,9 @@
 import workletUrl from '../../../engine-wasm/processor.ts?worker&url';
 import editorWorkerUrl from '../audio/editor.worker.ts?worker&url';
+import libraryWorkerUrl from '../audio/library.worker.ts?worker&url';
+import * as storage from '../store/library';
+import type {SoundMetadata,LibraryEntry} from '../store/library';
+import {zip,unzip} from '../store/backup';
 import { createPcmRing } from '../audio/pcm-ring';
 import benchmarkWorkerUrl from '../audio/benchmark.worker.ts?worker&url';
 import { parameters, type ParameterId } from '../generated/parameters';
@@ -65,7 +69,38 @@ export class WebEngineBridge implements EngineBridge {
   private recordingWorker?:Worker;private recordingPoll?:ReturnType<typeof setInterval>;
   private rejectRecording?:(cause:Error)=>void;private rejectRecordingReady?:(cause:Error)=>void;
   private recordingResult?:Promise<Blob>;private finishRecording?:()=>void;
+  private compareSlots:(Float64Array|undefined)[]=[];
+  private factoryIndex?:LibraryEntry[];
   constructor(private readonly onError: (message: string) => void = () => {}) {}
+  private documentJob(request:Record<string,unknown>):Promise<{text:string;snapshot:Float64Array}>{return new Promise((resolve,reject)=>{
+    const url=new URL(libraryWorkerUrl,import.meta.url);url.searchParams.set('run',String(++this.requestId));const worker=new Worker(url,{type:'module',credentials:'same-origin'});const timeout=setTimeout(()=>{worker.terminate();reject(Error('The document worker timed out.'));},30000);
+    const finish=()=>{clearTimeout(timeout);worker.terminate();};worker.onmessage=({data})=>{finish();if(data.ok)resolve(data);else reject(Error(data.error));};worker.onerror=event=>{event.preventDefault();finish();reject(Error('The document worker stopped.'));};worker.postMessage(request);
+  });}
+  async library():Promise<LibraryEntry[]>{
+    if(!this.factoryIndex){const response=await fetch('/presets/index.json');if(!response.ok)throw Error('The factory library could not be loaded.');this.factoryIndex=await response.json() as LibraryEntry[];}
+    const annotations=await storage.setting<Record<string,{favorite?:boolean;rating?:number;lastUsed?:number}>>('annotations')??{};
+    return [...this.factoryIndex,...(await storage.records()).map(record=>record.entry)].map(entry=>({...entry,...annotations[entry.id]}));
+  }
+  private async soundText(id:string):Promise<string>{const entry=(await this.library()).find(e=>e.id===id);if(!entry)throw Error('This sound is not in the library.');if(entry.factory){const response=await fetch(entry.url!);if(!response.ok)throw Error('The factory preset could not be loaded.');return response.text();}const saved=await storage.record(id);if(!saved)throw Error('This document is no longer in browser storage.');return saved.text;}
+  async loadSound(id:string,withPattern:boolean):Promise<SoundMetadata>{const metadata=await this.importDocument(await this.soundText(id),withPattern);await this.annotateSound(id,{lastUsed:Date.now()});return metadata;}
+  async importDocument(text:string,withPattern:boolean):Promise<SoundMetadata>{
+    const result=await this.documentJob({action:'read',text});const document=JSON.parse(result.text) as {format:string;metadata:SoundMetadata};await this.editorRequest('document',{values:result.snapshot,project:document.format==='naturaproj',withPattern});this.rangeDirty=true;return document.metadata;
+  }
+  private async encodedDocument(project:boolean,metadata:SoundMetadata):Promise<{text:string;snapshot:Float64Array}>{return this.documentJob({action:'write',snapshot:await this.snapshot(),project,metadata});}
+  async saveDocument(project:boolean,metadata:SoundMetadata):Promise<LibraryEntry>{
+    if(metadata.id.startsWith('factory-'))throw Error('Factory presets are read-only. Use Save As.');const result=await this.encodedDocument(project,metadata);const canonical=JSON.parse(result.text) as {metadata:SoundMetadata};const entry={...canonical.metadata,project,factory:false,lastUsed:Date.now()};await storage.putRecords([{id:entry.id,text:result.text,entry}]);return entry;
+  }
+  async exportDocument(project:boolean,metadata:SoundMetadata):Promise<Blob>{const result=await this.encodedDocument(project,metadata);return new Blob([result.text],{type:'application/json'});}
+  async annotateSound(id:string,changes:{favorite?:boolean;rating?:number;lastUsed?:number}):Promise<void>{const annotations=await storage.setting<Record<string,object>>('annotations')??{};annotations[id]={...annotations[id],...changes};await storage.setSetting('annotations',annotations);}
+  async backupLibrary():Promise<Blob>{const saved=await storage.records(),annotations=await storage.setting('annotations')??{};const files=saved.map(record=>({name:record.id+(record.entry.project?'.naturaproj':'.natura'),text:record.text}));files.push({name:'annotations.json',text:JSON.stringify(annotations)});const result=zip(files);await storage.setSetting('lastBackupReminder',Date.now());return result;}
+  async restoreLibrary(bytes:Uint8Array):Promise<number>{
+    const files=unzip(bytes),saved:storage.StoredDocument[]=[];let annotations:unknown;const ids=new Set<string>();for(const file of files){if(file.name==='annotations.json'){annotations=JSON.parse(file.text);continue;}const result=await this.documentJob({action:'read',text:file.text});const document=JSON.parse(result.text) as {format:string;metadata:SoundMetadata};const metadata=document.metadata;if(!/^[a-zA-Z0-9_-]+$/.test(metadata.id)||metadata.id.startsWith('factory-')||ids.has(metadata.id))throw Error('The backup has invalid or duplicate document IDs.');ids.add(metadata.id);saved.push({id:metadata.id,text:result.text,entry:{...metadata,project:document.format==='naturaproj',factory:false,lastUsed:0}});}await storage.putRecords(saved);if(annotations&&typeof annotations==='object'&&!Array.isArray(annotations))await storage.setSetting('annotations',annotations);return saved.length;
+  }
+  async libraryBackupDue():Promise<boolean>{const last=await storage.setting<number>('lastBackupReminder')??0;return Date.now()-last>=7*24*60*60*1000;}
+  async dismissBackupReminder():Promise<void>{await storage.setSetting('lastBackupReminder',Date.now());}
+  requestPersistentStorage():Promise<boolean>{return storage.persist();}
+  async captureCompare(slot:0|1):Promise<void>{this.compareSlots[slot]=await this.snapshot();}
+  async recallCompare(slot:0|1):Promise<void>{const values=this.compareSlots[slot];if(!values)throw Error('Capture this compare slot first.');await this.editorRequest('document',{values,project:false,withPattern:false});this.rangeDirty=true;}
   benchmark(trials: number, progress: (completed: number, total: number) => void,quick=false): Promise<BenchmarkReport> {
     if (this.powered) return Promise.reject(new Error('Turn POWER off before measuring offline performance.'));
     if (!Number.isInteger(trials) || trials < 1 || trials > 7) return Promise.reject(new Error('Choose 1–7 benchmark trials.'));

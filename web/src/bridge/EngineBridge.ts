@@ -1,4 +1,5 @@
 import type { ParameterId } from '../generated/parameters';
+import type {SoundMetadata,LibraryEntry} from '../store/library';
 export interface AudioStatus {
   powered: boolean;
   sampleRate: number;
@@ -35,6 +36,19 @@ export interface SelectionResult {children:PatternChild[];parent:PatternChild['s
 // This interface grows with implemented milestones. There are no fake note,
 // pattern, patch or selection methods before their C++ implementations exist.
 export interface EngineBridge {
+  library():Promise<LibraryEntry[]>;
+  loadSound(id:string,withPattern:boolean):Promise<SoundMetadata>;
+  importDocument(text:string,withPattern:boolean):Promise<SoundMetadata>;
+  saveDocument(project:boolean,metadata:SoundMetadata):Promise<LibraryEntry>;
+  exportDocument(project:boolean,metadata:SoundMetadata):Promise<Blob>;
+  annotateSound(id:string,changes:{favorite?:boolean;rating?:number;lastUsed?:number}):Promise<void>;
+  backupLibrary():Promise<Blob>;
+  restoreLibrary(bytes:Uint8Array):Promise<number>;
+  libraryBackupDue():Promise<boolean>;
+  dismissBackupReminder():Promise<void>;
+  requestPersistentStorage():Promise<boolean>;
+  captureCompare(slot:0|1):Promise<void>;
+  recallCompare(slot:0|1):Promise<void>;
   benchmark(trials: number, progress: (completed: number, total: number) => void,quick?:boolean): Promise<BenchmarkReport>;
   cancelBenchmark(): void;
   setPower(enabled: boolean): Promise<AudioStatus>;

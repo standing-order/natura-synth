@@ -78,6 +78,12 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_midi_output_update:()=>number;
   natura_snapshot_buffer:()=>number;
   natura_snapshot_capacity:()=>number;
+  natura_document_buffer:()=>number;
+  natura_document_capacity:()=>number;
+  natura_document_read:(size:number)=>number;
+  natura_document_error:()=>number;
+  natura_document_write:(size:number,project:number,metadataBytes:number)=>number;
+  natura_document_apply:(size:number,project:number,withPattern:number)=>number;
   natura_snapshot_export:()=>number;
   natura_snapshot_import:(size:number)=>number;
   natura_pattern_apply:(size:number,pattern:number)=>number;

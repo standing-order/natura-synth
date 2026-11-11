@@ -97,6 +97,7 @@ public:
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
   void captureSession(Session& into)const noexcept;
   bool restoreSession(const Session& from)noexcept;
+  bool applyPrepared(const Session& from,bool project,bool withPattern)noexcept;
   void beginEdit()noexcept{history_.begin([&](Session& s){captureSession(s);});}
   void endEdit()noexcept{const auto undo=history_.undoCount(),redo=history_.redoCount();history_.end([&](Session& s){captureSession(s);});if(undo!=history_.undoCount()||redo!=history_.redoCount())++sequenceRevision_;}
   bool undo()noexcept;bool redo()noexcept;
@@ -121,7 +122,7 @@ private:
   void updateExpressions() noexcept;
   unsigned velocity(unsigned value)const noexcept;
   void tickParameters() noexcept;
-  bool setEffectiveParameter(unsigned index,float value)noexcept;
+  bool setEffectiveParameter(unsigned index,double value)noexcept;
   void transition(const Topology& topology) noexcept;
   bool scheduleDemo() noexcept;
   void applyPatch(unsigned patch,bool queued)noexcept;
@@ -167,6 +168,7 @@ private:
   std::array<Event,256> forecastEvents_{};unsigned forecastEventCount_{};bool forecasting_{},applyingTempo_{};
   seq::Editor editor_{};seq::Recorder recorder_{};seq::Song song_{};seq::SongPlayer songPlayer_{};
   History history_{};unsigned seed_{1};bool songMode_{},restoring_{},recordTake_{},pendingPatchEdit_{};
+  Session prepared_{};
   std::uint64_t lockEditSteps_{};unsigned lockEditPattern_{};
 };
 }

@@ -3,7 +3,7 @@
 #include <charconv>
 #include <string_view>
 namespace natura::mod {
-struct Mapping {unsigned parameter{noDestination},cc{},channel{16},scope{};double low{},high{1};};
+struct Mapping {unsigned parameter{noDestination},cc{},channel{16},scope{};double low{},high{1};bool operator==(const Mapping&)const=default;};
 class MidiLearn {
 public:
   std::array<Mapping,learnMappings> mappings{};
@@ -14,6 +14,7 @@ public:
   void cancel()noexcept {armed_=false;}
   bool armed()const noexcept{return armed_;}
   unsigned revision()const noexcept{return revision_;}
+  void restore(const std::array<Mapping,learnMappings>& values)noexcept{mappings=values;armed_=false;++revision_;}
   bool captured(unsigned channel,unsigned cc)noexcept {
     if(!armed_)return true;
     auto value=pending_;value.cc=cc;if(value.channel!=16)value.channel=channel;

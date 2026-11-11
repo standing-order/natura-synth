@@ -4,6 +4,8 @@
 #include <string_view>
 namespace natura {
 struct Parameter { std::string_view id; float minimum, maximum, initial, smoothingMs, skew; bool logarithmic,modulatable,automatable,learnable; unsigned scope; float modSpan,quantum; };
+inline constexpr unsigned parameterSchemaVersion=7;
+inline constexpr std::array<std::string_view,228> parameterUnits {"Hz","","","","","","","","","st","","","","st","","index","","Hz","","","","","","","","","","","Hz","","oct","","","","","s","s","s","","","","s","s","s","","","","","s","","","","cents","Hz","","","","","notes","","voices","cents","","","","","","","","","","","","","","Hz","","","","","","","st","st","st","","oct","","","","","st","st","st","","","Hz","","","","s","","","","","Hz","","","","s","","","","","s","s","","s","","","","","","st","oct","","","","","","","","","","","","","","","","","","","","","","BPM","","","","","","","","","","","","","","","","","","","","","","","ms","","","","dB","%","%","dB","","","Hz","%","%","%","","","Hz","","","%","%","deg","","%","","","ms","","","%","","Hz","Hz","%","%","","","","%","s","ms","%","%","%","","dB","Hz","dB","dB","Hz","Hz","%","","dB",":1","ms","ms","dB","%"};
 inline constexpr std::array<Parameter, 228> parameters {{
   {"test.frequency", 20.0f, 2000.0f, 220.0f, 10.0f, 0.35f, true, false, false, false, 0, 1.0f, 0.0f},
   {"master.volume", 0.0f, 1.0f, 0.2f, 10.0f, 1.0f, false, true, true, true, 1, 1.0f, 0.0f},

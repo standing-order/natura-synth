@@ -4,6 +4,7 @@
 #include "fx/Fixtures.h"
 #include "seq/MidiPattern.h"
 #include "OfflineHost.h"
+#include "patch/Document.h"
 namespace {
 natura::Engine engine;natura::OfflineHost editor;std::array<char,natura::mod::stateBytes> state;
 constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
@@ -13,6 +14,8 @@ constexpr unsigned seqWidth=10+natura::seq::songEntries*3+6+natura::seq::chordNo
 std::array<double,seqWidth> seqState{};
 std::array<double,256*4> midiOutput{};
 natura::seq::MidiFile midiFile; natura::seq::Sequencer midiScratch;
+std::array<char,natura::json::Parser::maximumBytes> documentBytes{};natura::patch::Document document;std::string documentError;
+unsigned documentOutput(std::string_view text){if(text.size()>documentBytes.size())return 0;std::memcpy(documentBytes.data(),text.data(),text.size());return text.size();}
 constexpr auto noteNames=[] {std::array<std::array<char,8>,128> names{};constexpr auto pitch=natura::seq::rootNames;for(unsigned n=0;n<128;n++){unsigned at=0;for(unsigned i=0;pitch[n%12][i];i++)names[n][at++]=pitch[n%12][i];if(n<12){names[n][at++]='-';names[n][at++]='1';}else names[n][at++]=static_cast<char>('0'+n/12-1);}return names;}();
 }
 extern "C" {
@@ -124,6 +127,12 @@ unsigned natura_pattern_midi_export(unsigned pattern,unsigned seed){if(pattern>=
 
 double* natura_snapshot_buffer(){return editor.data.data();}
 unsigned natura_snapshot_capacity(){return editor.data.size();}
+char* natura_document_buffer(){return documentBytes.data();}
+unsigned natura_document_capacity(){return documentBytes.size();}
+unsigned natura_document_read(unsigned size){if(size>documentBytes.size()||!natura::patch::Documents::read({documentBytes.data(),size},document,documentError))return 0;editor.staging=document.session;return documentOutput(natura::patch::Documents::write(document));}
+unsigned natura_document_error(){return documentOutput(documentError);}
+unsigned natura_document_write(unsigned size,unsigned project,unsigned metadataBytes){if(!editor.read(size)||metadataBytes>documentBytes.size())return 0;natura::json::Value meta;natura::json::Parser parser;if(!parser.read({documentBytes.data(),metadataBytes},meta)||!natura::patch::Documents::readMetadata(&meta,document.metadata))return 0;document.session=editor.staging;document.project=project!=0;document.demo=true;return documentOutput(natura::patch::Documents::write(document));}
+int natura_document_apply(unsigned size,unsigned project,unsigned withPattern){return editor.read(size)&&engine.applyPrepared(editor.staging,project!=0,withPattern!=0);}
 unsigned natura_snapshot_export(){return editor.snapshot(engine);}
 int natura_snapshot_import(unsigned size){return editor.read(size)&&engine.restoreSession(editor.staging);}
 int natura_pattern_apply(unsigned size,unsigned pattern){return editor.read(size)&&editor.applyPattern(engine,pattern);}
