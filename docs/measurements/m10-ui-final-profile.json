@@ -1,0 +1,3110 @@
+{
+  "date": "2026-11-12T06:54:39.515Z",
+  "revision": "f912e0234e17dada3c92272b1e1f8072434a32bd",
+  "trackedChanges": [],
+  "hardware": "Apple M3",
+  "platform": "darwin",
+  "buildDirectory": "web/dist",
+  "buildRevision": "f912e0234e17dada3c92272b1e1f8072434a32bd",
+  "previewUrl": "http://127.0.0.1:5174",
+  "engineSha256": "fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb",
+  "offlineVersion": "2cc5a8bef6e68accc0f4",
+  "method": "Sequential fresh installed-Chrome contexts, 1280 x 800, normal Classic panel, full-FX C++ fixture 9, 48 kHz High 4x, ten-second warm-up and thirty-second observation by default. CPU is CDP main-thread ThreadTime / wall time; TaskDuration and raw metrics are separate. RAF cadence is not physical display delivery. Musical fixture varies 4–8 voices; not constant-held-eight, M1, UI design or physical-output acceptance.",
+  "seconds": 30,
+  "warmup": 10,
+  "results": [
+    {
+      "tab": "MOD",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.086005999706686,
+      "audioSeconds": 30.122666666666667,
+      "uiThreadPercent": 6.141174072816487,
+      "uiTaskPercent": 5.989861199979715,
+      "rafPerSecond": 60.094384080679454,
+      "scopeUpdatesPerSecond": 20.042540708323955,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 493568,
+        "quanta": 3856,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 494848,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 6,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.992165000000002,
+          "averageLatency": 0.28725,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29457
+        }
+      },
+      "last": {
+        "frames": 1939456,
+        "quanta": 15152,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1940736,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.06998,
+          "averageLatency": 0.28758999999999996,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29457
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350067.858975
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 940
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 3182
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 51427
+          },
+          {
+            "name": "Resources",
+            "value": 174
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 157
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 6
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 378
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.001266
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.001276
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.00001
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000858
+          },
+          {
+            "name": "ProcessTime",
+            "value": 5.276611
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 17050956
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 29786112
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350057.282758
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350057.230168
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350057.107482
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350097.944981
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 940
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 3182
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 51427
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 157
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 252
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 871
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.06438
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.145348
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.001955
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.217806
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.803386
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.373897
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.848492
+          },
+          {
+            "name": "ProcessTime",
+            "value": 19.771954
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 12443836
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 14843904
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350057.282758
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350057.230168
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350057.107482
+          }
+        ]
+      }
+    },
+    {
+      "tab": "LFO",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.004977999720722,
+      "audioSeconds": 29.994666666666667,
+      "uiThreadPercent": 5.214264779712761,
+      "uiTaskPercent": 5.116134396146827,
+      "rafPerSecond": 60.02337345545673,
+      "scopeUpdatesPerSecond": 20.030009687245695,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 490496,
+        "quanta": 3832,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 492672,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 7,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.952174999999999,
+          "averageLatency": 0.287325,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29428
+        }
+      },
+      "last": {
+        "frames": 1930240,
+        "quanta": 15080,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1932416,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.04065,
+          "averageLatency": 0.28761000000000003,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29428
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350108.739703
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 11
+          },
+          {
+            "name": "Frames",
+            "value": 6
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1608
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 4394
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 18333
+          },
+          {
+            "name": "Resources",
+            "value": 182
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 89
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 13
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 400
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000667
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.000678
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.000011
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000724
+          },
+          {
+            "name": "ProcessTime",
+            "value": 4.950637
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 11915904
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 22708224
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350098.320533
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350098.297033
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350098.225655
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350138.744681
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 930
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 2569
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 13851
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 66
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 248
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 874
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.047633
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.128579
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000737
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.208465
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.535773
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.150359
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.565263
+          },
+          {
+            "name": "ProcessTime",
+            "value": 18.447842
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 7787436
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 9863168
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350098.320533
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350098.297033
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350098.225655
+          }
+        ]
+      }
+    },
+    {
+      "tab": "SEQ",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.00980499992147,
+      "audioSeconds": 30.016,
+      "uiThreadPercent": 6.026223762549382,
+      "uiTaskPercent": 5.906359604817952,
+      "rafPerSecond": 60.013718849713044,
+      "scopeUpdatesPerSecond": 19.99346546908819,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 490496,
+        "quanta": 3832,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 491264,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 7,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.928185,
+          "averageLatency": 0.28732,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29552999999999996
+        }
+      },
+      "last": {
+        "frames": 1931264,
+        "quanta": 15088,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1932032,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.005995000000006,
+          "averageLatency": 0.2876,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29552999999999996
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350149.444201
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 11
+          },
+          {
+            "name": "Frames",
+            "value": 6
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1487
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 4176
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 18220
+          },
+          {
+            "name": "Resources",
+            "value": 182
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 89
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 13
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 392
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000534
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.00054
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.000006
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000568
+          },
+          {
+            "name": "ProcessTime",
+            "value": 5.186059
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 12194380
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 21921792
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350139.050915
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350139.024332
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350138.926477
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350179.454006
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 809
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 2351
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 13759
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 66
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 249
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 890
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.053072
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.180523
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000632
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.260274
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.773027
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.278526
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.809026
+          },
+          {
+            "name": "ProcessTime",
+            "value": 19.384417
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 8126176
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 10387456
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350139.050915
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350139.024332
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350138.926477
+          }
+        ]
+      }
+    },
+    {
+      "tab": "ARP",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.01216799998656,
+      "audioSeconds": 30.016,
+      "uiThreadPercent": 5.027197635308038,
+      "uiTaskPercent": 4.893768420864023,
+      "rafPerSecond": 60.008993685521375,
+      "scopeUpdatesPerSecond": 19.991891288902178,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 490496,
+        "quanta": 3832,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 491264,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 7,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.957510000000001,
+          "averageLatency": 0.28732,
+          "minimumLatency": 0,
+          "maximumLatency": 0.295505
+        }
+      },
+      "last": {
+        "frames": 1931264,
+        "quanta": 15088,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1932032,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.048655,
+          "averageLatency": 0.28761000000000003,
+          "minimumLatency": 0,
+          "maximumLatency": 0.295505
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350190.143145
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 11
+          },
+          {
+            "name": "Frames",
+            "value": 6
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1512
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 4018
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 17331
+          },
+          {
+            "name": "Resources",
+            "value": 182
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 88
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 13
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 391
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000603
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.000611
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.000008
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000637
+          },
+          {
+            "name": "ProcessTime",
+            "value": 4.92319
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 11028412
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 20873216
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350179.745613
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350179.722913
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350179.625534
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350220.155313
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 834
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 2193
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 12862
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 65
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 252
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 888
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.047092
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.127678
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000689
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.2152
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.469337
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.078678
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.509408
+          },
+          {
+            "name": "ProcessTime",
+            "value": 18.173752
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 7548756
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 9338880
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350179.745613
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350179.722913
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350179.625534
+          }
+        ]
+      }
+    },
+    {
+      "tab": "VOICE",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.005378000438213,
+      "audioSeconds": 29.994666666666667,
+      "uiThreadPercent": 5.900688869755757,
+      "uiTaskPercent": 5.7641866733848195,
+      "rafPerSecond": 60.02257328581887,
+      "scopeUpdatesPerSecond": 19.996415308990183,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 490496,
+        "quanta": 3832,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 490752,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 7,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.91752,
+          "averageLatency": 0.28732,
+          "minimumLatency": 0,
+          "maximumLatency": 0.293825
+        }
+      },
+      "last": {
+        "frames": 1930240,
+        "quanta": 15080,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1930496,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.005995000000006,
+          "averageLatency": 0.287605,
+          "minimumLatency": 0,
+          "maximumLatency": 0.293825
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350230.849716
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 11
+          },
+          {
+            "name": "Frames",
+            "value": 6
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1696
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 4727
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 18658
+          },
+          {
+            "name": "Resources",
+            "value": 182
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 91
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 13
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 393
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000437
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.000442
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.000005
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000461
+          },
+          {
+            "name": "ProcessTime",
+            "value": 5.021764
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 12622496
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 21921792
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350220.439579
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350220.416394
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350220.291525
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350260.855094
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1018
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 2902
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 14161
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 68
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 252
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 869
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.052745
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.152864
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000501
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.224431
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.730008
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.299467
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.770985
+          },
+          {
+            "name": "ProcessTime",
+            "value": 19.360256
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 7967972
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 10125312
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350220.439579
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350220.416394
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350220.291525
+          }
+        ]
+      }
+    },
+    {
+      "tab": "FX",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.005875000264496,
+      "audioSeconds": 30.016,
+      "uiThreadPercent": 6.49112215518738,
+      "uiTaskPercent": 6.328683966000861,
+      "rafPerSecond": 59.98825230006235,
+      "scopeUpdatesPerSecond": 19.996084100020784,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 490496,
+        "quanta": 3832,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 492160,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.981504999999999,
+          "averageLatency": 0.287325,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29428
+        }
+      },
+      "last": {
+        "frames": 1931264,
+        "quanta": 15088,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1932928,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.06998,
+          "averageLatency": 0.287605,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29428
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350271.490951
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 11
+          },
+          {
+            "name": "Frames",
+            "value": 6
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1232
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 3780
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 16735
+          },
+          {
+            "name": "Resources",
+            "value": 182
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 82
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 13
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 390
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000621
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.00063
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.000009
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000656
+          },
+          {
+            "name": "ProcessTime",
+            "value": 5.240498
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 10778896
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 20873216
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350261.121192
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350261.095497
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350261.0104
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350301.496826
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1193
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 3291
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 14844
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 68
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 252
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 895
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.057659
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.158437
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000707
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.258669
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.899607
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.424135
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.948374
+          },
+          {
+            "name": "ProcessTime",
+            "value": 20.113719
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 8541772
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 11173888
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350261.121192
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350261.095497
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350261.0104
+          }
+        ]
+      }
+    },
+    {
+      "tab": "TUNE",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.005239999853075,
+      "audioSeconds": 30.016,
+      "uiThreadPercent": 5.2497697069169025,
+      "uiTaskPercent": 5.113846781453884,
+      "rafPerSecond": 60.02284934260879,
+      "scopeUpdatesPerSecond": 19.996507276826915,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 490496,
+        "quanta": 3832,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 490752,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.928180000000001,
+          "averageLatency": 0.28732,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29379500000000003
+        }
+      },
+      "last": {
+        "frames": 1931264,
+        "quanta": 15088,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1931520,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.005995000000006,
+          "averageLatency": 0.287605,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29379500000000003
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350312.193026
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 11
+          },
+          {
+            "name": "Frames",
+            "value": 6
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1520
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 4020
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 17450
+          },
+          {
+            "name": "Resources",
+            "value": 182
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 85
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 13
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 395
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.00066
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.000666
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.000006
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000702
+          },
+          {
+            "name": "ProcessTime",
+            "value": 5.05074
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 11454748
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 22708224
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350301.797596
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350301.773054
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350301.6853
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350342.198266
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 842
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 2211
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 12980
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 62
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 250
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 867
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.050932
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.140769
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000764
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.227101
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.535088
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.115522
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.575908
+          },
+          {
+            "name": "ProcessTime",
+            "value": 19.095333
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 7665468
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 10387456
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350301.797596
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350301.773054
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350301.6853
+          }
+        ]
+      }
+    },
+    {
+      "tab": "BROWSER",
+      "scopeRenderer": "canvas",
+      "wallSeconds": 30.008707999717444,
+      "audioSeconds": 30.016,
+      "uiThreadPercent": 5.696019968657412,
+      "uiTaskPercent": 5.578900631162672,
+      "rafPerSecond": 60.01591271496786,
+      "scopeUpdatesPerSecond": 20.027520012046466,
+      "p95RafIntervalMs": 16.67000000000189,
+      "maxRafIntervalMs": 16.67000000000553,
+      "withinFivePercentObservation": false,
+      "first": {
+        "frames": 489472,
+        "quanta": 3824,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 491904,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 9.957510000000001,
+          "averageLatency": 0.287325,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29533
+        }
+      },
+      "last": {
+        "frames": 1930240,
+        "quanta": 15080,
+        "eventErrors": 0,
+        "missedQuanta": 0,
+        "hostFrame": 1932672,
+        "controlErrors": 0,
+        "sequenceRunning": true,
+        "quality": 1,
+        "fxTargets": [
+          0,
+          1,
+          24,
+          1,
+          22,
+          1,
+          20,
+          1,
+          22,
+          1,
+          18,
+          1,
+          100,
+          1,
+          100
+        ],
+        "voices": 8,
+        "sampleRate": 48000,
+        "baseLatency": 0.0058125,
+        "outputLatency": 0.28800000000000003,
+        "playbackStats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.04065,
+          "averageLatency": 0.287605,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29533
+        }
+      },
+      "errors": [],
+      "rawMetrics": {
+        "first": [
+          {
+            "name": "Timestamp",
+            "value": 2350352.873358
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 11
+          },
+          {
+            "name": "Frames",
+            "value": 6
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 1555
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 4405
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 18110
+          },
+          {
+            "name": "Resources",
+            "value": 183
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 86
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 13
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 394
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000417
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.000427
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.00001
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000456
+          },
+          {
+            "name": "ProcessTime",
+            "value": 5.101116
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 11259764
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 21921792
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350342.469247
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350342.443951
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350342.369304
+          }
+        ],
+        "last": [
+          {
+            "name": "Timestamp",
+            "value": 2350382.882066
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 2
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 1
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 3
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 871
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 2580
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 13626
+          },
+          {
+            "name": "Resources",
+            "value": 14
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 62
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 2
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 1
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 5
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 0
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 50
+          },
+          {
+            "name": "LayoutCount",
+            "value": 250
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 869
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.050468
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.142282
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000488
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.23138
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 1.674583
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 1.249965
+          },
+          {
+            "name": "ThreadTime",
+            "value": 1.709758
+          },
+          {
+            "name": "ProcessTime",
+            "value": 19.529202
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 7916372
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 10387456
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 2350342.469247
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 2350342.443951
+          },
+          {
+            "name": "NavigationStart",
+            "value": 2350342.369304
+          }
+        ]
+      }
+    }
+  ],
+  "layout": {
+    "state": 567,
+    "timing": 571
+  },
+  "browser": "157.0.8103.78"
+}

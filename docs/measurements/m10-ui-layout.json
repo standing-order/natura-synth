@@ -1,0 +1,137 @@
+{
+  "method": "POWER off, reduced motion, installed Chrome, 1280x800 and 2560x1600; three themes, MOD and FX. Rectangle and scroll dimensions are exact; raster differences from changed compositing are retained, not treated as pixel identity.",
+  "results": [
+    {
+      "theme": "classic",
+      "zoom": 1,
+      "tab": "MOD",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.044148763020833336,
+      "maximumChannelDifference": 20,
+      "baselineSha256": "7cf8eb2efb994314a707d4e2722ff08eea9733bfc1cc674a6ba301d202633306",
+      "candidateSha256": "6de2f11c9a90d7b1f1aa0ab742d2f9fa91fa3f3a98f4cc4b77e5b8a3ed491e8e"
+    },
+    {
+      "theme": "classic",
+      "zoom": 1,
+      "tab": "FX",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.044148763020833336,
+      "maximumChannelDifference": 20,
+      "baselineSha256": "cee7f6f88e3719c8674fd8c50e7a667afbe37aa4529e4f4c4a9933a6d5279b31",
+      "candidateSha256": "68781c3e939b5d64a9bd9a0a071fe49c08097094e2e4529d28b9b452da509214"
+    },
+    {
+      "theme": "classic",
+      "zoom": 2,
+      "tab": "MOD",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.0380751953125,
+      "maximumChannelDifference": 39,
+      "baselineSha256": "8646e90763d702f037b8bbc2115fdb3f3728c5af833e304e84ade8c6c4eae443",
+      "candidateSha256": "b1752a1ce812a10841685caffdee75e50fe3a15063f06fbb20f6764b6a3edadd"
+    },
+    {
+      "theme": "classic",
+      "zoom": 2,
+      "tab": "FX",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.0380751953125,
+      "maximumChannelDifference": 39,
+      "baselineSha256": "91cc3da395acd6e7888e5ce2058ccf59597cf285e4fc1681307d4e653125eba0",
+      "candidateSha256": "945d033739cccf9cdb5cb2d6d296cc92f54cf600d580f8cb4bb1c79896bafb2c"
+    },
+    {
+      "theme": "night",
+      "zoom": 1,
+      "tab": "MOD",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.010233072916666667,
+      "maximumChannelDifference": 16,
+      "baselineSha256": "bff26c3504fa35b5e0650765b441d0725c4e5491c7ae3dc2f1d54d475b086b43",
+      "candidateSha256": "f81ce985cc3fd14162913e7608f89d94288a5d8112ce052c8b18a23abd6989d5"
+    },
+    {
+      "theme": "night",
+      "zoom": 1,
+      "tab": "FX",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.010233072916666667,
+      "maximumChannelDifference": 16,
+      "baselineSha256": "2d25da2020d65a3574f034cc4c44a6a01d932509634d5b9cb81f371d360df41b",
+      "candidateSha256": "a11c2cbdb4cd43abd81238de6240bcd6871d3f28ce5453f1e652c4e5b9697c52"
+    },
+    {
+      "theme": "night",
+      "zoom": 2,
+      "tab": "MOD",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.01469482421875,
+      "maximumChannelDifference": 37,
+      "baselineSha256": "ecc72ea5034ca42c278167832075ef3c5eaeb740782396c0c7d5205d50454e3a",
+      "candidateSha256": "a4fcddc50bc31863ecbfcfc169a1f1aeebb507a1ec87206748ea87279d59219a"
+    },
+    {
+      "theme": "night",
+      "zoom": 2,
+      "tab": "FX",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.01469482421875,
+      "maximumChannelDifference": 37,
+      "baselineSha256": "25c5bffb76fdb5145e385e2f5c102b7d3067d42b41b779ca899788f59e05f612",
+      "candidateSha256": "96c3c24ea056b60d0ceffaf61f7df46775c80442ac2c42dda96a91b826aac3ab"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 1,
+      "tab": "MOD",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.0007649739583333333,
+      "maximumChannelDifference": 23,
+      "baselineSha256": "91042163adfd1aa9b57d92387aaf368a3cc56ce08d5e9652f3c6e0a20a8d5f5c",
+      "candidateSha256": "b462feedb5060ef94f853b02ed2112b4902ce5fb1b545682ad70160df6cb0e2d"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 1,
+      "tab": "FX",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.0015755208333333333,
+      "maximumChannelDifference": 25,
+      "baselineSha256": "0b8b176528a4cfbf379702fcf711fabe2a2b809433a6c3ebadefceb7f1dc0310",
+      "candidateSha256": "fa2541bc9e01ea215ad0b39da84875008294585932c7d79e40e6aa4fcd7afb82"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 2,
+      "tab": "MOD",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.00075537109375,
+      "maximumChannelDifference": 55,
+      "baselineSha256": "82b271cf6c7623378fd531b32d6a22a4496411607d2a606e48066c79f2adb355",
+      "candidateSha256": "0fd7a4c0661ef706a3c93a140346119454c5424190e17489e9f48b02546693c3"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 2,
+      "tab": "FX",
+      "geometryIdentical": true,
+      "pixelsIdentical": false,
+      "meanAbsoluteChannelDifference": 0.001513671875,
+      "maximumChannelDifference": 55,
+      "baselineSha256": "88bddfa58d0b7acc93ef5e5c107f3ac873c970c32c1bab30aee3a8d6c9f24718",
+      "candidateSha256": "dbfb6691370fcb6819add8a585a17ec7f1e9c195d3990b1dc2806f9a71adf3c8"
+    }
+  ]
+}

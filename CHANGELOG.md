@@ -2,6 +2,15 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## M10 UI performance and focus candidate · 2026-11-12
+
+- Contain the waveform/layout work, composite live modulation separately and skip offscreen FX contents without lowering graphics/text update rates.
+- Fix guide-frame blur incorrectly cutting held MIDI when focus returns to Close. Preserve actual window-blur panic and keyboard release.
+- Preserve the 404/405 initial sweep; final source passes 145 focused checks in five browsers, 38 unit tests and the 600.363-second headless clock gate.
+- Repeated local FX UI medians improve 6.51236% to 5.90649%; the final long-run UI observation is 5.57506%. The five-percent budget remains open.
+- [Immutable private preview](https://natura-synth-g6rm5c6pa-campus-chaos.vercel.app/); current-source CI is blocked before execution by GitHub billing/spending settings. Authenticated hosted verification remains open after computer control failed.
+- Engine, parameters, dependency lock and all 17 listening WAVs are unchanged. Visual design, M1, physical/browser and listening/groove acceptance remain open; no Phase 2 work.
+
 ## M10 tuning candidate · 2026-11-11
 
 - Add Scala and KBM import in C++, atomic paired-file validation, silent gaps, tuned keytracking, portable tuning persistence and one-gesture 12-TET/reference/master-tune reset with undo.

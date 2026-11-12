@@ -1,0 +1,132 @@
+{
+  "applicationSource": "fe9fce5bd8d48ffedfe76cdc749199e4398812e8",
+  "priorGreenCiSource": "6ac72a629a910e92df6d21bd30c924e819c21ee7",
+  "priorGreenCiRun": 43155160184,
+  "priorArchiveSha256": "34077d6b257b92dad73356a8f4bfe4480e25671505662ecc7f01ad773151fe83",
+  "engineAudioParameterBridgeSourceDiff": [],
+  "engineBinaries": [
+    {
+      "path": "engine/natura-wasm.wasm",
+      "sha256": "fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "engine/natura-clock.wasm",
+      "sha256": "30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4",
+      "matchesPriorGreenCi": true
+    }
+  ],
+  "nativeRendererSha256": "8961c338ccc2cda8a4871f0e4f4b135542ec14d86d0a7d7ca49659c28c0ab0a1",
+  "reusedListeningFiles": [
+    {
+      "path": "renders/m4/clockwork-seed.wav",
+      "sha256": "eb0d9a27fc136e0741765224c887cbd6fb94412077764f97101d591cbf08e955",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m4/moss-pocket.wav",
+      "sha256": "818f33df286145ab88e0541a232ebc1aa63e6159f4634f57f5fe0c55d3466b83",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m7/four-pattern-song.wav",
+      "sha256": "f9fc763a3604c32c3d7932581205389369a8751cd82c7e7e81fbcbf2b61e97d6",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m7/polymeter-loop.wav",
+      "sha256": "8bdc455a79a516138f26582c6ffe2c0989a4286ca1c5941d3d3f7ac1bbca6573",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m8/sound-parent-a.wav",
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m8/sound-parent-b.wav",
+      "sha256": "33fa9e1d45b6003f8888779bc3b256028a7cc9b8fc50881478f32341b8811ae4",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m8/evolve-habitat.wav",
+      "sha256": "b22a047bcc6873f38a6e3feb3baa4a3fcb3b8fd87d250e83ae9d91c319a159fc",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/fat-bass.wav",
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/sync-lead.wav",
+      "sha256": "aea9ce4c2c6b692fda73f4b3578e4fd9c3bc27f763e76cb5dc7d0f01def93391",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/brass.wav",
+      "sha256": "f2c3f4cd1a1a0f8b354e2cf5044363803948e6b45bbc6cbdf8455e76d5dd0b9f",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/warm-pad.wav",
+      "sha256": "04fba90c92080db3f7f9ce9bb5e719dc28e940e662ac3fa0a4525952f49ffd33",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/pluck.wav",
+      "sha256": "2fd43f5f53d3999de1ecf0658b2622ebd6f2796bbeba5c3fd64c17fee5acb035",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/filter-kick.wav",
+      "sha256": "9b748cc72804e0f896826843c8413ad92120b299e4ccb35dcac22f2142f74195",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/wind.wav",
+      "sha256": "c8c814cf5f8f6a91388e89b89a84d5f1beba09a7c13536880eaecaefa5f3301e",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m9/surf.wav",
+      "sha256": "760d6840b7addb8611622af12b6391848a0d74577464d53de46f592eeb861ec3",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m10-tuning/equal-temperament.wav",
+      "sha256": "04fba90c92080db3f7f9ce9bb5e719dc28e940e662ac3fa0a4525952f49ffd33",
+      "matchesPriorGreenCi": true
+    },
+    {
+      "path": "renders/m10-tuning/just-major.wav",
+      "sha256": "4df6486624f48601ea483e21c75fbfadbb730712f7431ab91b074e4d96bcbf87",
+      "matchesPriorGreenCi": true
+    }
+  ],
+  "offline": {
+    "version": "31e764a8844f04989492",
+    "files": 160,
+    "bytes": 7614973,
+    "allDeclaredHashesVerified": true,
+    "commonUnchanged": 154,
+    "commonChanged": [
+      "/benchmark.html",
+      "/index.html"
+    ],
+    "added": [
+      "/assets/WebEngineBridge-sRfJqSYB.js",
+      "/assets/benchmark-CelGiC4z.js",
+      "/assets/main-D0aOX0Yp.js",
+      "/assets/main-DGZDLW_t.css"
+    ],
+    "removed": [
+      "/assets/WebEngineBridge-akMWNSb-.js",
+      "/assets/benchmark-BvbQNsMC.js",
+      "/assets/main-CpXWKP0w.css",
+      "/assets/main-DVEhQPXC.js"
+    ]
+  },
+  "limits": "This compares unchanged binaries and 17 listening WAVs with the prior green CI artifact. It does not establish current-source CI, native/WASM parity or physical-output acceptance.",
+  "renderingMeasurementsSource": "f912e0234e17dada3c92272b1e1f8072434a32bd"
+}

@@ -1,0 +1,247 @@
+{
+  "uiBeforeSource": "f912e0234e17dada3c92272b1e1f8072434a32bd",
+  "baselineBeforeSource": "6ac72a629a910e92df6d21bd30c924e819c21ee7",
+  "method": "Real guide searchbox focus, parent Close-button focus held for 300 ms, close, then explicit window blur. One MIDI note is held; no injected frame notification. The before behavior reproduces in both packages and both browsers. The fix preserves internal focus and retains window-blur safety.",
+  "baselineBefore": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "label": "tuning-6ac-before",
+      "inHelp": "1",
+      "afterFocusCloseButton": "0",
+      "afterClose": "0",
+      "afterWindowBlur": "0",
+      "events": [
+        {
+          "type": "window-blur",
+          "time": 1483.909999847412,
+          "focused": true,
+          "dialog": true,
+          "active": "IFRAME"
+        },
+        {
+          "type": "window-focus",
+          "time": 1648.5299997329712,
+          "focused": true,
+          "dialog": true,
+          "active": "BODY"
+        },
+        {
+          "type": "frame-blur-notice",
+          "time": 1649.0199999809265,
+          "focused": true,
+          "dialog": true,
+          "active": "BUTTON"
+        },
+        {
+          "type": "window-blur",
+          "time": 2325.0099997520447,
+          "focused": true,
+          "dialog": false,
+          "active": "BUTTON"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "label": "tuning-6ac-before",
+      "inHelp": "1",
+      "afterFocusCloseButton": "0",
+      "afterClose": "0",
+      "afterWindowBlur": "0",
+      "events": [
+        {
+          "type": "window-blur",
+          "time": 882.38,
+          "focused": true,
+          "dialog": true,
+          "active": "IFRAME"
+        },
+        {
+          "type": "window-focus",
+          "time": 1042.5,
+          "focused": true,
+          "dialog": true,
+          "active": "BODY"
+        },
+        {
+          "type": "frame-blur-notice",
+          "time": 1042.66,
+          "focused": true,
+          "dialog": true,
+          "active": "BUTTON"
+        },
+        {
+          "type": "window-blur",
+          "time": 1721.52,
+          "focused": true,
+          "dialog": false,
+          "active": "BODY"
+        }
+      ]
+    }
+  ],
+  "uiBefore": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "label": "ui-f912-before",
+      "inHelp": "1",
+      "afterFocusCloseButton": "0",
+      "afterClose": "0",
+      "afterWindowBlur": "0",
+      "events": [
+        {
+          "type": "window-blur",
+          "time": 1513.1050000190735,
+          "focused": true,
+          "dialog": true,
+          "active": "IFRAME"
+        },
+        {
+          "type": "window-focus",
+          "time": 1680.6549997329712,
+          "focused": true,
+          "dialog": true,
+          "active": "BODY"
+        },
+        {
+          "type": "frame-blur-notice",
+          "time": 1681.2549996376038,
+          "focused": true,
+          "dialog": true,
+          "active": "BUTTON"
+        },
+        {
+          "type": "window-blur",
+          "time": 2348.5949997901917,
+          "focused": true,
+          "dialog": false,
+          "active": "BUTTON"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "label": "ui-f912-before",
+      "inHelp": "1",
+      "afterFocusCloseButton": "0",
+      "afterClose": "0",
+      "afterWindowBlur": "0",
+      "events": [
+        {
+          "type": "window-blur",
+          "time": 1044.66,
+          "focused": true,
+          "dialog": true,
+          "active": "IFRAME"
+        },
+        {
+          "type": "window-focus",
+          "time": 1206.66,
+          "focused": true,
+          "dialog": true,
+          "active": "BODY"
+        },
+        {
+          "type": "frame-blur-notice",
+          "time": 1206.82,
+          "focused": true,
+          "dialog": true,
+          "active": "BUTTON"
+        },
+        {
+          "type": "window-blur",
+          "time": 1884.72,
+          "focused": true,
+          "dialog": false,
+          "active": "BODY"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "label": "help-fixed",
+      "inHelp": "1",
+      "afterFocusCloseButton": "1",
+      "afterClose": "1",
+      "afterWindowBlur": "0",
+      "events": [
+        {
+          "type": "window-blur",
+          "time": 1576.25,
+          "focused": true,
+          "dialog": true,
+          "active": "IFRAME"
+        },
+        {
+          "type": "window-focus",
+          "time": 1747.9900002479553,
+          "focused": true,
+          "dialog": true,
+          "active": "BODY"
+        },
+        {
+          "type": "frame-blur-notice",
+          "time": 1748.4450001716614,
+          "focused": true,
+          "dialog": true,
+          "active": "BUTTON"
+        },
+        {
+          "type": "window-blur",
+          "time": 2406.7750000953674,
+          "focused": true,
+          "dialog": false,
+          "active": "BUTTON"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "label": "help-fixed",
+      "inHelp": "1",
+      "afterFocusCloseButton": "1",
+      "afterClose": "1",
+      "afterWindowBlur": "0",
+      "events": [
+        {
+          "type": "window-blur",
+          "time": 984,
+          "focused": true,
+          "dialog": true,
+          "active": "IFRAME"
+        },
+        {
+          "type": "window-focus",
+          "time": 1146.62,
+          "focused": true,
+          "dialog": true,
+          "active": "BODY"
+        },
+        {
+          "type": "frame-blur-notice",
+          "time": 1146.8,
+          "focused": true,
+          "dialog": true,
+          "active": "BUTTON"
+        },
+        {
+          "type": "window-blur",
+          "time": 1814,
+          "focused": true,
+          "dialog": false,
+          "active": "BODY"
+        }
+      ]
+    }
+  ],
+  "preservedFailureTraceSha256": "8878b95b0ce3c8ddf3e7d33467f3f70a8724b5c4b7eb43fcef3a48e8695ff2d4",
+  "fixedApplicationSource": "fe9fce5bd8d48ffedfe76cdc749199e4398812e8"
+}

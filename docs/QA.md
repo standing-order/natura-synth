@@ -1,5 +1,15 @@
 # Natura Synth QA
 
+## M10 UI rendering and focus verification · 2026-11-12
+
+Final application fe9fce5bd8d48ffedfe76cdc749199e4398812e8: [private preview](https://natura-synth-g6rm5c6pa-campus-chaos.vercel.app/). The initial full five-browser sweep retains 404/405 passes and one WebKit Help-focus failure. A controlled probe reproduces that cutoff on both the old tuning and new rendering builds. The final correction preserves held MIDI when guide focus returns to Close, while keeping actual window-blur safety. Final focused coverage is 145/145 in 343.090047 seconds across all five browsers; 38 unit checks and zero Svelte errors/warnings. No second full-sweep pass is claimed.
+
+The final headless clock gate passes 600.362667 seconds, 225,136 quanta and 28,817,408 frames, with zero misses, divergence, event/control/page errors or watchdog records. Reported headless output has zero underruns; physical output remains unverified. Final-package long-run UI CPU is 5.57506%, about 60 RAF callbacks/s and 20 scope draws/s. The earlier exact-renderer eight-tab sweep is 5.02720–6.49112%, all above five percent. Three paired FX trials give medians 6.51236% before / 5.90649% after (9.303% lower). Neither M3 nor headless cadence establishes M1 or physical display acceptance.
+
+Engine/clock WASM, native executable and 17 listening WAVs retain prior green CI hashes. Native M3 medians 2.38177% mono / 20.9483% full FX are reused measurements of that identical executable, not fresh trials. No C++ DSP, timing, parameter or dependency change. The seven PDFs / 105 pages, 230 parameters and 64 recipes remain current.
+
+[Current-source CI](https://github.com/standing-order/natura-synth/actions/runs/43175594531) is blocked by account billing/spending settings before all three jobs execute. Authenticated hosted checking is also open after the computer-control connection failed; Ready metadata and anonymous SSO liveness are verified. Preserve all prior Linux output failures and the unrelated WebKit late pulse. M1, low-end/physical/browser, individual listening/groove, MTS-ESP/live-CPU and visual approval remain open. [Progress and checklist](../PROGRESS.md) · [rendering evidence](measurements/M10_UI_PERFORMANCE.md) · [focus](measurements/m10-ui-help-focus.json) · [initial browser run](measurements/m10-ui-browser.json) · [focused checks](measurements/m10-ui-focused-final.json) · [soak](measurements/m10-ui-soak.json) · [identity](measurements/m10-ui-identity.json).
+
 ## M10 portable tuning verification · 2026-11-12
 
 Frozen application `6ac72a629a910e92df6d21bd30c924e819c21ee7`: [all CI jobs pass](https://github.com/standing-order/natura-synth/actions/runs/43155160184), 153 native cases / 554.06 seconds, 240 Linux browser checks, 38 unit checks and exact parity. Initial Mac 400/400 and final-package focused 60/60 are distinct source records. Seven new tuning cases cover 48,439 assertions; 60 new native/WASM audio/canonical comparisons and both published PCM24 exports match exactly. Default audio matches the prior engine in 72 configurations. All 190 selected local/CI release files match; fixed memory is 67,108,864 bytes, no imports.

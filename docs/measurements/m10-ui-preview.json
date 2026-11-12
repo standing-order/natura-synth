@@ -1,0 +1,11 @@
+{
+  "source": "fe9fce5bd8d48ffedfe76cdc749199e4398812e8",
+  "url": "https://natura-synth-g6rm5c6pa-campus-chaos.vercel.app/",
+  "deploymentId": "dpl_ACUoT3E7RkRmuCaPSJwQ98UjQdrW",
+  "readyState": "READY",
+  "target": "preview",
+  "anonymousHttpStatus": 302,
+  "anonymousRedirectHostname": "vercel.com",
+  "signedInBrowserCheck": "Not completed: native computer control disconnected and Chrome tab automation failed. No credentials, browser profile or saved authentication were extracted; no bypass or access-setting change was used.",
+  "limits": "Ready metadata and anonymous SSO liveness are verified. Authenticated hosted UI and asset-byte identity remain open."
+}

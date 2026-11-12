@@ -1,0 +1,21 @@
+{
+  "source": "fe9fce5bd8d48ffedfe76cdc749199e4398812e8",
+  "stats": {
+    "startTime": "2026-11-12T07:27:14.763Z",
+    "duration": 343090.047,
+    "expected": 145,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "projects": [
+    "chromium",
+    "firefox",
+    "webkit",
+    "chrome",
+    "edge-portable"
+  ],
+  "rawReportSha256": "4e34d6845410811a601593a2b9dbcd9f990d630d2957c21536a9d304c8b54029",
+  "scope": "All docs/offline, panel, modulation and input cases; five browsers, one worker, no retries. Full initial 404/405 result remains separate.",
+  "versions": "m10-ui-versions.json"
+}

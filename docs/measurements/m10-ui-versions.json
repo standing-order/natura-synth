@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-12T07:33:46.692Z",
+  "platform": "darwin",
+  "release": "24.6.0",
+  "arch": "arm64",
+  "hardware": "Apple M3",
+  "method": "Versions queried with the same launch configurations immediately after the final focused suite.",
+  "versions": [
+    {
+      "name": "chromium",
+      "version": "158.0.8127.18"
+    },
+    {
+      "name": "firefox",
+      "version": "159.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    },
+    {
+      "name": "chrome",
+      "version": "157.0.8103.78"
+    },
+    {
+      "name": "edge-portable",
+      "version": "157.0.4341.42"
+    }
+  ]
+}

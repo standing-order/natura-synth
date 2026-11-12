@@ -1,0 +1,38 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "beforePercent": 6.373292594851604,
+      "afterPercent": 5.577964104452572,
+      "relativeReductionPercent": 12.479083277009826,
+      "order": "before-after"
+    },
+    {
+      "trial": 2,
+      "beforePercent": 6.562473912992153,
+      "afterPercent": 6.005225420938982,
+      "relativeReductionPercent": 8.491439348047544,
+      "order": "after-before"
+    },
+    {
+      "trial": 3,
+      "beforePercent": 6.512364090894871,
+      "afterPercent": 5.906494093730872,
+      "relativeReductionPercent": 9.303380288750802,
+      "order": "before-after"
+    }
+  ],
+  "baselineMedianPercent": 6.512364090894871,
+  "candidateMedianPercent": 5.906494093730872,
+  "medianRelativeReductionPercent": 9.303380288750802,
+  "baselineRangePercent": [
+    6.373292594851604,
+    6.562473912992153
+  ],
+  "candidateRangePercent": [
+    5.577964104452572,
+    6.005225420938982
+  ],
+  "budgetMet": false,
+  "note": "Local M3, not M1; each paired observation improves but all remain above 5%. Preserve the separate final eight-tab sweep and exploratory failures."
+}

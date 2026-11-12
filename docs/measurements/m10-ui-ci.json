@@ -1,0 +1,338 @@
+{
+  "source": "fe9fce5bd8d48ffedfe76cdc749199e4398812e8",
+  "runId": 43175594531,
+  "url": "https://github.com/standing-order/natura-synth/actions/runs/43175594531",
+  "result": "blocked-before-execution",
+  "jobs": [
+    {
+      "id": 131038983247,
+      "name": "soak",
+      "executedSteps": 0,
+      "conclusion": "failure",
+      "startedAt": "2026-11-12T07:29:10Z",
+      "completedAt": "2026-11-12T07:29:12Z",
+      "annotations": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/standing-order/natura-synth/blob/fe9fce5bd8d48ffedfe76cdc749199e4398812e8/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/standing-order/natura-synth/blob/fe9fce5bd8d48ffedfe76cdc749199e4398812e8/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+          "raw_details": ""
+        }
+      ]
+    },
+    {
+      "id": 131038983611,
+      "name": "verify",
+      "executedSteps": 0,
+      "conclusion": "failure",
+      "startedAt": "2026-11-12T07:29:10Z",
+      "completedAt": "2026-11-12T07:29:11Z",
+      "annotations": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/standing-order/natura-synth/blob/fe9fce5bd8d48ffedfe76cdc749199e4398812e8/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/standing-order/natura-synth/blob/fe9fce5bd8d48ffedfe76cdc749199e4398812e8/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+          "raw_details": ""
+        }
+      ]
+    },
+    {
+      "id": 131038983636,
+      "name": "native",
+      "executedSteps": 0,
+      "conclusion": "failure",
+      "startedAt": "2026-11-12T07:29:10Z",
+      "completedAt": "2026-11-12T07:29:11Z",
+      "annotations": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/standing-order/natura-synth/blob/fe9fce5bd8d48ffedfe76cdc749199e4398812e8/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/standing-order/natura-synth/blob/fe9fce5bd8d48ffedfe76cdc749199e4398812e8/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+          "raw_details": ""
+        }
+      ]
+    }
+  ],
+  "priorBlockedRuns": [
+    43169562481,
+    43171306194,
+    43173267733
+  ],
+  "priorRecord": {
+    "source": "8487fbcf74a3d64adc01889f64a7c166d015613e",
+    "applicationSource": "f912e0234e17dada3c92272b1e1f8072434a32bd",
+    "runId": 43173267733,
+    "url": "https://github.com/standing-order/natura-synth/actions/runs/43173267733",
+    "result": "blocked-before-execution",
+    "jobs": [
+      {
+        "id": 131031368118,
+        "name": "native",
+        "executedSteps": 0,
+        "conclusion": "failure",
+        "startedAt": "2026-11-12T07:10:09Z",
+        "completedAt": "2026-11-12T07:10:11Z",
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/standing-order/natura-synth/blob/8487fbcf74a3d64adc01889f64a7c166d015613e/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/standing-order/natura-synth/blob/8487fbcf74a3d64adc01889f64a7c166d015613e/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+            "raw_details": ""
+          }
+        ]
+      },
+      {
+        "id": 131031368243,
+        "name": "soak",
+        "executedSteps": 0,
+        "conclusion": "failure",
+        "startedAt": "2026-11-12T07:10:09Z",
+        "completedAt": "2026-11-12T07:10:11Z",
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/standing-order/natura-synth/blob/8487fbcf74a3d64adc01889f64a7c166d015613e/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/standing-order/natura-synth/blob/8487fbcf74a3d64adc01889f64a7c166d015613e/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+            "raw_details": ""
+          }
+        ]
+      },
+      {
+        "id": 131031368320,
+        "name": "verify",
+        "executedSteps": 0,
+        "conclusion": "failure",
+        "startedAt": "2026-11-12T07:10:09Z",
+        "completedAt": "2026-11-12T07:10:11Z",
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/standing-order/natura-synth/blob/8487fbcf74a3d64adc01889f64a7c166d015613e/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/standing-order/natura-synth/blob/8487fbcf74a3d64adc01889f64a7c166d015613e/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+            "raw_details": ""
+          }
+        ]
+      }
+    ],
+    "priorBlockedRuns": [
+      43169562481,
+      43171306194
+    ],
+    "priorFrozenApplicationRecord": {
+      "source": "f912e0234e17dada3c92272b1e1f8072434a32bd",
+      "runId": 43171306194,
+      "url": "https://github.com/standing-order/natura-synth/actions/runs/43171306194",
+      "result": "blocked-before-execution",
+      "jobs": [
+        {
+          "id": 131025003639,
+          "name": "native",
+          "executedSteps": 0,
+          "conclusion": "failure",
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/standing-order/natura-synth/blob/f912e0234e17dada3c92272b1e1f8072434a32bd/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+              "raw_details": ""
+            },
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/standing-order/natura-synth/blob/f912e0234e17dada3c92272b1e1f8072434a32bd/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "notice",
+              "title": "",
+              "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+              "raw_details": ""
+            }
+          ]
+        },
+        {
+          "id": 131025003924,
+          "name": "verify",
+          "executedSteps": 0,
+          "conclusion": "failure",
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/standing-order/natura-synth/blob/f912e0234e17dada3c92272b1e1f8072434a32bd/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+              "raw_details": ""
+            },
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/standing-order/natura-synth/blob/f912e0234e17dada3c92272b1e1f8072434a32bd/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "notice",
+              "title": "",
+              "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+              "raw_details": ""
+            }
+          ]
+        },
+        {
+          "id": 131025003967,
+          "name": "soak",
+          "executedSteps": 0,
+          "conclusion": "failure",
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/standing-order/natura-synth/blob/f912e0234e17dada3c92272b1e1f8072434a32bd/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+              "raw_details": ""
+            },
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/standing-order/natura-synth/blob/f912e0234e17dada3c92272b1e1f8072434a32bd/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "notice",
+              "title": "",
+              "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+              "raw_details": ""
+            }
+          ]
+        }
+      ],
+      "initialBlockedRun": 43169562481,
+      "note": "No current-source CI/native/parity/soak pass is claimed. Billing/spending settings require owner action; no account or workflow gate was changed."
+    },
+    "note": "No current-source CI/native/parity/soak pass is claimed. GitHub billing/spending settings need owner action; no account setting, workflow gate or test limit was changed."
+  },
+  "note": "No current-source CI/native/parity/soak pass is claimed. GitHub billing/spending settings need owner action; no account setting, workflow gate or test limit was changed."
+}

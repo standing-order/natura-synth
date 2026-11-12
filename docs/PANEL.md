@@ -10,7 +10,7 @@ The eight Deck tabs expose existing engine features. Dense views scroll within t
 
 Settings offers Classic, Night and High Contrast, Fit and 75–200% manual zoom, Fullscreen and Reduce Motion. Display choices persist locally. At 960 × 600 the panel fits at 75%; narrower phone screens show a larger-screen card. Reduced motion suppresses scope/lamp animation. High Contrast removes wood/brushed textures. A keyboard-focus outline uses the amber two-pixel token; Deck tabs support Left/Right/Home/End.
 
-Sound, timing, note names/banks, held-note state and all patch decisions stay in C++. The UI communicates only through EngineBridge. Four fixed held-note masks append to telemetry without moving existing offsets. One RAF loop updates cached SVG/DOM nodes without layout reads; static values change only when telemetry changes.
+Sound, timing, note names/banks, held-note state and all patch decisions stay in C++. The UI communicates only through EngineBridge. Four fixed held-note masks append to telemetry without moving existing offsets. One RAF loop updates cached canvas/SVG/DOM nodes without layout reads; static values change only when telemetry changes.
 
 ## Review artifacts
 
@@ -27,3 +27,9 @@ Visual approval belongs to the owner and is required by SPEC 12.2. Accessibility
 Controls, held-key/voice indicators and playheads share one RAF with a 60 Hz ceiling. Passive scope, modulation dots, source bars and peak graphics have a 20 Hz ceiling inside that loop. The fixed hardware regions cache separately; static knob SVG art and shadows are separate from live overlays. Source meters use compositor transforms. Under a modal dialog the background graphics pause, while telemetry, MIDI I/O, clock calibration and the foreground editor/diagnostics continue. A powered-on regression checks frozen background scope with advancing engine frames; the first-run no-audio case continues to require zero AudioContexts and MIDI requests.
 
 The eight-tab M3 report records approximately 60 RAF callbacks and 20 scope updates per second, with **5.15698–6.77143%** main-thread CPU. Every measured CPU value is above five percent; no reference CPU pass is claimed. The owner explicitly kept unavailable M1 testing open. Headless callback cadence does not establish physical display delivery. The report retains raw CDP ThreadTime CPU separately from TaskDuration wall time, sampled musical voice counts and the independent audio-clock/output observations. See `docs/measurements/m6-ui-profile-2026-11-09.json`.
+
+## M10 rendering and focus pass · 2026-11-12
+
+The scope now draws the same C++ samples on a contained canvas over its static SVG frame. Canvas resolution follows theme, viewport and panel zoom outside the RAF loop. Separate SVG roots carry the live modulation circles, with knob rotation around the viewport center. Fixed region bounds, text-node reuse, browser-native offscreen FX content visibility and fewer forced static layers reduce rendering work. The 60 Hz animation and 20 Hz passive-graphics ceilings are unchanged. The guide frame checks whole-document focus before panic; returning to the Close button preserves held MIDI, while actual window blur still stops voices.
+
+The final renderer's eight-tab M3 sweep is 5.02720–6.49112% CPU; all eight exceed five percent. Three alternating FX pairs have medians 6.51236% before / 5.90649% after (9.303% lower), with every pair improving. These are local headless observations, not M1 or physical frame acceptance. Twelve theme/zoom/tab comparisons preserve geometry exactly but retain small raster differences; visual approval remains deferred. See [measurements](measurements/M10_UI_PERFORMANCE.md), [focus regression](measurements/m10-ui-help-focus.json) and [current progress](../PROGRESS.md).
