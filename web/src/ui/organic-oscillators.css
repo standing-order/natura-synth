@@ -112,7 +112,7 @@
 [data-study="strata"] .strata-detent.current {stroke:var(--color-text);stroke-width:var(--size-focus);}
 [data-study="strata"] .strata-zero {fill:var(--color-muted);}
 [data-study="strata"] .knob-overlay .mod-range {stroke:var(--color-active);}
-[data-study="strata"] .knob-overlay .mod-live {fill:var(--color-active);}
+[data-study="strata"] .mod-live circle {fill:var(--color-active);}
 [data-study="strata"] .hardware .configure-control {top:var(--space-lg);right:0;}
 .instrument .organic-oscillators[data-study="strata"][data-appearance="light"] {
   --organic-ground:var(--strataLight-ground);--organic-surface:var(--strataLight-surface);--organic-pod-light:var(--strataLight-pod-light);--organic-atmosphere:var(--strataLight-atmosphere);--organic-shadow:var(--strataLight-shadow);

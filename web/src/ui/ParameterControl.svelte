@@ -3,7 +3,7 @@
   import EngineNumber from './EngineNumber.svelte';
   import type { ParameterId } from '../generated/parameters';
   import {tokens} from '../generated/tokens';
-  import {knobArc,knobPoint} from './geometry';
+  import {knobArc,knobPoint,knobRotation} from './geometry';
   import type {OscillatorStudy} from './oscillator-studies';
   type Definition = { id: ParameterId; name: string;shortName?:string; min: number; max: number; default:number;kind: string; step?:number; unit: string; skew: number; scale?: string; description: string; tip: string; options?: readonly {value: number; label: string}[]; marks?: readonly string[] };
   let { parameter, value, change, begin, end,configure,assign,numeric=false,revision=0,disabled=false,presentation='slider',size='m',label,botanical=false,botanicalVariant='organic' }: { parameter: Definition; value: number; change: (value: number) => void; begin: () => void; end: () => void;configure?:()=>void;assign?:(source:number)=>void;numeric?:boolean;revision?:number;disabled?:boolean;presentation?:'slider'|'knob';size?:'l'|'m'|'s';label?:string;botanical?:boolean;botanicalVariant?:OscillatorStudy } = $props();
@@ -61,7 +61,7 @@
       <path class="stone-base" d="M32 13C44 12 53 21 53 33C54 45 45 55 33 55C20 56 10 47 11 34C10 22 19 13 32 13Z"/>
       <path class="stone-face" d="M32 11C44 10 52 19 52 31C53 43 44 53 32 53C20 54 11 45 12 32C11 20 20 11 32 11Z"/>
       <path class="stone-highlight" d="M18 23Q22 16 30 16"/>
-      <path class="seed-pointer" d="M32 34V17" transform={'rotate('+(-135+normalized*270)+' 32 32)'}/>
+      <path class="seed-pointer" d="M32 34V17" transform={'rotate('+knobRotation(normalized)+' 32 32)'}/>
     {:else}
     <defs><linearGradient id={uid+'-stone'} x1="0" y1="0" x2=".8" y2="1"><stop class="stone-top"/><stop class="stone-bottom" offset="1"/></linearGradient></defs>
     <path class="detent-track" d={knobArc(0,1)}/>
@@ -78,7 +78,7 @@
       <path class="stone-face" fill={'url(#'+uid+'-stone)'} d="M32 10C43 8 52 18 52 30C54 42 45 53 33 53C20 55 11 45 12 32C10 20 19 11 32 10Z"/>
       <path class="stone-highlight" d="M17 24Q20 15 29 15"/>
     {/if}
-    <g transform={'rotate('+(-135+normalized*270)+' 32 32)'}><path class="seed-pointer" d="M32 34Q30 26 32 17"/><path class="seed-tip" d="M32 23C26 22 26 17 27 15C32 15 35 20 32 23Z"/></g>
+    <g transform={'rotate('+knobRotation(normalized)+' 32 32)'}><path class="seed-pointer" d="M32 34Q30 26 32 17"/><path class="seed-tip" d="M32 23C26 22 26 17 27 15C32 15 35 20 32 23Z"/></g>
     {/if}
   </svg>
 {/snippet}
@@ -98,7 +98,7 @@
   {:else if parameter.options}
     <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span>
       <div class:rotary-select={presentation==='knob'}>
-        {#if presentation==='knob'}{#if botanical}{@render botanicalKnob()}{:else}<svg class="knob-art stepped" viewBox="0 0 64 64" aria-hidden="true"><circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-cap" cx="32" cy="32" r="18"/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+(-135+normalized*270)+' 32 32)'}/><path class="detent-track" d={knobArc(0,1)}/></svg>{/if}{/if}
+        {#if presentation==='knob'}{#if botanical}{@render botanicalKnob()}{:else}<svg class="knob-art stepped" viewBox="0 0 64 64" aria-hidden="true"><circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-cap" cx="32" cy="32" r="18"/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+knobRotation(normalized)+' 32 32)'}/><path class="detent-track" d={knobArc(0,1)}/></svg>{/if}{/if}
         <select {disabled} aria-label={parameter.name} value={value} onchange={(e)=>{begin();change(Number(e.currentTarget.value));end();}}>{#each parameter.options as option}<option value={option.value}>{option.label}</option>{/each}</select>
       </div>
       {#if presentation==='knob'}<output class="detent-value" aria-hidden="true">{display}</output>{/if}
@@ -111,10 +111,10 @@
         {#if presentation==='knob'}
           {#if botanical}{@render botanicalKnob()}{:else}<svg class="knob-art" viewBox="0 0 64 64" aria-hidden="true" data-mod-kind="knob">
             <circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-knurl" cx="32" cy="32" r="22"/><circle class="knob-cap" cx="32" cy="32" r="18"/>
-            <path class="detent-track" d={knobArc(0,1)}/><path class="value-arc" d={knobArc(0,normalized)}/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+(-135+normalized*270)+' 32 32)'}/>
+            <path class="detent-track" d={knobArc(0,1)}/><path class="value-arc" d={knobArc(0,normalized)}/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+knobRotation(normalized)+' 32 32)'}/>
           </svg>{/if}
-          <svg class="knob-overlay" viewBox="0 0 64 64" aria-hidden="true"><path class="mod-range" d=""/><circle class="mod-live" cx="0" cy="0" r="2" visibility="hidden"/></svg>
-        {:else}<svg viewBox="0 0 112 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H106"/><path class="fill" d={'M6 12H'+(6+position)}/><path class="mod-range" d=""/><circle cx={6+position} cy="12" r="5"/><circle class="mod-live" cx="0" cy="0" r="3" visibility="hidden"/></svg>{/if}
+          <svg class="knob-overlay" viewBox="0 0 64 64" aria-hidden="true"><path class="mod-range" d=""/></svg><svg class="mod-live knob-live" viewBox="0 0 64 64" aria-hidden="true" visibility="hidden"><circle cx="32" cy="5" r="2"/></svg>
+        {:else}<svg viewBox="0 0 112 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H106"/><path class="fill" d={'M6 12H'+(6+position)}/><path class="mod-range" d=""/><circle cx={6+position} cy="12" r="5"/></svg><svg class="mod-live" viewBox="0 0 112 24" preserveAspectRatio="none" aria-hidden="true" visibility="hidden"><circle cx="0" cy="0" r="3"/></svg>{/if}
         <input bind:this={rangeInput} type="range" {disabled} aria-label={parameter.name} aria-valuetext={display} min="0" max="1" step="any" value={normalized}
           onpointerdown={start} onmousedown={mouseStart} onpointermove={move} onpointerup={stop} onpointercancel={finish} onlostpointercapture={finish}
           onkeydown={(event)=>{if(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10'){event.preventDefault();configure?.();}else begin();}} onkeyup={end} onblur={()=>{finish();end();}} onwheel={wheel}

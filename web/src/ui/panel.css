@@ -132,7 +132,10 @@
 .value-arc {fill:none;stroke:var(--color-active);stroke-width:var(--size-rule);}
 .knob-control:focus-within,.rotary-select:focus-within {outline:var(--size-focus) solid var(--color-active);border-radius:50%;outline-offset:var(--size-rule);}
 .knob-overlay .mod-range {fill:none;stroke:var(--color-mod);stroke-width:var(--size-focus);}
-.knob-overlay .mod-live {fill:var(--color-mod);}
+.knob-live circle {fill:var(--color-mod);}
+.knob-live {transform-origin:50% 50%;}
+.mod-live {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform-box:border-box;}
+.slider-control .mod-live circle {fill:var(--color-mod);}
 .hardware .detent-value {font:var(--size-scale) var(--font-mono);color:var(--color-muted);line-height:1;}
 .hardware .switch-label {height:var(--size-control);justify-content:center;flex-direction:column;}
 .hardware .switch-art {width:var(--size-rocker-width);height:var(--size-rocker-height);}
@@ -300,7 +303,8 @@
 
 .knob-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;contain:strict;}
 .scope-frame {position:relative;width:var(--size-scope-width);height:var(--size-scope-height);contain:strict;}
-.panel-scope {display:block;contain:strict;will-change:transform;}
+.scope-trace {position:absolute;inset:var(--size-rule);width:calc(100% - 2 * var(--size-rule));height:calc(100% - 2 * var(--size-rule));pointer-events:none;contain:strict;will-change:transform;}
+.panel-scope {display:block;contain:strict;}
 .knob-control,.rotary-select {contain:size layout;}
 .keyboard-strip,.panel-voice-leds {contain:layout paint;}
 .pilot-lamp {will-change:opacity;}

@@ -84,5 +84,5 @@ test('steady telemetry leaves static indicators unchanged and active graphics ke
   expect(mutations).toBe(0);
   await configure(page,'Cutoff');await page.getByRole('button',{name:'Add modulation',exact:true}).click();
   const dot=control.locator('.mod-live');await expect(dot).toHaveAttribute('visibility','visible');await control.scrollIntoViewIfNeeded();const initial=await dot.evaluate(node=>(node as SVGElement).style.transform);await expect.poll(()=>dot.evaluate(node=>(node as SVGElement).style.transform)).not.toBe(initial);
-  const scope=page.getByRole('img',{name:'Live voice waveform',exact:true});await scope.scrollIntoViewIfNeeded();await expect(scope.locator('polyline')).toHaveAttribute('points',/[0-9]/);await flipPower(page);
+  const scope=page.getByRole('img',{name:'Live voice waveform',exact:true});await scope.scrollIntoViewIfNeeded();await expect.poll(()=>scope.locator('..').locator('.scope-trace').evaluate(node=>{const canvas=node as HTMLCanvasElement;return canvas.getContext('2d')!.getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>0);})).toBe(true);await flipPower(page);
 });

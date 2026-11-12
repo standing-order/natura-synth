@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Waveform from './Waveform.svelte';
   import {onMount,tick} from 'svelte';
   import {WebEngineBridge} from '../bridge/WebEngineBridge';
   import type {BasicPatch,AuditionKey,ModulationState,SequenceState} from '../bridge/EngineBridge';
@@ -7,7 +8,7 @@
   import {version} from '../generated/version';
   import {modulation} from '../generated/modulation';
   import {TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,TIMING_OFFSET,NOTE_OFFSET} from '../audio/ring';
-  import {knobArc,knobPoint,visualFrameSlot} from './geometry';
+  import {knobArc,knobRotation,visualFrameSlot} from './geometry';
   import ControlBank from './ControlBank.svelte';
   import OscillatorBank from './OscillatorBank.svelte';
   import {oscillatorStudies,oscillatorStudy,oscillatorAppearances,parseOscillatorAppearance,type OscillatorAppearance} from './oscillator-studies';
@@ -50,14 +51,14 @@
   let contextIndex=$state<number|null>(null),contextSource=$state(1),learnLow=$state(0),learnHigh=$state(100),learnPerPatch=$state(false),learnOmni=$state(true),copiedValue=$state<number|null>(null),lcdIndex=$state<number|null>(null);
   let midiInputs=$state<readonly {id:string;name:string}[]>([]),midiOutputs=$state<readonly {id:string;name:string}[]>([]),midiId=$state(''),midiOutputId=$state(''),midiStatus=$state('MIDI disconnected'),inputStatus=$state('Audio input disconnected'),inputConnected=$state(false),devicePending=$state(false);
   let settingsDialog:HTMLDialogElement,welcomeDialog:HTMLDialogElement,aboutDialog:HTMLDialogElement,helpDialog:HTMLDialogElement,manualDialog:HTMLDialogElement,editorDialog:HTMLDialogElement;
-  let scope:SVGPolylineElement,pilot:HTMLElement,outputMeter:HTMLElement,clipLed:HTMLElement,positionText:HTMLOutputElement;
+  let scope:{paint:(data?:Float64Array)=>void},pilot:HTMLElement,outputMeter:HTMLElement,clipLed:HTMLElement,positionText:HTMLOutputElement;
   let frameText:HTMLElement,peakText:HTMLElement,noteText:HTMLElement,levelText:HTMLElement,activeText:HTMLElement,stealsText:HTMLElement,keyboardText:HTMLElement,gapsText:HTMLElement;
   let compact=$state<{paint(data:Float64Array):void;releaseLocks():void}>(),sequencePanel=$state<{paint(data:Float64Array):void;selectStep(index:number):void;showCapture():void;showGrid():void;releaseLocks():void}>(),keyboardStrip=$state<{reset():void}>();
   const isolated=globalThis.crossOriginIsolated===true,clockSourceIndex=parameters.findIndex(p=>p.id==='clock.source');
   const index=(id:string)=>parameters.findIndex(p=>p.id===id);
   let macroLabels=$derived(Object.fromEntries((modState?.macros??[]).map((macro,i)=>['macro'+(i+1)+'.value',macro.label])));
-  const modControls=new Map<HTMLElement,{index:number;range:SVGPathElement;dot:SVGCircleElement;knob:boolean;low?:number;high?:number;active?:boolean;position?:number}>(),sourceMeters=new Map<HTMLSpanElement,{source:number;bar:HTMLElement;min:number;max:number;value?:number}>(),keyButtons=new Map<number,HTMLButtonElement>(),voiceLeds=new Map<number,HTMLElement>(),patternPads=new Map<number,HTMLElement>();
-  function registerMod(node:HTMLElement,index:number){const range=node.querySelector<SVGPathElement>('.mod-range'),dot=node.querySelector<SVGCircleElement>('.mod-live');if(range&&dot)modControls.set(node,{index,range,dot,knob:!!node.querySelector('[data-mod-kind="knob"]')});return{destroy:()=>modControls.delete(node)};}
+  const modControls=new Map<HTMLElement,{index:number;range:SVGPathElement;dot:SVGSVGElement;knob:boolean;low?:number;high?:number;active?:boolean;position?:number}>(),sourceMeters=new Map<HTMLSpanElement,{source:number;bar:HTMLElement;min:number;max:number;value?:number}>(),keyButtons=new Map<number,HTMLButtonElement>(),voiceLeds=new Map<number,HTMLElement>(),patternPads=new Map<number,HTMLElement>();
+  function registerMod(node:HTMLElement,index:number){const range=node.querySelector<SVGPathElement>('.mod-range'),dot=node.querySelector<SVGSVGElement>('.mod-live');if(range&&dot)modControls.set(node,{index,range,dot,knob:!!node.querySelector('[data-mod-kind="knob"]')});return{destroy:()=>modControls.delete(node)};}
   function registerSource(node:HTMLSpanElement,source:number){sourceMeters.set(node,{source,bar:node.querySelector<HTMLElement>('i')!,min:Number(node.getAttribute('aria-valuemin')),max:Number(node.getAttribute('aria-valuemax'))});return{destroy:()=>sourceMeters.delete(node)};}
   function registerKey(node:HTMLButtonElement,note:number){keyButtons.set(note,node);return{destroy(){if(node.dataset.uiHeld==='true')safe(()=>bridge.noteOff(note));keyButtons.delete(note);}};}
   function registerLed(node:HTMLElement,index:number){voiceLeds.set(index,node);return{destroy:()=>voiceLeds.delete(index)};}
@@ -85,7 +86,7 @@
 
   function updateStudyUrl(){if(!designReview)return;const url=new URL(window.location.href);url.searchParams.set('design',organicStudy?oscillatorStyle:'classic');if(organicStudy&&oscillatorStyle==='strata')url.searchParams.set('appearance',oscillatorAppearance);else url.searchParams.delete('appearance');history.replaceState(history.state,'',url);}
   function changeAppearance(appearance:OscillatorAppearance){oscillatorAppearance=appearance;preferences();updateStudyUrl();}
-  function applyPreferences(){if(reduceMotion||systemMotion)scope?.setAttribute('points','');document.documentElement.dataset.theme=theme;document.documentElement.dataset.reduceMotion=String(reduceMotion||systemMotion);preferences();fit();}
+  function applyPreferences(){if(reduceMotion||systemMotion)scope?.paint();document.documentElement.dataset.theme=theme;document.documentElement.dataset.reduceMotion=String(reduceMotion||systemMotion);preferences();fit();}
   function dismissWelcome(){welcomeDismissed=true;preferences();welcomeDialog.close();}
   async function firstAction(action:'browse'|'demo'|'midi'){if(settingsDialog.open)settingsDialog.close();dismissWelcome();if(action==='browse'){activeTab='BROWSER';return;}if(!powered)await togglePower();if(powered){if(action==='demo')safe(()=>bridge.playDemo());else await connectMidi();}}
   async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{error='Fullscreen is unavailable here. Use the zoom control instead.';}}
@@ -115,7 +116,7 @@
           const range=modState.ranges[nodes.index],active=!!range&&range.low!==range.high;
           if(nodes.low!==range?.low||nodes.high!==range?.high){nodes.low=range?.low;nodes.high=range?.high;const low=range?normalized(nodes.index,range.low):0,high=range?normalized(nodes.index,range.high):0,path=active?(nodes.knob?knobArc(low,high):'M'+(6+low*100)+' 6H'+(6+high*100)):'';nodes.range.setAttribute('d',path);}
           if(nodes.active!==active){nodes.active=active;nodes.dot.setAttribute('visibility',active?'visible':'hidden');}
-          if(active&&continuous){const at=normalized(nodes.index,data[LIVE_OFFSET+nodes.index]);if(nodes.position!==at){nodes.position=at;const point=nodes.knob?knobPoint(at):{x:6+at*100,y:6};nodes.dot.style.transform='translate('+point.x+'px,'+point.y+'px)';}}
+          if(active&&continuous){const at=normalized(nodes.index,data[LIVE_OFFSET+nodes.index]);if(nodes.position!==at){nodes.position=at;nodes.dot.style.transform=nodes.knob?'rotate('+knobRotation(at)+'deg)':'translate('+((6+at*100)/112*100)+'%,25%)';}}
         }
         if(continuous)for(const [meter,item] of sourceMeters){const value=data[SOURCE_OFFSET+item.source];if(item.value!==value){item.value=value;item.bar.style.transform='scaleX('+Math.max(0,Math.min(1,(value-item.min)/(item.max-item.min)))+')';}if(now-lastText>100&&meter.getAttribute('aria-valuenow')!==String(value))meter.setAttribute('aria-valuenow',String(value));}
         if(!topModal){for(const [at,node] of voiceLeds){const active=String(data[48+at]>.001);if(node.dataset.active!==active)node.dataset.active=active;}
@@ -123,7 +124,7 @@
         for(const [at,node] of patternPads){const state=at===data[TIMING_OFFSET+3]?'queued':at===data[TIMING_OFFSET+2]?'current':sequenceState?.filled[at]?'filled':'empty';if(node.dataset.status!==state)node.dataset.status=state;}}
         let nextValues:number[]|undefined;for(let i=0;i<parameters.length;i++)if(values[i]!==data[80+i]){nextValues??=values.slice();nextValues[i]=data[80+i];}if(nextValues)values=nextValues;
         if(selectedPatch!==data[39])selectedPatch=data[39];if(octave!==data[42]){octave=data[42];keys=bridge.getKeyboardBank(octave);}
-        if(continuous&&!(reduceMotion||systemMotion)){let points='';for(let i=0;i<32;i++)points+=(i*10)+','+(80-data[4+i]*70).toFixed(2)+' ';scope.setAttribute('points',points);pilot.style.opacity=String(Math.min(1,.4+data[1]));}
+        if(continuous&&!(reduceMotion||systemMotion)){scope.paint(data);pilot.style.opacity=String(Math.min(1,.4+data[1]));}
         if(continuous){const peak=Math.min(1,data[1]);outputMeter.style.transform='scaleX('+peak+')';const level=peak>.891?'clip':peak>.501?'hot':'normal';if(outputMeter.dataset.level!==level)outputMeter.dataset.level=level;const clipping=String(peak>.891);if(clipLed.dataset.active!==clipping){clipLed.dataset.active=clipping;clipLed.setAttribute('aria-label',peak>.891?'Clip detected':'No clip');}}
         if(now-lastText>100){lastText=now;write(frameText,Math.trunc(data[0]).toLocaleString());write(peakText,data[1].toFixed(4));write(noteText,String(data[36]));write(levelText,data[37].toFixed(4));write(activeText,String(data[40]));write(stealsText,String(data[41]));write(keyboardText,'C'+data[42]+' · velocity '+data[43]);write(gapsText,String(data[44]));write(positionText,(data[TIMING_OFFSET+10]?'Count-in':running?'Playing':'Stopped')+' · '+data[TIMING_OFFSET+8].toFixed(1)+' BPM · quarter '+data[TIMING_OFFSET+1].toFixed(2)+' · '+(data[TIMING_OFFSET+2]+1)+':'+(data[TIMING_OFFSET+4]+1));}
         if(data[38]>lastErrorCount){error='A note queue overflowed. Press All notes off and try again.';lastErrorCount=data[38];}
@@ -173,7 +174,7 @@
         <OscillatorBank {values} {change} {begin} {end} {configure} {assign} {registerMod} organic={organicStudy} variant={oscillatorStyle} appearance={oscillatorAppearance} {changeAppearance}/>
         <section class="hardware-section mixer" aria-label="Mixer"><div class="section-body">{#each ['osc1','osc2','osc3','noise','fifth'] as channel}<div class="mixer-row">{@render bank(['mixer.'+channel,'mixer.'+channel+'.enabled'],'mixer-controls')}{#if channel==='noise'}{@render bank(['noise.color'],'row-source','s')}{:else if channel==='fifth'}{@render bank(['input.source'],'row-source','s')}{/if}</div>{/each}</div><h2>MIXER</h2></section>
         <section class="hardware-section modifiers" aria-label="Modifiers"><div class="section-body"><div class="filter-row">{@render bank(['filter.cutoff','filter.emphasis','filter.contour','filter.drive','filter.basscomp','filter.mode','filter.keytrack'],'filter-controls','m',['filter.cutoff'],['filter.drive','filter.basscomp','filter.mode','filter.keytrack'])}</div><div class="contour-row"><h3>FILTER CONTOUR</h3>{@render bank(['filterenv.attack','filterenv.decay','filterenv.sustain','filterenv.release','filterenv.releasetie'],'envelope-controls')}</div><div class="contour-row"><h3>LOUDNESS CONTOUR</h3>{@render bank(['ampenv.attack','ampenv.decay','ampenv.sustain','ampenv.release','ampenv.releasetie'],'envelope-controls')}</div></div><h2>MODIFIERS</h2></section>
-        <section class="hardware-section output" aria-label="Output"><div class="section-body">{@render bank(['master.volume'],'volume-control','l')}{@render bank(['master.drive'],'','s')}<div class="scope-frame"><svg class="panel-scope" viewBox="0 0 310 160" role="img" aria-label="Live voice waveform"><path d="M0 80H310"/><polyline bind:this={scope} points=""/></svg></div><div class="panel-voice-leds" aria-label="8 voice activity indicators">{#each Array.from({length:8},(_,i)=>i) as at}<i use:registerLed={at} data-active="false"></i>{/each}</div><button class="power-rocker" role="switch" aria-checked={powered} aria-label="POWER" disabled={pending} onclick={togglePower}><span class="rocker-face" data-active={powered}></span><span>{pending?'WAIT':powered?'ON':'OFF'}</span></button><div class="pilot-row"><i class="pilot-lamp" bind:this={pilot} data-active={powered}></i><span>POWER</span></div></div><h2>OUTPUT</h2></section>
+        <section class="hardware-section output" aria-label="Output"><div class="section-body">{@render bank(['master.volume'],'volume-control','l')}{@render bank(['master.drive'],'','s')}<Waveform bind:this={scope}/><div class="panel-voice-leds" aria-label="8 voice activity indicators">{#each Array.from({length:8},(_,i)=>i) as at}<i use:registerLed={at} data-active="false"></i>{/each}</div><button class="power-rocker" role="switch" aria-checked={powered} aria-label="POWER" disabled={pending} onclick={togglePower}><span class="rocker-face" data-active={powered}></span><span>{pending?'WAIT':powered?'ON':'OFF'}</span></button><div class="pilot-row"><i class="pilot-lamp" bind:this={pilot} data-active={powered}></i><span>POWER</span></div></div><h2>OUTPUT</h2></section>
       </div>
       <div class="deck"><div role="tablist" aria-label="Deck">{#each tabs as tab,at}<button role="tab" id={'tab-'+tab} aria-controls={'deck-'+tab} aria-selected={activeTab===tab} tabindex={activeTab===tab?0:-1} onclick={()=>activeTab=tab} onkeydown={(event)=>tabKey(event,at)}>{tab}</button>{/each}<output aria-live="off" aria-label="Transport position" bind:this={positionText}>Stopped</output></div>
         <div class="deck-content" role="tabpanel" id={'deck-'+activeTab} aria-labelledby={'tab-'+activeTab} tabindex="0">
