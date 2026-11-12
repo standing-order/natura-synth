@@ -1,5 +1,15 @@
 # Natura Synth QA
 
+## Milestone 10 candidate · in progress
+
+The owner authorized this pass after the fully green M9 gate and can test a Mac with usual headphones/speakers. Use [the acceptance ledger](M10_ACCEPTANCE.md) for SPEC 12.3, the Mac tester round and open requirements. Visual design stays deferred; no Phase 2 work. Historical results below remain historical and do not close current hardware or listening gates.
+
+The new MIDI-output regression first fails against the M9 build in both shared-memory and MessagePort modes: selecting the active output closes/reopens it, clears its queue and sends Stop. Validate a requested connected port before changing the working one; keep same-object selection idempotent and restore a rejected picker choice. The corrected regression and the local review export/persistence checks pass 12/12 across Chromium, installed Chrome, Firefox and WebKit (36.4 seconds). No C++ DSP, clock mapper, musical timestamps or audio binaries change.
+
+The M10 review page curates fifteen existing, hash-verified reference WAVs and provides 64 initially pending individual factory verdicts, groove notes and an explicit JSON download. Notes stay local; no feedback is transmitted and no owner approval is inferred. Its artifact and instrument pages are separate; the review form cannot modify the library. The review archive is online only.
+
+M9 starting evidence: [green CI](https://github.com/standing-order/natura-synth/actions/runs/43113623998), 146 native cases, 225 browser checks, 38 unit tests, all native/WASM parity and the 600.512-second headless clock gate. Retain the failed 18-underrun virtual-output observation. The M10 exact-source release gates and final measurements will be recorded before handoff.
+
 ## Milestone 6 validation
 
 [Final CI](https://github.com/standing-order/natura-synth/actions/runs/42724876176), source `afca1066b7fa19c3beb49e185584f3dc028e9b66`, passes all three jobs after rerunning only a first-attempt WebKit navigation timeout. The original 119/120 browser result remains recorded. Final results: 110 native cases / 189,253,783 assertions / 818.99 seconds; 29 unit tests; 120 Linux browser checks; 200 serial five-browser local checks; zero type errors/warnings and 120 locked licence checks. All 396 native/WASM stereo pairs and five MIDI exports are exact and also retain M5's hashes. All 171 CI build files match locally.
@@ -55,15 +65,15 @@ The exact protected preview in PROGRESS.md passes 25/25 hosted checks with no pa
 
 | Surface | Status |
 | --- | --- |
-| Chrome on macOS | Automated core voice tests pass; owner listening pending |
-| Edge 157.0.4341.42 on macOS | Automated tests pass using an officially signed browser extracted inside .tools/ |
-| Firefox on macOS | Automated tests pass in Playwright Firefox 159; physical-device listening pending |
+| Chrome on macOS | M9 complete local suite passes; M10 refresh and owner Mac round in progress |
+| Edge 157.0.4341.42 on macOS | Historical automated checks pass using a signed extracted browser; M10 refresh pending |
+| Firefox on macOS | Automated Playwright coverage; M10 refresh pending; usual-output listening remains manual |
 | Chrome / Edge / Firefox on Windows | Unverified |
 | Safari on macOS | Best effort; WebKit automation passes |
 | Apple M1, current Chrome, 48 kHz High | Reference CPU requirement unverified |
 | macOS CoreMIDI virtual clock loopback, 48 kHz | Clock-out ≤0.108 ms; actual clock-in running-rate error ≤0.345% after two bars in the final repeat; virtual timestamps only |
 | Physical USB MIDI/MPE, drum-machine clock, interfaces and Bluetooth | Unverified; physical-device acceptance remains open |
-| Installed PWA offline | Later milestone |
+| Installed PWA offline | M9 disconnected reload/playback/help/files/cache lifecycle passes; actual OS install picker remains manual |
 
 For this milestone, begin at a low interface level. Flip POWER, choose a basic patch and use Play phrase or hold an on-screen note. Check patch changes, glide and note releases for clicks; use All notes off. Check the eight listening-room examples in your everyday browser. Record feedback in SOUND_REVIEW.md.
 

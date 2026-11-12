@@ -1,5 +1,15 @@
 # Natura Synth progress
 
+## Milestone 10 · Dial-in candidate · In progress
+
+Branch `codex/m10-dial-in`, starting at the verified M9 handoff `2c27769`. The owner authorized continuation and selected Mac/headphones-or-speakers for the hands-on tester round. Visual work remains deferred; the unavailable M1 check stays open. No Phase 2 work.
+
+Built so far: a MIDI-output continuity fix with a before/after regression, a reusable raw UI profiler, an explicit SPEC 12.3 acceptance ledger, and a token-styled listening/tester page with fifteen unchanged hash-verified reference WAVs, 64 pending factory verdicts, local draft persistence and an explicit review JSON download. No review is sent automatically, no factory/groove approval is inferred, and no instrument library data is modified. The archive remains online only. [Acceptance ledger and Mac round](docs/M10_ACCEPTANCE.md).
+
+Initial checks: 12/12 focused browser checks across Chromium, installed Chrome, Firefox and WebKit in 36.4 seconds; 38 unit tests; zero Svelte/TypeScript errors/warnings; 230/230 parameters and 64/64 presets documented; seven PDFs / 105 pages current; 120 license/notice checks. Full candidate browser/CI/performance/deployment verification remains in progress. Initial profiler telemetry-decoder error is preserved and corrected before accepting a release result. C++ engine, clock mapper and listening audio are unchanged.
+
+M10 is not done. The acceptance ledger retains unavailable Windows/reference hardware, physical audio/MIDI/clock and screen-reader checks, final visual approval, 64 individual sound verdicts, final groove approval and missing Scala/KBM/MTS/live-CPU prerequisites. No written deferral is inferred from continuation.
+
 ## Milestone 9 · Docs and polish · Engineering review; reference checks open
 
 Version **0.9.0**, branch `codex/m9-docs-offline`, validated application source `6981d207cfc3c5ac55f90191845753cb84fa6abf`. Phase 1 only. The owner authorized M9 and deferred visual design; normal preview URLs have no design query. [Private preview](https://natura-synth-a1la4vzjr-campus-chaos.vercel.app/) · [green exact-source CI](https://github.com/standing-order/natura-synth/actions/runs/43113623998) · [listening room](https://natura-synth-a1la4vzjr-campus-chaos.vercel.app/renders/m9/) · [render index](web/public/renders/m9/INDEX.md) · [final measurements](docs/measurements/m9-ci.json). Subsequent report-only changes do not alter the validated application or its deployed bytes.

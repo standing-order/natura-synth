@@ -7,8 +7,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "generate": "node tools/gen-params/index.mjs && node tools/gen-tokens/index.mjs && node tools/docs/build-help.mjs",
-    "generate:check": "npm run generate && git diff --exit-code -- engine/generated web/src/generated docs/PARAMETERS.md brand/logo web/public/brand web/public/favicon.svg docs/PRESET_GUIDE.md docs/recipes docs/guide-blocks.json web/public/help",
+    "generate": "node tools/gen-params/index.mjs && node tools/gen-tokens/index.mjs && node tools/docs/build-help.mjs && node tools/prepare-dial-in-review.mjs",
+    "generate:check": "npm run generate && git diff --exit-code -- engine/generated web/src/generated docs/PARAMETERS.md brand/logo web/public/brand web/public/favicon.svg docs/PRESET_GUIDE.md docs/recipes docs/guide-blocks.json web/public/help web/public/renders/m10",
     "dev": "vite --config web/vite.config.ts",
     "build": "npm run generate && vite build --config web/vite.config.ts && node tools/package-offline.mjs && node tools/package-ui-review.mjs",
     "check": "svelte-check --workspace web --tsconfig ./tsconfig.json",

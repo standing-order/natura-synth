@@ -1,0 +1,172 @@
+{
+  "engineSha256": "563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032",
+  "catalogSha256": "da7443d1a278aa6f681fd17d8beb725fafc7e5ad71dbc1635857c28ce44ee9a4",
+  "method": "Curated original reference WAVs, byte-hash checked against their existing milestone measurements. No audio conversion, normalization or new listening approval. The clock and Moss Pocket references are stereo float32; later references are stereo PCM24. All are 48 kHz / Ultra 8x. Files stay at their original URLs.",
+  "references": [
+    {
+      "milestone": "m4",
+      "file": "clockwork-seed.wav",
+      "url": "/renders/m4/clockwork-seed.wav",
+      "name": "Clockwork Seed",
+      "listen": "Steady straight sixteenths. Check the downbeat against the metronome and listen for clean note gaps.",
+      "sha256": "eb0d9a27fc136e0741765224c887cbd6fb94412077764f97101d591cbf08e955",
+      "seconds": 10,
+      "peakDbFS": -14.417679637957656,
+      "format": "stereo float32"
+    },
+    {
+      "milestone": "m4",
+      "file": "moss-pocket.wav",
+      "url": "/renders/m4/moss-pocket.wav",
+      "name": "Moss Pocket",
+      "listen": "At 92 BPM and 57% swing, listen for the pocket, accents, ties, outgoing slides and ratchets.",
+      "sha256": "818f33df286145ab88e0541a232ebc1aa63e6159f4634f57f5fe0c55d3466b83",
+      "seconds": 10,
+      "peakDbFS": -9.52195737850295,
+      "format": "stereo float32"
+    },
+    {
+      "milestone": "m7",
+      "file": "four-pattern-song.wav",
+      "url": "/renders/m7/four-pattern-song.wav",
+      "name": "Four-pattern song",
+      "listen": "Hear the acid phrase, its octave-up repeat, a sparse low passage, and the ratcheted final section. Changes should feel continuous; the delay and reverb should decay naturally after the song stops.",
+      "sha256": "f9fc763a3604c32c3d7932581205389369a8751cd82c7e7e81fbcbf2b61e97d6",
+      "seconds": 16.8895,
+      "peakDbFS": -9.477020992387974,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m7",
+      "file": "polymeter-loop.wav",
+      "url": "/renders/m7/polymeter-loop.wav",
+      "name": "Polymeter loop",
+      "listen": "Four-note chords and probability run against the independent 15-step and 7-step modulation lanes. Listen for a stable pulse while the cutoff and stereo position evolve.",
+      "sha256": "8bdc455a79a516138f26582c6ffe2c0989a4286ca1c5941d3d3f7ac1bbca6573",
+      "seconds": 9.016,
+      "peakDbFS": -10.28421718809013,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m8",
+      "file": "sound-parent-a.wav",
+      "url": "/renders/m8/sound-parent-a.wav",
+      "name": "Tar Pit",
+      "listen": "Hear this parent first, then compare the offspring at the same playback level.",
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be",
+      "seconds": 2.8143541666666665,
+      "peakDbFS": -10.099215447622345,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m8",
+      "file": "sound-parent-b.wav",
+      "url": "/renders/m8/sound-parent-b.wav",
+      "name": "Apex Predator",
+      "listen": "Hear this parent first, then compare the offspring at the same playback level.",
+      "sha256": "33fa9e1d45b6003f8888779bc3b256028a7cc9b8fc50881478f32341b8811ae4",
+      "seconds": 2.6441875,
+      "peakDbFS": -11.698346230076918,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m8",
+      "file": "evolve-habitat.wav",
+      "url": "/renders/m8/evolve-habitat.wav",
+      "name": "Evolve Habitat",
+      "listen": "Sixteen parameter locks morph Tar Pit into Apex Predator. Listen for a continuous change in tone and a clean halfway switch in the discrete genes.",
+      "sha256": "b22a047bcc6873f38a6e3feb3baa4a3fcb3b8fd87d250e83ae9d91c319a159fc",
+      "seconds": 5.910729166666667,
+      "peakDbFS": -9.536277798862585,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "fat-bass.wav",
+      "url": "/renders/m9/fat-bass.wav",
+      "name": "Fat bass",
+      "listen": "A firm low fundamental, a bright initial bite and a darker sustained body. Compare the pulse and saw mixture without increasing playback level.",
+      "sha256": "350eac97e379eddfb355d21779114b1a07e07c7b27e4012a5cda1baa85dc82be",
+      "seconds": 2.8143541666666665,
+      "peakDbFS": -10.099215447622345,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "sync-lead.wav",
+      "url": "/renders/m9/sync-lead.wav",
+      "name": "Sync lead",
+      "listen": "A stable musical root with a harmonically sharp sync edge. Turn OSC 2 tuning slowly and hear color change rather than treating it as an independent second root.",
+      "sha256": "aea9ce4c2c6b692fda73f4b3578e4fd9c3bc27f763e76cb5dc7d0f01def93391",
+      "seconds": 2.7588541666666666,
+      "peakDbFS": -11.25885094051803,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "brass.wav",
+      "url": "/renders/m9/brass.wav",
+      "name": "Brass",
+      "listen": "A slightly swelling attack, a bright filter opening and a controlled sustain. The contour should suggest breath without a hard click.",
+      "sha256": "f2c3f4cd1a1a0f8b354e2cf5044363803948e6b45bbc6cbdf8455e76d5dd0b9f",
+      "seconds": 2.7375208333333334,
+      "peakDbFS": -4.443913822926747,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "warm-pad.wav",
+      "url": "/renders/m9/warm-pad.wav",
+      "name": "Warm pad",
+      "listen": "A gradual onset and a broad sustained chord. Release the notes and listen to the whole tail before starting another phrase.",
+      "sha256": "04fba90c92080db3f7f9ce9bb5e719dc28e940e662ac3fa0a4525952f49ffd33",
+      "seconds": 2.6441875,
+      "peakDbFS": -4.9005291140848515,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "pluck.wav",
+      "url": "/renders/m9/pluck.wav",
+      "name": "Pluck",
+      "listen": "A clear short onset with a decaying harmonic body. Check that the tail is musical rather than an unexpectedly held note.",
+      "sha256": "2fd43f5f53d3999de1ecf0658b2622ebd6f2796bbeba5c3fd64c17fee5acb035",
+      "seconds": 3.1348541666666665,
+      "peakDbFS": -7.487793494618179,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "filter-kick.wav",
+      "url": "/renders/m9/filter-kick.wav",
+      "name": "Self-oscillating filter kick",
+      "listen": "A falling pitched thump generated by the ladder itself. Every mixer source is at zero. Check body and attack at a quiet level; resonance is intentionally high.",
+      "sha256": "9b748cc72804e0f896826843c8413ad92120b299e4ccb35dcac22f2142f74195",
+      "seconds": 2.6441875,
+      "peakDbFS": -7.830189479816145,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "wind.wav",
+      "url": "/renders/m9/wind.wav",
+      "name": "Wind from noise",
+      "listen": "An airy, unpitched texture. Noise should supply the body without an oscillator tone dominating it.",
+      "sha256": "c8c814cf5f8f6a91388e89b89a84d5f1beba09a7c13536880eaecaefa5f3301e",
+      "seconds": 3.9241875,
+      "peakDbFS": -21.461362316241818,
+      "format": "stereo PCM24"
+    },
+    {
+      "milestone": "m9",
+      "file": "surf.wav",
+      "url": "/renders/m9/surf.wav",
+      "name": "Surf from noise",
+      "listen": "A slower, darker rise and wash than Wind. Compare the envelope swell and the low-frequency weight at matched level.",
+      "sha256": "760d6840b7addb8611622af12b6391848a0d74577464d53de46f592eeb861ec3",
+      "seconds": 4.2841875,
+      "peakDbFS": -19.339529797323756,
+      "format": "stereo PCM24"
+    }
+  ]
+}
