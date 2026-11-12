@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "5c12063a5b6c0c677d06f62fe417c4e64ce7fbdf",
+  "engineSha256": "8a9b598d3a4f56413a4479fe589cd0997fd8ccdfb16da7d2347d55fcb45c9d7b",
+  "note": "Full initial Mac sweep before the trailing-label parser and MIDI-chart follow-ups. Final CI and focused final-source checks are recorded separately. All original failures from prior M10 remain retained in their own records.",
+  "stats": {
+    "startTime": "2026-11-12T04:20:33.390Z",
+    "duration": 1259543.506,
+    "expected": 400,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": 400,
+  "projects": [
+    "chrome",
+    "chromium",
+    "edge-portable",
+    "firefox",
+    "webkit"
+  ],
+  "failures": []
+}

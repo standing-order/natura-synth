@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-12",
+  "sourceCommit": "6ac72a629a910e92df6d21bd30c924e819c21ee7",
+  "runId": 43155160184,
+  "url": "https://github.com/standing-order/natura-synth/actions/runs/43155160184",
+  "allJobsPassed": true,
+  "jobs": [
+    {
+      "id": 130973405890,
+      "name": "soak",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 130973406352,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 130973406469,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "nativeCases": 153,
+  "nativeTestSeconds": 554.06,
+  "browserCases": 240,
+  "browserDurationDisplay": "22.4m",
+  "unitTests": 38,
+  "typeErrors": 0,
+  "typeWarnings": 0,
+  "lockedLicenseChecks": 120,
+  "documentation": {
+    "parameters": 230,
+    "presets": 64,
+    "pdfs": 7,
+    "pages": 105
+  },
+  "parity": {
+    "stereo": 396,
+    "midi": 5,
+    "advancedPcm24": 2,
+    "canonical": 102,
+    "libraryPcm24": 29,
+    "tuningStereoCanonical": 60,
+    "tuningPublishedPcm24": 2,
+    "allBitIdentical": true,
+    "imports": 0,
+    "memoryBytes": 67108864
+  },
+  "nativeCpu": {
+    "mono": {
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 1.76731,
+      "cpuSeconds": 1.76676,
+      "oneCorePercent": 2.94461,
+      "oversampling": 4
+    },
+    "fullFx": {
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 16.3262,
+      "cpuSeconds": 16.3238,
+      "oneCorePercent": 27.2063,
+      "oversampling": 4
+    },
+    "hardware": "CPU model not recorded in this verify job; do not infer it from the separate soak job.",
+    "referenceAcceptance": false
+  },
+  "earlierRuns": [
+    {
+      "runId": 43153941008,
+      "sourceCommit": "6eba388",
+      "result": "Verify failed because review generation read WASM before the clean build. Fixed in 5c12063; later source runs superseded and cancelled it."
+    },
+    {
+      "runId": 43154050215,
+      "sourceCommit": "5c12063",
+      "result": "Superseded by the attached-pitch-label parser follow-up."
+    },
+    {
+      "runId": 43154965881,
+      "sourceCommit": "1b6db3a",
+      "result": "Superseded by the MIDI chart/Help update."
+    }
+  ]
+}

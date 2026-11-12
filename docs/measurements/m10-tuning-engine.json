@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-11",
+  "method": "Catch2 native focused tuning run at the suffix-conformance implementation; no hardware/listening inference. Native renderer unchanged from the measured candidate, WASM file-boundary parser changed.",
+  "cases": 7,
+  "assertions": 48439,
+  "pitch": {
+    "configurations": 12,
+    "sampleRates": [
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "oversamplingFactors": [
+      2,
+      4,
+      8
+    ],
+    "fixture": "Original five equal divisions, oscillator frequency against the expected tuned pitch; glide and keytracking checks",
+    "worstObservedFrequencyErrorCents": 0
+  },
+  "transition": {
+    "sampleRate": 48000,
+    "oversamplingFactor": 4,
+    "frames": 48000,
+    "fixture": "Basic patch 4, held MIDI 48; import five equal divisions at frame 12000, unmap current note at frame 24000",
+    "highpassResidualDb": -76.5723,
+    "gateDb": -50,
+    "pass": true
+  },
+  "snapshot": {
+    "version": 6,
+    "doubles": 38942,
+    "capacity": 44000,
+    "sessionBytesNative": 235624,
+    "olderVersion5DefaultsTo12TET": true
+  },
+  "allocation": {
+    "test": "No allocation in parameter, power or render operations",
+    "pass": true,
+    "allocations": 0,
+    "includesLiveTuningResetUndoRedo": true
+  },
+  "engineSha256": "fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb"
+}

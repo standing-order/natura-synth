@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "6ac72a629a910e92df6d21bd30c924e819c21ee7",
+  "engineSha256": "fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb",
+  "scope": "Tuning imports/project reset undo, all Help/offline tests and listening-review persistence/download, all five configured local browsers. Exact final package after suffix and MIDI-chart follow-ups. The earlier 400-case sweep is a distinct source record.",
+  "stats": {
+    "startTime": "2026-11-12T04:43:13.824Z",
+    "duration": 148771.27000000002,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

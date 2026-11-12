@@ -8,6 +8,8 @@ Notable changes are grouped by release using Added, Changed and Fixed. Preview r
 - Add the TUNE import panel, 60 native/WASM tuning comparisons, browser save/reset/undo tests, two original listening comparisons and refreshed manual guidance.
 - Keep all existing Phase 1 listening, hardware, MTS-ESP, live CPU and visual acceptance items open. No Phase 2 work.
 
+[Frozen tuning preview](https://natura-synth-dhpe7ij8p-campus-chaos.vercel.app/) · [tuning listening comparisons](https://natura-synth-dhpe7ij8p-campus-chaos.vercel.app/renders/m10-tuning/) · [exact-source CI](https://github.com/standing-order/natura-synth/actions/runs/43155160184). CI and local functional checks pass; UI CPU, failed Linux output diagnostics and all owner/hardware acceptance items remain open. See PROGRESS.md for measured results and evidence boundaries.
+
 ## Unreleased · M10 dial-in candidate · 2026-11-11
 
 ### Fixed

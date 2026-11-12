@@ -1,6 +1,15 @@
 # Natura Synth QA
 
-## Milestone 10 candidate · in progress
+## M10 portable tuning verification · 2026-11-12
+
+Frozen application `6ac72a629a910e92df6d21bd30c924e819c21ee7`: [all CI jobs pass](https://github.com/standing-order/natura-synth/actions/runs/43155160184), 153 native cases / 554.06 seconds, 240 Linux browser checks, 38 unit checks and exact parity. Initial Mac 400/400 and final-package focused 60/60 are distinct source records. Seven new tuning cases cover 48,439 assertions; 60 new native/WASM audio/canonical comparisons and both published PCM24 exports match exactly. Default audio matches the prior engine in 72 configurations. All 190 selected local/CI release files match; fixed memory is 67,108,864 bytes, no imports.
+
+Fresh M3 native medians are 2.38177% mono / 20.9483% full FX (baseline 2.37659% / 20.7222%). New TUNE UI CPU is **5.55930%, above 5%**, with about 60 RAF callbacks/s and 20 scope updates/s. No M1 or physical display/output acceptance is inferred. Clock passes 600.256 seconds with zero missed quanta/divergence/errors, while Linux virtual output **fails with 406 underruns / 4.330395 seconds**. Preserve prior Linux failures and the earlier WebKit late pulse. See [native](measurements/m10-tuning-native.json), [UI](measurements/m10-tuning-ui-profile.json), [soak](measurements/m10-tuning-soak.json), [CI](measurements/m10-tuning-ci.json) and [build identity](measurements/m10-tuning-build-parity.json).
+
+Tuning file parsing stays outside rendering; every internal note source uses the C++ table, including filter keytracking. Note identity/MIDI stays raw. The measured live-change/unmap click residual is -76.5723 dB against -50 dB. Save/load/reset/undo and version-5/default migrations pass. No parameter, dependency or Phase 2 host is added. MTS-ESP, live CPU, owner listening/groove, physical/reference hardware and visual approval stay open. [Full progress and listening checklist](../PROGRESS.md).
+
+
+## Earlier M10 candidate verification
 
 The owner authorized this pass after the fully green M9 gate and can test a Mac with usual headphones/speakers. Use [the acceptance ledger](M10_ACCEPTANCE.md) for SPEC 12.3, the Mac tester round and open requirements. Visual design stays deferred; no Phase 2 work. Historical results below remain historical and do not close current hardware or listening gates.
 

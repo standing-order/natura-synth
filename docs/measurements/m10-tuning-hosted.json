@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-11",
+  "sourceCommit": "6ac72a629a910e92df6d21bd30c924e819c21ee7",
+  "deploymentId": "dpl_GpLKqRHc5iUCpQGgsi1WtcNmBsgB",
+  "url": "https://natura-synth-dhpe7ij8p-campus-chaos.vercel.app",
+  "target": "preview",
+  "state": "READY",
+  "verification": {
+    "normalSignedInChrome": true,
+    "rootPanel": true,
+    "designQueryAbsent": true,
+    "powerLeftOff": true,
+    "tuneControls": true,
+    "offlineStatus": "Ready offline: instrument, factory sounds, help and PDFs. (7.3 MiB)"
+  },
+  "access": "Normal existing browser session; no authentication bypass, cookie export or access-setting change. Deployed asset byte identity has not been fetched through authentication.",
+  "anonymousHttpStatus": 302
+}
