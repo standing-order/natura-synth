@@ -20,7 +20,7 @@ Audio references remain the ten M5 WAVs and index at `/renders/m5/`. M6 does not
 
 ## Scope and remaining acceptance
 
-Visual approval belongs to the owner and is required by SPEC 12.2. Accessibility automation is recorded in PANEL_ACCESSIBILITY.md; a screen-reader/hardware review is not claimed. M1 and physical output/MIDI acceptance remain open. Recording, expanded/song editing and audio export are M7; preset/project persistence, A/B, undo and Natural Selection are M8. Full Settings/PWA distribution and complete marketing/help are M9. TUNE exposes working A4/MPE controls; Scala parsing remains an engine prerequisite. The top bar shows actual peak output, and Settings links to the existing silent offline CPU benchmark; there is no invented live audio CPU percentage.
+Visual approval belongs to the owner and is required by SPEC 12.2. Accessibility automation is recorded in PANEL_ACCESSIBILITY.md; a screen-reader/hardware review is not claimed. M1 and physical output/MIDI acceptance remain open. Recording, expanded/song editing and audio export are M7; preset/project persistence, A/B, undo and Natural Selection are M8. Full Settings/PWA distribution and complete marketing/help are M9. TUNE exposes A4/MPE controls and the C++ Scala/KBM import/reset panel. Tuning is saved with presets/projects; MTS-ESP remains open. The top bar shows actual peak output, and Settings links to the existing silent offline CPU benchmark; there is no invented live audio CPU percentage.
 
 ## Rendering cadence and evidence limits
 

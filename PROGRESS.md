@@ -6,7 +6,7 @@ Branch `codex/m10-tuning` continues the prior M10 candidate. Scala `.scl` and `.
 
 Initial verification: seven native tuning cases / 48,439 assertions; 12 rate/quality pitch configurations with zero observed oscillator-frequency error; live tuning/unmapped transitions at -76.5723 dB high-pass click residual against the -50 dB gate; allocation check passes. Sixty native/WASM parser/canonical/stereo cases match byte-for-byte with 67,108,864-byte fixed memory and no host imports. Six browser tuning checks pass across Chromium, Firefox and WebKit in 17.5 seconds. Svelte has zero errors/warnings; 38 unit tests, 120 licence checks and 230-parameter/64-preset/seven-PDF checks pass. Full CI, matched CPU and final deployment evidence are pending below until recorded.
 
-The two original Warm Pad tuning comparisons have measured natural tails and no normalization: [render index](web/public/renders/m10-tuning/INDEX.md). Manual page 10 now documents import, reset and persistence; its complete 62-page render/contact review is clean. Six other PDFs are byte-unchanged.
+The two original Warm Pad tuning comparisons have measured natural tails and no normalization: [render index](web/public/renders/m10-tuning/INDEX.md). Manual page 10 now documents import, reset and persistence; its complete 62-page render/contact review is clean. The MIDI chart also documents tuning and raw-note MIDI export; five other PDFs are byte-unchanged.
 
 Open: MTS-ESP browser integration, live engine CPU, physical/browser matrix and output/MIDI checks, original WebKit late delivery, prior Linux virtual-output failures, UI CPU, owner sound/groove/64-preset listening, unavailable M1 and final visual design. No deferral approval is inferred. SPEC 12.3 and Phase 1 acceptance remain open.
 
