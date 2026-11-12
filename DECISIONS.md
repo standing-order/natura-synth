@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## 2026-11-12 · M10 guide-frame focus and held MIDI
+
+The full five-browser UI run retained one WebKit failure: closing Help unexpectedly released a held MIDI note. A controlled probe reproduces it in Chromium and WebKit by focusing the Close button before clicking. The guide's blur notification arrives while the application still has focus, with the parent button active; the old handler incorrectly treats this internal focus transfer as leaving the application. Process guide notifications with a deferred document.hasFocus() check. Keep the actual window-blur safety handler and keyboard key-up relay unchanged. The regression holds a MIDI note, releases a computer key inside the guide, focuses Close for 300 ms, closes Help and verifies that a subsequent window blur still stops all voices. No engine, timestamp, parameter, dependency or visual change.
+
 ## 2026-11-12 · M10 UI rendering boundaries
 
 Continue the Phase 1 performance pass under SPEC 2.7 and 12.3. Keep the current functional panel and defer aesthetic work. Fresh Chrome traces show SVG scope updates invalidating document layout and substantial FX layer-tree work. Give the scope a fixed token-sized containing frame, contain the already fixed panel regions and knob sizes, and reuse existing readout text nodes. Let the browser skip offscreen FX card contents with `content-visibility:auto`; their flex width and stretched height are already defined, so strict containment preserves rack geometry. Remove blanket `will-change:transform` from static sections; keep promotions for the live meters, scope and modulation indicators. No dependency, parameter, DSP or timing change.
