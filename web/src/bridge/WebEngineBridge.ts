@@ -339,9 +339,14 @@ export class WebEngineBridge implements EngineBridge {
   async stopAudioRecording():Promise<Blob>{if(!this.recordingResult)throw Error('No audio recording is running.');if(this.recordingPoll){clearInterval(this.recordingPoll);this.recordingPoll=undefined;}let failure:unknown;try{await this.editorRequest('record-stop');}catch(cause){failure=cause;}this.finishRecording?.();const blob=await this.recordingResult;this.recordingResult=undefined;if(failure)throw failure;return blob;}
   getMidiOutputs():readonly {id:string;name:string}[]{return Array.from(this.midiAccess?.outputs?.values()??[]).map(p=>({id:p.id,name:p.name||'MIDI output'}));}
   selectMidiOutput(id:string):void {
+    const output=id?this.midiAccess?.outputs?.get(id):undefined;
+    // A stale picker choice must not stop the working port. Reselecting the
+    // same connected object must not clear its queue, send Stop or reset time.
+    if(id&&(!output||output.state!=='connected'))throw new Error('That MIDI output is no longer available.');
+    if(output&&this.midiOutput===output)return;
     this.stopMidiPolling();
     this.stopMidiNow();this.lastMidiStartTime=0;this.clearMidiQueue();if(this.midiOutput)void this.midiOutput.close();this.midiOutput=undefined;this.midiEpochAnnounced=false;
-    if(!id)return;const output=this.midiAccess?.outputs?.get(id);if(!output)throw new Error('That MIDI output is no longer available.');
+    if(!output)return;
     this.midiOutput=output;void output.open().then(()=>{if(this.midiOutput===output)this.startMidiPolling();}).catch(()=>{if(this.midiOutput===output){this.stopMidiPolling();this.midiOutput=undefined;this.onError('The MIDI output could not be opened.');}});
   }
   private stopMidiPolling():void {if(this.midiPoll!==undefined){clearInterval(this.midiPoll);this.midiPoll=undefined;}}
