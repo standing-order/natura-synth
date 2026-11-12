@@ -1,0 +1,26 @@
+{
+  "before": {
+    "sourceCommit": "cafd33b1c64d62ce89d4adccb55d375c44c16688",
+    "heldComputerVoices": 1,
+    "voicesAfterClickingHelpInput": 0,
+    "activeElement": "IFRAME",
+    "documentHasFocus": true
+  },
+  "after": {
+    "sourceCommit": "b947664a016b9fa392b315bfd62d45b790943a3e",
+    "focusedAndExistingInputChecks": 60,
+    "browsers": [
+      "Chromium",
+      "Chrome",
+      "Firefox",
+      "WebKit"
+    ],
+    "reportedMinutes": 2.0,
+    "heldMidiAndComputerBefore": 2,
+    "afterInternalFrameFocus": 2,
+    "afterComputerKeyUpInsideFrame": 1,
+    "afterClosingHelp": 1,
+    "afterAppBlur": 0,
+    "result": "passed"
+  }
+}

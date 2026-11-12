@@ -20,6 +20,7 @@ Notable changes are grouped by release using Added, Changed and Fixed. Preview r
 
 ### Preview deployments
 
+- Validated release: [6981d20 immutable preview](https://natura-synth-a1la4vzjr-campus-chaos.vercel.app/), 2026-11-11. All three exact-source CI jobs pass; 146 native, 225 browser and 38 unit tests. Final report-only changes preserve these application bytes.
 - Initial M9 candidate: [660d4f6 preview](https://natura-synth-5qzj9a9dj-campus-chaos.vercel.app/), 2026-11-11.
 - Complete-reference candidate: [M9 branch preview](https://natura-synth-git-codex-m9-docs-offline-campus-chaos.vercel.app/), 2026-11-11. Replaces all remaining label-only descriptions and repeated tips; no sound or timing change.
 - Help-focus correction: the same branch preview, 2026-11-11. Prevents the embedded guide from triggering global panic while retaining app-blur safety.

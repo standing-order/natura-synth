@@ -1,0 +1,104 @@
+{
+  "sourceCommit": "6981d207cfc3c5ac55f90191845753cb84fa6abf",
+  "workflowRun": 43113623998,
+  "workflowUrl": "https://github.com/standing-order/natura-synth/actions/runs/43113623998",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 130836011069,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 130836011168,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 130836011244,
+      "name": "soak",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "cases": 146,
+    "seconds": 814.94
+  },
+  "browser": {
+    "cases": 225,
+    "reportedMinutes": 20.1,
+    "browsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ]
+  },
+  "unitTests": 38,
+  "typeErrors": 0,
+  "typeWarnings": 0,
+  "lockedLicenseChecks": 120,
+  "documentation": {
+    "parameters": 230,
+    "factoryPresets": 64,
+    "pdfs": 7,
+    "pages": 105
+  },
+  "parity": {
+    "stereoPairs": 396,
+    "midiFiles": 5,
+    "advancedPcm24Exports": 2,
+    "canonicalDocuments": 102,
+    "pcm24Exports": 29,
+    "guideCanonicalSubset": 8,
+    "guidePcm24Subset": 8,
+    "bitIdentical": true,
+    "fixedMemoryBytes": 67108864
+  },
+  "nativeCpuObservation": {
+    "host": "Linux CI runner; not reference hardware acceptance",
+    "monoPercent": 2.89383,
+    "fullFxMusicalSequencePercent": 26.5147,
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "oversampling": 4
+  },
+  "artifact": {
+    "id": 13898268564,
+    "bytes": 108714877,
+    "sha256": "d7e7fdbc8a4957ae25b6215a6066afafd64dcd87a2b08235d67c5290a410f328"
+  },
+  "soak": {
+    "file": "m9-soak.json",
+    "seconds": 600.512,
+    "quanta": 225192,
+    "missedQuanta": 0,
+    "clockDifferenceFrames": 0,
+    "eventErrors": 0,
+    "pageErrors": 0,
+    "acceptedGate": "engine-clock",
+    "clockPassed": true,
+    "virtualOutputPassed": false,
+    "virtualOutputUnderruns": 18,
+    "virtualOutputUnderrunSeconds": 0.19198500000000002,
+    "priorFailedOutputFile": "m9-soak-reference.json"
+  },
+  "preview": {
+    "id": "dpl_BDx56Pt431MmZb25LNmfdGTv8CbW",
+    "readyState": "READY",
+    "target": "preview",
+    "url": "https://natura-synth-a1la4vzjr-campus-chaos.vercel.app/",
+    "anonymousHttpStatus": 302,
+    "normalVercelSignInRequired": true,
+    "fullAuthenticatedHostedInteractionVerified": false
+  },
+  "offline": {
+    "version": "1c0cbed5fcd30a421c27",
+    "files": 160,
+    "bytes": 7572198,
+    "localCiComparedFiles": 170,
+    "allByteIdentical": true
+  }
+}
