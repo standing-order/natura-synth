@@ -31,4 +31,13 @@ for(const [scale,map,note] of cases){
     results.push({scale,map,note,rate,factor,frames,peak,bitIdentical:identical,sha256:hash(wasm),documentSha256:hash(canonical)});
   }
 }
-const report={engineSha256:hash(binary),memoryBytes:e.memory.buffer.byteLength,imports:0,cases:results.length,canonicalCases:results.length,results};writeFileSync(directory+'/parity.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({cases:results.length,bitIdentical:results.filter(r=>r.bitIdentical).length,memoryBytes:report.memoryBytes}));
+const exports=[];
+for(const [file,wav] of [['web/public/help/recipes/warm-pad.natura','equal-temperament.wav'],['web/public/renders/m10-tuning/just-major.natura','just-major.wav']]){
+  e.natura_init_quality(48000,8);if(!e.natura_document_read(put(readFileSync(file,'utf8')))||!e.natura_snapshot_import(e.natura_candidate_export()))throw Error('Tuned export state');
+  e.natura_set_seed(123);if(!e.natura_export_begin(0,1,48000))throw Error('Export begin');const chunks=[];let frames=0;
+  while((frames=e.natura_export_render(128))){const n=e.natura_wav_block(frames,0);chunks.push(Buffer.from(new Uint8Array(e.memory.buffer,e.natura_wav_buffer(),n)));}
+  if(e.natura_export_value(3)||!e.natura_wav_header(48000,e.natura_export_value(1)))throw Error('Truncated export');
+  const rendered=Buffer.concat([Buffer.from(e.memory.buffer,e.natura_wav_buffer(),44).slice(),...chunks]),expected=readFileSync('web/public/renders/m10-tuning/'+wav);
+  if(!rendered.equals(expected))throw Error('Published tuned PCM24 export differs');exports.push({file:wav,frames:e.natura_export_value(1),bitIdentical:true,sha256:hash(rendered)});
+}
+const report={engineSha256:hash(binary),memoryBytes:e.memory.buffer.byteLength,imports:0,cases:results.length,canonicalCases:results.length,exports,results};writeFileSync(directory+'/parity.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({cases:results.length,bitIdentical:results.filter(r=>r.bitIdentical).length,memoryBytes:report.memoryBytes,exports:exports.length}));

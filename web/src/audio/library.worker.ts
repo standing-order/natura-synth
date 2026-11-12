@@ -11,7 +11,9 @@ self.onmessage=async({data})=>{
       size=e.natura_document_read(put(data.text));if(!size){const count=e.natura_document_error();throw Error(decoder.decode(bytes.subarray(0,count))||'Invalid Natura file.');}
     }else{
       new Float64Array(e.memory.buffer,e.natura_snapshot_buffer(),data.snapshot.length).set(data.snapshot);
-      size=e.natura_document_write(data.snapshot.length,Number(data.project),put(JSON.stringify(data.metadata)));if(!size)throw Error('The document or metadata could not be saved.');
+      if(data.action==='tuning'){
+        if(!e.natura_tuning_import(data.snapshot.length,put(JSON.stringify(data.files)))){const count=e.natura_document_error();throw Error(decoder.decode(bytes.subarray(0,count))||'Invalid tuning file.');}
+      }else size=e.natura_document_write(data.snapshot.length,Number(data.project),put(JSON.stringify(data.metadata)));if(data.action!=='tuning'&&!size)throw Error('The document or metadata could not be saved.');
     }
     const text=decoder.decode(bytes.subarray(0,size));const count=e.natura_candidate_export();if(!count)throw Error('The prepared state could not be read.');
     const snapshot=new Float64Array(e.memory.buffer,e.natura_snapshot_buffer(),count).slice();

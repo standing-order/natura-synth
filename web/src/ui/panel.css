@@ -153,6 +153,8 @@
 .deck [role="tablist"]>output {margin-left:auto;align-self:center;padding:0 var(--space-md);color:var(--color-muted);font:var(--size-scale) var(--font-mono);}
 .deck-content {height:calc(var(--layout-deck-height) - var(--size-lcd-height));overflow:auto;padding:var(--space-sm);--layout-controls-min:var(--size-deck-control-min);}
 .deck-content>section>p,.deck-content>section>h2,.deck-content>section>.eyebrow {display:none;}
+.deck-content>.tuning-panel>p {display:block;font-size:var(--size-small);}
+.deck-content>.tuning-panel>.patch-row {flex-wrap:wrap;}
 .deck-content label {gap:var(--space-xs);font-size:var(--size-legend);}
 .deck-content select,.deck-content input[type="number"],.deck-content input[type="text"] {padding:var(--space-xs);height:var(--size-hit);}
 .deck-knobs {display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--size-control),1fr));gap:var(--space-sm);justify-content:start;}

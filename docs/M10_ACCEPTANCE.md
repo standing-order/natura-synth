@@ -20,7 +20,7 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 | --- | --- | --- |
 | Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Automated macOS/CI coverage; M9 has zero missed engine quanta | Actual Windows/Safari and physical output; retain the local WebKit and Linux virtual-output observations |
 | Every test in 11.2–11.4 passes in CI | M9 full CI green, including exact parity and headless clock | Candidate CI is green; retain local WebKit late delivery; visual baselines and physical clock loopback remain open |
-| Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage | Scala `.scl`/`.kbm`, MTS-ESP and live AudioWorklet CPU remain absent prerequisites; do not infer approval to defer them from continuation |
+| Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage | Scala `.scl`/`.kbm` is under candidate verification on `codex/m10-tuning`. MTS-ESP and live AudioWorklet CPU remain absent prerequisites; do not infer approval to defer them from continuation |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
 | Sequencer timing and groove approved | Native sample timing, MIDI and export checks | Explicit producer groove verdict |
 | Projects save, load, back up and export WAV/MIDI | Native/browser/byte-parity coverage | Candidate browser file checks pass; hands-on file round-trip remains open |

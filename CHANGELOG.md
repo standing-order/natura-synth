@@ -2,6 +2,12 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## M10 tuning candidate · 2026-11-11
+
+- Add Scala and KBM import in C++, atomic paired-file validation, silent gaps, tuned keytracking, portable tuning persistence and one-gesture 12-TET/reference/master-tune reset with undo.
+- Add the TUNE import panel, 60 native/WASM tuning comparisons, browser save/reset/undo tests, two original listening comparisons and refreshed manual guidance.
+- Keep all existing Phase 1 listening, hardware, MTS-ESP, live CPU and visual acceptance items open. No Phase 2 work.
+
 ## Unreleased · M10 dial-in candidate · 2026-11-11
 
 ### Fixed

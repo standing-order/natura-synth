@@ -13,6 +13,7 @@
   import {oscillatorStudies,oscillatorStudy,oscillatorAppearances,parseOscillatorAppearance,type OscillatorAppearance} from './oscillator-studies';
   import ParameterControl from './ParameterControl.svelte';
   import ModulationPanel from './ModulationPanel.svelte';
+  import TuningPanel from './TuningPanel.svelte';
   import EffectsPanel from './EffectsPanel.svelte';
   import SequencerPanel from './SequencerPanel.svelte';
   import CompactSequencer from './CompactSequencer.svelte';
@@ -182,7 +183,7 @@
           {:else if activeTab==='LFO'}<div class="lfo-deck">{#each ['LFO 1','LFO 2','Mod Envelope'] as group}<section><h3>{group.toUpperCase()}</h3>{@render bank(parameters.filter(p=>p.group===group).map(p=>p.id),'deck-knobs','s')}</section>{/each}</div>
           {:else if activeTab==='ARP'}<div class="arp-deck">{@render bank(parameters.filter(p=>p.group==='Arpeggiator').map(p=>p.id),'deck-knobs','s')}<button disabled={!powered} onclick={()=>safe(()=>bridge.captureChord())}>Capture chord</button><p>{sequenceState?.chord.length?'Captured intervals: '+sequenceState.chord.join(', '):'Hold a chord, then Capture. Enable Chord memory to transpose it.'}</p></div>
           {:else if activeTab==='VOICE'}<div class="voice-deck">{#each ['Voice','DNA','Filter 2'] as group}<section><h3>{group.toUpperCase()}</h3>{@render bank(parameters.filter(p=>(p.group===group&&p.id!=='voice.dna'&&p.id!=='master.reference')||group==='Voice'&&['controllers.wheel','osc.reset','osc3.lowrate','osc1.pitch','osc2.pitch','osc3.pitch','filterenv.velocity','ampenv.velocity','controllers.pitchdepth','controllers.filterdepth','amp.level'].includes(p.id)).map(p=>p.id),'deck-knobs','s')}</section>{/each}</div>
-          {:else if activeTab==='TUNE'}<h3>TUNING &amp; EXPRESSION</h3>{@render bank(parameters.filter(p=>p.group==='MIDI'||p.id==='master.reference').map(p=>p.id),'deck-knobs','s')}
+          {:else if activeTab==='TUNE'}<TuningPanel {bridge} {powered} revision={modState?.revision??0} recording={sequenceState?.recording??false}/><h3>TUNING &amp; EXPRESSION</h3>{@render bank(parameters.filter(p=>p.group==='MIDI'||p.id==='master.reference').map(p=>p.id),'deck-knobs','s')}
           {:else}<LibraryPanel {bridge} {powered} {values} current={currentSound} onCurrent={libraryCurrent} bind:this={libraryPanel} bind:slots={compareSounds}/>{/if}
         </div>
       </div>

@@ -38,9 +38,13 @@ export interface SequenceState {
 }
 export interface PatternChild {snapshot:Float64Array;stats:{peak:number;rms:number;pre:number;dc:number;pass:boolean;frames:number};}
 export interface SelectionResult {children:PatternChild[];parent:PatternChild['stats'];rejected:number;}
+export interface TuningInfo {scaleLoaded:boolean;mappingLoaded:boolean;degrees:number;mapSize:number;first:number;last:number;reference:number;frequency:number;mapped:number;}
 // This interface grows with implemented milestones. There are no fake note,
 // pattern, patch or selection methods before their C++ implementations exist.
 export interface EngineBridge {
+  tuningInfo():Promise<TuningInfo>;
+  importTuning(files:{scale?:string;mapping?:string}):Promise<void>;
+  resetTuning():Promise<void>;
   library():Promise<LibraryEntry[]>;
   loadSound(id:string,withPattern:boolean):Promise<SoundMetadata>;
   importDocument(text:string,withPattern:boolean):Promise<SoundMetadata>;

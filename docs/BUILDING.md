@@ -75,3 +75,6 @@ CI separates native, functional/parity and soak jobs. Download effects-native-re
 PDFs are committed release artifacts. Reauthor with the permissive bundled ReportLab/pypdf runtime and existing OFL fonts as described in tools/docs/README.md, then render every page with Poppler. Vercel and ordinary CI need no Python document libraries. `node tools/render-documentation.mjs` validates the eight recipe documents through the native engine and creates the M9 listening archive. `node tools/parity-library.mjs` compares both document canonicalization and every guide WAV with the standalone WASM engine.
 
 Use a production preview (`npm exec vite preview -- --config web/vite.config.ts --port 5174`) for offline testing. A development Vite server has no release service worker. After a release update, save, close every Natura window and reopen; this is deliberate lifecycle behavior, not a stalled build.
+
+
+To prepare a custom-tuned document with the same C++ parser as the browser, run `build/native/natura-library tune input.natura scale.scl map.kbm > tuned.natura`; use `-` for an omitted scale or map. `node tools/parity-tuning.mjs` checks parser/canonical and stereo render parity across four sample rates and three qualities, including silent unmapped notes. Original fixtures are in tests/fixtures/tuning.

@@ -126,7 +126,7 @@ MPE means MIDI Polyphonic Expression: notes use separate member channels so bend
 
 CC74 is slide in MPE. Conventional CC74 controls ladder cutoff unless a learned binding replaces it. Manager expression applies to its zone; member expression follows that note, including a released tail when the channel is reused.
 
-TUNE exposes the current reference pitch, pitch-bend ranges and MPE controls. Scala file parsing and MIDI Tuning Standard loading are not implemented in this preview; they remain recorded prerequisites. Do not rely on importing a tuning file. Automated expressive-controller coverage does not establish physical-controller feel. Test isolated bends and held tails before performing a whole passage.
+TUNE imports a Scala .scl scale and an optional .kbm keyboard map. Choose both together, or load the map after its scale. A new scale clears the old map; unmapped keys are silent. Presets and projects retain tuning. A4 reference scales imported frequencies relative to 440 Hz. Reset to 12-TET restores equal temperament, A4 440 Hz and master tune zero in one undo gesture. Finish recording first. MTS-ESP remains unavailable. Physical-controller feel still needs hands-on testing.
 
 <!-- page -->
 

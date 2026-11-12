@@ -10,7 +10,7 @@ import { parameters, type ParameterId } from '../generated/parameters';
 import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH,STATE_OFFSET,TIMING_OFFSET,MIDI_WIDTH } from '../audio/ring';
 import { modulation } from '../generated/modulation';
 import { sequencer } from '../generated/sequencer';
-import type { EngineBridge, AudioStatus, AudioDiagnostics, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState,PatternChild,SelectionResult } from './EngineBridge';
+import type { EngineBridge, AudioStatus, AudioDiagnostics, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState,PatternChild,SelectionResult,TuningInfo } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private clockMapper?:WebAssembly.Exports&{_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_reset:()=>void;natura_clock_observe:(milliseconds:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number;natura_clock_anchor_valid:(ms:number,seconds:number,now:number,current:number,base:number,output:number)=>number};
@@ -84,6 +84,9 @@ export class WebEngineBridge implements EngineBridge {
     const url=new URL(libraryWorkerUrl,import.meta.url);url.searchParams.set('run',`${this.documentRun}-${++this.requestId}`);const worker=new Worker(url,{type:'module',credentials:'same-origin'});const timeout=setTimeout(()=>{worker.terminate();reject(Error('The document worker timed out.'));},30000);
     const finish=()=>{clearTimeout(timeout);worker.terminate();};worker.onmessage=({data})=>{finish();if(data.ok)resolve(data);else reject(Error(data.error));};worker.onerror=event=>{event.preventDefault();finish();reject(Error('The document worker stopped.'));};try{worker.postMessage({...request,...(request.metadata?{metadata:JSON.parse(JSON.stringify(request.metadata))}:{})});}catch(cause){finish();reject(cause);}
   });}
+  async tuningInfo():Promise<TuningInfo>{const v=await this.editorRequest('tuning-info');if(!v)throw Error('The tuning state was empty.');return {scaleLoaded:!!v[0],mappingLoaded:!!v[1],degrees:v[2],mapSize:v[3],first:v[4],last:v[5],reference:v[6],frequency:v[7],mapped:v[8]};}
+  async importTuning(files:{scale?:string;mapping?:string}):Promise<void>{const result=await this.documentJob({action:'tuning',files,snapshot:await this.snapshot()});await this.editorRequest('tuning',{values:result.snapshot,reset:false});this.rangeDirty=true;}
+  async resetTuning():Promise<void>{await this.editorRequest('tuning',{values:await this.snapshot(),reset:true});this.rangeDirty=true;}
   async library():Promise<LibraryEntry[]>{
     if(!this.factoryIndex){const response=await fetch('/presets/index.json');if(!response.ok)throw Error('The factory library could not be loaded.');this.factoryIndex=await response.json() as LibraryEntry[];}
     const annotations=await storage.setting<Record<string,{favorite?:boolean;rating?:number;lastUsed?:number}>>('annotations')??{};
