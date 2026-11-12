@@ -168,7 +168,7 @@
 .deck-content>section:has(.fx-rack)>.patch-row {flex:none;}
 .deck-content>section:has(.fx-rack)>.patch-row .parameter>small {display:none;}
 .deck .fx-rack {display:flex;flex:1;min-height:0;gap:var(--space-sm);margin:var(--space-sm) 0 0;overflow-x:auto;overflow-y:hidden;padding-bottom:var(--space-lg);}
-.deck .fx-card {flex:0 0 var(--size-fx-card);padding:var(--space-sm);overflow:auto;background:var(--color-panel);}
+.deck .fx-card {flex:0 0 var(--size-fx-card);padding:var(--space-sm);overflow:auto;background:var(--color-panel);contain:strict;content-visibility:auto;}
 .deck .fx-card .controls {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);margin-top:var(--space-sm);}
 .deck .fx-card h3 {margin-right:auto;font-size:var(--size-section);}
 .deck .fx-card .patch-row {gap:var(--space-xs);align-items:center;}
@@ -296,10 +296,12 @@
 .value-editor>form {display:flex;gap:var(--space-xs);align-items:end;width:100%;}
 [data-theme="highContrast"] .main-panel:before {display:none;}
 
-/* Cache the static hardware separately from live telemetry graphics. */
+/* Bound live graphics; static sections do not need forced compositor layers. */
 
 .knob-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;contain:strict;}
-.panel-scope {contain:strict;will-change:transform;}
+.scope-frame {position:relative;width:var(--size-scope-width);height:var(--size-scope-height);contain:strict;}
+.panel-scope {display:block;contain:strict;will-change:transform;}
+.knob-control,.rotary-select {contain:size layout;}
 .keyboard-strip,.panel-voice-leds {contain:layout paint;}
 .pilot-lamp {will-change:opacity;}
 .source-meter {display:inline-block;overflow:hidden;width:var(--size-control);height:var(--space-sm);background:var(--color-line);border-radius:var(--radius-button);}
@@ -309,8 +311,9 @@
 .mod-live[visibility="visible"] {will-change:transform;}
 .panel-scope,.panel-voice-leds,.pilot-row,.walnut,.hex-screw,.metal-trim {pointer-events:none;}
 
-.hardware-section,.top-bar,.transport-bar,.keyboard-strip,.deck {contain:layout paint;will-change:transform;}
-.main-panel:before {will-change:transform;}
+.hardware-section,.top-bar,.transport-bar,.keyboard-strip,.deck {contain:layout paint;}
+/* These regions already have fixed dimensions; descendants do not size them. */
+.main-panel,.top-bar,.transport-bar,.keyboard-strip,.deck {contain:strict;}
 
 .system-settings{padding:var(--space-lg);border:var(--size-rule) solid var(--color-line);margin-block:var(--space-lg)}
 .system-settings h3{margin-block:var(--space-lg) var(--space-sm)}.system-settings p{max-width:var(--size-content)}
