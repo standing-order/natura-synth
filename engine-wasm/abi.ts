@@ -84,6 +84,9 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_document_error:()=>number;
   natura_document_write:(size:number,project:number,metadataBytes:number)=>number;
   natura_document_apply:(size:number,project:number,withPattern:number)=>number;
+  natura_tuning_import:(size:number,payloadBytes:number)=>number;
+  natura_tuning_apply:(size:number,reset:number)=>number;
+  natura_tuning_info:()=>number;
   natura_sound_base:(size:number)=>number;
   natura_sound_second:(size:number)=>number;
   natura_sound_parent:(slot:number,size:number)=>number;

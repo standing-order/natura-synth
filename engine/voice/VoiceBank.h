@@ -1,6 +1,7 @@
 #pragma once
 #include "MonoVoice.h"
 #include "../dsp/Halfband.h"
+#include "../tuning/Tuning.h"
 namespace natura {
 struct Topology {
   unsigned mode{},capacity{1},stack{1},factor{4};
@@ -13,6 +14,7 @@ public:
   static constexpr unsigned maxVoices=32,channels=20;
   static constexpr unsigned maxPolyphony=static_cast<unsigned>(definition(Param::voice_polyphony).maximum);
   void prepare(double rate,unsigned factor) noexcept;
+  void setTuning(const tuning::Table& table)noexcept;
   void setSeed(std::uint32_t seed) noexcept;
   void remap(const VoiceBank& source,const Topology& topology,const Values& values) noexcept;
   void noteOn(unsigned note,unsigned velocity,unsigned channel,const Values& values,double slideSeconds=0,double accent=0,bool tied=false) noexcept;
@@ -71,6 +73,7 @@ private:
   dsp::Interpolator input_{};bool inputRunning_{},previousMono_{true};double normalization_{1};
   dsp::Decimator leftDecimator_{},rightDecimator_{},rawLeft_{},rawRight_{};bool rawRunning_{};
   Topology topology_{};
+  tuning::Table tuning_{};
   double rate_{48000},dcPole_{},previousLeft_{},previousRight_{},blockedLeft_{},blockedRight_{},preLimiterPeak_{};
   unsigned fadeLength_{144},latestNote_{69},priority_{};
   std::uint64_t serial_{},steals_{};std::uint32_t seed_{1};

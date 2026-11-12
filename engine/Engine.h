@@ -97,6 +97,8 @@ public:
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
   void captureSession(Session& into)const noexcept;
   bool restoreSession(const Session& from)noexcept;
+  bool applyTuning(const tuning::State& state,bool reset=false)noexcept;
+  const tuning::State& tuningState()const noexcept{return tuning_;}
   bool applyPrepared(const Session& from,bool project,bool withPattern)noexcept;
   bool enableEvolve(const Session& a,const Session& b,bool enabled)noexcept;
   bool setSoundScope(unsigned scope)noexcept;
@@ -126,6 +128,7 @@ private:
   unsigned velocity(unsigned value)const noexcept;
   void tickParameters() noexcept;
   bool setEffectiveParameter(unsigned index,double value)noexcept;
+  void changeTuning(const tuning::State& state)noexcept;
   void transition(const Topology& topology) noexcept;
   bool scheduleDemo() noexcept;
   void applyPatch(unsigned patch,bool queued)noexcept;
@@ -141,6 +144,7 @@ private:
   std::array<unsigned,parameters.size()> changing_{};
   unsigned changingCount_{};
   VoiceBank bank_{},oldBank_{};
+  tuning::State tuning_{};
   std::array<Channel,16> channels_{};
   std::array<Performance,VoiceBank::channels> expressions_{},oldExpressions_{};
   std::array<Event,256> events_{};

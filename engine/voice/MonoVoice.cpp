@@ -29,18 +29,22 @@ void MonoVoice::configure(const Values& p) noexcept {
   amp_.configure(get(p,Param::ampenv_attack)*a,get(p,Param::ampenv_decay)*d,get(p,Param::ampenv_sustain),ampRelease*r,curve);
   contour_.configure(get(p,Param::filterenv_attack)*a,get(p,Param::filterenv_decay)*d,get(p,Param::filterenv_sustain),filterRelease*r,curve);
 }
-void MonoVoice::noteOn(unsigned note,unsigned velocity,bool legato,const Values& p,double slideSeconds,double accent,bool tied) noexcept {
-  configure(p);accent_=accent;note_=note;velocity_=velocity;glideFrom_=pitch_;glideTo_=note;glideFrame_=0;
+void MonoVoice::noteOn(unsigned note,unsigned velocity,bool legato,const Values& p,double slideSeconds,double accent,bool tied,double tuningOffset) noexcept {
+  configure(p);accent_=accent;note_=note;velocity_=velocity;glideFrom_=pitch_;glideTo_=note+tuningOffset;glideFrame_=0;
   double time=slideSeconds>0?slideSeconds:get(p,Param::voice_glide);
   if(slideSeconds>0||tied)legato=true;
   if(get(p,Param::voice_glidelegato)>0.5&&!legato)time=0;
   if(slideSeconds==0&&get(p,Param::voice_glidemode)>0.5)time*=std::abs(glideTo_-glideFrom_)/12;
   glideFrames_=static_cast<std::uint64_t>(time*rate_);
-  if(!hasPitch_||!glideFrames_){pitch_=note;glideFrames_=0;}hasPitch_=true;
+  if(!hasPitch_||!glideFrames_){pitch_=glideTo_;glideFrames_=0;}hasPitch_=true;
   if(get(p,Param::osc_reset)>0.5&&!legato)for(auto& osc:oscillators_)osc.reset();
   const bool retrigger=slideSeconds==0&&!tied&&(!legato||(get(p,Param::voice_mode)!=1&&get(p,Param::voice_retrigger)<0.5));
   amp_.noteOn(retrigger);contour_.noteOn(retrigger);mod_.noteOn(p,retrigger);
   mod_.sources[static_cast<unsigned>(mod::Source::ReleaseVelocity)]=0;
+}
+void MonoVoice::retune(double offset)noexcept {
+  const double target=note_+offset;if(glideTo_==target)return;
+  glideFrom_=pitch_;glideTo_=target;glideFrame_=0;glideFrames_=std::max(std::uint64_t{1},static_cast<std::uint64_t>(rate_*.005));
 }
 void MonoVoice::modulate(const Values& p,const mod::Plan& plan,const std::array<mod::Lfo,2>& global,const Performance& performance,double polyPressure,double randomNote,double spread,std::uint64_t epoch) noexcept {
   modulating_=plan.active;

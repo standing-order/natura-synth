@@ -75,6 +75,7 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   accepted &= engine.sequenceCommand(17,0,3,0,8,100,42);
   accepted &= engine.loadSongFixture();accepted &= engine.sequenceCommand(14,1,0,0,100,0,0);accepted &= engine.transport(natura::Engine::Transport::Restart);
   accepted &= engine.noteOn(65,101);accepted &= engine.render(4096);accepted &= engine.noteOff(65);accepted &= engine.render(128);accepted &= engine.sequenceCommand(14,0,0,0,100,0,0);
+  accepted &= engine.render(4096);natura::tuning::State tuning;tuning.scaleLoaded=true;tuning.scale.cents[1]=110;accepted &= tuning.rebuild();accepted &= engine.applyTuning(tuning);accepted &= engine.render(4096);accepted &= engine.applyTuning({},true);accepted &= engine.undo();accepted &= engine.redo();
   trackAllocation = false;
   REQUIRE(accepted); REQUIRE(allocations == 0);REQUIRE(engine.eventErrors()==0);
 }

@@ -16,7 +16,8 @@ class MonoVoice {
 public:
   void prepare(double rate,unsigned factor=4,unsigned index=0) noexcept;
   void setQuality(unsigned factor) noexcept;
-  void noteOn(unsigned note,unsigned velocity,bool legato,const Values& values,double slideSeconds=0,double accent=0,bool tied=false) noexcept;
+  void noteOn(unsigned note,unsigned velocity,bool legato,const Values& values,double slideSeconds=0,double accent=0,bool tied=false,double tuningOffset=0) noexcept;
+  void retune(double offset)noexcept;
   void setReleaseVelocity(unsigned velocity)noexcept {mod_.sources[static_cast<unsigned>(mod::Source::ReleaseVelocity)]=velocity/127.0;}
   void noteOff(unsigned releaseVelocity=64) noexcept { amp_.noteOff();contour_.noteOff();mod_.noteOff();setReleaseVelocity(releaseVelocity); }
   void panic() noexcept { amp_.panic();contour_.panic();mod_.panic(); }

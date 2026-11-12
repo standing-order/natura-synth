@@ -8,7 +8,7 @@ namespace natura {
 // are explicit, versioned and validated; there is no compiler-ABI struct dump.
 class SessionCodec {
 public:
-  static constexpr unsigned capacity=44000,version=5;
+  static constexpr unsigned capacity=44000,version=6;
   static unsigned write(const Session& session,double* output,unsigned size)noexcept {
     SessionCodec codec(output,size,false);codec.number(unsigned{version});codec.walk(const_cast<Session&>(session));return codec.ok_?codec.at_:0;
   }
@@ -37,13 +37,18 @@ private:
     else{s.songMode=false;s.mappings.fill({});}
     if(version_>=4){number(s.morph.active);for(auto* sound:{&s.morph.a,&s.morph.b}){array(sound->values);array(sound->effects);plan(sound->plan);if(reading_)sound->plan.compile();}}else s.morph.active=false;
     if(version_>=5)number(s.mappingScope);else s.mappingScope=s.patch+1;
+    if(version_>=6){
+      auto& t=s.tuning;number(t.scaleLoaded);number(t.mappingLoaded);number(t.scale.count);array(t.scale.cents);
+      auto& m=t.mapping;number(m.count);number(m.first);number(m.last);number(m.middle);number(m.reference);number(m.frequency);number(m.octave);array(m.degrees);
+      if(reading_&&!t.rebuild())ok_=false;
+    }else s.tuning={};
   }
   static bool valid(const Session& s)noexcept {
     for(unsigned i=0;i<parameters.size();i++)if(!validValue(i,s.values[i]))return false;
     if(!s.mappingScope||s.pattern>=seq::patternCount||s.patch>=basicPatches.size()||s.chordCount>seq::chordNotes||s.song.count>seq::songEntries)return false;
     for(auto c:s.chord)if(c<0||c>127)return false;
     std::array<bool,fx::moduleCount> seen{};for(unsigned i=0;i<fx::moduleCount;i++){const auto m=s.effects[i];if(m>=fx::moduleCount||seen[m]||(i>=fx::movableCount&&m!=i))return false;seen[m]=true;}
-    if(!validPlan(s.plan))return false;
+    if(!validPlan(s.plan)||!s.tuning.valid())return false;
     for(const auto& p:s.patterns){
       for(unsigned f=0;f<p.values.size();f++){const auto& b=seq::patternFields[f];const auto v=p.values[f];if(v<b.minimum||v>b.maximum||(b.integer&&v!=std::trunc(v)))return false;}
       for(const auto parameter:p.lockParameters)if(parameter!=~0u&&(parameter>=parameters.size()||!parameters[parameter].automatable))return false;

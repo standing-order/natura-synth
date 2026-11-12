@@ -12,12 +12,13 @@ struct Document {Session session{};Metadata metadata{};bool project{},demo{true}
 class Documents {
   using V=json::Value;
 public:
-  static constexpr unsigned schemaVersion=1;
+  static constexpr unsigned schemaVersion=2;
   static void initialize(Document& d){for(unsigned i=0;i<parameters.size();i++)d.session.values[i]=parameters[i].initial;for(unsigned i=0;i<fx::moduleCount;i++)d.session.effects[i]=i;d.session.plan.compile();}
   static std::string write(const Document& d){
-    V root=V::map();root.set("format",V(d.project?std::string_view("naturaproj"):std::string_view("natura")));root.set("schemaVersion",V(double(schemaVersion)));root.set("parameterSchemaVersion",V(double(parameterSchemaVersion)));root.set("metadata",metadata(d.metadata));
+    V root=V::map();root.set("format",V(d.project?std::string_view("naturaproj"):std::string_view("natura")));root.set("schemaVersion",V(d.session.tuning.standard()?1.:double(schemaVersion)));root.set("parameterSchemaVersion",V(double(parameterSchemaVersion)));root.set("metadata",metadata(d.metadata));
     V p=V::map();for(unsigned i=0;i<parameters.size();i++){V value=V::map();value.set("value",V(d.session.values[i]));value.set("unit",V(parameterUnits[i]));p.set(parameters[i].id,std::move(value));}root.set("parameters",std::move(p));root.set("modMatrix",plan(d.session.plan));root.set("effects",numbers(d.session.effects));root.set("seed",V(double(d.session.seed)));root.set("basicPatch",V(double(d.session.patch)));
     root.set("hasDemo",V(d.demo));root.set("selectedPattern",V(double(d.session.pattern)));root.set("chord",numbers(d.session.chord));root.set("chordCount",V(double(d.session.chordCount)));
+    if(!d.session.tuning.standard())root.set("tuning",tuningJson(d.session.tuning));
     root.set("midiScope",V(double(d.session.mappingScope)));
     V morph;if(d.session.morph.active){morph=V::map();morph.set("a",soundJson(d.session.morph.a));morph.set("b",soundJson(d.session.morph.b));}root.set("evolveParents",std::move(morph));
     V patterns=V::list();if(d.project)for(const auto& pattern:d.session.patterns)patterns.array.push_back(patternJson(pattern));else patterns.array.push_back(patternJson(d.session.patterns[d.session.pattern]));root.set("patterns",std::move(patterns));
@@ -40,6 +41,7 @@ public:
     const auto* maps=root.get("midiMappings");if(!maps||maps->type!=V::Array||maps->array.size()!=mod::learnMappings)return fail("Invalid MIDI mappings.");for(unsigned i=0;i<mod::learnMappings;i++){const auto& a=maps->array[i];auto& m=d.session.mappings[i];if(a.type!=V::Array||a.array.size()!=6||!destination(&a.array[0],m.parameter)||!integer(&a.array[1],m.cc)||!integer(&a.array[2],m.channel)||!integer(&a.array[3],m.scope)||a.array[4].type!=V::Number||a.array[5].type!=V::Number)return fail("Invalid MIDI mapping.");m.low=a.array[4].number;m.high=a.array[5].number;}
     if(const auto* morph=root.get("evolveParents");morph&&morph->type!=V::Null){d.session.morph.active=true;if(!readSound(morph->get("a"),d.session.morph.a)||!readSound(morph->get("b"),d.session.morph.b))return fail("Invalid Evolve parents.");}
     if(const auto* scope=root.get("midiScope");scope&&!integer(scope,d.session.mappingScope))return fail("Invalid MIDI scope.");
+    if(version>=2){if(!readTuning(root.get("tuning"),d.session.tuning))return fail("Invalid tuning state.");}else if(root.get("tuning"))return fail("Tuning requires file schema version 2.");
     if(!SessionCodec::validate(d.session))return fail("State is outside the engine's supported ranges.");error.clear();return true;
   }
   static unsigned find(std::string_view id){for(unsigned i=0;i<parameters.size();i++)if(parameters[i].id==id)return i;return parameters.size();}
@@ -51,6 +53,26 @@ public:
   }
   static V metadata(const Metadata& m){V v=V::map();for(const auto& pair:{std::pair{"id",&m.id},{"name",&m.name},{"author",&m.author},{"category",&m.category},{"description",&m.description},{"createdAt",&m.createdAt}})v.set(pair.first,V(*pair.second));for(const auto& pair:{std::pair{"tags",&m.tags},{"parentIds",&m.parentIds}}){V a=V::list();for(const auto& s:*pair.second)a.array.emplace_back(std::string_view(s));v.set(pair.first,std::move(a));}v.set("rating",V(double(m.rating)));v.set("favorite",V(m.favorite));v.set("needsListeningReview",V(m.needsListeningReview));return v;}
 private:
+  static V tuningJson(const tuning::State& t){
+    V v=V::map(),scale=V::list(),m=V::map(),degrees=V::list();
+    v.set("scaleLoaded",V(t.scaleLoaded));v.set("mappingLoaded",V(t.mappingLoaded));
+    for(unsigned i=0;i<=t.scale.count;i++)scale.array.emplace_back(t.scale.cents[i]);v.set("scale",std::move(scale));
+    for(auto field:{std::pair{"count",t.mapping.count},{"first",t.mapping.first},{"last",t.mapping.last},{"middle",t.mapping.middle},{"reference",t.mapping.reference}})m.set(field.first,V(double(field.second)));
+    m.set("frequency",V(t.mapping.frequency));m.set("octave",V(double(t.mapping.octave)));
+    for(unsigned i=0;i<t.mapping.count;i++)degrees.array.push_back(t.mapping.degrees[i]==tuning::unmapped?V{}:V(double(t.mapping.degrees[i])));
+    m.set("degrees",std::move(degrees));v.set("mapping",std::move(m));return v;
+  }
+  static bool readTuning(const V* v,tuning::State& t){
+    if(!v||v->type!=V::Object||!boolean(v->get("scaleLoaded"),t.scaleLoaded)||!boolean(v->get("mappingLoaded"),t.mappingLoaded))return false;
+    const auto* scale=v->get("scale"),*m=v->get("mapping");if(!scale||scale->type!=V::Array||scale->array.empty()||scale->array.size()>tuning::maximumDegrees+1||!m)return false;
+    t.scale.cents.fill(0);t.scale.count=scale->array.size()-1;
+    for(unsigned i=0;i<scale->array.size();i++){if(scale->array[i].type!=V::Number)return false;t.scale.cents[i]=scale->array[i].number;}
+    auto& map=t.mapping;
+    if(!integer(m->get("count"),map.count)||map.count>tuning::maximumMap||!integer(m->get("first"),map.first)||!integer(m->get("last"),map.last)||!integer(m->get("middle"),map.middle)||!integer(m->get("reference"),map.reference)||!integer(m->get("octave"),map.octave))return false;
+    const auto* f=m->get("frequency"),*degrees=m->get("degrees");if(!f||f->type!=V::Number||!degrees||degrees->type!=V::Array||degrees->array.size()!=map.count)return false;map.frequency=f->number;
+    map.degrees.fill(0);for(unsigned i=0;i<map.count;i++){if(degrees->array[i].type==V::Null)map.degrees[i]=tuning::unmapped;else if(!integer(&degrees->array[i],map.degrees[i]))return false;}
+    return t.rebuild();
+  }
   static V soundJson(const selection::Sound& s){V v=V::map(),params=V::map();for(unsigned i=0;i<parameters.size();i++)params.set(parameters[i].id,V(s.values[i]));v.set("parameters",std::move(params));v.set("modMatrix",plan(s.plan));v.set("effects",numbers(s.effects));return v;}
   static bool readSound(const V* v,selection::Sound& s){if(!v)return false;const auto* params=v->get("parameters");if(!params||params->type!=V::Object||params->object.size()!=parameters.size()||!readPlan(v->get("modMatrix"),s.plan)||!readNumbers(v->get("effects"),s.effects))return false;for(const auto& item:params->object){const unsigned i=find(item.first);if(i>=parameters.size()||item.second.type!=V::Number||item.second.number<parameters[i].minimum||item.second.number>parameters[i].maximum)return false;s.values[i]=item.second.number;}std::array<bool,fx::moduleCount> seen{};for(unsigned i=0;i<s.effects.size();i++){const auto n=s.effects[i];if(n>=fx::moduleCount||seen[n]||(i>=fx::movableCount&&n!=i))return false;seen[n]=true;}return true;}
   template<class T>static bool integer(const V* v,T& output){if(!v||v->type!=V::Number||!std::isfinite(v->number)||std::trunc(v->number)!=v->number||v->number<std::numeric_limits<T>::lowest()||v->number>std::numeric_limits<T>::max())return false;output=static_cast<T>(v->number);return true;}

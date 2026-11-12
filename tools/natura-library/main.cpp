@@ -1,4 +1,5 @@
 #include "patch/Factory.h"
+#include "tuning/Files.h"
 #include "selection/SoundGenome.h"
 #include "selection/SoundHost.h"
 #include "io/Wav.h"
@@ -29,10 +30,22 @@ bool breed(const std::filesystem::path& directory){
   *child=*a;child->session.morph.active=true;child->session.morph.a=selection::sound(sounds->base);child->session.morph.b=selection::sound(sounds->second);child->metadata.id="m8-evolve-habitat";child->metadata.name="Evolve Habitat";child->metadata.parentIds={"factory-00","factory-08"};child->metadata.description="Tar Pit morphs into Apex Predator through sixteen parameter locks. Continuous genes interpolate; discrete changes and unequal routes crossfade.";auto& pattern=child->session.patterns[0];pattern.lockParameters[0]=index(Param::selection_evolve);for(unsigned i=0;i<pattern.length();i++){pattern.steps[i].locked[0]=true;pattern.steps[i].locks[0]=mod::physical(index(Param::selection_evolve),double(i)/(pattern.length()-1));}if(!output(directory/"evolve-habitat.naturaproj",patch::Documents::write(*child)))return false;
   return count==8&&output(directory/"breed-fitness.json",json::write(metrics));
 }
+// Portable authoring/measurement path; output is canonical Natura JSON.
+bool tune(const char* source,const char* scale,const char* mapping){
+  const auto read=[](const char* path,unsigned maximum,std::string& text){std::ifstream stream(path,std::ios::binary);if(!stream)return false;text.assign(maximum+1,'\0');stream.read(text.data(),text.size());const auto count=stream.gcount();if(count>maximum)return false;text.resize(count);return true;};
+  std::string text,error;auto d=std::make_unique<patch::Document>();
+  if(!read(source,json::Parser::maximumBytes,text)||!patch::Documents::read(text,*d,error)){std::cerr<<error<<'\n';return false;}
+  for(bool isScale:{true,false}){const auto* path=isScale?scale:mapping;if(std::string_view(path)=="-")continue;
+    if(!read(path,tuning::maximumFileBytes,text)){std::cerr<<"Tuning file exceeds 64 KiB or cannot be read.\n";return false;}
+    if(isScale?!tuning::readScale(text,d->session.tuning,error):!tuning::readMapping(text,d->session.tuning,error)){std::cerr<<error<<'\n';return false;}
+  }
+  std::cout<<patch::Documents::write(*d);return true;
+}
 int main(int argc,char** argv){
+  if(argc==5&&std::string_view(argv[1])=="tune")return tune(argv[2],argv[3],argv[4])?0:1;
   if(argc==3&&std::string_view(argv[1])=="validate"){std::ifstream input(argv[2],std::ios::binary);if(!input)return 1;std::string text(json::Parser::maximumBytes+1,'\0');input.read(text.data(),text.size());if(input.gcount()>static_cast<std::streamsize>(json::Parser::maximumBytes))return 1;text.resize(input.gcount());auto d=std::make_unique<patch::Document>();std::string error;if(!patch::Documents::read(text,*d,error)){std::cerr<<error<<'\n';return 1;}std::cout<<patch::Documents::write(*d);return 0;}
   if(argc==3&&std::string_view(argv[1])=="breed")return breed(argv[2])?0:1;
-  if(argc!=3||std::string_view(argv[1])!="factory"){std::cerr<<"Usage: natura-library factory|breed <directory>, or validate <file>\n";return 1;}
+  if(argc!=3||std::string_view(argv[1])!="factory"){std::cerr<<"Usage: natura-library factory|breed <directory>, validate <file>, or tune <Natura file> <scl or -> <kbm or ->\n";return 1;}
   const std::filesystem::path directory=argv[2];std::filesystem::create_directories(directory);auto document=std::make_unique<patch::Document>();auto engine=std::make_unique<Engine>();selection::SoundFitness meter;json::Value index=json::Value::list(),metrics=json::Value::list();
   for(unsigned i=0;i<patch::factoryNames.size();i++){
     if(!patch::factoryRecipe(i,*document)||!patch::factoryNormalize(*document,*engine,meter)){std::cerr<<"Factory fitness failed: "<<i<<" "<<patch::factoryNames[i]<<" gain="<<document->session.values[natura::index(Param::selection_gain)]<<" peak="<<meter.value(0)<<" pre="<<meter.value(2)<<" lufs="<<meter.value(7)<<'\n';return 1;}

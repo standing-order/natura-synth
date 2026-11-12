@@ -1,3 +1,4 @@
+#include "../engine/tuning/Files.h"
 #include "Engine.h"
 #include "patch/BasicPatches.h"
 #include "seq/Fixtures.h"
@@ -134,6 +135,23 @@ unsigned natura_document_capacity(){return documentBytes.size();}
 unsigned natura_document_read(unsigned size){if(size>documentBytes.size()||!natura::patch::Documents::read({documentBytes.data(),size},document,documentError))return 0;editor.staging=document.session;return documentOutput(natura::patch::Documents::write(document));}
 unsigned natura_document_error(){return documentOutput(documentError);}
 unsigned natura_document_write(unsigned size,unsigned project,unsigned metadataBytes){if(!editor.read(size)||metadataBytes>documentBytes.size())return 0;natura::json::Value meta;natura::json::Parser parser;if(!parser.read({documentBytes.data(),metadataBytes},meta)||!natura::patch::Documents::readMetadata(&meta,document.metadata))return 0;document.session=editor.staging;document.project=project!=0;document.demo=true;if(!document.project){const auto old=document.session.mappingScope,next=natura::patch::scopeId(document.metadata.id);for(auto& m:document.session.mappings)if(m.scope==old)m.scope=next;else m={};document.session.mappingScope=next;}editor.staging=document.session;return documentOutput(natura::patch::Documents::write(document));}
+unsigned natura_tuning_import(unsigned size,unsigned payloadBytes){
+  if(!editor.read(size)||payloadBytes>documentBytes.size())return 0;
+  natura::json::Value payload;natura::json::Parser parser;
+  if(!parser.read({documentBytes.data(),payloadBytes},payload)||payload.type!=natura::json::Value::Object){documentError="Invalid tuning request.";return 0;}
+  auto next=editor.staging.tuning;bool supplied=false;
+  for(bool scale:{true,false})if(const auto* file=payload.get(scale?"scale":"mapping")){
+    supplied=true;if(file->type!=natura::json::Value::String){documentError="Invalid tuning file.";return 0;}
+    if(scale?!natura::tuning::readScale(file->text,next,documentError):!natura::tuning::readMapping(file->text,next,documentError))return 0;
+  }
+  if(!supplied){documentError="Choose a Scala or KBM file.";return 0;}
+  editor.staging.tuning=next;return 1;
+}
+int natura_tuning_apply(unsigned size,unsigned reset){return editor.read(size)&&engine.applyTuning(reset?natura::tuning::State{}:editor.staging.tuning,reset!=0);}
+const double* natura_tuning_info(){
+  static std::array<double,9> info;const auto& t=engine.tuningState();unsigned mapped=0;for(bool used:t.table.mapped)mapped+=used;
+  info={double(t.scaleLoaded),double(t.mappingLoaded),double(t.scale.count),double(t.mapping.count),double(t.mapping.first),double(t.mapping.last),double(t.mapping.reference),t.mapping.frequency,double(mapped)};return info.data();
+}
 int natura_sound_identity(unsigned scope){return engine.setSoundScope(scope);}
 int natura_document_apply(unsigned size,unsigned project,unsigned withPattern){return editor.read(size)&&engine.applyPrepared(editor.staging,project!=0,withPattern!=0);}
 int natura_sound_base(unsigned size){if(!editor.read(size))return 0;natura::selection::flattenSound(editor.staging,sounds.base);editor.staging=sounds.base;return 1;}

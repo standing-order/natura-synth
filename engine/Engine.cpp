@@ -9,7 +9,7 @@
 namespace natura {
 namespace {constexpr unsigned internal=16;struct ScopedEdit {Engine& engine;explicit ScopedEdit(Engine& e)noexcept:engine(e){engine.beginEdit();}~ScopedEdit(){engine.endEdit();}};}
 bool Engine::prepare(double rate,unsigned factor) noexcept {
-  morph_.active=false;morphAmount_=-1;morphEpoch_=0;morphSide_=false;mappingScope_=1;
+  tuning_={};morph_.active=false;morphAmount_=-1;morphEpoch_=0;morphSide_=false;mappingScope_=1;
   if(!std::isfinite(rate)||rate<44100||rate>192000||(factor!=2&&factor!=4&&factor!=8))return false;
   if(!history_.prepare()||!effects_.prepare(rate))return false;
   fxOutput_.prepare(rate);fxBlend_={};
@@ -178,7 +178,7 @@ void Engine::updateExpressions() noexcept {
   for(unsigned c=16;c<expressions_.size();c++)expressions_[c]=expressions_[0];
   expressionDirty_=false;
 }
-void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,morph_.active?morphValues_:values_);crossfade_=crossfadeLength_;}
+void Engine::transition(const Topology& topology) noexcept {oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;bank_.remap(oldBank_,topology,morph_.active?morphValues_:values_);bank_.setTuning(tuning_.table);crossfade_=crossfadeLength_;}
 bool Engine::loadBasicPatch(unsigned patch) noexcept {
   if(patch>=basicPatches.size())return false;
   if(!pendingPatchEdit_){beginEdit();pendingPatchEdit_=true;}
@@ -197,7 +197,7 @@ void Engine::applyPatch(unsigned patch,bool queued)noexcept {
   }
   ++valueEpoch_;
   if(!queued)pendingPlan_=basicPlan(patch);
-  bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setPlan(pendingPlan_);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;
+  bank_.remap(oldBank_,Topology::from(targets_),values_);bank_.setTuning(tuning_.table);bank_.setPlan(pendingPlan_);planDirty_=false;queuedOverrides_.fill(false);++stateRevision_;
   changingCount_=0;for(unsigned i=fx::firstParameter;i<parameters.size();i++){values_[i]=oldValues_[i];remaining_[i]=std::max(1u,static_cast<unsigned>(sampleRate_*parameters[i].smoothingMs*.001));steps_[i]=(targets_[i]-values_[i])/remaining_[i];changing_[changingCount_++]=i;}effects_.invalidate();expressionDirty_=zoneDirty_=priorityDirty_=true;topologyDirty_=false;
   if(pendingPatchEdit_){pendingPatchEdit_=false;endEdit();}
 }
@@ -445,7 +445,7 @@ void Engine::forecastMidi()noexcept {
 }
 
 void Engine::captureSession(Session& s)const noexcept {
-  s.mappings=learn_.mappings;s.mappingScope=mappingScope_;s.songMode=songMode_;
+  s.tuning=tuning_;s.mappings=learn_.mappings;s.mappingScope=mappingScope_;s.songMode=songMode_;
   s.morph=morph_.active?morph_:selection::Morph{};
   s.values=baseTargets_;s.plan=pendingPlan_;s.patterns=sequencer_.patterns;s.song=song_;s.effects=effects_.order();s.pattern=sequencer_.selected();s.patch=patch_;s.seed=seed_;s.chordCount=arp_.chordCount();for(unsigned i=0;i<seq::chordNotes;i++)s.chord[i]=arp_.chord(i);
   s.values[index(Param::clock_tempo)]=static_cast<float>(target(index(Param::clock_tempo)));
@@ -459,15 +459,26 @@ bool Engine::loadSongFixture()noexcept {
   setParameter(index(Param::fx_delay_enabled),1);setParameter(index(Param::fx_delay_mix),.16f);setParameter(index(Param::fx_reverb_enabled),1);setParameter(index(Param::fx_reverb_mix),.12f);songMode_=true;++sequenceRevision_;return true;
 }
 bool Engine::restoreSession(const Session& s)noexcept {
-  learn_.restore(s.mappings);mappingScope_=s.mappingScope;songMode_=s.songMode;
+  changeTuning(s.tuning);learn_.restore(s.mappings);mappingScope_=s.mappingScope;songMode_=s.songMode;
   morph_=s.morph;morphAmount_=-1;morphEpoch_=0;morphSide_=false;if(morph_.active)morphPlan_=selection::morphPlan(morph_);
   restoring_=true;patch_=s.patch;activeLockCount_=0;pendingPatch_=~0u;queuedOverrides_.fill(false);
   const auto clockSource=index(Param::clock_source);if(baseTargets_[clockSource]!=s.values[clockSource])setParameter(clockSource,static_cast<float>(s.values[clockSource]));
   for(unsigned i=0;i<parameters.size();i++)if(baseTargets_[i]!=s.values[i]||(i==index(Param::clock_tempo)&&static_cast<float>(target(i))!=static_cast<float>(s.values[i]))){setParameter(i,static_cast<float>(s.values[i]));if(i!=index(Param::clock_tempo)&&baseTargets_[i]!=s.values[i]){baseTargets_[i]=s.values[i];setEffectiveParameter(i,s.values[i]);}}
-  pendingPlan_=s.plan;planDirty_=true;sequencer_.patterns=s.patterns;song_=s.song;
-  sequencer_.changeAt(s.pattern,transportClock_.beat(),[&](seq::Event e){sequenceEvent(e);});
+  pendingPlan_=s.plan;planDirty_=true;const bool patternChanged=sequencer_.patterns!=s.patterns||sequencer_.selected()!=s.pattern;sequencer_.patterns=s.patterns;song_=s.song;
+  if(patternChanged)sequencer_.changeAt(s.pattern,transportClock_.beat(),[&](seq::Event e){sequenceEvent(e);});
   for(unsigned i=0;i<fx::movableCount;i++)for(unsigned j=i;j<fx::movableCount;j++)if(effects_.order()[j]==s.effects[i]){if(j!=i)effects_.move(j,i);break;}
   arp_.restoreChord(s.chord,s.chordCount);setSeed(s.seed);priorityDirty_=true;++sequenceRevision_;++stateRevision_;restoring_=false;return true;
+}
+void Engine::changeTuning(const tuning::State& state)noexcept {
+  if(state==tuning_)return;
+  if(!crossfade_){oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;}
+  tuning_=state;bank_.setTuning(tuning_.table);++stateRevision_;
+}
+bool Engine::applyTuning(const tuning::State& state,bool reset)noexcept {
+  if(recorder_.armed||!state.valid()||pendingPatch_!=~0u||crossfade_)return false;
+  beginEdit();changeTuning(state);
+  if(reset){const bool wasRestoring=restoring_;restoring_=true;for(auto p:{Param::master_reference,Param::master_tune})setParameter(index(p),definition(p).initial);restoring_=wasRestoring;}
+  ++stateRevision_;endEdit();return true;
 }
 bool Engine::undo()noexcept {const auto* state=history_.undo();return state&&restoreSession(*state);}
 bool Engine::redo()noexcept {const auto* state=history_.redo();return state&&restoreSession(*state);}
@@ -476,7 +487,7 @@ bool Engine::applyPrepared(const Session& s,bool project,bool withPattern)noexce
   beginEdit();captureSession(prepared_);
   if(project)prepared_=s;else if(!patch::mergeSound(prepared_,s,withPattern)){endEdit();return false;}
   oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;
-  restoreSession(prepared_);if(morph_.active)selection::morphValues(morph_,mod::normalized(index(Param::selection_evolve),values_[index(Param::selection_evolve)]),values_,morphValues_);bank_.remap(oldBank_,Topology::from(morph_.active?morphValues_:targets_),soundValues());bank_.setPlan(morph_.active?morphPlan_:pendingPlan_);topologyDirty_=planDirty_=false;endEdit();return true;
+  restoreSession(prepared_);if(morph_.active)selection::morphValues(morph_,mod::normalized(index(Param::selection_evolve),values_[index(Param::selection_evolve)]),values_,morphValues_);bank_.remap(oldBank_,Topology::from(morph_.active?morphValues_:targets_),soundValues());bank_.setTuning(tuning_.table);bank_.setPlan(morph_.active?morphPlan_:pendingPlan_);topologyDirty_=planDirty_=false;endEdit();return true;
 }
 bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled)noexcept {
   if(recorder_.armed)return false;
@@ -484,7 +495,7 @@ bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled)noexcep
   oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;
   beginEdit();captureSession(prepared_);prepared_.morph.active=enabled;
   if(enabled){prepared_.morph.a=selection::snapshotSound(a);prepared_.morph.b=selection::snapshotSound(b);prepared_.values[index(Param::selection_evolve)]=0;}
-  restoreSession(prepared_);if(enabled)selection::morphValues(morph_,0,values_,morphValues_);const auto& live=enabled?morphValues_:values_;bank_.remap(oldBank_,Topology::from(live),live);bank_.setPlan(enabled?morphPlan_:pendingPlan_);planDirty_=topologyDirty_=false;crossfade_=crossfadeLength_;endEdit();return true;
+  restoreSession(prepared_);if(enabled)selection::morphValues(morph_,0,values_,morphValues_);const auto& live=enabled?morphValues_:values_;bank_.remap(oldBank_,Topology::from(live),live);bank_.setTuning(tuning_.table);bank_.setPlan(enabled?morphPlan_:pendingPlan_);planDirty_=topologyDirty_=false;crossfade_=crossfadeLength_;endEdit();return true;
 }
 void Engine::updateMorph()noexcept {
   if(!morph_.active)return;
@@ -495,7 +506,7 @@ void Engine::updateMorph()noexcept {
     if(switchSide)morphSide_=t>=.5;
     selection::morphValues(morph_,t,values_,morphValues_);for(unsigned i=0;i<parameters.size();i++){if(morphControl(i))morphValues_[i]=values_[i];else if(selection::morphParameter(i)&&parameters[i].quantum>0)morphValues_[i]=morphSide_?morph_.b.values[i]:morph_.a.values[i];}morphEpoch_=valueEpoch_;
     morphArpValues_=morphValues_;for(auto p:{Param::clock_swing,Param::clock_swingdivision,Param::clock_numerator,Param::clock_denominator})morphArpValues_[index(p)]=targets_[index(p)];
-    if(switchSide&&morphAmount_>=0){bank_.remap(oldBank_,Topology::from(morphValues_),morphValues_);bank_.priorityChanged(morphValues_,morphValues_);lastPriority_=static_cast<unsigned>(morphValues_[index(Param::voice_priority)]);crossfade_=crossfadeLength_;topologyDirty_=planDirty_=false;}
+    if(switchSide&&morphAmount_>=0){bank_.remap(oldBank_,Topology::from(morphValues_),morphValues_);bank_.setTuning(tuning_.table);bank_.priorityChanged(morphValues_,morphValues_);lastPriority_=static_cast<unsigned>(morphValues_[index(Param::voice_priority)]);crossfade_=crossfadeLength_;topologyDirty_=planDirty_=false;}
     if(morphAmount_<0||switchSide){topologyDirty_=true;const auto& order=morphSide_?morph_.b.effects:morph_.a.effects;for(unsigned i=0;i<fx::movableCount;i++)for(unsigned j=i;j<fx::movableCount;j++)if(effects_.order()[j]==order[i]){if(i!=j)effects_.move(j,i);break;}}
     morphAmount_=t;++morphOutputEpoch_;
   }bank_.setMorphAmount(t);
