@@ -1,5 +1,11 @@
 # Human listening review
 
+## Milestone 10 · Mac tester round prepared; owner verdicts pending
+
+The owner selected a Mac with usual headphones/speakers for this round. No new individual sound, groove or visual approval has been received. The [M10 review page](https://natura-synth-934tqwlhb-campus-chaos.vercel.app/renders/m10/) provides fifteen unchanged reference clips, all 64 factory verdicts initially pending, local notes and an explicit JSON download. Exported test-fixture data is not owner feedback. Attach the completed review in the project chat so its specific observations can be logged here with the tested source/setup, measured reproduction, fix and retest. Final visual work remains deferred.
+
+Start with Clockwork Seed versus Moss Pocket, then the four-pattern song and polymeter loop. Compare the two sound parents and Evolve, then the guide recipes for body, attacks, texture and complete tails. Judge each factory sound and its demo separately in the instrument.
+
 ## Milestone 8 · Factory bank needs individual listening review
 
 The owner authorized M8 continuation and deferred visual design. No individual factory-preset approval is inferred from earlier general positive feedback. All 64 recipes and their demo patterns pass the automated fitness gate; each still needs the owner’s listening verdict. Use the M8 review checklist and the twenty-one original listening renders. Record browser, output device, exact settings and a concrete observation for each change request.

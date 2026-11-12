@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "744912f7741f1fa11df468d9c776a88468dfa5a1",
+  "referenceCommit": "6981d207cfc3c5ac55f90191845753cb84fa6abf",
+  "engineTreeIdentical": true,
+  "wasmHostTreeIdentical": true,
+  "parameterSourceIdentical": true,
+  "audioWasmSha256": "563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032",
+  "clockWasmSha256": "30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4",
+  "nativeRendererSha256": "21dd09e5c09194c37831c9540df16647fd290120000a1961b76d5eee3485430a",
+  "referenceAudioFiles": 15,
+  "referenceHashVerification": "tools/prepare-dial-in-review.mjs verifies each original WAV against its milestone metadata.",
+  "cpuEvidence": "M9 matched M3 native trials remain applicable because the native executable is unchanged. No new native CPU or M1 acceptance is inferred."
+}

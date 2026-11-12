@@ -1,0 +1,325 @@
+{
+  "sourceCommit": "744912f7741f1fa11df468d9c776a88468dfa5a1",
+  "fullLocal": {
+    "checks": 390,
+    "passed": 389,
+    "failed": 1,
+    "reportedMinutes": 17.5,
+    "browsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Chrome",
+      "Edge 157.0.4341.42"
+    ],
+    "failure": "WebKit MessagePort, paused UI, settled startup epoch: one pulse delivered 8.974500807 ms late. Original assertions unchanged.",
+    "midiCases": 20,
+    "minimumLeadMs": -8.974500807243658,
+    "maximumLeadMs": 145.24033644757492,
+    "maximumIntervalErrorMs": 0.081885891837981,
+    "epochs": [
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 45.333333333333336,
+        "observations": 57,
+        "leadMin": 132.1692217966579,
+        "leadMax": 144.94453118449974,
+        "maximumIntervalErrorMs": 0.00029754221789701774
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 45.333333333333336,
+        "observations": 59,
+        "leadMin": 126.71568380035433,
+        "leadMax": 143.35559993737252,
+        "maximumIntervalErrorMs": 0.0004314886058018885
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 57,
+        "leadMin": 131.46901997634268,
+        "leadMax": 143.78327171380715,
+        "maximumIntervalErrorMs": 0.00042579705526080147
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 57,
+        "leadMin": 128.65176318232898,
+        "leadMax": 144.07989340455742,
+        "maximumIntervalErrorMs": 0.000466664353400148
+      },
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 34.979166666666664,
+        "observations": 64,
+        "leadMin": 90.23142597866081,
+        "leadMax": 102.2389705305618,
+        "maximumIntervalErrorMs": 0.05000000000048388
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 34.979166666666664,
+        "observations": 63,
+        "leadMin": 75.32723734009642,
+        "leadMax": 99.17624755859356,
+        "maximumIntervalErrorMs": 0.05000000000048388
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 63,
+        "leadMin": 75.71197189633449,
+        "leadMax": 101.93039786322652,
+        "maximumIntervalErrorMs": 0.05000000000048388
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 63,
+        "leadMin": 84.16789149114584,
+        "leadMax": 99.59198570613421,
+        "maximumIntervalErrorMs": 0.05000000000048388
+      },
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 60,
+        "leadMin": 85.85245879114836,
+        "leadMax": 99.38358059123675,
+        "maximumIntervalErrorMs": 0.050000000000334666
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 61,
+        "leadMin": 16.917061673085755,
+        "leadMax": 97.90184244791499,
+        "maximumIntervalErrorMs": 0.081885891837981
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 57,
+        "leadMin": 85.03859810890799,
+        "leadMax": 99.32853552436791,
+        "maximumIntervalErrorMs": 0.04999999999987992
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 61,
+        "leadMin": -8.974500807243658,
+        "leadMax": 98.49849068357412,
+        "maximumIntervalErrorMs": 0.0028443865514127253
+      },
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 45.333333333333336,
+        "observations": 57,
+        "leadMin": 130.24195407856678,
+        "leadMax": 144.03147917373508,
+        "maximumIntervalErrorMs": 0.0003641131373406381
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 45.333333333333336,
+        "observations": 56,
+        "leadMin": 131.02401101374608,
+        "leadMax": 144.42994884373365,
+        "maximumIntervalErrorMs": 0.00040311050755192923
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 56,
+        "leadMin": 129.71436124740467,
+        "leadMax": 144.48767225236315,
+        "maximumIntervalErrorMs": 0.0005566932826077675
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 58,
+        "leadMin": 129.83627469905446,
+        "leadMax": 144.0854043459517,
+        "maximumIntervalErrorMs": 0.0005516960976201801
+      },
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 45.333333333333336,
+        "observations": 57,
+        "leadMin": 122.73820761606703,
+        "leadMax": 145.04080224694553,
+        "maximumIntervalErrorMs": 0.0004756171527624531
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 45.333333333333336,
+        "observations": 57,
+        "leadMin": 125.33296952641604,
+        "leadMax": 144.24267626130404,
+        "maximumIntervalErrorMs": 0.0004267971992995001
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 57,
+        "leadMin": 130.22092285657254,
+        "leadMax": 145.24033644757492,
+        "maximumIntervalErrorMs": 0.00042003387155276073
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 57,
+        "leadMin": 128.40833285255349,
+        "leadMax": 144.34999961458766,
+        "maximumIntervalErrorMs": 0.00039824809694621877
+      }
+    ]
+  },
+  "focusedRepeat": {
+    "browser": "WebKit",
+    "checks": 12,
+    "passed": 12,
+    "failed": 0,
+    "reportedSeconds": 51.7,
+    "method": "Three preselected repeats of all four paused-paint shared/MessagePort and normal/stale-startup cases; same code and thresholds.",
+    "minimumLeadMs": 57.31145182291675,
+    "maximumLeadMs": 102.09894968659864,
+    "maximumIntervalErrorMs": 0.050000000000334666,
+    "epochs": [
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 61,
+        "leadMin": 88.17224198525219,
+        "leadMax": 101.76716544763894,
+        "maximumIntervalErrorMs": 0.0014543654380467785
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 58,
+        "leadMin": 80.0722164581066,
+        "leadMax": 99.18306737259945,
+        "maximumIntervalErrorMs": 0.050000000000334666
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 58,
+        "leadMin": 88.81373780782906,
+        "leadMax": 101.54570847458626,
+        "maximumIntervalErrorMs": 0.0008283085538387525
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 58,
+        "leadMin": 85.57765129411246,
+        "leadMax": 99.22870423549648,
+        "maximumIntervalErrorMs": 0.050000000000334666
+      },
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 58,
+        "leadMin": 89.16604474016776,
+        "leadMax": 102.00889768914953,
+        "maximumIntervalErrorMs": 0.0012619967730351789
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 58,
+        "leadMin": 88.05395833333341,
+        "leadMax": 101.2661844194854,
+        "maximumIntervalErrorMs": 0.0008521598423776311
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 57,
+        "leadMin": 87.52970352369357,
+        "leadMax": 101.46507401645704,
+        "maximumIntervalErrorMs": 0.0026865302026344295
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 57,
+        "leadMin": 88.3917356596562,
+        "leadMax": 102.09894968659864,
+        "maximumIntervalErrorMs": 0.001661825301351172
+      },
+      {
+        "fallback": false,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 58,
+        "leadMin": 85.26608657320457,
+        "leadMax": 99.76645833333305,
+        "maximumIntervalErrorMs": 0.04999999999987992
+      },
+      {
+        "fallback": true,
+        "staleEpoch": false,
+        "deviceLatencyMs": 30.791666666666668,
+        "observations": 58,
+        "leadMin": 88.38237737953523,
+        "leadMax": 101.51278685025545,
+        "maximumIntervalErrorMs": 0.00205226658924218
+      },
+      {
+        "fallback": false,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 58,
+        "leadMin": 86.44837992109524,
+        "leadMax": 101.62419921875016,
+        "maximumIntervalErrorMs": 0.008272485900459259
+      },
+      {
+        "fallback": true,
+        "staleEpoch": true,
+        "deviceLatencyMs": 2.6666666666666665,
+        "observations": 59,
+        "leadMin": 57.31145182291675,
+        "leadMax": 98.62811848958313,
+        "maximumIntervalErrorMs": 0.050000000000334666
+      }
+    ]
+  },
+  "interpretation": "Keep the full 389/390 result and failed trace. The focused repeat is separate evidence, not an all-pass rewrite. No cause for the isolated late host delivery is established. No physical-device acceptance."
+}

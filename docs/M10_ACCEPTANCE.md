@@ -8,17 +8,23 @@ Record the exact commit, engine hash, browser/version, operating system, device 
 
 The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with its report at `2c27769`. Its three CI jobs pass: 146 native cases, 225 browser checks, 38 unit tests, exact native/WASM parity and a 600.512-second clock soak. The virtual output failed with 18 underruns / 0.191985 seconds. Those are starting evidence, not fresh M10 results.
 
+## Candidate verification
+
+Frozen application `744912f7741f1fa11df468d9c776a88468dfa5a1` has [all three CI jobs green](https://github.com/standing-order/natura-synth/actions/runs/43133393379): 146 native cases, 234 Linux browser checks, 38 unit tests and exact parity. The 600.405333-second clock gate has zero misses/divergence/errors; the separate virtual output fails with 136 underruns / 1.450575 seconds. All 182 compared local/CI release files are identical. Normal signed-in Chrome confirms panel/Help/Ready offline on the [immutable preview](https://natura-synth-934tqwlhb-campus-chaos.vercel.app/).
+
+Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**. Twelve unchanged focused repeats pass; they do not erase the failure. Six M3 UI tabs still exceed five percent. No new owner sound/groove verdicts or unavailable-hardware acceptance has been received. Use the [Mac review page](https://natura-synth-934tqwlhb-campus-chaos.vercel.app/renders/m10/) to return specific observations. M10 remains in progress.
+
 ## SPEC 12.3 ledger
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Automated macOS/CI coverage; M9 has zero missed engine quanta | Refresh candidate browser results; actual Windows/Safari and physical output; retain failed Linux virtual output |
-| Every test in 11.2–11.4 passes in CI | M9 full CI green, including exact parity and headless clock | Exact candidate CI; visual baselines await owner approval; physical clock loopback remains separate |
+| Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Automated macOS/CI coverage; M9 has zero missed engine quanta | Actual Windows/Safari and physical output; retain the local WebKit and Linux virtual-output observations |
+| Every test in 11.2–11.4 passes in CI | M9 full CI green, including exact parity and headless clock | Candidate CI is green; retain local WebKit late delivery; visual baselines and physical clock loopback remain open |
 | Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage | Scala `.scl`/`.kbm`, MTS-ESP and live AudioWorklet CPU remain absent prerequisites; do not infer approval to defer them from continuation |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
 | Sequencer timing and groove approved | Native sample timing, MIDI and export checks | Explicit producer groove verdict |
-| Projects save, load, back up and export WAV/MIDI | Native/browser/byte-parity coverage | Candidate browser regression and hands-on file round-trip |
-| Phase 1 documentation complete, every parameter documented | Seven guides / 105 pages; 230/230 parameters and 64/64 preset entries | Recheck source/PDF hashes; tester clarity feedback |
+| Projects save, load, back up and export WAV/MIDI | Native/browser/byte-parity coverage | Candidate browser file checks pass; hands-on file round-trip remains open |
+| Phase 1 documentation complete, every parameter documented | Seven guides / 105 pages; 230/230 parameters and 64/64 preset entries | Source/PDF hashes pass; tester clarity feedback remains open |
 | Engine portable, native/WASM parity, UI through EngineBridge | Fixed-memory standalone WASM and exact parity; C++ owns patch/sound/timing | Candidate boundary review; no Phase 2 host work |
 
 ## Performance pass

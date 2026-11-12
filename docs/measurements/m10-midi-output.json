@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "744912f7741f1fa11df468d9c776a88468dfa5a1",
+  "before": {
+    "applicationSource": "6981d207cfc3c5ac55f90191845753cb84fa6abf",
+    "cases": 2,
+    "browsers": [
+      "Chromium"
+    ],
+    "result": "failed in both shared-memory and MessagePort modes",
+    "expectedOpenCountAfterSamePortSelection": 1,
+    "observedOpenCountAfterSamePortSelection": 2,
+    "retainedTraceDirectory": ".tools/m10-output-before"
+  },
+  "after": {
+    "focusedChecks": 12,
+    "midiChecks": 8,
+    "reviewChecks": 4,
+    "seconds": 36.4,
+    "browsers": [
+      "Chromium",
+      "Chrome",
+      "Firefox",
+      "WebKit"
+    ],
+    "result": "passed",
+    "assertions": "Clocks continue; same port does not reopen/close/clear/send Stop; a removed choice preserves the working port and visible selection; None closes the port and sends Stop."
+  },
+  "scope": "Browser MIDIOutput fixtures; not physical-device loopback."
+}

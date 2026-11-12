@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "744912f7741f1fa11df468d9c776a88468dfa5a1",
+  "date": "2026-11-12T01:25:47.703198+00:00",
+  "url": "https://natura-synth-934tqwlhb-campus-chaos.vercel.app/",
+  "browser": "User normally signed-in Chrome on macOS",
+  "method": "CUA browser create failed with timeoutMs; native Chrome AX/screenshot fallback used the dedicated new Natura M10 tab. No cookies/profile/auth extraction, bypass or protection setting changes.",
+  "observed": [
+    "Review page title and 15 reference player controls",
+    "Blank reviewer/setup and pending groove verdict; download review button enabled",
+    "Normal synth root opens",
+    "POWER remains off",
+    "Built-in Help frame displays Quick Start and Search all guides",
+    "Settings audio state closed; base/output latency Not reported",
+    "Settings Ready offline: instrument, factory sounds, help and PDFs (7.2 MiB)",
+    "Returned dedicated tab to review page, audio off"
+  ],
+  "boundaries": [
+    "No hosted physical listening or MIDI device claim",
+    "No new owner sound/groove verdicts entered",
+    "Full five-browser authenticated hosted matrix remains open",
+    "OS installation and physical offline-device interaction remain manual"
+  ]
+}

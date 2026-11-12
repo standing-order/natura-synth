@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "744912f7741f1fa11df468d9c776a88468dfa5a1",
+  "milestoneStatus": "in_progress; candidate available for owner Mac review",
+  "workflowRun": 43133393379,
+  "workflowUrl": "https://github.com/standing-order/natura-synth/actions/runs/43133393379",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 130902748354,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 130902748468,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 130902748566,
+      "name": "soak",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "cases": 146,
+    "seconds": 843.01
+  },
+  "browser": {
+    "cases": 234,
+    "reportedMinutes": 28.7,
+    "browsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ]
+  },
+  "unitTests": 38,
+  "typeErrors": 0,
+  "typeWarnings": 0,
+  "licenseChecks": 120,
+  "documentation": {
+    "parameters": 230,
+    "presets": 64,
+    "pdfs": 7,
+    "pages": 105
+  },
+  "localBrowser": {
+    "passed": 389,
+    "failed": 1,
+    "checks": 390,
+    "reportedMinutes": 17.5,
+    "failedCase": "WebKit MessagePort paused-UI startup-epoch case: one pulse 8.974500807 ms late; retain unresolved delivery observation",
+    "focusedRepeatPassed": 12,
+    "focusedRepeatSeconds": 51.7,
+    "thresholdsUnchanged": true
+  },
+  "nativeCpuObservation": {
+    "host": "Linux verify runner; CPU model not recorded. Separate from soak job host and reference-hardware acceptance.",
+    "monoPercent": 4.42888,
+    "fullFxPercent": 42.3877,
+    "warmupSeconds": 10,
+    "audioSeconds": 60,
+    "oversampling": 4
+  },
+  "uiCpu": {
+    "host": "Apple M3 / installed Chrome157.0.8103.78",
+    "minimumPercent": 4.7390610161598,
+    "maximumPercent": 6.356380952616598,
+    "tabsAboveFivePercent": 6,
+    "tabs": 8,
+    "budgetPassed": false,
+    "referenceM1Passed": false
+  },
+  "soak": {
+    "seconds": 600.4053333333334,
+    "quanta": 225152,
+    "frames": 28819456,
+    "missedQuanta": 0,
+    "clockDifferenceFrames": 0,
+    "eventErrors": 0,
+    "pageErrors": 0,
+    "acceptance": "owner-selected engine-clock",
+    "clockPassed": true,
+    "virtualOutputPassed": false,
+    "underruns": 136,
+    "underrunSeconds": 1.450575,
+    "host": "AMD EPYC 7763 64-Core Processor"
+  },
+  "artifact": {
+    "id": 13908146639,
+    "bytes": 108735252,
+    "sha256": "c1e751434b38775eb17bf363beb181e0a04c5d699188910fa279a2b83b782670"
+  },
+  "preview": {
+    "id": "dpl_4YAqBNRFYdb5XrbU5VXq7kFq33rT",
+    "url": "https://natura-synth-934tqwlhb-campus-chaos.vercel.app/",
+    "readyState": "READY",
+    "target": "preview",
+    "anonymousHttpStatus": 302,
+    "normalSignedInChromeVerified": [
+      "panel with POWER off",
+      "Help",
+      "Ready offline7.2MiB",
+      "review page"
+    ],
+    "fullAuthenticatedMatrixPassed": false
+  },
+  "engineUnchanged": true,
+  "referenceWavs": 15,
+  "pendingFactoryVerdicts": 64,
+  "open": [
+    "Mac owner tester round and individual sound/groove approval",
+    "UI CPU budget",
+    "isolated WebKit late host-delivery observation",
+    "Linux virtual-output failures",
+    "M1/low-end/Windows/physical audio-MIDI-clock/accessibility/full hosted matrix",
+    "final visual approval; deferred by owner",
+    "Scala/KBM, MTS-ESP and live engine CPU prerequisites"
+  ],
+  "phase2Started": false,
+  "buildParityFile": "m10-build-parity.json",
+  "parity": {
+    "stereoPairs": 396,
+    "midiExports": 5,
+    "advancedPcm24Exports": 2,
+    "canonicalDocuments": 102,
+    "pcm24Exports": 29,
+    "guideCanonicalSubset": 8,
+    "guidePcm24Subset": 8,
+    "allBitIdentical": true,
+    "fixedWasmMemoryBytes": 67108864,
+    "localCiComparedFiles": 182
+  }
+}

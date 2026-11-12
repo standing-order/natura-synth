@@ -1,5 +1,34 @@
 # Natura Synth DSP measurements
 
+## Milestone 10 host and UI observations · 2026-11-11
+
+No C++ engine, clock mapper, parameter-source, native executable or audio/clock WASM byte change from M9. The native M3 CPU trials remain **2.33193% mono / 20.5578% full-FX sequence**, bound by identical executable hashes; these are reused M9 measurements, not new M10 native trials. No M1 or live AudioWorklet CPU acceptance is inferred.
+
+The MIDI output regression reproduces an unwanted second open in both transports (expected one, observed two). The fix validates the requested connected port before changing the working port, returns on the same connected object, and restores a rejected UI selection. All eight focused MIDI continuity checks pass across four browsers, including no extra Stop, queue clear or close; None still stops/closes. C++ continues to supply all events/timestamps. See [before/after](measurements/m10-midi-output.json).
+
+Final CI native CPU observations are **4.42888% mono / 42.3877% full FX**, ten warm-up plus sixty measured audio seconds, High 4x. The verify runner CPU model was not recorded; it is a different job from the known soak host. These observations do not establish M1 acceptance. All 396 stereo pairs, five MIDI exports, two advanced exports, 102 canonical documents and 29 PCM24 library exports match exactly; all 182 compared release files match. [CI report](measurements/m10-ci.json) · [build parity](measurements/m10-build-parity.json).
+
+The fresh installed-Chrome 157.0.8103.78 / Apple M3 profile uses 1280 × 800, Classic, full-FX fixture 9, 48 kHz High 4x, ten warm-up and thirty observed seconds per tab in sequential fresh contexts. It records raw CDP ThreadTime and separate TaskDuration/Script/Layout/RecalcStyle observations. RAF cadence is not physical frame delivery. Full FX varies 4–8 voices. No concurrent local build, test or render job ran; unrelated user/system activity is not controlled.
+
+| Tab | Main thread % one core | RAF callbacks/s | Scope mutations/s |
+| --- | ---: | ---: | ---: |
+| MOD | 6.08599 | 60.05691 | 19.99675 |
+| LFO | 5.54101 | 60.02107 | 20.02924 |
+| SEQ | 5.12743 | 59.99562 | 20.03187 |
+| ARP | 4.73906 | 60.02191 | 19.99619 |
+| VOICE | 5.80336 | 60.02549 | 19.99739 |
+| FX | 6.35638 | 60.02094 | 20.02920 |
+| TUNE | 4.96838 | 60.02257 | 20.02974 |
+| BROWSER | 5.45791 | 60.02009 | 20.02891 |
+
+**Six tabs exceed five percent; UI CPU acceptance remains open.** All eight short observations have zero missed quanta, clock/frame divergence, event/control/page errors and reported output underruns, with the sequence running, High quality and all FX enabled. These are eight short observations, not a continuous ten-minute playback or physical-device pass. [Raw profile](measurements/m10-ui-profile.json). The earlier profiler's obsolete control/running-field decoder is preserved as an invalid instrumentation result; its false diagnostic fields are not engine failures. [Retained tool result](measurements/m10-ui-baseline-invalid-layout.json).
+
+The M10 clock soak passes **600.405333 seconds / 225,152 quanta / 28,819,456 frames**, zero missed quanta, clock divergence, event/control/page errors. The separate virtual-output diagnostic **fails: 136 underruns / 1.450575 seconds**, AMD EPYC 7763. The owner's selected engine-clock policy is unchanged; prior Linux failures remain in earlier milestone reports. [Raw soak](measurements/m10-soak.json).
+
+The local full browser sweep retains one WebKit host-delivery failure: minimum lead **−8.974501 ms**, despite timestamp interval error **0.002844387 ms**. Three unchanged repeats of all four WebKit clock cases pass 12/12 in 51.7 seconds. Keep both results and the unresolved late-pulse observation; do not infer a cause or relax the positive-lead/one-millisecond gates. [Browser evidence](measurements/m10-browser.json) · [raw failed packets](measurements/m10-webkit-late-pulse.json).
+
+The fifteen original reference WAVs are unchanged, checked against their existing milestone hashes, and indexed at [/renders/m10/](../web/public/renders/m10/INDEX.md). M4's two references use stereo float32 and an explicit ending fade; M7–M9 use stereo PCM24 and natural tails. All are 48 kHz / Ultra 8x with no post-render normalization. No fresh sound/groove approval is inferred.
+
 ## Milestone 8 measurements · 2026-11-10 to 2026-11-11
 
 Factory C3/velocity-100 and demo gates: 64 presets, 128 auditions; peak minimum -11.99428 dBFS, pre-limiter maximum -1.50000 dBFS, mean DC maximum 0.00234733 FS, category deviation maximum 2.74281 LU. All four macros produce measured render differences; the fixed registry preserves real preset identities. The original stereo 48 kHz K-weighted meter follows [ITU-R BS.1770-5 Annex 1](https://www.itu.int/rec/R-REC-BS.1770/en), with both 400 ms/75%-overlap gates. A stereo 1 kHz sine at 0.1 peak measures -20 LKFS within 0.05. Automated measurements never substitute for individual producer approval.

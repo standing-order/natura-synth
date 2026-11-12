@@ -2,6 +2,25 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## Unreleased · M10 dial-in candidate · 2026-11-11
+
+### Fixed
+
+- Reselecting the active MIDI clock output keeps its connection, pending timestamps and running transport. A removed/disconnected picker choice is rejected before the working port is changed, and the visible selection is restored.
+
+### Added
+
+- A Mac tester/listening page with fifteen unchanged hash-checked original reference clips, individual verdicts for all 64 factory sounds, groove/issue notes, local draft persistence and an explicit review JSON download. Nothing is transmitted or approved automatically.
+- A reproducible eight-tab UI profiler with raw CPU/frame/audio observations, an explicit SPEC 12.3 acceptance ledger and updated manual-check boundaries.
+
+### Preview deployments
+
+- [744912f immutable M10 candidate](https://natura-synth-934tqwlhb-campus-chaos.vercel.app/) · [listening and tester round](https://natura-synth-934tqwlhb-campus-chaos.vercel.app/renders/m10/), Ready / Preview, 2026-11-11. Normal signed-in Chrome confirms the panel, Help and Ready offline; anonymous access retains Vercel sign-in. Final report-only updates preserve this application.
+
+Exact-source CI is green: 146 native / 234 browser / 38 unit checks, exact parity and zero missed clock quanta over 600.405333 seconds. Preserve local 389/390, the isolated WebKit late pulse, six M3 tabs above five percent and the failed 136-underrun Linux output diagnostic.
+
+M10 remains open for its acceptance ledger, including UI CPU, missing tuning/live-CPU prerequisites, physical/reference-device checks and explicit owner sound/groove/visual review. No Phase 2 work and no audio/DSP/dependency change.
+
 ## [0.9.0] - 2026-11-11 - Docs and offline preview
 
 ### Added
