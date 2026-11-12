@@ -1,5 +1,5 @@
 {
-  "engineSha256": "8a9b598d3a4f56413a4479fe589cd0997fd8ccdfb16da7d2347d55fcb45c9d7b",
+  "engineSha256": "fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb",
   "nativeRendererSha256": "8961c338ccc2cda8a4871f0e4f4b135542ec14d86d0a7d7ca49659c28c0ab0a1",
   "rate": 48000,
   "oversampling": 8,
@@ -23,7 +23,7 @@
       "seconds": 2.6441875,
       "peakDbFS": -4.9005291140848515,
       "rmsDbFS": -24.440121780172337,
-      "dc": 0.0000012811762123875608,
+      "dc": 1.2811762123875608e-06,
       "sha256": "04fba90c92080db3f7f9ce9bb5e719dc28e940e662ac3fa0a4525952f49ffd33",
       "documentSha256": "26fd17144f1256781f95709f7940dab5a20c892fcf27e4839b2e22ca674085c0"
     },
@@ -43,7 +43,7 @@
       "seconds": 2.6441875,
       "peakDbFS": -7.057322179032762,
       "rmsDbFS": -26.813588546915057,
-      "dc": 0.0000011639797003421937,
+      "dc": 1.1639797003421937e-06,
       "sha256": "4df6486624f48601ea483e21c75fbfadbb730712f7431ab91b074e4d96bcbf87",
       "documentSha256": "ad127ef8899a491396671192bc8ac8bf7bf8ee5abf678911e9e4f214047c3474"
     }

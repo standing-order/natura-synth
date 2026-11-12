@@ -15,6 +15,7 @@ TEST_CASE("Scala accepts cents ratios negative degrees and empty scales atomical
   tuning::State s;std::string error;REQUIRE(tuning::readScale(five,s,error));CHECK(s.scale.count==5);CHECK(s.table.pitch[69]==69);CHECK(s.table.pitch[70]==Catch::Approx(71.4));CHECK(s.table.pitch[64]==57);
   REQUIRE(tuning::readScale("\n3\n-100.0\n3/2 label\n2\n",s,error));CHECK(s.scale.degree(-1)==Catch::Approx(1200*std::log2(1.5)-1200).margin(.000001));
   REQUIRE(tuning::readScale("unison\n0\n",s,error));for(double p:s.table.pitch)CHECK(p==69);
+  REQUIRE(tuning::readScale("suffixes\n3\n100.0cents\n5/4E\n2octave\n",s,error));CHECK(s.scale.cents[1]==100);CHECK(s.scale.cents[2]==Catch::Approx(1200*std::log2(1.25)).margin(.000001));CHECK(s.scale.cents[3]==1200);
   const auto before=s;
   for(auto bad:{"bad\n2\n100.0\n","bad\n1\n-2/1\n","bad\n1\n1/0\n","bad\n1\nNaN\n","bad\n1025\n","bad\n1\n2\n3\n"}){CHECK_FALSE(tuning::readScale(bad,s,error));CHECK(s==before);CHECK_FALSE(error.empty());}
   REQUIRE(tuning::readScale("large ratio\n1\n2147483647/2147483646\n",s,error));CHECK(s.valid());

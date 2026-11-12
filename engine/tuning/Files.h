@@ -40,10 +40,21 @@ inline bool decimal(std::string_view s,double& value) {
   return end==input.c_str()+input.size()&&end!=input.c_str()&&std::isfinite(value);
 }
 inline bool pitch(std::string_view line,double& cents) {
-  auto s=token(line);if(s.empty())return false;
-  if(s.find('.')!=s.npos)return decimal(s,cents)&&std::abs(cents)<=96000;
-  const auto slash=s.find('/');if(slash!=s.npos&&s.find('/',slash+1)!=s.npos)return false;
-  std::uint64_t numerator=0,denominator=1;if(!integer(s.substr(0,slash),numerator)||!numerator||(slash!=s.npos&&(!integer(s.substr(slash+1),denominator)||!denominator)))return false;
+  const auto s=token(line);if(s.empty())return false;
+  std::size_t at=(s.front()=='+'||s.front()=='-')?1:0;const auto first=at;
+  while(at<s.size()&&s[at]>='0'&&s[at]<='9')++at;
+  if(at<s.size()&&s[at]=='.'){
+    ++at;while(at<s.size()&&s[at]>='0'&&s[at]<='9')++at;
+    if(at<s.size()&&(s[at]=='e'||s[at]=='E')){auto end=at+1;if(end<s.size()&&(s[end]=='+'||s[end]=='-'))++end;const auto digits=end;while(end<s.size()&&s[end]>='0'&&s[end]<='9')++end;if(end>digits)at=end;}
+    return decimal(s.substr(0,at),cents)&&std::abs(cents)<=96000;
+  }
+  if(at==first)return false;
+  std::uint64_t numerator=0,denominator=1;if(!integer(s.substr(0,at),numerator)||!numerator)return false;
+  if(at<s.size()&&s[at]=='/'){
+    const auto begin=++at;if(at<s.size()&&s[at]=='+')++at;while(at<s.size()&&s[at]>='0'&&s[at]<='9')++at;
+    if(!integer(s.substr(begin,at-begin),denominator)||!denominator||s.find('/',at)!=s.npos)return false;
+  }
+  // Scala permits trailing pitch labels, including labels without whitespace.
   cents=1200*dsp::log2(static_cast<double>(numerator)/static_cast<double>(denominator));return std::isfinite(cents)&&std::abs(cents)<=96000;
 }
 inline bool fileValid(std::string_view text)noexcept{return text.size()<=maximumFileBytes&&text.find('\0')==text.npos;}
