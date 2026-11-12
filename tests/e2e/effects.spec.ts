@@ -28,6 +28,17 @@ test('effects mix thumbs drag continuously without picking up their cards',async
   }
   expect(await page.evaluate(()=>(window as any).__fxCardDragStarts)).toBe(0);expect(await cards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-effect')))).toEqual(original);
 });
+test('offscreen effects remain focusable and retain edits at 200 percent zoom',async({page})=>{
+  await power(page);await settings(page);await page.getByRole('combobox',{name:'Panel zoom',exact:true}).selectOption('2');await closeOverlays(page);
+  const rack=page.getByRole('list',{name:'Effects signal flow'}),threshold=page.getByRole('slider',{name:parameters.find(p=>p.id==='fx.comp.threshold')!.name,exact:true});
+  await expect.poll(()=>rack.evaluate(node=>node.scrollLeft)).toBe(0);
+  await threshold.focus();await expect(threshold).toBeFocused();await expect.poll(()=>rack.evaluate(node=>node.scrollLeft)).toBeGreaterThan(0);
+  await threshold.fill('0.6');await threshold.press('Tab');await expect(threshold).toHaveValue('0.6');
+  const drive=page.getByRole('slider',{name:parameters.find(p=>p.id==='fx.drive.mix')!.name,exact:true});await drive.focus();await expect(drive).toBeFocused();
+  await expect.poll(()=>rack.evaluate(node=>node.scrollLeft)).toBe(0);await drive.press('ArrowRight');
+  await deck(page,'MOD');await deck(page,'FX');await threshold.focus();await expect(threshold).toHaveValue('0.6');
+  await flipPower(page);
+});
 test('full effects study plays eight voices and retains tails after Stop and bypass',async({page})=>{
   await power(page);await page.getByRole('combobox',{name:'Effects study',exact:true}).selectOption('9');await page.getByRole('button',{name:'Load effects study',exact:true}).click();await page.getByRole('button',{name:'Play effects study',exact:true}).click();for(const p of parameters.filter(p=>p.id.startsWith('fx.')&&p.id.endsWith('.enabled')))await expect(page.getByRole('checkbox',{name:p.name,exact:true})).toBeChecked();await expect.poll(()=>page.getByTestId('active-voices').textContent()).toBe('8');await expect.poll(async()=>Number(await page.getByTestId('peak').textContent())).toBeGreaterThan(.001);
   await page.waitForTimeout(700);await page.getByRole('button',{name:'Stop and hear tails',exact:true}).click();await page.waitForTimeout(500);await expect.poll(async()=>Number(await page.getByTestId('peak').textContent())).toBeGreaterThan(.00001);
