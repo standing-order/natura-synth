@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 const directory='renders/m10-tuning';mkdirSync(directory,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const binary=readFileSync('web/public/engine/natura-wasm.wasm'),module=await WebAssembly.compile(binary);
+if(JSON.parse(readFileSync('web/public/renders/m10-tuning/metrics.json')).engineSha256!==hash(binary))throw Error('Tuning listening/review engine identity is stale');
 if(WebAssembly.Module.imports(module).length)throw Error('Engine has imports');
 const e=(await WebAssembly.instantiate(module,{})).exports;e._initialize?.();
 const source=readFileSync('web/public/presets/factory-04.natura','utf8'),meta=JSON.parse(source).metadata;
