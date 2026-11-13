@@ -8,7 +8,13 @@ Record the exact commit, engine hash, browser/version, operating system, device 
 
 The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with its report at `2c27769`. Its three CI jobs pass: 146 native cases, 225 browser checks, 38 unit tests, exact native/WASM parity and a 600.512-second clock soak. The virtual output failed with 18 underruns / 0.191985 seconds. Those are starting evidence, not fresh M10 results.
 
-## Current UI rendering and Help-focus candidate
+## Current live-graphics layer candidate
+
+Application `937ec692334e82b1a6e04cbbf58f5f2a262c98b8` is Ready at the [private preview](https://natura-synth-np2p6dre3-campus-chaos.vercel.app/). The frozen CSS-only change preserves graphics/text rates, sound and design. Local checks pass 60/60 in five browsers, 38 unit tests, type/licence/generation/docs checks and a **600.234667-second** clock run with zero reported headless underruns. [All three CI jobs pass](https://github.com/standing-order/natura-synth/actions/runs/43389226791): **153 native cases / 545.64 seconds**, **243 Linux browser checks / 24.9 minutes**, 38 unit tests, exact native/WASM parity and clock gate. All **190 selected local/CI release files match** the SHA-verified artifact. [CI evidence](measurements/m10-layers-ci.json).
+
+Paired M3 FX medians improve **6.26824% to 5.30823%**, but all six observations exceed five percent. MOD/VOICE/FX exceed five in the eight-tab sweep; sustained UI CPU is **4.77349%**. Keep CPU/layout, M1/physical and all other acceptance gates open. CI's separate Linux output diagnostic fails **15 underruns / 0.15999 seconds** despite a passing **600.490667-second** clock gate. Preserve older failures. The native renderer, both WASM modules and 17 reference WAVs are unchanged. Normal hosted UI verification was interrupted when the user changed Chrome; current hosted UI/full matrix/asset bytes remain open. No bypass or authentication extraction. [Full measured report](measurements/M10_UI_LAYERS.md) · [progress](../PROGRESS.md).
+
+## Previous UI rendering and Help-focus candidate
 
 Application `fe9fce5bd8d48ffedfe76cdc749199e4398812e8` is deployed to the [private preview](https://natura-synth-g6rm5c6pa-campus-chaos.vercel.app/). The initial five-browser sweep retains 404/405 passes and one WebKit Help-focus failure. The corrected source passes 145/145 focused checks across all five browsers and 38 unit tests, with no type errors or warnings. Controlled probes reproduce the same held-MIDI cutoff in the prior tuning package and confirm that the fix preserves internal focus while keeping window-blur safety.
 
@@ -32,8 +38,8 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Local 404/405 initial and 145/145 corrected focused checks; current Linux CI 243/243, clock gate 600.469333 seconds with zero misses; separate output diagnostic fails with 12 underruns | Actual Windows/Safari and physical output; retain the local WebKit and Linux virtual-output observations |
-| Every test in 11.2–11.4 passes in CI | Current exact-source CI: 153 native, 243 browser, 38 unit, exact parity and headless clock | Automated CI gate passes; reference/physical, historical late delivery and visual/clock-loopback acceptance remain open |
+| Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Current 60/60 focused checks in five local browsers and 243/243 Linux CI; clock gate 600.490667 seconds with zero misses, separate output diagnostic fails with 15 underruns. Prior 404/405 initial and 145/145 corrected focused records retained | Actual Windows/Safari and physical output; retain the local WebKit and Linux virtual-output observations |
+| Every test in 11.2–11.4 passes in CI | Current source 937ec69: 153 native, 243 browser, 38 unit, exact parity, 190 matched package files and headless clock | Automated CI gate passes; reference/physical, historical late delivery and visual/clock-loopback acceptance remain open |
 | Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage | Scala `.scl`/`.kbm` is implemented and verified on `codex/m10-tuning`. MTS-ESP and live AudioWorklet CPU remain absent prerequisites; do not infer approval to defer them from continuation |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
 | Sequencer timing and groove approved | Native sample timing, MIDI and export checks | Explicit producer groove verdict |
@@ -47,7 +53,7 @@ Run `tools/profile-ui.mjs` against a built preview with no concurrent builds, te
 
 Historical M9 matched native M3 observations are 2.33193% mono / 20.5578% full FX, unchanged engine hash `563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032`. The musical full-FX fixture varies 4–8 voices. UI-only changes require proof that the engine and listening bytes are unchanged; do not rerun native CPU merely to replace these numbers.
 
-Current unchanged tuning-engine M3 native medians are 2.38177% mono / 20.9483% full FX, bound by identical renderer hash in measurements/m10-ui-identity.json. These are reused tuning measurements, not fresh UI-candidate CPU trials. Current UI CPU remains above budget; see measurements/M10_UI_PERFORMANCE.md.
+Current unchanged tuning-engine M3 native medians are 2.38177% mono / 20.9483% full FX, bound by identical renderer hash in measurements/m10-ui-identity.json. These are reused tuning measurements, not fresh UI-candidate CPU trials. Current short MOD/VOICE/FX observations exceed five percent; sustained local FX is 4.77349%. See measurements/M10_UI_LAYERS.md. The unavailable M1/physical reference remains open.
 
 ## Twenty-minute tester round
 

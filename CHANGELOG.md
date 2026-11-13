@@ -2,6 +2,14 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## M10 live-graphics layer candidate · 2026-11-13
+
+- Let the browser choose layers for the scope, modulation dots, source/output meters and lamp. Preserve drawing/update rates and sound; reject the inconclusive transport-containment experiment.
+- Three alternating M3 FX pairs improve median UI CPU 6.26824% to 5.30823%, 15.315% lower. The sustained local observation is 4.77349%; three short tab observations remain above five percent.
+- All 60 focused checks pass in five local browsers, plus 38 unit tests and the 600.234667-second local clock gate. All three exact-source CI jobs pass: 153 native cases, 243 Linux browser checks, exact parity and clock gate. All 190 compared local/CI release files match the SHA-verified artifact.
+- [Ready private preview](https://natura-synth-np2p6dre3-campus-chaos.vercel.app/) retains sign-in; hosted UI check was interrupted and stays open. Keep the new Linux output failure (15 / 0.15999 seconds), previous failures and all M10 reference/listening/visual gates visible.
+- Engine/native renderer and all 17 WAV hashes are unchanged. No Phase 2 or visual redesign work. [Measured report](docs/measurements/M10_UI_LAYERS.md).
+
 ## M10 UI performance and focus candidate · 2026-11-12
 
 - Contain the waveform/layout work, composite live modulation separately and skip offscreen FX contents without lowering graphics/text update rates.
