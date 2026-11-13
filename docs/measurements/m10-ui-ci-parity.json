@@ -1,0 +1,53 @@
+{
+  "stereo": {
+    "cases": 396,
+    "allBitIdentical": true
+  },
+  "midi": {
+    "cases": 5,
+    "allBitIdentical": true
+  },
+  "advanced": {
+    "cases": 2,
+    "allBitIdentical": true
+  },
+  "canonical": {
+    "cases": 102,
+    "allBitIdentical": true
+  },
+  "libraryPcm24": {
+    "cases": 29,
+    "allBitIdentical": true
+  },
+  "tuning": {
+    "cases": 60,
+    "allBitIdentical": true
+  },
+  "tuningExports": {
+    "cases": 2,
+    "allBitIdentical": true
+  },
+  "sourceCommit": "fe9fce5bd8d48ffedfe76cdc749199e4398812e8",
+  "runId": 43175594531,
+  "runAttempt": 2,
+  "memoryBytes": 67108864,
+  "imports": 0,
+  "canonicalTuningCases": 60,
+  "nativeMonoCpu": {
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "renderSeconds": 2.16507,
+    "cpuSeconds": 2.16359,
+    "oneCorePercent": 3.60599,
+    "oversampling": 4
+  },
+  "nativeFxCpu": {
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "renderSeconds": 20.512,
+    "cpuSeconds": 20.5046,
+    "oneCorePercent": 34.1743,
+    "oversampling": 4
+  },
+  "nativeCpuHardware": "Verify-runner CPU model not recorded; do not infer from the separate soak runner or treat as M1 acceptance."
+}

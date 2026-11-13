@@ -127,6 +127,7 @@
       "/assets/main-DVEhQPXC.js"
     ]
   },
-  "limits": "This compares unchanged binaries and 17 listening WAVs with the prior green CI artifact. It does not establish current-source CI, native/WASM parity or physical-output acceptance.",
-  "renderingMeasurementsSource": "f912e0234e17dada3c92272b1e1f8072434a32bd"
+  "limits": "Audio/clock WASM and 17 listening WAVs compare exactly with the prior green CI artifact. The local native renderer retains its validated M3 hash; a Mac executable is not byte-compared with a Linux executable. The current CI comparison separately verifies 190 web release files against local web/dist. Authenticated hosted asset bytes and physical output are not compared.",
+  "renderingMeasurementsSource": "f912e0234e17dada3c92272b1e1f8072434a32bd",
+  "currentGreenCiComparison": "m10-ui-build-parity.json"
 }

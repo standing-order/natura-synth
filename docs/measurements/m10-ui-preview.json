@@ -6,6 +6,21 @@
   "target": "preview",
   "anonymousHttpStatus": 302,
   "anonymousRedirectHostname": "vercel.com",
-  "signedInBrowserCheck": "Not completed: native computer control disconnected and Chrome tab automation failed. No credentials, browser profile or saved authentication were extracted; no bypass or access-setting change was used.",
-  "limits": "Ready metadata and anonymous SSO liveness are verified. Authenticated hosted UI and asset-byte identity remain open."
+  "signedInBrowserCheck": {
+    "passed": true,
+    "recordedAtUtc": "2026-11-13T03:30:23.422375+00:00",
+    "method": "Normal existing signed-in Chrome through native accessibility controls. Opened the immutable query-free preview in a new tab, dismissed first-run tips, opened Quick Start Help, confirmed Settings, then returned to the panel.",
+    "observations": {
+      "rootTitle": "Natura Synth \u2014 Embryo",
+      "normalPanel": true,
+      "theme": "Classic",
+      "zoom": "Fit window",
+      "helpGuide": "Quick Start",
+      "offlineStatus": "Ready offline: instrument, factory sounds, help and PDFs. (7.3 MiB)",
+      "powerLeftOff": true
+    },
+    "authentication": "Existing browser session only; no credential, profile or cookie extraction, no bypass and no access-setting change."
+  },
+  "limits": "Ready metadata, normal signed-in root/Help/Settings/offline-readiness and anonymous SSO liveness are verified. Authenticated hosted asset-byte identity and physical audio remain open.",
+  "previousSignedInBrowserCheck": "Not completed: native computer control disconnected and Chrome tab automation failed. No credentials, browser profile or saved authentication were extracted; no bypass or access-setting change was used."
 }

@@ -8,8 +8,9 @@ Notable changes are grouped by release using Added, Changed and Fixed. Preview r
 - Fix guide-frame blur incorrectly cutting held MIDI when focus returns to Close. Preserve actual window-blur panic and keyboard release.
 - Preserve the 404/405 initial sweep; final source passes 145 focused checks in five browsers, 38 unit tests and the 600.363-second headless clock gate.
 - Repeated local FX UI medians improve 6.51236% to 5.90649%; the final long-run UI observation is 5.57506%. The five-percent budget remains open.
-- [Immutable private preview](https://natura-synth-g6rm5c6pa-campus-chaos.vercel.app/); current-source CI is blocked before execution by GitHub billing/spending settings. Authenticated hosted verification remains open after computer control failed.
-- Engine, parameters, dependency lock and all 17 listening WAVs are unchanged. Visual design, M1, physical/browser and listening/groove acceptance remain open; no Phase 2 work.
+- [Immutable private preview](https://natura-synth-g6rm5c6pa-campus-chaos.vercel.app/); signed-in Chrome confirms panel, Help and Ready offline. [CI attempt 2](https://github.com/standing-order/natura-synth/actions/runs/43175594531/attempts/2) passes all three jobs after billing was cleared: 153 native, 243 Linux browser, 38 unit checks and exact native/WASM parity; all 190 selected release files match.
+- Preserve the new Linux virtual-output failure (12 underruns / 0.12799 seconds) beside the passing 600.469333-second engine-clock gate and all historical failures.
+- Engine, parameters, dependency lock and all 17 listening WAVs are unchanged. UI CPU, visual design, M1, physical/browser and listening/groove acceptance remain open; no Phase 2 work.
 
 ## M10 tuning candidate · 2026-11-11
 

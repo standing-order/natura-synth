@@ -2,7 +2,7 @@
 
 Application source: `f912e0234e17dada3c92272b1e1f8072434a32bd`. Normal Classic preview; visual redesign remains deferred. This pass changes rendering only. No engine, musical clock, parameter or dependency changes.
 
-The current source does not meet the five-percent UI budget on the local M3. All eight final short observations exceed five percent. Keep M10, the unavailable M1 reference and physical frame/output acceptance open. The application preview is Ready; current-source CI was blocked before execution by GitHub account billing/spending settings, not by a passing or failing test result.
+The current source does not meet the five-percent UI budget on the local M3. All eight final short observations exceed five percent. Keep M10, the unavailable M1 reference and physical frame/output acceptance open. The application preview is Ready. CI attempt 1 was blocked before execution by account billing/spending settings; after owner action the identical source passes all three jobs on attempt 2. No M1 or physical acceptance is inferred.
 
 ## Method and limits
 
@@ -62,10 +62,18 @@ The final source passes all 145 focused checks across Chromium 158.0.8127.18, Fi
 
 The new offscreen FX regression initially selected a spinbutton instead of the actual threshold slider. That preflight run had four passes and one selector timeout; the corrected selector passes without changing the product or its timeout. The subsequent complete sweep exercises the corrected test in all five browsers.
 
-Current-source CI did not run any tests. All three jobs stopped before their first step because of GitHub account payments/spending settings. No current CI pass or waiver is inferred; see m10-ui-ci.json. The engine, clock module, native renderer and all 17 reused listening WAVs retain their prior validated hashes; every current offline entry hash was checked locally. See m10-ui-identity.json.
+Initial CI attempt 1 ran zero steps because of account payments/spending settings. That failure remains in m10-ui-ci.json. After owner action, attempt 2 passes the full automated suite. Audio/clock WASM and 17 WAVs retain prior CI hashes; the local native renderer retains its validated M3 hash. Every offline entry was checked locally and the new CI artifact comparison covers 190 identical release files. See m10-ui-identity.json and m10-ui-build-parity.json.
 
 ## Final-package long-run observation
 
 Source fe9fce5bd8d48ffedfe76cdc749199e4398812e8, installed Chrome 157.0.8103.78 / Apple M3, Classic FX, 48 kHz High, ten-second warm-up and 600.362667 observed audio seconds. The clock gate passes with 225,136 quanta and zero missed quanta, divergence, event/control/page errors or watchdog records. Reported muted headless playback has zero underruns / zero duration; do not substitute it for physical output or erase earlier Linux failures.
 
 UI ThreadTime / wall is **5.57506%** (TaskDuration / wall **5.43715%**), **60.00500 RAF callbacks/s**, **20.00167 completed canvas draws/s**. This is above five percent. The host script records its SHA and clean tracked source; unrelated untracked local files make the general working-tree flag dirty. See m10-ui-soak.json.
+
+## CI retry after billing recovery · 2026-11-13 UTC
+
+Frozen source fe9fce5 passes [all three jobs on attempt 2](https://github.com/standing-order/natura-synth/actions/runs/43175594531/attempts/2): 153 native tests / 694.22 seconds, 243 Linux browser checks / 25.3 minutes, 38 unit tests, zero type errors/warnings, 120 licence checks, 230 parameters, 64 recipes and seven PDFs / 105 pages. Native/WASM parity is exact across 396 stereo, 5 MIDI, 2 advanced export, 102 canonical, 29 library PCM24, 60 tuning and 2 published tuning export cases, including 60 canonical tuning comparisons; fixed 67,108,864-byte memory, zero imports.
+
+All 190 selected local/CI release files match. The 109,714,764-byte panel artifact matches GitHub SHA-256 41cb42b74642d31cc6621cab941e5c9c01674cbff408e733c2b7f03566f08ffc. This compares local output with the exact-source CI artifact; authenticated Vercel asset bytes were not fetched. Normal signed-in Chrome separately verifies the root, Help and Ready offline.
+
+The fresh CI clock gate passes 600.469333 seconds with zero misses/divergence/errors/watchdog records. Its separate Linux output diagnostic fails with 12 underruns / 0.12799 seconds, on AMD EPYC 9V45. Preserve this and all prior failures under the owner-selected clock gate. The verify runner's native CPU is 3.60599% mono / 34.1743% full FX, 10 warm-up plus 60 audio seconds; its CPU model was not recorded and cannot be borrowed from the soak host. Local UI CPU, M1, low-end/physical/browser, missing-feature waivers and human approvals remain open.
