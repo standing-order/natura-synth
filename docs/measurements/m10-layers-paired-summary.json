@@ -1,0 +1,49 @@
+{
+  "recordedAtUtc": "2026-11-13T08:04:46.047047+00:00",
+  "sourceCommit": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "baselineApplication": "fe9fce5bd8d48ffedfe76cdc749199e4398812e8",
+  "method": "Three alternating sequential fresh installed-Chrome FX pairs on Apple M3, 1280x800 Classic, C++ musical full-FX fixture 9 at 48kHz High 4x, ten warm-up plus thirty observed seconds. No concurrent local build/test/render/image-analysis job. Other user apps remained running. ThreadTime / wall time, not total renderer process CPU. All raw trials retained; this is not M1 or physical display/output acceptance.",
+  "pairs": [
+    {
+      "trial": 1,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 5.437769797175741,
+      "after": 5.30822853751066,
+      "reductionPercent": 2.382249791676765,
+      "beforeEvidence": "m10-layers-pair-1-before.json",
+      "afterEvidence": "m10-layers-pair-1-after.json"
+    },
+    {
+      "trial": 2,
+      "order": [
+        "after",
+        "before"
+      ],
+      "before": 6.268238875102637,
+      "after": 5.184809585226,
+      "reductionPercent": 17.28442887172032,
+      "beforeEvidence": "m10-layers-pair-2-before.json",
+      "afterEvidence": "m10-layers-pair-2-after.json"
+    },
+    {
+      "trial": 3,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 6.314759117268173,
+      "after": 5.407073355769812,
+      "reductionPercent": 14.374036200624463,
+      "beforeEvidence": "m10-layers-pair-3-before.json",
+      "afterEvidence": "m10-layers-pair-3-after.json"
+    }
+  ],
+  "beforeMedian": 6.268238875102637,
+  "afterMedian": 5.30822853751066,
+  "medianReductionPercent": 15.315471486020192,
+  "everyPairImproves": true,
+  "everyObservationExceedsFivePercent": true
+}

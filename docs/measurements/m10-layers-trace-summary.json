@@ -1,0 +1,147 @@
+{
+  "sourceCommit": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "method": "Diagnostic CDP devtools.timeline/invalidationTracking traces, MOD view, ten warm-up plus twelve traced seconds. Filter to the renderer main thread using Layout pid/tid; event durations overlap and are not additive CPU. Includes tracing overhead; not acceptance metrics or physical display delivery. Large raw traces/DOM snapshots remain ignored local evidence.",
+  "traces": [
+    {
+      "variant": "baseline",
+      "traceSha256": "a634e87213d5d655ce524b3a8b1851efb42c33af92509fd1b7e7005448c7a83b",
+      "mainThreadEvents": {
+        "FireAnimationFrame": {
+          "count": 1442,
+          "milliseconds": 123.77100000000038
+        },
+        "FunctionCall": {
+          "count": 1934,
+          "milliseconds": 115.02700000000034
+        },
+        "PrePaint": {
+          "count": 820,
+          "milliseconds": 56.82000000000013
+        },
+        "Layerize": {
+          "count": 721,
+          "milliseconds": 193.5260000000007
+        },
+        "UpdateLayoutTree": {
+          "count": 354,
+          "milliseconds": 54.313
+        },
+        "Paint": {
+          "count": 1120,
+          "milliseconds": 101.68300000000032
+        },
+        "Layout": {
+          "count": 100,
+          "milliseconds": 31.325000000000014
+        }
+      },
+      "layoutRoots": {
+        "#document": 100
+      },
+      "layoutInvalidationReasons": {
+        "Text changed": 100
+      },
+      "paintMillisecondsByNode": {
+        "#document ": 66.72500000000001,
+        "DIV panel-voice-leds": 1.182,
+        "BUTTON piano-key": 3.78599999999999,
+        "BUTTON piano-key accidental": 0.8500000000000006,
+        "DIV deck": 29.13999999999999
+      }
+    },
+    {
+      "variant": "rejectedReadout",
+      "traceSha256": "e85fc0059ed6b9ec20792abf74925fb55e752394a83bbae4196dcf5ceca77877",
+      "mainThreadEvents": {
+        "FireAnimationFrame": {
+          "count": 1440,
+          "milliseconds": 123.16900000000052
+        },
+        "FunctionCall": {
+          "count": 1932,
+          "milliseconds": 114.98600000000019
+        },
+        "PrePaint": {
+          "count": 820,
+          "milliseconds": 53.95200000000006
+        },
+        "Layerize": {
+          "count": 720,
+          "milliseconds": 194.49400000000094
+        },
+        "UpdateLayoutTree": {
+          "count": 359,
+          "milliseconds": 52.74099999999999
+        },
+        "Paint": {
+          "count": 1114,
+          "milliseconds": 72.41900000000018
+        },
+        "Layout": {
+          "count": 100,
+          "milliseconds": 30.333999999999996
+        }
+      },
+      "layoutRoots": {
+        "#document": 100
+      },
+      "layoutInvalidationReasons": {
+        "Text changed": 100
+      },
+      "paintMillisecondsByNode": {
+        "#document ": 65.72699999999998,
+        "DIV panel-voice-leds": 1.1190000000000002,
+        "BUTTON piano-key": 3.623999999999995,
+        "BUTTON piano-key accidental": 0.8450000000000006,
+        "OUTPUT ": 1.104
+      }
+    },
+    {
+      "variant": "frozenLayers",
+      "traceSha256": "88c63a3159a33242e24ce5b6e75385cd4883e3778bddca2a96285abc180e5bb8",
+      "mainThreadEvents": {
+        "FireAnimationFrame": {
+          "count": 1440,
+          "milliseconds": 112.59600000000025
+        },
+        "FunctionCall": {
+          "count": 1932,
+          "milliseconds": 104.20300000000015
+        },
+        "PrePaint": {
+          "count": 821,
+          "milliseconds": 56.6400000000001
+        },
+        "Layerize": {
+          "count": 720,
+          "milliseconds": 157.58900000000048
+        },
+        "UpdateLayoutTree": {
+          "count": 358,
+          "milliseconds": 49.00999999999999
+        },
+        "Paint": {
+          "count": 1120,
+          "milliseconds": 96.17200000000017
+        },
+        "Layout": {
+          "count": 101,
+          "milliseconds": 27.177
+        }
+      },
+      "layoutRoots": {
+        "#document": 101
+      },
+      "layoutInvalidationReasons": {
+        "Text changed": 101
+      },
+      "paintMillisecondsByNode": {
+        "#document ": 63.02000000000002,
+        "BUTTON piano-key": 3.245999999999991,
+        "BUTTON piano-key accidental": 0.7550000000000006,
+        "DIV deck": 28.173,
+        "DIV panel-voice-leds": 0.9780000000000006
+      }
+    }
+  ]
+}

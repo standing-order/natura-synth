@@ -1,0 +1,819 @@
+{
+  "sourceCommit": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "method": "Serial existing panel and effects checks on built localhost candidate; fresh Playwright contexts, no retries or skips. Chromium/Firefox/WebKit are automation engines; not physical Windows/Safari/display/output acceptance.",
+  "stats": {
+    "startTime": "2026-11-13T07:55:40.835Z",
+    "duration": 172447.817,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "rows": [
+    {
+      "name": "effects order is authoritative, keyboard accessible and fixed after space",
+      "file": "effects.spec.ts",
+      "line": 6,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2614
+        }
+      ]
+    },
+    {
+      "name": "effects order is authoritative, keyboard accessible and fixed after space",
+      "file": "effects.spec.ts",
+      "line": 6,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3858
+        }
+      ]
+    },
+    {
+      "name": "effects order is authoritative, keyboard accessible and fixed after space",
+      "file": "effects.spec.ts",
+      "line": 6,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2430
+        }
+      ]
+    },
+    {
+      "name": "effects order is authoritative, keyboard accessible and fixed after space",
+      "file": "effects.spec.ts",
+      "line": 6,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2962
+        }
+      ]
+    },
+    {
+      "name": "effects order is authoritative, keyboard accessible and fixed after space",
+      "file": "effects.spec.ts",
+      "line": 6,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3348
+        }
+      ]
+    },
+    {
+      "name": "effects mix thumbs drag continuously without picking up their cards",
+      "file": "effects.spec.ts",
+      "line": 13,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5085
+        }
+      ]
+    },
+    {
+      "name": "effects mix thumbs drag continuously without picking up their cards",
+      "file": "effects.spec.ts",
+      "line": 13,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6643
+        }
+      ]
+    },
+    {
+      "name": "effects mix thumbs drag continuously without picking up their cards",
+      "file": "effects.spec.ts",
+      "line": 13,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3320
+        }
+      ]
+    },
+    {
+      "name": "effects mix thumbs drag continuously without picking up their cards",
+      "file": "effects.spec.ts",
+      "line": 13,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5902
+        }
+      ]
+    },
+    {
+      "name": "effects mix thumbs drag continuously without picking up their cards",
+      "file": "effects.spec.ts",
+      "line": 13,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5916
+        }
+      ]
+    },
+    {
+      "name": "offscreen effects remain focusable and retain edits at 200 percent zoom",
+      "file": "effects.spec.ts",
+      "line": 31,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2214
+        }
+      ]
+    },
+    {
+      "name": "offscreen effects remain focusable and retain edits at 200 percent zoom",
+      "file": "effects.spec.ts",
+      "line": 31,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2665
+        }
+      ]
+    },
+    {
+      "name": "offscreen effects remain focusable and retain edits at 200 percent zoom",
+      "file": "effects.spec.ts",
+      "line": 31,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2018
+        }
+      ]
+    },
+    {
+      "name": "offscreen effects remain focusable and retain edits at 200 percent zoom",
+      "file": "effects.spec.ts",
+      "line": 31,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2300
+        }
+      ]
+    },
+    {
+      "name": "offscreen effects remain focusable and retain edits at 200 percent zoom",
+      "file": "effects.spec.ts",
+      "line": 31,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2640
+        }
+      ]
+    },
+    {
+      "name": "full effects study plays eight voices and retains tails after Stop and bypass",
+      "file": "effects.spec.ts",
+      "line": 42,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3867
+        }
+      ]
+    },
+    {
+      "name": "full effects study plays eight voices and retains tails after Stop and bypass",
+      "file": "effects.spec.ts",
+      "line": 42,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3931
+        }
+      ]
+    },
+    {
+      "name": "full effects study plays eight voices and retains tails after Stop and bypass",
+      "file": "effects.spec.ts",
+      "line": 42,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3934
+        }
+      ]
+    },
+    {
+      "name": "full effects study plays eight voices and retains tails after Stop and bypass",
+      "file": "effects.spec.ts",
+      "line": 42,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4686
+        }
+      ]
+    },
+    {
+      "name": "full effects study plays eight voices and retains tails after Stop and bypass",
+      "file": "effects.spec.ts",
+      "line": 42,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4482
+        }
+      ]
+    },
+    {
+      "name": "ten effects listening studies have valid measured stereo WAVs and released endings",
+      "file": "effects.spec.ts",
+      "line": 48,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 278
+        }
+      ]
+    },
+    {
+      "name": "ten effects listening studies have valid measured stereo WAVs and released endings",
+      "file": "effects.spec.ts",
+      "line": 48,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 588
+        }
+      ]
+    },
+    {
+      "name": "ten effects listening studies have valid measured stereo WAVs and released endings",
+      "file": "effects.spec.ts",
+      "line": 48,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1365
+        }
+      ]
+    },
+    {
+      "name": "ten effects listening studies have valid measured stereo WAVs and released endings",
+      "file": "effects.spec.ts",
+      "line": 48,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 354
+        }
+      ]
+    },
+    {
+      "name": "ten effects listening studies have valid measured stereo WAVs and released endings",
+      "file": "effects.spec.ts",
+      "line": 48,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 300
+        }
+      ]
+    },
+    {
+      "name": "first-run tips never open audio or request MIDI until an explicit action",
+      "file": "panel.spec.ts",
+      "line": 6,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 576
+        }
+      ]
+    },
+    {
+      "name": "first-run tips never open audio or request MIDI until an explicit action",
+      "file": "panel.spec.ts",
+      "line": 6,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 877
+        }
+      ]
+    },
+    {
+      "name": "first-run tips never open audio or request MIDI until an explicit action",
+      "file": "panel.spec.ts",
+      "line": 6,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1334
+        }
+      ]
+    },
+    {
+      "name": "first-run tips never open audio or request MIDI until an explicit action",
+      "file": "panel.spec.ts",
+      "line": 6,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 724
+        }
+      ]
+    },
+    {
+      "name": "first-run tips never open audio or request MIDI until an explicit action",
+      "file": "panel.spec.ts",
+      "line": 6,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 640
+        }
+      ]
+    },
+    {
+      "name": "panel fits the base canvas and every Deck tab is keyboard accessible",
+      "file": "panel.spec.ts",
+      "line": 13,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2062
+        }
+      ]
+    },
+    {
+      "name": "panel fits the base canvas and every Deck tab is keyboard accessible",
+      "file": "panel.spec.ts",
+      "line": 13,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2828
+        }
+      ]
+    },
+    {
+      "name": "panel fits the base canvas and every Deck tab is keyboard accessible",
+      "file": "panel.spec.ts",
+      "line": 13,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2115
+        }
+      ]
+    },
+    {
+      "name": "panel fits the base canvas and every Deck tab is keyboard accessible",
+      "file": "panel.spec.ts",
+      "line": 13,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2891
+        }
+      ]
+    },
+    {
+      "name": "panel fits the base canvas and every Deck tab is keyboard accessible",
+      "file": "panel.spec.ts",
+      "line": 13,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2721
+        }
+      ]
+    },
+    {
+      "name": "knobs support both drag axes, fine and right drag, wheel, typed values and reset",
+      "file": "panel.spec.ts",
+      "line": 19,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2381
+        }
+      ]
+    },
+    {
+      "name": "knobs support both drag axes, fine and right drag, wheel, typed values and reset",
+      "file": "panel.spec.ts",
+      "line": 19,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3089
+        }
+      ]
+    },
+    {
+      "name": "knobs support both drag axes, fine and right drag, wheel, typed values and reset",
+      "file": "panel.spec.ts",
+      "line": 19,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1822
+        }
+      ]
+    },
+    {
+      "name": "knobs support both drag axes, fine and right drag, wheel, typed values and reset",
+      "file": "panel.spec.ts",
+      "line": 19,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3691
+        }
+      ]
+    },
+    {
+      "name": "knobs support both drag axes, fine and right drag, wheel, typed values and reset",
+      "file": "panel.spec.ts",
+      "line": 19,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2972
+        }
+      ]
+    },
+    {
+      "name": "all held chord keys light from engine telemetry, Hold sustains and pitch returns to centre",
+      "file": "panel.spec.ts",
+      "line": 29,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2826
+        }
+      ]
+    },
+    {
+      "name": "all held chord keys light from engine telemetry, Hold sustains and pitch returns to centre",
+      "file": "panel.spec.ts",
+      "line": 29,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3290
+        }
+      ]
+    },
+    {
+      "name": "all held chord keys light from engine telemetry, Hold sustains and pitch returns to centre",
+      "file": "panel.spec.ts",
+      "line": 29,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2993
+        }
+      ]
+    },
+    {
+      "name": "all held chord keys light from engine telemetry, Hold sustains and pitch returns to centre",
+      "file": "panel.spec.ts",
+      "line": 29,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3529
+        }
+      ]
+    },
+    {
+      "name": "all held chord keys light from engine telemetry, Hold sustains and pitch returns to centre",
+      "file": "panel.spec.ts",
+      "line": 29,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3459
+        }
+      ]
+    },
+    {
+      "name": "themes, zoom and reduced motion persist, and the minimum window fits",
+      "file": "panel.spec.ts",
+      "line": 35,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1869
+        }
+      ]
+    },
+    {
+      "name": "themes, zoom and reduced motion persist, and the minimum window fits",
+      "file": "panel.spec.ts",
+      "line": 35,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2619
+        }
+      ]
+    },
+    {
+      "name": "themes, zoom and reduced motion persist, and the minimum window fits",
+      "file": "panel.spec.ts",
+      "line": 35,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1866
+        }
+      ]
+    },
+    {
+      "name": "themes, zoom and reduced motion persist, and the minimum window fits",
+      "file": "panel.spec.ts",
+      "line": 35,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2587
+        }
+      ]
+    },
+    {
+      "name": "themes, zoom and reduced motion persist, and the minimum window fits",
+      "file": "panel.spec.ts",
+      "line": 35,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2542
+        }
+      ]
+    },
+    {
+      "name": "tooltips escape clipping, controls have minimum hit targets and first-run dialogs trap focus",
+      "file": "panel.spec.ts",
+      "line": 41,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2708
+        }
+      ]
+    },
+    {
+      "name": "tooltips escape clipping, controls have minimum hit targets and first-run dialogs trap focus",
+      "file": "panel.spec.ts",
+      "line": 41,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2864
+        }
+      ]
+    },
+    {
+      "name": "tooltips escape clipping, controls have minimum hit targets and first-run dialogs trap focus",
+      "file": "panel.spec.ts",
+      "line": 41,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2940
+        }
+      ]
+    },
+    {
+      "name": "tooltips escape clipping, controls have minimum hit targets and first-run dialogs trap focus",
+      "file": "panel.spec.ts",
+      "line": 41,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3560
+        }
+      ]
+    },
+    {
+      "name": "tooltips escape clipping, controls have minimum hit targets and first-run dialogs trap focus",
+      "file": "panel.spec.ts",
+      "line": 41,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3469
+        }
+      ]
+    },
+    {
+      "name": "real source dragging and context copy paste reach the C++ controls",
+      "file": "panel.spec.ts",
+      "line": 46,
+      "browserProject": "chromium",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2012
+        }
+      ]
+    },
+    {
+      "name": "real source dragging and context copy paste reach the C++ controls",
+      "file": "panel.spec.ts",
+      "line": 46,
+      "browserProject": "firefox",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2670
+        }
+      ]
+    },
+    {
+      "name": "real source dragging and context copy paste reach the C++ controls",
+      "file": "panel.spec.ts",
+      "line": 46,
+      "browserProject": "webkit",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2309
+        }
+      ]
+    },
+    {
+      "name": "real source dragging and context copy paste reach the C++ controls",
+      "file": "panel.spec.ts",
+      "line": 46,
+      "browserProject": "chrome",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2650
+        }
+      ]
+    },
+    {
+      "name": "real source dragging and context copy paste reach the C++ controls",
+      "file": "panel.spec.ts",
+      "line": 46,
+      "browserProject": "edge-portable",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2956
+        }
+      ]
+    }
+  ],
+  "browserVersions": {
+    "method": "Fresh launch of the same project executables after tests/profiling; no performance observation overlapped.",
+    "versions": [
+      {
+        "name": "chromium",
+        "version": "158.0.8127.18"
+      },
+      {
+        "name": "firefox",
+        "version": "159.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      },
+      {
+        "name": "chrome",
+        "version": "157.0.8103.78"
+      },
+      {
+        "name": "edge-portable",
+        "version": "157.0.4341.42"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "recordedAtUtc": "2026-11-13T08:21:55.858547+00:00",
+  "sourceCommit": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "branch": "codex/m10-live-layers",
+  "deployment": {
+    "id": "dpl_EtSAWnT96SzR5BKbfoebbjnG3aF5",
+    "url": "natura-synth-np2p6dre3-campus-chaos.vercel.app",
+    "readyState": "READY",
+    "target": "preview",
+    "createdAt": 1794556523468
+  },
+  "anonymousHttpStatus": 302,
+  "access": "Private preview, normal Vercel sign-in protection retained. No bypass credential, saved authentication, profile/cookie extraction or access-setting change used.",
+  "hostedUiVerified": false,
+  "hostedAutomationComplete": false,
+  "authenticatedHostedAssetBytesCompared": false,
+  "browserObservations": [
+    {
+      "method": "Native Chrome new tab",
+      "result": "No confirmed Natura state; subsequent active-page changes observed."
+    },
+    {
+      "method": "CUA Chrome extension URL binding",
+      "result": "Tool error before page observation; timeoutMs property error."
+    },
+    {
+      "method": "Separate native Chrome window",
+      "result": "User changed Chrome during navigation; browser control stopped. No further native interactions."
+    }
+  ],
+  "localGraphicsEvidence": "m10-layers-live-graphics.json",
+  "remaining": "Normal signed-in hosted UI check and full hosted matrix remain open; deployment Ready alone is not a visible-page or asset-byte proof.",
+  "anonymousRedirect": {
+    "host": "vercel.com",
+    "path": "/sso-api",
+    "queryNotRetained": true
+  }
+}

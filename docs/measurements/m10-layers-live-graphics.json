@@ -1,0 +1,69 @@
+{
+  "sourceCommit": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "browser": "157.0.8103.78",
+  "method": "Fresh installed-Chrome localhost profile, full-FX fixture 9, MOD view after three seconds. DOM/canvas inspection of visible graphics; not physical delivery or visual-design approval.",
+  "graphics": {
+    "scope": {
+      "frame": "67",
+      "backingWidth": 98,
+      "backingHeight": 62,
+      "nontransparentPixels": 135,
+      "bounds": {
+        "x": 1134.5,
+        "y": 249,
+        "width": 98,
+        "height": 62
+      },
+      "visibility": "visible",
+      "display": "block"
+    },
+    "dots": [
+      {
+        "bounds": {
+          "x": 737.2787475585938,
+          "y": 114.63809204101562,
+          "width": 84.72381591796875,
+          "height": 84.72381591796875
+        },
+        "visibility": "visible",
+        "transform": "matrix(0.413144, 0.910666, -0.910666, 0.413144, 0, 0)"
+      },
+      {
+        "bounds": {
+          "x": 934.4583740234375,
+          "y": 132.9583740234375,
+          "width": 48.083251953125,
+          "height": 48.083251953125
+        },
+        "visibility": "visible",
+        "transform": "matrix(-0.707107, -0.707107, 0.707107, -0.707107, 0, 0)"
+      },
+      {
+        "bounds": {
+          "x": 986.9708251953125,
+          "y": 372.5333557128906,
+          "width": 67.558349609375,
+          "height": 67.55828857421875
+        },
+        "visibility": "visible",
+        "transform": "matrix(0.77273, 0.634734, -0.634734, 0.77273, 0, 0)"
+      }
+    ],
+    "transport": {
+      "text": "Playing · 120.0 BPM · quarter 5.99 · 1:8",
+      "bounds": {
+        "x": 980,
+        "y": 474,
+        "width": 264,
+        "height": 13
+      },
+      "textBounds": {
+        "x": 992,
+        "y": 474,
+        "width": 240,
+        "height": 13
+      }
+    }
+  },
+  "screenshotSha256": "b478589834023642ae5487ec752cc840542f93bab57e4764879f011567515e3e"
+}
