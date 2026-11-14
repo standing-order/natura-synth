@@ -11,6 +11,8 @@
   let installEvent=$state<(Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:string}>})|undefined>();
   $effect(()=>{if(active){audio=bridge.audioDiagnostics();window.dispatchEvent(new Event('natura-offline-check'));}});
   const ms=(value:number|null)=>value===null?'Not reported':value.toFixed(2)+' ms';
+  const totalLatencyMs = $derived(powered && audio.state === 'running' && audio.baseLatencyMs !== null && audio.outputLatencyMs !== null
+    ? audio.baseLatencyMs + audio.outputLatencyMs : null);
   async function refreshDevices(){try{devices=await bridge.audioDevices();message='Available devices refreshed. Names may require audio-input permission.';}catch(cause){message=String(cause);}}
   async function selectInput(){inputPending=true;try{const label=await bridge.connectInput(input||undefined);onInput(label);audio=bridge.audioDiagnostics();message=label;}catch(cause){onInput(null);message=String(cause);}finally{inputPending=false;}}
   async function selectOutput(){try{await bridge.selectAudioOutput(output);audio=bridge.audioDiagnostics();message='Output changed. Turn POWER on when ready.';}catch(cause){message=String(cause);output=audio.outputId;}}
@@ -32,7 +34,13 @@
 </script>
 <section class="system-settings" aria-label="System settings">
   <h3>LATENCY &amp; DEVICES</h3>
-  <dl class="system-values"><div><dt>Audio state</dt><dd data-testid="audio-state">{audio.state}</dd></div><div><dt>Device sample rate</dt><dd>{audio.sampleRate?audio.sampleRate.toLocaleString()+' Hz':'Open POWER to measure'}</dd></div><div><dt>Base latency</dt><dd data-testid="base-latency">{ms(audio.baseLatencyMs)}</dd></div><div><dt>Output latency</dt><dd data-testid="output-latency">{ms(audio.outputLatencyMs)}</dd></div></dl>
+  <dl class="system-values">
+    <div><dt>Audio state</dt><dd data-testid="audio-state">{audio.state}</dd></div>
+    <div><dt>Device sample rate</dt><dd>{audio.sampleRate?audio.sampleRate.toLocaleString()+' Hz':'Open POWER to measure'}</dd></div>
+    <div><dt>Base latency</dt><dd data-testid="base-latency">{ms(audio.baseLatencyMs)}</dd></div>
+    <div><dt>Output latency</dt><dd data-testid="output-latency">{ms(audio.outputLatencyMs)}</dd></div>
+    <div><dt>Total reported latency</dt><dd data-testid="total-latency">{ms(totalLatencyMs)}</dd></div>
+  </dl>
   <p>These browser-reported latencies exclude MIDI, input and acoustic round-trip delay. The audio context uses the device rate and interactive latency. Wired headphones or an interface reduce delay.</p>
   <button onclick={refreshDevices}>Refresh audio devices</button>
   {#if audio.canSelectOutput}<label>Audio output<select aria-label="Audio output" bind:value={output} disabled={powered} onchange={selectOutput}><option value="">System default</option>{#each devices.filter(d=>d.kind==='audiooutput'&&d.id&&d.id!=='default') as device}<option value={device.id}>{device.name}</option>{/each}</select></label><small>Turn POWER off before changing output. Refresh after granting audio-input permission to reveal other outputs.</small>{:else}<p>Choose your output in the operating system audio settings. This browser does not expose output selection, or POWER has not opened a device yet.</p>{/if}

@@ -22,6 +22,41 @@ test('Settings reports actual latency and private selectable system info when cl
  await flipPower(page);await settings(page);await expect(page.getByTestId('audio-state')).toHaveText('running');await expect(page.getByTestId('base-latency')).toHaveText(/^[0-9.]+ ms$/);await page.getByRole('button',{name:'Copy system info',exact:true}).click();info=JSON.parse(await page.getByRole('textbox',{name:'System info',exact:true}).inputValue());expect(info.audio.sampleRate).toBeGreaterThan(0);expect(info.audio.frames).toBeGreaterThan(0);expect(info.audio.baseLatencyMs).toBeGreaterThanOrEqual(0);expect(info.audio.quantumGaps).toBe(0);expect(JSON.stringify(info)).not.toMatch(/deviceId|access_token|cookie|project|outputId/);await expect(page.getByText('Clipboard unavailable. Select and copy the system info below.',{exact:true})).toBeVisible();
 });
 
+test('Settings keeps total latency in sync with the live browser readings', async ({page}) => {
+  await page.addInitScript(() => {
+    const reading: {base: number; output?: number} = {base: 0.003, output: 0.273};
+    const NativeContext = AudioContext;
+    Object.defineProperty(window, 'AudioContext', {value: class extends NativeContext {
+      get baseLatency() { return reading.base; }
+      get outputLatency() { return reading.output!; }
+    }});
+    Object.assign(window, {setTestOutputLatency: (value?: number) => { reading.output = value; }});
+  });
+  await page.goto('/');
+  const total = page.getByTestId('total-latency');
+  await flipPower(page);
+  await settings(page);
+  await expect(page.getByTestId('output-latency')).toHaveText('273.00 ms');
+
+  const setOutput = (value?: number) => page.evaluate(value => {
+    (window as Window & {setTestOutputLatency?: (value?: number) => void}).setTestOutputLatency!(value);
+  }, value);
+  await setOutput(0.028);
+  await expect(page.getByTestId('output-latency')).toHaveText('28.00 ms');
+  await expect(page.getByText('276.0 ms reported output latency', {exact: false})).toHaveCount(0);
+  await expect(total).toHaveText('31.00 ms');
+
+  await setOutput(0);
+  await expect(total).toHaveText('3.00 ms');
+  await setOutput();
+  await expect(page.getByTestId('output-latency')).toHaveText('Not reported');
+  await expect(total).toHaveText('Not reported');
+  await flipPower(page);
+  await settings(page);
+  await expect(page.getByTestId('audio-state')).toHaveText('suspended');
+  await expect(total).toHaveText('Not reported');
+});
+
 test('a verified release reloads offline with isolated playback, factory projects, audio capture and help',async({page,context})=>{
  test.setTimeout(120000);await page.goto('/');await settings(page);await expect(page.getByTestId('offline-status')).toContainText('Ready offline',{timeout:60000});await closeOverlays(page);
  await context.setOffline(true);await page.reload();await expect(page.getByTestId('isolation')).toHaveText('Active');await flipPower(page);await deck(page,'BROWSER');await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(64);
