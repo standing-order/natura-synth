@@ -8,6 +8,14 @@ Record the exact commit, engine hash, browser/version, operating system, device 
 
 The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with its report at `2c27769`. Its three CI jobs pass: 146 native cases, 225 browser checks, 38 unit tests, exact native/WASM parity and a 600.512-second clock soak. The virtual output failed with 18 underruns / 0.191985 seconds. Those are starting evidence, not fresh M10 results.
 
+## Header CPU meter candidate
+
+The header CPU meter is deployed at `2de313399302050651b9e277d1b8c53b2d3d21c7` and shares the Settings sampler. The 45 focused checks pass across five browsers. In the matched M3 Chrome FX tests, median main-thread CPU is 4.96% before and 4.77% after with about 60 animation callbacks per second. [Preview](https://natura-synth-2q2p7f00y-campus-chaos.vercel.app/) · [measurements](measurements/m10-top-bar-profile.json) · [progress](../PROGRESS.md).
+
+All three CI jobs pass with 156 native tests, three MTS relay tests, 270 Linux browser checks, 38 unit tests and bit-identical native/WASM output. All 198 selected files match the CI package, including the listening renders. [CI summary](measurements/m10-top-bar-ci.json) · [Build comparison](measurements/m10-top-bar-build-parity.json).
+
+Both ten-minute engine-clock runs pass with zero missed render blocks. Local M3 Chrome reports zero headless output underruns over 600.320 seconds. Linux reports 121 virtual-output underruns totaling 1.291 seconds over 600.405 seconds. Keep both output results and the earlier failures in the record. [Local soak](measurements/m10-top-bar-soak.json) · [Linux soak](measurements/m10-top-bar-ci-soak.json).
+
 ## Live CPU and MTS-ESP candidate
 
 Application `b678e660ccaff7bd635491173049c4c8f5fed3c3` adds sampled engine render load in Settings and follows an MTS-ESP master through an optional local relay built with the official client. It applies global and channel-specific tuning and note filters, retains the last tuning when the master disappears, and saves all 17 tables with the project. The owner requested implementation of both features after rejecting the [earlier deferral proposal](M10_FEATURE_DEFERRALS_PROPOSAL.md). [Setup](MTS_ESP.md) · [private preview](https://natura-synth-4gzy8omzi-campus-chaos.vercel.app/) · [CI](https://github.com/standing-order/natura-synth/actions/runs/43557315738).
@@ -58,8 +66,8 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | The corrected build passes 15 focused local feature checks across five browsers, including three Edge checks after a setup timeout. Linux virtual output reports zero underruns in the 600.448-second clock soak. | Actual Windows/Safari and physical output. Earlier Mac, WebKit and Linux failures remain in the record. |
-| Every test in 11.2–11.4 passes in CI | All three corrected jobs pass, including native, browser, parity and clock checks. | Reference hardware, physical output, visual and physical clock-loopback acceptance. |
+| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | The header meter build passes 45 focused checks across five local browsers. Both clock runs pass. The local headless output reports zero underruns, and the Linux virtual output reports 121. | Actual Windows/Safari and physical output. Earlier Mac, WebKit and Linux failures remain in the record. |
+| Every test in 11.2–11.4 passes in CI | All three jobs pass for the header meter build, including native, browser, parity and the owner-selected clock gate. | Reference hardware, physical output, visual and physical clock-loopback acceptance. |
 | Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage. The live integration candidate includes MTS-ESP and sampled AudioWorklet render load. | Real DAW master interoperability and signed-in hosted loopback remain open. M1 reference performance remains open. |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
 | Sequencer timing and groove approved | Native sample timing, MIDI and export checks | Explicit producer groove verdict |
@@ -73,7 +81,7 @@ Run `tools/profile-ui.mjs` against a built preview with no concurrent builds, te
 
 Historical M9 matched native M3 observations are 2.33193% mono / 20.5578% full FX, unchanged engine hash `563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032`. The musical full-FX fixture varies 4–8 voices. UI-only changes require proof that the engine and listening bytes are unchanged; do not rerun native CPU merely to replace these numbers.
 
-The live integration candidate measures 2.51219% mono and 21.86830% full FX in the M3 native benchmark, up 0.89% and 0.12% from the paired baseline. The live Settings meter samples 37.73–41.28% on Chrome with full FX. The native benchmark uses process CPU and the meter samples elapsed render occupancy. M1 and physical playback acceptance remain open, along with the top-bar meter placement in SPEC 8.4. [Native CPU](measurements/m10-live-native.json) · [Chrome load](measurements/m10-live-engine-observation.json) · [earlier FX observations](measurements/M10_FX_IDLE.md).
+The live integration candidate measures 2.51219% mono and 21.86830% full FX in the M3 native benchmark, up 0.89% and 0.12% from the paired baseline. The native benchmark uses process CPU and the live meter samples elapsed render occupancy. These native results apply to the byte-identical renderer in the header meter candidate. M1 and physical playback acceptance remain open. [Native CPU](measurements/m10-live-native.json) · [Chrome load](measurements/m10-live-engine-observation.json) · [earlier FX observations](measurements/M10_FX_IDLE.md).
 
 ## Twenty-minute tester round
 

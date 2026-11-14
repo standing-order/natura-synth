@@ -1,0 +1,71 @@
+{
+  "sourceCommit": "2de313399302050651b9e277d1b8c53b2d3d21c7",
+  "runId": 43572073401,
+  "attempt": 1,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "native",
+      "id": 132378414913,
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "id": 132378415133,
+      "conclusion": "success"
+    },
+    {
+      "name": "soak",
+      "id": 132378415144,
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "cases": 156,
+    "seconds": 813.84,
+    "relayTests": 3
+  },
+  "verify": {
+    "browserCases": 270,
+    "browserMinutes": 25.2,
+    "unitTests": 38,
+    "parameters": 230,
+    "presets": 64,
+    "pdfs": 7,
+    "pdfPages": 105,
+    "typeErrors": 0,
+    "typeWarnings": 0,
+    "matchedReleaseFiles": 198,
+    "artifactId": 14105412955
+  },
+  "soak": {
+    "seconds": 600.4053333333334,
+    "renderBlocks": 225152,
+    "clockMisses": 0,
+    "clockGatePassed": true,
+    "outputUnderruns": 121,
+    "outputUnderrunSeconds": 1.290585,
+    "outputDiagnosticPassed": false,
+    "artifactId": 14104773120
+  },
+  "artifacts": [
+    {
+      "name": "panel-results",
+      "id": 14105412955,
+      "bytes": 110742770,
+      "digest": "sha256:489ed644591ea3b8be62f30c4c3200f05241b8bdd5c89c7783aa62ce12d4ca82"
+    },
+    {
+      "name": "panel-native-results",
+      "id": 14105296428,
+      "bytes": 17363,
+      "digest": "sha256:4c20d70a525c225e6ba59e4323c90c20a90b0a25309c9b1511f5e2ae8ee18538"
+    },
+    {
+      "name": "panel-soak-results",
+      "id": 14104773120,
+      "bytes": 4883,
+      "digest": "sha256:5e5d5b48cd534a41fe4ee8eb8431f860d234873cb818dcacfd32662cd13c16fe"
+    }
+  ]
+}

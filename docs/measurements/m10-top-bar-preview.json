@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "2de313399302050651b9e277d1b8c53b2d3d21c7",
+  "deploymentId": "dpl_J8AEZb117v151JYzyt6dwqK8iNqL",
+  "url": "https://natura-synth-2q2p7f00y-campus-chaos.vercel.app/",
+  "deploymentState": "READY",
+  "target": "preview",
+  "anonymousHttpStatus": 302,
+  "anonymousRedirect": "https://vercel.com/sso-api",
+  "signedInHostedUiVerified": false
+}
