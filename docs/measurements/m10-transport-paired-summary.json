@@ -1,0 +1,50 @@
+{
+  "recordedAtUtc": "2026-11-14T00:41:34.512368+00:00",
+  "sourceCommit": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "baselineApplication": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "method": "Three alternating sequential fresh installed-Chrome MOD pairs on Apple M3, Classic 1280x800, musical C++ full-FX fixture 9 at 48kHz High 4x, ten warm-up plus thirty observed seconds. No concurrent local build/test/render/image-analysis job; other user applications remain running. CDP main-thread ThreadTime / wall time, not renderer-process CPU. Positive relative change means slower candidate. All trials retained; not M1/physical display/output acceptance.",
+  "pairs": [
+    {
+      "trial": 1,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 4.649132600278167,
+      "after": 4.989970467781379,
+      "relativePercentChange": 7.331214159880467,
+      "beforeEvidence": "m10-transport-pair-1-before.json",
+      "afterEvidence": "m10-transport-pair-1-after.json"
+    },
+    {
+      "trial": 2,
+      "order": [
+        "after",
+        "before"
+      ],
+      "before": 4.743049551819573,
+      "after": 4.771058504666194,
+      "relativePercentChange": 0.5905262540610801,
+      "beforeEvidence": "m10-transport-pair-2-before.json",
+      "afterEvidence": "m10-transport-pair-2-after.json"
+    },
+    {
+      "trial": 3,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 5.259077460048881,
+      "after": 4.835749302625214,
+      "relativePercentChange": -8.049475609353982,
+      "beforeEvidence": "m10-transport-pair-3-before.json",
+      "afterEvidence": "m10-transport-pair-3-after.json"
+    }
+  ],
+  "beforeMedian": 4.743049551819573,
+  "afterMedian": 4.835749302625214,
+  "medianRelativePercentChange": 1.954433530429343,
+  "consistentCpuImprovementEstablished": false,
+  "conclusion": "Two pairs are slower, one is faster; ranges overlap and the candidate median is higher. Do not claim a CPU speedup. The contained layout boundary is verified separately.",
+  "everyCandidateObservationBelowFivePercent": true
+}

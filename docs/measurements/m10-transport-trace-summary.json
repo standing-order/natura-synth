@@ -1,0 +1,139 @@
+{
+  "sourceCommit": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "baselineApplication": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "method": "Diagnostic MOD traces: ten warm-up plus twelve traced seconds. Main renderer thread filtered by Layout pid/tid. Event durations overlap, tracing adds overhead, cadence sample includes trace shutdown; do not use diagnostic CPU/cadence as acceptance measurements. Raw trace/DOM files remain ignored local evidence. Partial OUTPUT glyph layout remains; zero document-root layouts is not zero total layout.",
+  "traces": [
+    {
+      "variant": "before",
+      "traceSha256": "25ddaaea307c047d726936179a1e75546cb2679ae49156f617cb8570e2dd255a",
+      "injectedCss": null,
+      "wrapperInjected": false,
+      "mainThreadEvents": {
+        "FireAnimationFrame": {
+          "count": 1442,
+          "milliseconds": 128.11200000000025
+        },
+        "FunctionCall": {
+          "count": 1936,
+          "milliseconds": 118.51200000000033
+        },
+        "PrePaint": {
+          "count": 822,
+          "milliseconds": 57.98600000000015
+        },
+        "Layerize": {
+          "count": 721,
+          "milliseconds": 161.11600000000047
+        },
+        "UpdateLayoutTree": {
+          "count": 358,
+          "milliseconds": 51.91700000000005
+        },
+        "Paint": {
+          "count": 1124,
+          "milliseconds": 97.66300000000024
+        },
+        "Layout": {
+          "count": 101,
+          "milliseconds": 27.83
+        }
+      },
+      "layoutRoots": {
+        "#document": 101
+      },
+      "dirtyObjectCountAndPartialLayout": {
+        "(11, False)": 101
+      },
+      "diagnosticUiCpuPercent": 5.3976455737934526,
+      "diagnosticRafPerSecond": 61.981384924223185
+    },
+    {
+      "variant": "absolute",
+      "traceSha256": "22875eede67c35b54c14863531b4205217b967da9606b2e0396add3d779ca881",
+      "injectedCss": ".deck .transport-readout {position:relative;flex:1;height:100%;contain:strict;} .deck [role=\"tablist\"] .transport-readout>output {position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:0 var(--space-md);color:var(--color-muted);font:var(--size-scale) var(--font-mono);contain:strict;white-space:nowrap;}",
+      "wrapperInjected": true,
+      "mainThreadEvents": {
+        "FireAnimationFrame": {
+          "count": 1444,
+          "milliseconds": 121.08500000000029
+        },
+        "FunctionCall": {
+          "count": 1938,
+          "milliseconds": 113.01100000000008
+        },
+        "UpdateLayoutTree": {
+          "count": 359,
+          "milliseconds": 51.99800000000003
+        },
+        "PrePaint": {
+          "count": 824,
+          "milliseconds": 58.73500000000003
+        },
+        "Paint": {
+          "count": 1122,
+          "milliseconds": 74.28400000000018
+        },
+        "Layerize": {
+          "count": 722,
+          "milliseconds": 163.46800000000056
+        },
+        "Layout": {
+          "count": 102,
+          "milliseconds": 11.322999999999999
+        }
+      },
+      "layoutRoots": {
+        "OUTPUT": 102
+      },
+      "dirtyObjectCountAndPartialLayout": {
+        "(3, True)": 102
+      },
+      "diagnosticUiCpuPercent": 5.130597978431929,
+      "diagnosticRafPerSecond": 62.14746309904197
+    },
+    {
+      "variant": "after",
+      "traceSha256": "d57a1137fcc7c894c7ca01da32f751817af499d6b3529ac7073c8be549c2e250",
+      "injectedCss": null,
+      "wrapperInjected": false,
+      "mainThreadEvents": {
+        "FireAnimationFrame": {
+          "count": 1442,
+          "milliseconds": 131.51400000000012
+        },
+        "FunctionCall": {
+          "count": 1934,
+          "milliseconds": 121.06400000000038
+        },
+        "UpdateLayoutTree": {
+          "count": 356,
+          "milliseconds": 58.253
+        },
+        "PrePaint": {
+          "count": 822,
+          "milliseconds": 65.86000000000003
+        },
+        "Paint": {
+          "count": 1125,
+          "milliseconds": 76.90700000000014
+        },
+        "Layerize": {
+          "count": 721,
+          "milliseconds": 172.45600000000064
+        },
+        "Layout": {
+          "count": 102,
+          "milliseconds": 10.683000000000002
+        }
+      },
+      "layoutRoots": {
+        "OUTPUT": 102
+      },
+      "dirtyObjectCountAndPartialLayout": {
+        "(3, True)": 102
+      },
+      "diagnosticUiCpuPercent": 5.67060768184918,
+      "diagnosticRafPerSecond": 62.13406181659869
+    }
+  ]
+}

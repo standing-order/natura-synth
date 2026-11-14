@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "branch": "codex/m10-transport-readout",
+  "sourceEvidence": "Vercel list metadata for the same immutable URL as the inspected deployment.",
+  "deployment": {
+    "id": "dpl_B9proN7ZRJNM8NMBcueptmECotVA",
+    "url": "natura-synth-piber6aeo-campus-chaos.vercel.app",
+    "readyState": "READY",
+    "target": "preview",
+    "createdAt": 1794616093829
+  },
+  "anonymousHttpStatus": 302,
+  "anonymousRedirect": {
+    "host": "vercel.com",
+    "path": "/sso-api",
+    "queryNotRetained": true
+  },
+  "hostedUiVerified": false,
+  "hostedAutomationComplete": false,
+  "authenticatedHostedAssetBytesCompared": false,
+  "normalBrowserObservation": {
+    "method": "Background in-app browser, normal URL, no authentication supplied",
+    "pageTitle": "Authentication Required",
+    "heading": "Log in to Campus Chaos",
+    "result": "Normal Vercel sign-in required before the synth is accessible in this browser session. Auth URL query/nonce/email not retained."
+  },
+  "access": "No bypass credential, saved authentication, cookie/profile extraction or access-setting change. Normal signed-in hosted UI/full matrix and authenticated asset bytes remain open."
+}

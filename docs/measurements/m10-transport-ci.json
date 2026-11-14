@@ -1,0 +1,242 @@
+{
+  "recordedAtUtc": "2026-11-14T01:07:25.921477+00:00",
+  "sourceCommit": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "runId": 43534393397,
+  "runAttempt": 1,
+  "url": "https://github.com/standing-order/natura-synth/actions/runs/43534393397",
+  "allJobsPassed": true,
+  "jobs": [
+    {
+      "id": 132259733784,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132259734002,
+      "name": "soak",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132259734024,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "nativeCases": 153,
+  "nativeTestSeconds": 844.46,
+  "browserCases": 261,
+  "browserDurationDisplay": "27.4m",
+  "unitTests": 38,
+  "typeErrors": 0,
+  "typeWarnings": 0,
+  "lockedLicenseChecks": 120,
+  "documentation": {
+    "parameters": 230,
+    "factoryPresets": 64,
+    "pdfs": 7,
+    "pages": 105
+  },
+  "parity": {
+    "stereo": {
+      "cases": 396,
+      "allBitIdentical": true
+    },
+    "midi": {
+      "cases": 5,
+      "allBitIdentical": true
+    },
+    "advanced": {
+      "cases": 2,
+      "allBitIdentical": true
+    },
+    "canonical": {
+      "cases": 102,
+      "allBitIdentical": true
+    },
+    "libraryPcm24": {
+      "cases": 29,
+      "allBitIdentical": true
+    },
+    "tuning": {
+      "cases": 60,
+      "allBitIdentical": true
+    },
+    "tuningExports": {
+      "cases": 2,
+      "allBitIdentical": true
+    },
+    "sourceCommit": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+    "runId": 43534393397,
+    "runAttempt": 1,
+    "memoryBytes": 67108864,
+    "imports": 0,
+    "canonicalTuningCases": 60,
+    "nativeMonoCpu": {
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 2.13773,
+      "cpuSeconds": 2.13712,
+      "oneCorePercent": 3.56187,
+      "oversampling": 4
+    },
+    "nativeFxCpu": {
+      "audioSeconds": 60,
+      "warmupSeconds": 10,
+      "renderSeconds": 20.4999,
+      "cpuSeconds": 20.4949,
+      "oneCorePercent": 34.1582,
+      "oversampling": 4
+    },
+    "nativeCpuHardware": "Verify-runner CPU model not recorded; do not infer from the separate soak runner or treat as M1 acceptance."
+  },
+  "buildArtifact": {
+    "artifactId": 14090307560,
+    "artifactBytes": 109719675,
+    "artifactSha256": "9cdd2ead3aaa82e80eacc5aaab94799c869c6afc1380915853c98707d1ef8645",
+    "githubArtifactDigestMatched": true,
+    "filesCompared": 190,
+    "allIdentical": true,
+    "engineSha256": "fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb",
+    "clockSha256": "30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4",
+    "offlineVersion": "6d46cbb748e0bfbc14c1",
+    "offlineFiles": 160,
+    "offlineBytes": 7615032
+  },
+  "localBrowser": {
+    "startTime": "2026-11-14T00:28:14.249Z",
+    "duration": 245179.327,
+    "expected": 90,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "pairedUi": {
+    "beforeMedian": 4.743049551819573,
+    "afterMedian": 4.835749302625214,
+    "medianRelativePercentChange": 1.954433530429343,
+    "consistentCpuImprovementEstablished": false,
+    "everyCandidateObservationBelowFivePercent": true
+  },
+  "localSoak": {
+    "seconds": 600.2986666666667,
+    "renderedFrames": 28814336,
+    "renderedQuanta": 225112,
+    "missedQuanta": 0,
+    "clockDifferenceFrames": 0,
+    "eventErrors": 0,
+    "errors": [],
+    "underrunEvents": 0,
+    "underrunDuration": 0,
+    "uiThreadOneCorePercent": 4.365339239426671,
+    "framesPerWallSecond": 60.00493099932699,
+    "paintUpdatesPerWallSecond": 20.000533081008324,
+    "acceptance": {
+      "mode": "engine-clock",
+      "minimumSeconds": 600,
+      "clockPassed": true,
+      "playbackPassed": true,
+      "passed": true
+    }
+  },
+  "ciSoak": {
+    "hardware": "AMD EPYC 7763 64-Core Processor",
+    "seconds": 600.4693333333333,
+    "renderedFrames": 28822528,
+    "renderedQuanta": 225176,
+    "missedQuanta": 0,
+    "clockDifferenceFrames": 0,
+    "eventErrors": 0,
+    "errors": [],
+    "underrunEvents": 98,
+    "underrunDuration": 1.045265,
+    "acceptance": {
+      "mode": "engine-clock",
+      "minimumSeconds": 600,
+      "clockPassed": true,
+      "playbackPassed": false,
+      "passed": true
+    }
+  },
+  "nativeM3Reused": {
+    "mono": 2.38177,
+    "fullFx": 20.9483,
+    "rendererSha256": "8961c338ccc2cda8a4871f0e4f4b135542ec14d86d0a7d7ca49659c28c0ab0a1",
+    "measurement": "m10-tuning-native.json",
+    "freshNativeTrial": false
+  },
+  "hosted": {
+    "sourceCommit": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+    "branch": "codex/m10-transport-readout",
+    "sourceEvidence": "Vercel list metadata for the same immutable URL as the inspected deployment.",
+    "deployment": {
+      "id": "dpl_B9proN7ZRJNM8NMBcueptmECotVA",
+      "url": "natura-synth-piber6aeo-campus-chaos.vercel.app",
+      "readyState": "READY",
+      "target": "preview",
+      "createdAt": 1794616093829
+    },
+    "anonymousHttpStatus": 302,
+    "anonymousRedirect": {
+      "host": "vercel.com",
+      "path": "/sso-api",
+      "queryNotRetained": true
+    },
+    "hostedUiVerified": false,
+    "hostedAutomationComplete": false,
+    "authenticatedHostedAssetBytesCompared": false,
+    "normalBrowserObservation": {
+      "method": "Background in-app browser, normal URL, no authentication supplied",
+      "pageTitle": "Authentication Required",
+      "heading": "Log in to Campus Chaos",
+      "result": "Normal Vercel sign-in required before the synth is accessible in this browser session. Auth URL query/nonce/email not retained."
+    },
+    "access": "No bypass credential, saved authentication, cookie/profile extraction or access-setting change. Normal signed-in hosted UI/full matrix and authenticated asset bytes remain open."
+  },
+  "logEvidence": {
+    "jobs": [
+      {
+        "id": 132259733784,
+        "name": "native",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 132259734002,
+        "name": "soak",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 132259734024,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "verifyLogEvidence": [
+      "2026-11-14T00:28:32.9821353Z Verified 120 locked package licenses and portable notices.",
+      "2026-11-14T00:29:43.5154901Z \u001b[32msvelte-check found 0 errors and 0 warnings",
+      "2026-11-14T00:29:43.7207366Z Documentation: 230/230 parameters, 64/64 presets, seven current PDFs (105 pages).",
+      "2026-11-14T00:58:04.3432736Z   261 passed (27.4m)",
+      "2026-11-14T01:04:02.3363642Z 102 canonical documents and 29 PCM24 exports are byte-identical; fixed memory 67108864 bytes.",
+      "2026-11-14T01:04:08.3975238Z {\"cases\":60,\"bitIdentical\":60,\"memoryBytes\":67108864,\"exports\":2}"
+    ],
+    "nativeLogEvidence": [
+      "2026-11-14T00:45:16.1173466Z 100% tests passed out of 153",
+      "2026-11-14T00:45:16.1177630Z Total Test time (real) = 844.46 sec"
+    ]
+  },
+  "acceptanceOpen": [
+    "UI CPU: FX short observation above five percent; paired CPU gain not established",
+    "Unavailable M1/low-end reference",
+    "Physical output/MIDI/MPE/clock loopback/display/screen reader and actual Windows/Safari",
+    "Normal signed-in hosted UI/full matrix/authenticated assets",
+    "Prior WebKit late delivery and all Linux output failures",
+    "All 64 owner sound verdicts and groove approval",
+    "MTS-ESP and live AudioWorklet CPU absent without a waiver",
+    "Final visual identity; visual work deferred"
+  ]
+}

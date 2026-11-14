@@ -1,0 +1,139 @@
+{
+  "sourceCommit": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "baselineApplication": "937ec692334e82b1a6e04cbbf58f5f2a262c98b8",
+  "method": "Existing capture-ui-layout script, installed Chrome, fonts ready, POWER off/reduced motion; MOD/FX, three themes at 100/200%, viewport 1280x800 times zoom. Selected control/section/scope/rack rectangles and scroll dimensions compare exactly. Actual readout text geometry/typography has a separate six-combination equality check. Images/diffs were analyzed before accepted CPU profiling; no design approval inferred.",
+  "captures": [
+    {
+      "theme": "classic",
+      "zoom": 1,
+      "tab": "MOD",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.0041337890625,
+      "maximumChannelDifference": 45,
+      "beforePngSha256": "d684c0ca9cd4bd90f60c61c29041f0a2a8b4cf29fbdcb56492c629cb34c51c47",
+      "afterPngSha256": "9cde4683b267775143b7306ce03f9fd19b483d757fc1ab036fc53cf3ea77b2a6"
+    },
+    {
+      "theme": "classic",
+      "zoom": 1,
+      "tab": "FX",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.0041337890625,
+      "maximumChannelDifference": 45,
+      "beforePngSha256": "4f45ec73a36b608936b849ab1cfa564f3f62dbd9219d62c6cd57c13510811d41",
+      "afterPngSha256": "d8b2b13ec0d2021cfbf5a1671da7e68dcebe15a940a5844cc9850f5682e33b5d"
+    },
+    {
+      "theme": "classic",
+      "zoom": 2,
+      "tab": "MOD",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.004658691406249999,
+      "maximumChannelDifference": 88,
+      "beforePngSha256": "19915ef1670e9ffa74ecd25b310b872e54590a3871f23279f3a044775bfb9713",
+      "afterPngSha256": "8f182ec597cd7b44edae1263ff6b10a0cb601daa034acad5e8dce20bc0b67d73"
+    },
+    {
+      "theme": "classic",
+      "zoom": 2,
+      "tab": "FX",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.004574055989583333,
+      "maximumChannelDifference": 88,
+      "beforePngSha256": "5fe273169c31716b95804452f02973a45516fc1fa872dfd89399051f26a4fb1f",
+      "afterPngSha256": "e38e40fcb994ff5fe08240c22f0512b9c271ff49b71099a876828b03a3508c56"
+    },
+    {
+      "theme": "night",
+      "zoom": 1,
+      "tab": "MOD",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.00388671875,
+      "maximumChannelDifference": 43,
+      "beforePngSha256": "2b33a49560bba2afc09c9eae9d8ae27989090b019bac1f8531fc2491873351e5",
+      "afterPngSha256": "e1276f7636197f2cd9afbd6d8e718c8989143acccafbb17954b8adc02300b1cd"
+    },
+    {
+      "theme": "night",
+      "zoom": 1,
+      "tab": "FX",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.00388671875,
+      "maximumChannelDifference": 43,
+      "beforePngSha256": "5deebb7ed641872c354bc991b8a85a2209b89dcd55695e7cc22d5e47f6b024b7",
+      "afterPngSha256": "3e43cda80ebbfbe1b8f382ce5577977b655a57afd2f8dcc6a136a40472eee9ce"
+    },
+    {
+      "theme": "night",
+      "zoom": 2,
+      "tab": "MOD",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.004087239583333333,
+      "maximumChannelDifference": 83,
+      "beforePngSha256": "ae4a0e396261e1600d6f8d5b861559c8349a7f2194a4ceece44805837a3440a1",
+      "afterPngSha256": "5c835b44bf8446c4328c68bcd58b7b119465cdeb6c50d5695b4b37cab5db8299"
+    },
+    {
+      "theme": "night",
+      "zoom": 2,
+      "tab": "FX",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.004032552083333334,
+      "maximumChannelDifference": 83,
+      "beforePngSha256": "b073e976015fc964a19efc9a0b1d5424f9c6c57d565fe1b7752a4bd7700664f4",
+      "afterPngSha256": "940db246eab4f0b939b1669986510e93bfc74405cd963883ee3553dca622f907"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 1,
+      "tab": "MOD",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.006869140625,
+      "maximumChannelDifference": 81,
+      "beforePngSha256": "f960624a5d312c34e124c3c665caae779863107db9578572698c2baac765f7ac",
+      "afterPngSha256": "b2a79e1f9ab9e38e029b157e6d39c0fa83cf19488e77ce907eb8d4bef83970f7"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 1,
+      "tab": "FX",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.006869140625,
+      "maximumChannelDifference": 81,
+      "beforePngSha256": "ececdd53ce0734b3bace3f493df86427184a42614e029ee47051335aa5245232",
+      "afterPngSha256": "20b33c64ade69595786031c5b6d8bb618b826d745664a42c05c6c22aba4a14fb"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 2,
+      "tab": "MOD",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.006723632812500001,
+      "maximumChannelDifference": 148,
+      "beforePngSha256": "7acaa5a062b5707567465175a5d7d4bf1bcacac14d32b67004f7e15788188ab0",
+      "afterPngSha256": "69a0ff54b5f91d013cfa0f49ef5218c99ba5c154e841d2ea8efeb60cc2560cec"
+    },
+    {
+      "theme": "highContrast",
+      "zoom": 2,
+      "tab": "FX",
+      "geometryEqual": true,
+      "pixelsEqual": false,
+      "meanAbsoluteChannelDifference": 0.006723632812500001,
+      "maximumChannelDifference": 148,
+      "beforePngSha256": "2523edc6e22bb4b27a4907dc52c9cc86454f9699e5280ab6d06db033af10ca62",
+      "afterPngSha256": "96e270424fa4488decc2d0857be83bb1475efab2fc3f2ef108a5c0f8130feda2"
+    }
+  ]
+}
