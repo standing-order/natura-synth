@@ -906,4 +906,3 @@ signed char MTS_GetRefKey(MTSClient *c)                                         
 void MTS_ParseMIDIDataU(MTSClient *c, const unsigned char *buffer, int len)             {if (c) c->parseMIDIData(buffer, len);}
 void MTS_ParseMIDIData(MTSClient *c, const signed char *buffer, int len)                {if (c) c->parseMIDIData(reinterpret_cast<const unsigned char*>(buffer), len);}
 bool MTS_HasReceivedMTSSysEx(MTSClient *c)                                              {return c ? c->hasReceivedMTSSysEx() : false;}
-
