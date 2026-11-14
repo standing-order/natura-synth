@@ -1,0 +1,141 @@
+{
+  "at": "2026-11-14T04:47:25.766Z",
+  "browser": "157.0.8103.78",
+  "hardware": "Apple M3",
+  "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
+  "method": "Three alternating closed/open Settings pairs; Chrome process CPU includes renderer UI, engine and sampler, not only the worker. Same full-FX musical fixture 9, 48k High, ten-second warmup and thirty-second observation. Open Settings changes UI work too; paired process differences cannot isolate worker overhead. No other local QA/build job runs during these observations.",
+  "results": [
+    {
+      "monitor": false,
+      "wallSeconds": 30.006131041,
+      "rendererCpuSeconds": 13.641437000000002,
+      "rendererCpuPercent": 45.46216565328103,
+      "audio": {
+        "state": "running",
+        "sampleRate": 48000,
+        "stats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.23261,
+          "averageLatency": 0.28761000000000003,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29369999999999996
+        }
+      },
+      "errors": []
+    },
+    {
+      "monitor": true,
+      "wallSeconds": 30.002799709000005,
+      "rendererCpuSeconds": 13.806598000000001,
+      "rendererCpuPercent": 46.01769879448419,
+      "liveCpu": {
+        "status": "sampling",
+        "percent": 41.27627247404406,
+        "samples": 3949,
+        "seconds": 5.006730000019074
+      },
+      "audio": {
+        "state": "running",
+        "sampleRate": 48000,
+        "stats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 41.23236,
+          "averageLatency": 0.287615,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29373
+        }
+      },
+      "errors": []
+    },
+    {
+      "monitor": false,
+      "wallSeconds": 30.00194070800001,
+      "rendererCpuSeconds": 13.993652,
+      "rendererCpuPercent": 46.6424893515925,
+      "audio": {
+        "state": "running",
+        "sampleRate": 48000,
+        "stats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 39.97667,
+          "averageLatency": 0.28758999999999996,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29454
+        }
+      },
+      "errors": []
+    },
+    {
+      "monitor": true,
+      "wallSeconds": 30.007765250000027,
+      "rendererCpuSeconds": 13.993199,
+      "rendererCpuPercent": 46.631926381122256,
+      "liveCpu": {
+        "status": "sampling",
+        "percent": 41.10582937202902,
+        "samples": 3997,
+        "seconds": 5.004710000038147
+      },
+      "audio": {
+        "state": "running",
+        "sampleRate": 48000,
+        "stats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 41.232355000000005,
+          "averageLatency": 0.287615,
+          "minimumLatency": 0,
+          "maximumLatency": 0.2938
+        }
+      },
+      "errors": []
+    },
+    {
+      "monitor": false,
+      "wallSeconds": 30.004790584000002,
+      "rendererCpuSeconds": 13.518275,
+      "rendererCpuPercent": 45.05372221197435,
+      "audio": {
+        "state": "running",
+        "sampleRate": 48000,
+        "stats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 40.006,
+          "averageLatency": 0.287605,
+          "minimumLatency": 0,
+          "maximumLatency": 0.29377
+        }
+      },
+      "errors": []
+    },
+    {
+      "monitor": true,
+      "wallSeconds": 30.031486458,
+      "rendererCpuSeconds": 12.976129,
+      "rendererCpuPercent": 43.20841400290836,
+      "liveCpu": {
+        "status": "sampling",
+        "percent": 37.72921376538558,
+        "samples": 3981,
+        "seconds": 5.004129999637604
+      },
+      "audio": {
+        "state": "running",
+        "sampleRate": 48000,
+        "stats": {
+          "underrunDuration": 0,
+          "underrunEvents": 0,
+          "totalDuration": 41.94151,
+          "averageLatency": 0.287615,
+          "minimumLatency": 0,
+          "maximumLatency": 0.293785
+        }
+      },
+      "errors": []
+    }
+  ]
+}

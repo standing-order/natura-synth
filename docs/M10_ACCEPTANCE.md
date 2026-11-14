@@ -8,15 +8,21 @@ Record the exact commit, engine hash, browser/version, operating system, device 
 
 The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with its report at `2c27769`. Its three CI jobs pass: 146 native cases, 225 browser checks, 38 unit tests, exact native/WASM parity and a 600.512-second clock soak. The virtual output failed with 18 underruns / 0.191985 seconds. Those are starting evidence, not fresh M10 results.
 
-## Latest FX observation; application unchanged
+## Live CPU and MTS-ESP candidate
+
+Application `b678e660ccaff7bd635491173049c4c8f5fed3c3` adds sampled engine render load in Settings and follows an MTS-ESP master through an optional local relay built with the official client. It applies global and channel-specific tuning and note filters, retains the last tuning when the master disappears, and saves all 17 tables with the project. The owner requested implementation of both features after rejecting the [earlier deferral proposal](M10_FEATURE_DEFERRALS_PROPOSAL.md). [Setup](MTS_ESP.md) · [private preview](https://natura-synth-4gzy8omzi-campus-chaos.vercel.app/) · [CI](https://github.com/standing-order/natura-synth/actions/runs/43557315738).
+
+The preview is Ready and requires Vercel sign-in. The corrected local build passes the three feature checks in each of five browsers, including a fresh Edge session after a browser page-creation timeout. The simulated public HTTPS test confirms Chrome follows the isolated master when loopback access is granted and reports an error when denied. The real DAW master, signed-in hosted playback, reference hardware, listening and visual checks remain open. [Browser observations](measurements/m10-live-browser.json) · [loopback observations](measurements/m10-mts-public-loopback.json) · [listening renders](https://natura-synth-4gzy8omzi-campus-chaos.vercel.app/renders/m10-mts/).
+
+All three CI jobs pass. Linux passes 156 native cases, three relay checks, 270 browser checks, 38 unit tests and native/WASM parity. The two ten-minute runs report zero clock misses and zero underruns on their headless outputs. The local FX view averages 4.62% main-thread CPU and 60 animation callbacks per second. The 198 compared release files match the CI artifact. [CI summary](measurements/m10-live-ci.json) · [packaged files](measurements/m10-live-build-parity.json) · [local soak](measurements/m10-live-soak.json) · [Linux soak](measurements/m10-live-ci-soak.json).
+
+## Previous FX observation
 
 Application remains 65766d1 at the same [Ready private preview](https://natura-synth-piber6aeo-campus-chaos.vercel.app/). No code change ships; three CSS probes were rejected. Fresh identity checks still match all 190 release files to the original CI artifact, so the 153 native / 261 browser / 38 unit and earlier 90 local functional results are explicitly reused, not newly run.
 
 Fresh eight-tab UI CPU is 4.00240–5.13549%, **FX above five**; sustained FX UI CPU is 4.70554%. The local **600.512-second** clock check has zero clock/event/control/page/watchdog errors, but **Mac output diagnostic fails two / 0.04625 seconds**. No cause is established. Keep it with all prior Linux failures, zero-underrun local runs and the unrelated WebKit late pulse. M1/physical/display and every remaining acceptance gate stay open. [Report](measurements/M10_FX_IDLE.md) · [new raw output diagnostic](measurements/m10-fx-idle-soak.json).
 
-The owner rejected the [historical deferral proposal](M10_FEATURE_DEFERRALS_PROPOSAL.md) on 2026-11-13 and requested implementation. Both features remain required. Implementation and verification are in progress on `codex/m10-live-integration`; no new deployed or CI-complete candidate is claimed yet. No Phase 2 authorization.
-
-## Current transport readout candidate
+## Previous transport readout candidate
 
 Application `65766d1b4b0e7d29f4266594ff00251c280116fa` is Ready at the [private preview](https://natura-synth-piber6aeo-campus-chaos.vercel.app/). Output text now lays out locally, with zero transport document-root layouts in the diagnostic. Semantics, selection, text alignment/typography and rates remain. All **90/90 focused local checks / 245.179327 seconds** pass across five browsers. [Exact-source CI](https://github.com/standing-order/natura-synth/actions/runs/43534393397) passes **153 native cases / 844.46 seconds**, **261 Linux browser checks / 27.4 minutes**, 38 unit checks, parity and clock gate. All **190 selected local/CI release files match** the SHA-verified artifact.
 
@@ -52,9 +58,9 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Current 90/90 focused checks in five local browsers and 261/261 Linux CI; clock gate 600.469333 seconds with zero misses, latest local Mac output diagnostic fails with two underruns, prior Linux diagnostic fails with 98. Prior 404/405 initial and 145/145 corrected focused records retained | Actual Windows/Safari and physical output; retain the local WebKit and Linux virtual-output observations |
-| Every test in 11.2–11.4 passes in CI | Current source 65766d1: 153 native, 261 browser, 38 unit, exact parity, 190 matched package files and headless clock | Automated CI gate passes; reference/physical, historical late delivery and visual/clock-loopback acceptance remain open |
-| Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage | Scala `.scl`/`.kbm` is implemented and verified on `codex/m10-tuning`. MTS-ESP and live AudioWorklet CPU remain absent prerequisites; do not infer approval to defer them from continuation |
+| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | The corrected build passes 15 focused local feature checks across five browsers, including three Edge checks after a setup timeout. Linux virtual output reports zero underruns in the 600.448-second clock soak. | Actual Windows/Safari and physical output. Earlier Mac, WebKit and Linux failures remain in the record. |
+| Every test in 11.2–11.4 passes in CI | All three corrected jobs pass, including native, browser, parity and clock checks. | Reference hardware, physical output, visual and physical clock-loopback acceptance. |
+| Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage. The live integration candidate includes MTS-ESP and sampled AudioWorklet render load. | Real DAW master interoperability and signed-in hosted loopback remain open. M1 reference performance remains open. |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
 | Sequencer timing and groove approved | Native sample timing, MIDI and export checks | Explicit producer groove verdict |
 | Projects save, load, back up and export WAV/MIDI | Native/browser/byte-parity coverage | Candidate browser file checks pass; hands-on file round-trip remains open |
@@ -67,7 +73,7 @@ Run `tools/profile-ui.mjs` against a built preview with no concurrent builds, te
 
 Historical M9 matched native M3 observations are 2.33193% mono / 20.5578% full FX, unchanged engine hash `563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032`. The musical full-FX fixture varies 4–8 voices. UI-only changes require proof that the engine and listening bytes are unchanged; do not rerun native CPU merely to replace these numbers.
 
-Current unchanged tuning-engine M3 native medians are 2.38177% mono / 20.9483% full FX, bound by identical renderer hash in measurements/m10-ui-identity.json. These are reused tuning measurements, not fresh UI-candidate CPU trials. Latest unchanged-runtime short FX observation is 5.13549%, above budget; sustained local FX is 4.70554% with two reported output underruns. No new code improvement is claimed; the preceding paired result remains preserved. See measurements/M10_FX_IDLE.md. Unavailable M1/physical reference remains open.
+The live integration candidate measures 2.51219% mono and 21.86830% full FX in the M3 native benchmark, up 0.89% and 0.12% from the paired baseline. The live Settings meter samples 37.73–41.28% on Chrome with full FX. The native benchmark uses process CPU and the meter samples elapsed render occupancy. M1 and physical playback acceptance remain open, along with the top-bar meter placement in SPEC 8.4. [Native CPU](measurements/m10-live-native.json) · [Chrome load](measurements/m10-live-engine-observation.json) · [earlier FX observations](measurements/M10_FX_IDLE.md).
 
 ## Twenty-minute tester round
 
@@ -79,6 +85,7 @@ Use your usual desktop browser and wired output at a comfortable level. Export a
 4. **State:** change a macro and one sequencer step. Save a project, export it, reopen the downloaded file, then compare the macro/step. Record audio and save its WAV; export MIDI separately. Reopen a library ZIP in a fresh test profile only if you choose.
 5. **Offline:** wait for Settings → Ready offline. Disconnect, reload the same origin/profile and try a factory demo, Help and file export. Reconnect before changing addresses. The online listening archive is excluded from the offline download.
 6. **Report:** choose Settings → Copy system info. Add exact steps, expected/actual behavior, browser/OS and the output/MIDI setup. A failed clipboard leaves selectable text. Share a project only when you choose. Never include sign-in data.
+7. **Live load and tuning:** open Settings during a demo and check that Engine CPU updates. Compare the two Warm Pad renders for the lower pitch and missing note 60. With a real MTS-ESP master and the local relay, hold a note while changing master tuning, listen for a smooth transition and confirm a saved project keeps its tuning after disconnect. [Renders](https://natura-synth-4gzy8omzi-campus-chaos.vercel.app/renders/m10-mts/) · [relay setup](MTS_ESP.md).
 
 Record returned feedback in `SOUND_REVIEW.md`, with one issue per row: date, source, preset/pattern, setup, steps, observation, expected result, reproduction, measurement/regression, fix and retest. Only the named owner can approve the individual factory sounds and final groove. A tester report is not a visual redesign request.
 

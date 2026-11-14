@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "b678e660ccaff7bd635491173049c4c8f5fed3c3",
+  "runId": 43557315738,
+  "attempt": 1,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "native",
+      "id": 132333054609,
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "id": 132333054846,
+      "conclusion": "success"
+    },
+    {
+      "name": "soak",
+      "id": 132333055090,
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "cases": 156,
+    "seconds": 693.13,
+    "relayTests": 3
+  },
+  "verify": {
+    "browserCases": 270,
+    "browserMinutes": 27.7,
+    "unitTests": 38,
+    "parameters": 230,
+    "presets": 64,
+    "pdfs": 7,
+    "pdfPages": 105,
+    "typeErrors": 0,
+    "typeWarnings": 0,
+    "matchedReleaseFiles": 198,
+    "artifactId": 14099714026
+  },
+  "soak": {
+    "seconds": 600.448,
+    "renderBlocks": 225168,
+    "clockMisses": 0,
+    "outputUnderruns": 0,
+    "artifactId": 14099021994
+  }
+}

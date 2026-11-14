@@ -1,0 +1,75 @@
+{
+  "preLoopbackDeclaration": {
+    "stats": {
+      "startTime": "2026-11-14T04:27:36.391Z",
+      "duration": 319818.46,
+      "expected": 100,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "projects": {
+      "chromium": {
+        "expected": 20
+      },
+      "firefox": {
+        "expected": 20
+      },
+      "webkit": {
+        "expected": 20
+      },
+      "chrome": {
+        "expected": 20
+      },
+      "edge-portable": {
+        "expected": 20
+      }
+    }
+  },
+  "correctedFiveBrowserRun": {
+    "stats": {
+      "startTime": "2026-11-14T04:39:48.713Z",
+      "duration": 154131.082,
+      "expected": 12,
+      "skipped": 2,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "projects": {
+      "chromium": {
+        "expected": 3
+      },
+      "firefox": {
+        "expected": 3
+      },
+      "webkit": {
+        "expected": 3
+      },
+      "chrome": {
+        "expected": 3
+      },
+      "edge-portable": {
+        "unexpected": 1,
+        "skipped": 2
+      }
+    },
+    "edgeFailure": "browserContext.newPage timed out before the app loaded. Run stopped after the failed setup and two unrun checks."
+  },
+  "correctedEdgeRetry": {
+    "stats": {
+      "startTime": "2026-11-14T04:42:45.900Z",
+      "duration": 16489.576,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "projects": {
+      "edge-portable": {
+        "expected": 3
+      }
+    }
+  },
+  "correctedSource": "b678e660ccaff7bd635491173049c4c8f5fed3c3",
+  "offlineVersion": "8eb1d1d91db8487fb6b9"
+}

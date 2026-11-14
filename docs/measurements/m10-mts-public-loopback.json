@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-14T04:35:00.775Z",
+  "browser": "157.0.8103.78",
+  "method": "Isolated self-signed local HTTPS proxy, Chrome source address space forced public; real CORS/authorization relay on loopback; permission granted/denied only in fresh test context",
+  "results": [
+    {
+      "permission": "denied",
+      "status": "Failed to fetch",
+      "relayRequests": 1
+    },
+    {
+      "permission": "granted",
+      "status": "Isolated HTTPS master · Following master. Global tuning and MIDI channels 1–16 are active.",
+      "relayRequests": 1
+    }
+  ]
+}
