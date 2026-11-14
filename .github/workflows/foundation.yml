@@ -16,6 +16,7 @@ jobs:
       - run: cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
       - run: cmake --build build/native --parallel 4
       - run: ctest --test-dir build/native --output-on-failure
+      - run: node --test tools/test-mts-relay.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,6 +66,7 @@ jobs:
           node tools/parity-advanced-sequencer.mjs
           node tools/parity-library.mjs
           node tools/parity-tuning.mjs
+          node tools/parity-mts.mjs
       - name: Panel engine CPU observation
         run: |
           build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m6/native-cpu.json
@@ -82,6 +84,7 @@ jobs:
             renders/m8/library-parity.json
             renders/m9/document-parity.json
             renders/m10-tuning/parity.json
+            renders/m10-mts/parity.json
             test-results/
             web/dist/
   soak:

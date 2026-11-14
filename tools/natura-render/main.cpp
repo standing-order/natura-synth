@@ -24,7 +24,7 @@ void u32(std::ofstream& s,std::uint32_t v){u16(s,v&65535);u16(s,v>>16);}
 }
 int main(int argc,char** argv){
   static_assert(std::endian::native==std::endian::little);
-  unsigned rate=48000,block=128,patch=0,factor=8,seed=1,note=48,sequence=~0u,effect=~0u;double seconds=6,warmup=0,stopAt=-1;
+  unsigned rate=48000,block=128,patch=0,factor=8,seed=1,note=48,channel=16,sequence=~0u,effect=~0u;double seconds=6,warmup=0,stopAt=-1;
   std::string wav,raw,rawRight,midiIn,midiOut,documentFile;bool song=false,offline=false,benchmark=false,diagnostic=false,demo=false,qualitySet=false,fadeOut=false,seedSet=false;unsigned bars=4;
   std::vector<std::pair<unsigned,float>> overrides;
   for(int i=1;i<argc;i++){
@@ -61,6 +61,7 @@ int main(int argc,char** argv){
       else if(arg=="--midi-out")midiOut=value;
       else if(arg=="--out")wav=value;
       else if(arg=="--raw")raw=value;
+      else if(arg=="--channel")channel=std::stoul(value);
       else if(arg=="--raw-right")rawRight=value;
       else if(arg=="--param"){
         const auto equals=value.find('=');bool found=false;
@@ -72,7 +73,7 @@ int main(int argc,char** argv){
       }else{std::cerr<<"Unknown option: "<<arg<<'\n';return 1;}
     }catch(...){std::cerr<<"Invalid argument for "<<arg<<'\n';return 1;}
   }
-  if(!block || block>natura::Engine::maxBlock || !std::isfinite(seconds) || seconds<=0 || seconds>600 || note>127 || !std::isfinite(warmup) || warmup<0 || warmup>60 || (warmup>0 && !benchmark))return 1;
+  if(!block || block>natura::Engine::maxBlock || !std::isfinite(seconds) || seconds<=0 || seconds>600 || note>127 || channel>16 || !std::isfinite(warmup) || warmup<0 || warmup>60 || (warmup>0 && !benchmark))return 1;
   if(benchmark&&!qualitySet)factor=4;
   natura::Engine engine;if(!engine.prepare(rate,factor) || !(effect!=~0u?engine.loadEffectFixture(effect):sequence==~0u?engine.loadBasicPatch(patch):engine.loadSequence(sequence)))return 1;
   if(song&&!engine.loadSongFixture())return 1;
@@ -95,7 +96,7 @@ int main(int argc,char** argv){
   if(song||sequence!=~0u||effect!=~0u){if(!engine.transport(natura::Engine::Transport::Restart))return 1;}
   else if(!diagnostic){
     if(demo){if(!engine.playDemo())return 1;}
-    else{if(benchmark)engine.holdFixture();else engine.noteOn(note,100);if(!benchmark)engine.noteOff(note,static_cast<unsigned>(rate*seconds*0.7));}
+    else{if(benchmark)engine.holdFixture();else engine.noteOn(note,100,0,channel);if(!benchmark)engine.noteOff(note,static_cast<unsigned>(rate*seconds*0.7),channel);}
   }
   if(!std::isfinite(stopAt)||stopAt>=seconds||stopAt< -1)return 1;
   const auto stopFrame=stopAt<0?~0u:static_cast<unsigned>(stopAt*rate);

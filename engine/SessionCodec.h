@@ -8,7 +8,7 @@ namespace natura {
 // are explicit, versioned and validated; there is no compiler-ABI struct dump.
 class SessionCodec {
 public:
-  static constexpr unsigned capacity=44000,version=6;
+  static constexpr unsigned capacity=44000,version=7;
   static unsigned write(const Session& session,double* output,unsigned size)noexcept {
     SessionCodec codec(output,size,false);codec.number(unsigned{version});codec.walk(const_cast<Session&>(session));return codec.ok_?codec.at_:0;
   }
@@ -39,7 +39,9 @@ private:
     if(version_>=5)number(s.mappingScope);else s.mappingScope=s.patch+1;
     if(version_>=6){
       auto& t=s.tuning;number(t.scaleLoaded);number(t.mappingLoaded);number(t.scale.count);array(t.scale.cents);
+      if(reading_)t.table={};
       auto& m=t.mapping;number(m.count);number(m.first);number(m.last);number(m.middle);number(m.reference);number(m.frequency);number(m.octave);array(m.degrees);
+      if(version_>=7){number(t.table.external);if(t.table.external){array(t.table.pitch);array(t.table.mapped);for(auto& row:t.table.channelPitch)array(row);for(auto& row:t.table.channelMapped)array(row);}}
       if(reading_&&!t.rebuild())ok_=false;
     }else s.tuning={};
   }

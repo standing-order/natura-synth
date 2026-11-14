@@ -9,6 +9,7 @@ Full portable npm license/copyright notices are bundled in docs/licenses/npm-not
 | Component | Version | License / notice |
 | --- | --- | --- |
 | Catch2 | 3.8.1 | BSL-1.0; Copyright Catch2 authors; docs/licenses/Catch2.txt |
+| MTS-ESP client (optional native tuning relay) | f214739b8832e7f297cb9970d0c0efbf783f1462 | 0BSD; Copyright 2021 ODDSound Ltd.; original notices in third_party/mts-esp/libMTSClient.h and .cpp |
 | Emscripten | 4.0.23 | MIT / NCSA; Copyright Emscripten authors; compiler includes LLVM Apache-2.0 with LLVM exception |
 | CMake | 4.4.4 locally, >=3.24 supported | BSD-3-Clause; Copyright Kitware and contributors |
 | Ninja | 1.13.2 locally | Apache-2.0; Copyright Google and contributors |

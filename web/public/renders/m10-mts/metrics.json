@@ -1,0 +1,52 @@
+{
+  "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
+  "nativeRendererSha256": "e288114196fb39222291b06d9c5da1c1d8ea9446fd916d62f2d5356bcc931890",
+  "rate": 48000,
+  "oversampling": 8,
+  "seed": 123,
+  "format": "Stereo PCM24",
+  "normalization": false,
+  "source": "Official 0BSD MTS-ESP client reading isolated native test library",
+  "results": [
+    {
+      "id": "equal-temperament",
+      "name": "12-TET reference",
+      "file": "equal-temperament.wav",
+      "listen": "Compare the same original Warm Pad recipe before tuning.",
+      "sampleRate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "frames": 126921,
+      "contentFrames": 102857,
+      "peak": 0.568818,
+      "wallSeconds": 0.352743,
+      "eventErrors": 0,
+      "seconds": 2.6441875,
+      "peakDbFS": -4.9005291140848515,
+      "rmsDbFS": -24.440121780172337,
+      "dc": 0.0000012811762123875608,
+      "sha256": "04fba90c92080db3f7f9ce9bb5e719dc28e940e662ac3fa0a4525952f49ffd33",
+      "documentSha256": "26fd17144f1256781f95709f7940dab5a20c892fcf27e4839b2e22ca674085c0"
+    },
+    {
+      "id": "master-snapshot",
+      "name": "MTS-ESP client snapshot",
+      "file": "master-snapshot.wav",
+      "listen": "The isolated test master uses global A4=432 Hz and filters MIDI note 60. Hear the lower pitch and the missing mapped note. Channel-specific tables are saved in the downloadable snapshot. This is a deterministic test fixture, not a recording from a real DAW master.",
+      "sampleRate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "frames": 126921,
+      "contentFrames": 102857,
+      "peak": 0.5636,
+      "wallSeconds": 0.366507,
+      "eventErrors": 0,
+      "seconds": 2.6441875,
+      "peakDbFS": -4.980587485841083,
+      "rmsDbFS": -24.39903156974522,
+      "dc": 0.0000013798424547850538,
+      "sha256": "78fdd95576c495463552525b27299dfafd58df829ca0ea963ec18c01ae430f1c",
+      "documentSha256": "54ced37777a18dc44bd512b7b1ba6a60a5c1307ea31272a456c658b53a850442"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "engineSha256": "fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb",
+  "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
   "catalogSha256": "da7443d1a278aa6f681fd17d8beb725fafc7e5ad71dbc1635857c28ce44ee9a4",
   "method": "Curated original reference WAVs, byte-hash checked against their existing milestone measurements. No audio conversion, normalization or new listening approval. The clock and Moss Pocket references are stereo float32; later references are stereo PCM24. All are 48 kHz / Ultra 8x. Files stay at their original URLs. The review form binds to the current engine; each reference retains its historical source engine identity.",
   "references": [

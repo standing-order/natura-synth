@@ -42,9 +42,11 @@ class NaturaProcessor extends AudioWorkletProcessor {
   private readonly keys: AuditionKey[] = [];
   private recording?:PcmRing;
   private recordShared=false;
+  private readonly liveLoad?:Int32Array;
   constructor(options: AudioWorkletNodeOptions) {
     super();
     const setup = options.processorOptions;
+    if(setup.liveLoad)this.liveLoad=new Int32Array(setup.liveLoad);
     this.engine = instantiate(setup.module, sampleRate);
     if(this.engine.natura_telemetry_count()!==TELEMETRY_WIDTH)throw new Error('Telemetry layout mismatch');
     this.engineTelemetry=new Float64Array(this.engine.memory.buffer,this.engine.natura_telemetry(),TELEMETRY_WIDTH);
@@ -67,7 +69,8 @@ class NaturaProcessor extends AudioWorkletProcessor {
         let ok=true,values:Float64Array|undefined;
         if(data.action==='snapshot'){const count=this.engine.natura_snapshot_export();values=new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),count).slice();ok=count>0;}
         if(data.action==='document'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_document_apply(data.values.length,Number(data.project),Number(data.withPattern));}}
-        if(data.action==='tuning-info')values=new Float64Array(this.engine.memory.buffer,this.engine.natura_tuning_info(),9).slice();
+        if(data.action==='tuning-info')values=new Float64Array(this.engine.memory.buffer,this.engine.natura_tuning_info(),10).slice();
+        if(data.action==='mts'){ok=data.values.length===4352;if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_mts_apply(data.values.length);}}
         if(data.action==='tuning'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_tuning_apply(data.values.length,Number(data.reset));}}
         if(data.action==='identity')ok=!!this.engine.natura_sound_identity(data.scope);
         if(data.action==='evolve'){if(data.enabled)for(let i=0;i<2;i++){const parent=data.parents[i];if(parent.length>this.engine.natura_snapshot_capacity()){ok=false;break;}new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),parent.length).set(parent);if(!this.engine.natura_evolve_parent(parent.length,i)){ok=false;break;}}if(ok)ok=!!this.engine.natura_evolve_enable(Number(data.enabled));}
@@ -172,7 +175,10 @@ class NaturaProcessor extends AudioWorkletProcessor {
       if(!this.engine.natura_macro_label_set(m,this.labelLengths[m]))this.controlErrors++;
       this.labelLengths[m]=-1;
     }
+    const monitor=this.liveLoad&&Atomics.load(this.liveLoad,0)===1;
+    if(monitor)Atomics.store(this.liveLoad!,1,1);
     this.engine.natura_render(128);
+    if(monitor)Atomics.store(this.liveLoad!,1,0);
     this.recording?.push(this.left,this.right);
     const midiCount=this.engine.natura_midi_output_update();
     for(let i=0;i<midiCount;i++){

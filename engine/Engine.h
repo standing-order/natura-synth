@@ -97,7 +97,7 @@ public:
   bool stepEntry()const noexcept{return stepEntry_;}unsigned entryStep()const noexcept{return entryStep_;}
   void captureSession(Session& into)const noexcept;
   bool restoreSession(const Session& from)noexcept;
-  bool applyTuning(const tuning::State& state,bool reset=false)noexcept;
+  bool applyTuning(const tuning::State& state,bool reset=false,bool live=false)noexcept;
   const tuning::State& tuningState()const noexcept{return tuning_;}
   bool applyPrepared(const Session& from,bool project,bool withPattern)noexcept;
   bool enableEvolve(const Session& a,const Session& b,bool enabled)noexcept;

@@ -1,8 +1,12 @@
 <script lang="ts">
-  import type {EngineBridge,TuningInfo} from '../bridge/EngineBridge';
+  import {onMount,untrack} from 'svelte';
+  import type {EngineBridge,TuningInfo,MtsStatus} from '../bridge/EngineBridge';
   let {bridge,powered,revision,recording}:{bridge:EngineBridge;powered:boolean;revision:number;recording:boolean}=$props();
   let info=$state<TuningInfo>(),busy=$state(false),message=$state(''),error=$state('');
   let refresh=0;
+  let pairingKey=$state(''),mts=$state<MtsStatus>(untrack(()=>bridge.mtsEspStatus()));
+  onMount(()=>{const timer=setInterval(()=>{mts=bridge.mtsEspStatus();},500);return()=>clearInterval(timer);});
+  async function connectMts(){busy=true;error='';try{const key=pairingKey;pairingKey='';await bridge.connectMtsEsp(key);mts=bridge.mtsEspStatus();info=await bridge.tuningInfo();}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{busy=false;}}
   $effect(()=>{const active=powered,changed=revision;void changed;const serial=++refresh;if(!active){info=undefined;return;}void bridge.tuningInfo().then(next=>{if(serial===refresh)info=next;}).catch(cause=>{if(serial===refresh)error=String(cause);});});
   async function filesChanged(event:Event){
     const input=event.currentTarget as HTMLInputElement,files=Array.from(input.files??[]);if(!files.length)return;
@@ -17,11 +21,16 @@
 </script>
 <section class="tuning-panel" aria-labelledby="tuning-title">
   <h3 id="tuning-title">SCALE &amp; KEYBOARD MAP</h3>
-  <p>{info?(info.scaleLoaded?`${info.degrees}-degree Scala scale`:'12-tone equal temperament'):'Turn POWER on to load a tuning.'}{info?.mappingLoaded?` · KBM ${info.mapSize||'linear'} · ${info.mapped} mapped keys`:''}</p>
+  <p>{info?(info.external?'MTS-ESP tuning snapshot':info.scaleLoaded?`${info.degrees}-degree Scala scale`:'12-tone equal temperament'):'Turn POWER on to load a tuning.'}{info?.mappingLoaded?` · KBM ${info.mapSize||'linear'} · ${info.mapped} mapped keys`:''}</p>
   {#if info?.mappingLoaded}<p>Reference: MIDI {info.reference} at {info.frequency} Hz. A4 reference scales this tuning relative to 440 Hz.</p>{/if}
   <div class="patch-row"><label>Import scale / map<input type="file" accept=".scl,.kbm" multiple disabled={!powered||busy||recording} onchange={filesChanged}/></label><button disabled={!powered||busy||recording} onclick={reset}>Reset to 12-TET</button></div>
   <p>Choose a scale and its keyboard map together, or load a map after its scale. A new scale clears the previous map. Unmapped keys are silent.</p>
   {#if recording}<p>Finish recording before changing tuning.</p>{/if}
+  <h3>MTS-ESP</h3>
+  <p>Follow a tuning master on this computer using the local Natura tuning relay. <a href="/help/MTS_ESP.md" target="_blank" rel="noreferrer">Setup instructions ↗</a></p>
+  <div class="patch-row"><label>Temporary relay key<input type="password" autocomplete="off" spellcheck="false" bind:value={pairingKey} disabled={!powered||busy} /></label><button disabled={!powered||busy||recording} onclick={connectMts}>Connect MTS-ESP</button><button disabled={mts.status==='disconnected'} onclick={()=>{bridge.disconnectMtsEsp();mts=bridge.mtsEspStatus();}}>Disconnect MTS-ESP</button></div>
+  <p data-testid="mts-status" role="status">{mts.name?mts.name+' · ':''}{mts.message||'Disconnected. Your scale and keyboard map remain active.'}</p>
+  <p>Disconnecting or losing the master retains the last applied tuning. Saved sounds and projects include that snapshot; reconnect explicitly to resume following. Live master changes do not add undo steps. Import or Reset disconnects the master.</p>
   {#if error}<p role="alert">{error}</p>{/if}{#if message}<p role="status">{message}</p>{/if}
 </section>
 <style>

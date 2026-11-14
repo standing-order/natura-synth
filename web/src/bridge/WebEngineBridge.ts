@@ -6,11 +6,12 @@ import type {SoundMetadata,LibraryEntry} from '../store/library';
 import {zip,unzip} from '../store/backup';
 import { createPcmRing } from '../audio/pcm-ring';
 import benchmarkWorkerUrl from '../audio/benchmark.worker.ts?worker&url';
+import liveLoadWorkerUrl from '../audio/live-load.worker.ts?worker&url';
 import { parameters, type ParameterId } from '../generated/parameters';
 import { createRing, Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH,STATE_OFFSET,TIMING_OFFSET,MIDI_WIDTH } from '../audio/ring';
 import { modulation } from '../generated/modulation';
 import { sequencer } from '../generated/sequencer';
-import type { EngineBridge, AudioStatus, AudioDiagnostics, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState,PatternChild,SelectionResult,TuningInfo } from './EngineBridge';
+import type { EngineBridge, AudioStatus, AudioDiagnostics, BasicPatch, AuditionKey, BenchmarkReport,ModulationState,SequenceState,PatternChild,SelectionResult,TuningInfo,MtsStatus } from './EngineBridge';
 export class WebEngineBridge implements EngineBridge {
   private context?: AudioContext;
   private clockMapper?:WebAssembly.Exports&{_initialize?:()=>void;natura_clock_init:(rate:number)=>number;natura_clock_reset:()=>void;natura_clock_observe:(milliseconds:number,seconds:number)=>void;natura_clock_timestamp:(frame:number)=>number;natura_clock_anchor_valid:(ms:number,seconds:number,now:number,current:number,base:number,output:number)=>number};
@@ -57,6 +58,15 @@ export class WebEngineBridge implements EngineBridge {
   private readonly shared = globalThis.crossOriginIsolated === true;
   private initialization?: Promise<void>;
   private benchmarkWorker?: Worker;
+  private liveLoad?:Int32Array;
+  private liveLoadWorker?:Worker;
+  private cpuMonitorRequested=false;
+  private liveCpu:AudioDiagnostics['liveCpu']={status:'off',percent:null,samples:0,seconds:0};
+  private liveCpuAt=0;
+  private mtsStatus:MtsStatus={status:'disconnected',name:'',message:''};
+  private mtsTimer?:ReturnType<typeof setTimeout>;
+  private mtsAbort?:AbortController;
+  private mtsGeneration=0;
   private benchmarkSerial = 0;
   private rejectBenchmark?: (cause: Error) => void;
   private modulationState?:ModulationState;
@@ -84,9 +94,40 @@ export class WebEngineBridge implements EngineBridge {
     const url=new URL(libraryWorkerUrl,import.meta.url);url.searchParams.set('run',`${this.documentRun}-${++this.requestId}`);const worker=new Worker(url,{type:'module',credentials:'same-origin'});const timeout=setTimeout(()=>{worker.terminate();reject(Error('The document worker timed out.'));},30000);
     const finish=()=>{clearTimeout(timeout);worker.terminate();};worker.onmessage=({data})=>{finish();if(data.ok)resolve(data);else reject(Error(data.error));};worker.onerror=event=>{event.preventDefault();finish();reject(Error('The document worker stopped.'));};try{worker.postMessage({...request,...(request.metadata?{metadata:JSON.parse(JSON.stringify(request.metadata))}:{})});}catch(cause){finish();reject(cause);}
   });}
-  async tuningInfo():Promise<TuningInfo>{const v=await this.editorRequest('tuning-info');if(!v)throw Error('The tuning state was empty.');return {scaleLoaded:!!v[0],mappingLoaded:!!v[1],degrees:v[2],mapSize:v[3],first:v[4],last:v[5],reference:v[6],frequency:v[7],mapped:v[8]};}
-  async importTuning(files:{scale?:string;mapping?:string}):Promise<void>{const result=await this.documentJob({action:'tuning',files,snapshot:await this.snapshot()});await this.editorRequest('tuning',{values:result.snapshot,reset:false});this.rangeDirty=true;}
-  async resetTuning():Promise<void>{await this.editorRequest('tuning',{values:await this.snapshot(),reset:true});this.rangeDirty=true;}
+  async tuningInfo():Promise<TuningInfo>{const v=await this.editorRequest('tuning-info');if(!v)throw Error('The tuning state was empty.');return {scaleLoaded:!!v[0],mappingLoaded:!!v[1],degrees:v[2],mapSize:v[3],first:v[4],last:v[5],reference:v[6],frequency:v[7],mapped:v[8],external:!!v[9]};}
+  async importTuning(files:{scale?:string;mapping?:string}):Promise<void>{const result=await this.documentJob({action:'tuning',files,snapshot:await this.snapshot()});this.disconnectMtsEsp();await this.editorRequest('tuning',{values:result.snapshot,reset:false});this.rangeDirty=true;}
+  async resetTuning():Promise<void>{this.disconnectMtsEsp();await this.editorRequest('tuning',{values:await this.snapshot(),reset:true});this.rangeDirty=true;}
+  mtsEspStatus():MtsStatus{return {...this.mtsStatus};}
+  disconnectMtsEsp():void{++this.mtsGeneration;if(this.mtsTimer)clearTimeout(this.mtsTimer);this.mtsTimer=undefined;this.mtsAbort?.abort();this.mtsAbort=undefined;this.mtsStatus={status:'disconnected',name:'',message:'Last applied tuning retained. Reset or import a scale to replace it.'};}
+  async connectMtsEsp(key:string):Promise<void>{
+    if(!this.powered)throw Error('Turn POWER on before connecting MTS-ESP.');
+    if(!/^[A-Za-z0-9_-]{43}$/.test(key))throw Error('Paste the temporary pairing key printed by the local tuning relay.');
+    this.disconnectMtsEsp();const generation=this.mtsGeneration;
+    this.mtsStatus={status:'waiting',name:'',message:'Connecting to the local tuning relay…'};
+    const poll=async()=>{
+      if(generation!==this.mtsGeneration)return;
+      const abort=new AbortController();this.mtsAbort=abort;const timeout=setTimeout(()=>abort.abort(),2000);
+      try {
+        const response=await fetch('http://127.0.0.1:32179/v1/tuning',{headers:{Authorization:`Bearer ${key}`},mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
+        if(!response.ok)throw Error('The relay did not authorize this origin and pairing key.');
+        const text=await response.text();if(text.length>262144)throw Error('The relay snapshot is too large.');
+        const packet=JSON.parse(text) as {schema:number;master:boolean;name:string;libraryUpdate:boolean;values:number[]};
+        if(packet.schema!==1||typeof packet.master!=='boolean'||typeof packet.libraryUpdate!=='boolean'||typeof packet.name!=='string'||packet.name.length>255||!Array.isArray(packet.values)||packet.values.length!==(packet.master?4352:0)||packet.values.some(v=>typeof v!=='number'||!Number.isFinite(v)))throw Error('Invalid tuning relay snapshot.');
+        if(generation!==this.mtsGeneration)return;
+        if(!packet.master)this.mtsStatus={status:'waiting',name:'',message:'Relay connected. Waiting for an MTS-ESP master; last applied tuning retained.'};
+        else if(this.recordingWorker||this.sequenceState?.recording)this.mtsStatus={status:'paused',name:packet.name,message:'Live tuning paused during recording. It will resume afterward.'};
+        else {
+          // Frequencies are transported unchanged. C++ validates and converts
+          // all 17 tables, then crossfades the prepared update between quanta.
+          try{await this.editorRequest('mts',{values:new Float64Array(packet.values)});if(generation===this.mtsGeneration)this.mtsStatus={status:'following',name:packet.name,message:packet.libraryUpdate?'Following master. Update the installed MTS-ESP library when convenient.':'Following master. Global tuning and MIDI channels 1–16 are active.'};}
+          catch{if(generation===this.mtsGeneration)this.mtsStatus={status:'paused',name:packet.name,message:'Tuning update held during an engine transition; retrying.'};}
+        }
+      }catch(cause){if(generation===this.mtsGeneration)this.mtsStatus={status:'error',name:'',message:cause instanceof Error?cause.message:'The local tuning relay could not be reached.'};}
+      finally{clearTimeout(timeout);if(this.mtsAbort===abort)this.mtsAbort=undefined;}
+      if(generation===this.mtsGeneration)this.mtsTimer=setTimeout(()=>void poll(),250);
+    };
+    await poll();
+  }
   async library():Promise<LibraryEntry[]>{
     if(!this.factoryIndex){const response=await fetch('/presets/index.json');if(!response.ok)throw Error('The factory library could not be loaded.');this.factoryIndex=await response.json() as LibraryEntry[];}
     const annotations=await storage.setting<Record<string,{favorite?:boolean;rating?:number;lastUsed?:number}>>('annotations')??{};
@@ -144,6 +185,7 @@ export class WebEngineBridge implements EngineBridge {
   private async initialize(): Promise<void> {
     const context = new AudioContext({ latencyHint: 'interactive' });
     this.context = context;
+    context.onstatechange=()=>this.monitorEngineCpu(this.cpuMonitorRequested);
     try {
       // Resume during the user gesture, before network/WASM awaits. A suspended
       // context may defer processor construction on some browser backends.
@@ -166,7 +208,7 @@ export class WebEngineBridge implements EngineBridge {
       }
       const node = new AudioWorkletNode(context, 'natura-engine', {
         numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
-        processorOptions: { module, commands, telemetry,midi,mappingBytes:this.savedMappings() },
+        processorOptions: { module, commands, telemetry,midi,liveLoad:this.shared?(this.liveLoad=new Int32Array(new SharedArrayBuffer(8))).buffer:undefined,mappingBytes:this.savedMappings() },
       });
       this.node = node;
       await new Promise<void>((resolve, reject) => {
@@ -218,12 +260,14 @@ export class WebEngineBridge implements EngineBridge {
       const suspended=this.context!.state==='suspended';await this.context!.resume();if(suspended||!this.powered)await this.primeDeviceClock();
       this.send(Op.Power, 0, 1);
     } else if (this.context && this.powered) {
+      this.disconnectMtsEsp();
       this.disconnectInput(); this.disconnectMidi(); this.send(Op.Power, 0, 0);
       // Lifecycle wait only; the gain ramp itself runs sample by sample in C++.
       await new Promise(resolve => setTimeout(resolve, 40));
       await this.context.suspend();
     }
     this.powered = enabled;
+    this.monitorEngineCpu(this.cpuMonitorRequested);
     return {
       powered: enabled, sampleRate: this.context?.sampleRate ?? 0,
       latencyMs: this.context ? (this.context.baseLatency + (this.context.outputLatency || 0)) * 1000 : 0,
@@ -497,13 +541,30 @@ export class WebEngineBridge implements EngineBridge {
     if (this.midiAccess) this.midiAccess.onstatechange = null;
     this.midiInput = undefined; this.midiAccess = undefined;this.lastMidiStartTime=0; this.panic();
   }
+  monitorEngineCpu(enabled:boolean):void {
+    this.cpuMonitorRequested=enabled;
+    const running=enabled&&this.powered&&this.context?.state==='running';
+    if(!running||!this.liveLoad){
+      if(this.liveLoad){Atomics.store(this.liveLoad,0,0);Atomics.notify(this.liveLoad,0);}
+      this.liveLoadWorker?.terminate();this.liveLoadWorker=undefined;
+      this.liveCpu={status:running?'unavailable':'off',percent:null,samples:0,seconds:0};return;
+    }
+    if(this.liveLoadWorker)return;
+    this.liveCpu={status:'warming',percent:null,samples:0,seconds:0};
+    Atomics.store(this.liveLoad,0,1);
+    const worker=new Worker(liveLoadWorkerUrl,{type:'module'});this.liveLoadWorker=worker;
+    worker.onmessage=({data})=>{if(this.liveLoadWorker!==worker)return;this.liveCpuAt=performance.now();this.liveCpu=data.samples/data.seconds<200?{status:'unavailable',percent:null,samples:data.samples,seconds:data.seconds}:{status:'sampling',...data};};
+    worker.onerror=event=>{event.preventDefault();if(this.liveLoadWorker!==worker)return;this.monitorEngineCpu(false);this.cpuMonitorRequested=enabled;this.liveCpu.status='unavailable';};
+    worker.postMessage({buffer:this.liveLoad.buffer});
+  }
   audioDiagnostics():AudioDiagnostics {
     const context=this.context as (AudioContext & {setSinkId?:(id:string)=>Promise<void>;sinkId?:string})|undefined;
     return {state:context?.state??'closed',quality:this.values.get('quality.mode')??0,sampleRate:context?.sampleRate??0,
       baseLatencyMs:context&&Number.isFinite(context.baseLatency)?context.baseLatency*1000:null,
       outputLatencyMs:context&&Number.isFinite(context.outputLatency)?context.outputLatency*1000:null,
       canSelectOutput:!!context&&typeof context.setSinkId==='function',outputId:context?.sinkId??'',inputConnected:!!this.stream,
-      frames:this.observedFrames,quantumGaps:this.observedGaps,eventErrors:this.observedErrors};
+      frames:this.observedFrames,quantumGaps:this.observedGaps,eventErrors:this.observedErrors,
+      liveCpu:this.context?.state!=='running'?{status:'off',percent:null,samples:0,seconds:0}:this.liveCpu.status==='sampling'&&performance.now()-this.liveCpuAt>2500?{status:'warming',percent:null,samples:0,seconds:0}:{...this.liveCpu}};
   }
   async audioDevices():Promise<readonly {id:string;name:string;kind:'audioinput'|'audiooutput'}[]> {
     if(!navigator.mediaDevices?.enumerateDevices)throw Error('Device listing is unavailable. Use your operating system audio settings.');
@@ -571,6 +632,8 @@ export class WebEngineBridge implements EngineBridge {
     into.set(this.latest); this.acceptTelemetry(into); this.fresh = false; return true;
   }
   async dispose(): Promise<void> {
+    this.disconnectMtsEsp();
+    this.monitorEngineCpu(false);this.liveLoad=undefined;
     this.cancelBenchmark();this.cancelEditorJob();if(this.recordingPoll)clearInterval(this.recordingPoll);this.recordingWorker?.terminate();this.rejectRecording?.(new Error('The audio engine closed.'));this.rejectRecordingReady?.(new Error('The audio engine closed.'));this.recordingWorker=undefined;this.recordingResult=undefined;for(const request of this.editorRequests.values()){clearTimeout(request.timeout);request.reject(new Error('The audio engine closed.'));}this.editorRequests.clear(); this.disconnectInput(); this.disconnectMidi();
     this.node?.disconnect(); await this.context?.close();
     this.context = undefined;this.clockMapper=undefined; this.node = undefined; this.initialization = undefined; this.powered = false;

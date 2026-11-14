@@ -39,7 +39,7 @@ TEST_CASE("Custom tuning survives portable files snapshots presets and protected
   auto bytes=std::make_unique<std::array<double,SessionCodec::capacity>>();const auto count=SessionCodec::write(a->session,bytes->data(),bytes->size());REQUIRE(count>0);REQUIRE(count<=bytes->size());REQUIRE(SessionCodec::read(b->session,bytes->data(),count));CHECK(a->session==b->session);
   std::cout<<"M10_TUNING snapshotDoubles="<<count<<" capacity="<<bytes->size()<<" sessionBytes="<<sizeof(Session)<<'\n';
   // Version 5 ends before tuning. Old handoffs always reconstruct 12-TET.
-  constexpr unsigned tuningFields=2+1+1025+7+128;(*bytes)[0]=5;REQUIRE(SessionCodec::read(b->session,bytes->data(),count-tuningFields));CHECK(b->session.tuning.standard());
+  constexpr unsigned tuningFields=2+1+1025+7+128+1;(*bytes)[0]=5;REQUIRE(SessionCodec::read(b->session,bytes->data(),count-tuningFields));CHECK(b->session.tuning.standard());
   patch::mergeSound(b->session,a->session,false);CHECK(a->session.tuning==b->session.tuning);
   std::uint32_t seed=123;selection::mutateSound(a->session,b->session,100,0,seed);CHECK(a->session.tuning==b->session.tuning);
   auto c=std::make_unique<Session>();selection::breedSound(a->session,b->session,*c,0,false,seed);CHECK(c->tuning==a->session.tuning);

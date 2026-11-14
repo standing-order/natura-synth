@@ -76,8 +76,11 @@ TEST_CASE("No allocation in parameter, power or render operations") {
   accepted &= engine.loadSongFixture();accepted &= engine.sequenceCommand(14,1,0,0,100,0,0);accepted &= engine.transport(natura::Engine::Transport::Restart);
   accepted &= engine.noteOn(65,101);accepted &= engine.render(4096);accepted &= engine.noteOff(65);accepted &= engine.render(128);accepted &= engine.sequenceCommand(14,0,0,0,100,0,0);
   accepted &= engine.render(4096);natura::tuning::State tuning;tuning.scaleLoaded=true;tuning.scale.cents[1]=110;accepted &= tuning.rebuild();accepted &= engine.applyTuning(tuning);accepted &= engine.render(4096);accepted &= engine.applyTuning({},true);accepted &= engine.undo();accepted &= engine.redo();
+  accepted &= engine.render(4096);tuning={};tuning.table.external=true;
+  for(unsigned c=0;c<16;c++)for(unsigned n=0;n<128;n++){tuning.table.channelPitch[c][n]=n+c*.01;tuning.table.channelMapped[c][n]=n!=61;}
+  const bool externalApplied=engine.applyTuning(tuning,false,true);accepted &= engine.noteOn(69,100,0,3);accepted &= engine.render(4096);accepted &= engine.noteOff(69,0,3);accepted &= engine.render(4096);
   trackAllocation = false;
-  REQUIRE(accepted); REQUIRE(allocations == 0);REQUIRE(engine.eventErrors()==0);
+  REQUIRE(accepted);REQUIRE(externalApplied); REQUIRE(allocations == 0);REQUIRE(engine.eventErrors()==0);
 }
 TEST_CASE("Invalid inputs cannot contaminate the output") {
   natura::Engine engine;

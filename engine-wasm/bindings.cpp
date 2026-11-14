@@ -148,9 +148,10 @@ unsigned natura_tuning_import(unsigned size,unsigned payloadBytes){
   editor.staging.tuning=next;return 1;
 }
 int natura_tuning_apply(unsigned size,unsigned reset){return editor.read(size)&&engine.applyTuning(reset?natura::tuning::State{}:editor.staging.tuning,reset!=0);}
+int natura_mts_apply(unsigned size){natura::tuning::State state;return natura::tuning::externalState(editor.data.data(),size,state)&&engine.applyTuning(state,false,true);}
 const double* natura_tuning_info(){
-  static std::array<double,9> info;const auto& t=engine.tuningState();unsigned mapped=0;for(bool used:t.table.mapped)mapped+=used;
-  info={double(t.scaleLoaded),double(t.mappingLoaded),double(t.scale.count),double(t.mapping.count),double(t.mapping.first),double(t.mapping.last),double(t.mapping.reference),t.mapping.frequency,double(mapped)};return info.data();
+  static std::array<double,10> info;const auto& t=engine.tuningState();unsigned mapped=0;for(bool used:t.table.mapped)mapped+=used;
+  info={double(t.scaleLoaded),double(t.mappingLoaded),double(t.scale.count),double(t.mapping.count),double(t.mapping.first),double(t.mapping.last),double(t.mapping.reference),t.mapping.frequency,double(mapped),double(t.table.external)};return info.data();
 }
 int natura_sound_identity(unsigned scope){return engine.setSoundScope(scope);}
 int natura_document_apply(unsigned size,unsigned project,unsigned withPattern){return editor.read(size)&&engine.applyPrepared(editor.staging,project!=0,withPattern!=0);}

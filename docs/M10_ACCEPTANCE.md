@@ -14,7 +14,7 @@ Application remains 65766d1 at the same [Ready private preview](https://natura-s
 
 Fresh eight-tab UI CPU is 4.00240–5.13549%, **FX above five**; sustained FX UI CPU is 4.70554%. The local **600.512-second** clock check has zero clock/event/control/page/watchdog errors, but **Mac output diagnostic fails two / 0.04625 seconds**. No cause is established. Keep it with all prior Linux failures, zero-underrun local runs and the unrelated WebKit late pulse. M1/physical/display and every remaining acceptance gate stay open. [Report](measurements/M10_FX_IDLE.md) · [new raw output diagnostic](measurements/m10-fx-idle-soak.json).
 
-MTS-ESP and live AudioWorklet CPU remain required/open. [Proposed Phase 1 deferrals](M10_FEATURE_DEFERRALS_PROPOSAL.md) require explicit owner approval; the pending question is not a waiver or Phase 2 authorization.
+The owner rejected the [historical deferral proposal](M10_FEATURE_DEFERRALS_PROPOSAL.md) on 2026-11-13 and requested implementation. Both features remain required. Implementation and verification are in progress on `codex/m10-live-integration`; no new deployed or CI-complete candidate is claimed yet. No Phase 2 authorization.
 
 ## Current transport readout candidate
 

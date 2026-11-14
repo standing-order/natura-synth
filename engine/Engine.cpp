@@ -474,11 +474,11 @@ void Engine::changeTuning(const tuning::State& state)noexcept {
   if(!crossfade_){oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;}
   tuning_=state;bank_.setTuning(tuning_.table);++stateRevision_;
 }
-bool Engine::applyTuning(const tuning::State& state,bool reset)noexcept {
+bool Engine::applyTuning(const tuning::State& state,bool reset,bool live)noexcept {
   if(recorder_.armed||!state.valid()||pendingPatch_!=~0u||crossfade_)return false;
-  beginEdit();changeTuning(state);
+  if(!live)beginEdit();changeTuning(state);
   if(reset){const bool wasRestoring=restoring_;restoring_=true;for(auto p:{Param::master_reference,Param::master_tune})setParameter(index(p),definition(p).initial);restoring_=wasRestoring;}
-  ++stateRevision_;endEdit();return true;
+  if(!live){++stateRevision_;endEdit();}return true;
 }
 bool Engine::undo()noexcept {const auto* state=history_.undo();return state&&restoreSession(*state);}
 bool Engine::redo()noexcept {const auto* state=history_.redo();return state&&restoreSession(*state);}

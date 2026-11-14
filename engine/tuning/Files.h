@@ -64,7 +64,7 @@ inline bool readScale(std::string_view text,State& target,std::string& error){
   if(!lines.next(line,true)||!lines.next(line)||!integer(line,scale.count)||scale.count>maximumDegrees)return fail("Scala file needs a description and 0–1024 scale degrees.");
   for(unsigned i=1;i<=scale.count;i++)if(!lines.next(line)||!pitch(line,scale.cents[i]))return fail("Invalid or missing Scala cents/ratio entry.");
   if(lines.next(line))return fail("Scala file contains more pitches than its declared count.");
-  auto next=target;next.scale=scale;next.scaleLoaded=true;
+  auto next=target;next.table={};next.scale=scale;next.scaleLoaded=true;
   // A new scale starts with linear mapping. Import its KBM afterward or together.
   next.mapping={};next.mappingLoaded=false;
   if(!next.rebuild())return fail("This Scala scale cannot form a valid tuning.");
@@ -77,6 +77,6 @@ inline bool readMapping(std::string_view text,State& target,std::string& error){
   if(map.count>maximumMap||!lines.next(line)||!decimal(line,map.frequency)||!lines.next(line)||!integer(line,map.octave))return fail("Invalid KBM reference frequency or formal octave.");
   for(unsigned i=0;i<map.count;i++){map.degrees[i]=unmapped;if(!lines.next(line))continue;const auto t=token(line);if(t!="x"&&t!="X"&&!integer(t,map.degrees[i]))return fail("KBM entries must be scale degrees or x.");}
   if(lines.next(line))return fail("KBM file contains more entries than its map size.");
-  auto next=target;next.mapping=map;next.mappingLoaded=true;if(!next.rebuild())return fail("Invalid KBM range, reference key or tuning values.");target=next;error.clear();return true;
+  auto next=target;next.table={};next.mapping=map;next.mappingLoaded=true;if(!next.rebuild())return fail("Invalid KBM range, reference key or tuning values.");target=next;error.clear();return true;
 }
 }
