@@ -8,6 +8,14 @@ Record the exact commit, engine hash, browser/version, operating system, device 
 
 The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with its report at `2c27769`. Its three CI jobs pass: 146 native cases, 225 browser checks, 38 unit tests, exact native/WASM parity and a 600.512-second clock soak. The virtual output failed with 18 underruns / 0.191985 seconds. Those are starting evidence, not fresh M10 results.
 
+## Latest FX observation; application unchanged
+
+Application remains 65766d1 at the same [Ready private preview](https://natura-synth-piber6aeo-campus-chaos.vercel.app/). No code change ships; three CSS probes were rejected. Fresh identity checks still match all 190 release files to the original CI artifact, so the 153 native / 261 browser / 38 unit and earlier 90 local functional results are explicitly reused, not newly run.
+
+Fresh eight-tab UI CPU is 4.00240–5.13549%, **FX above five**; sustained FX UI CPU is 4.70554%. The local **600.512-second** clock check has zero clock/event/control/page/watchdog errors, but **Mac output diagnostic fails two / 0.04625 seconds**. No cause is established. Keep it with all prior Linux failures, zero-underrun local runs and the unrelated WebKit late pulse. M1/physical/display and every remaining acceptance gate stay open. [Report](measurements/M10_FX_IDLE.md) · [new raw output diagnostic](measurements/m10-fx-idle-soak.json).
+
+MTS-ESP and live AudioWorklet CPU remain required/open. [Proposed Phase 1 deferrals](M10_FEATURE_DEFERRALS_PROPOSAL.md) require explicit owner approval; the pending question is not a waiver or Phase 2 authorization.
+
 ## Current transport readout candidate
 
 Application `65766d1b4b0e7d29f4266594ff00251c280116fa` is Ready at the [private preview](https://natura-synth-piber6aeo-campus-chaos.vercel.app/). Output text now lays out locally, with zero transport document-root layouts in the diagnostic. Semantics, selection, text alignment/typography and rates remain. All **90/90 focused local checks / 245.179327 seconds** pass across five browsers. [Exact-source CI](https://github.com/standing-order/natura-synth/actions/runs/43534393397) passes **153 native cases / 844.46 seconds**, **261 Linux browser checks / 27.4 minutes**, 38 unit checks, parity and clock gate. All **190 selected local/CI release files match** the SHA-verified artifact.
@@ -44,7 +52,7 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Current 90/90 focused checks in five local browsers and 261/261 Linux CI; clock gate 600.469333 seconds with zero misses, separate output diagnostic fails with 98 underruns. Prior 404/405 initial and 145/145 corrected focused records retained | Actual Windows/Safari and physical output; retain the local WebKit and Linux virtual-output observations |
+| Current Chrome, Edge and Firefox on macOS and Windows; Safari without MIDI; zero output underruns | Current 90/90 focused checks in five local browsers and 261/261 Linux CI; clock gate 600.469333 seconds with zero misses, latest local Mac output diagnostic fails with two underruns, prior Linux diagnostic fails with 98. Prior 404/405 initial and 145/145 corrected focused records retained | Actual Windows/Safari and physical output; retain the local WebKit and Linux virtual-output observations |
 | Every test in 11.2–11.4 passes in CI | Current source 65766d1: 153 native, 261 browser, 38 unit, exact parity, 190 matched package files and headless clock | Automated CI gate passes; reference/physical, historical late delivery and visual/clock-loopback acceptance remain open |
 | Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage | Scala `.scl`/`.kbm` is implemented and verified on `codex/m10-tuning`. MTS-ESP and live AudioWorklet CPU remain absent prerequisites; do not infer approval to defer them from continuation |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
@@ -59,7 +67,7 @@ Run `tools/profile-ui.mjs` against a built preview with no concurrent builds, te
 
 Historical M9 matched native M3 observations are 2.33193% mono / 20.5578% full FX, unchanged engine hash `563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032`. The musical full-FX fixture varies 4–8 voices. UI-only changes require proof that the engine and listening bytes are unchanged; do not rerun native CPU merely to replace these numbers.
 
-Current unchanged tuning-engine M3 native medians are 2.38177% mono / 20.9483% full FX, bound by identical renderer hash in measurements/m10-ui-identity.json. These are reused tuning measurements, not fresh UI-candidate CPU trials. Current short FX observation is 5.05219%, above budget; sustained local MOD is 4.36534%. Paired CPU gain is not established (candidate median 1.954% higher). See measurements/M10_TRANSPORT_READOUT.md. Unavailable M1/physical reference remains open.
+Current unchanged tuning-engine M3 native medians are 2.38177% mono / 20.9483% full FX, bound by identical renderer hash in measurements/m10-ui-identity.json. These are reused tuning measurements, not fresh UI-candidate CPU trials. Latest unchanged-runtime short FX observation is 5.13549%, above budget; sustained local FX is 4.70554% with two reported output underruns. No new code improvement is claimed; the preceding paired result remains preserved. See measurements/M10_FX_IDLE.md. Unavailable M1/physical reference remains open.
 
 ## Twenty-minute tester round
 

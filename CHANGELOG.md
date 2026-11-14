@@ -2,6 +2,13 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## M10 FX verification · 2026-11-13
+
+- Keep application 65766d1 unchanged after three CSS probes fail to establish useful layer-cost reductions; no sound or design change.
+- Fresh eight-tab UI CPU is 4.00240–5.13549%, FX above five. Ten-minute FX UI average is 4.70554%; no code-improvement claim.
+- Retain the new local Mac output failure: two underruns / 0.04625 seconds despite a 600.512-second clock pass. Preserve all older failed observations.
+- Freshly verify 190 local files against the existing CI artifact; reuse exact-runtime CI/earlier functional checks, with no new test-run claim. Feature deferrals remain pending written approval. [Report](docs/measurements/M10_FX_IDLE.md).
+
 ## M10 transport readout candidate · 2026-11-13
 
 - Isolate transport text in its fixed output slot: no transport document-root layouts in the diagnostic trace; preserve ordinary selectable/status text, typography, alignment and update rates.

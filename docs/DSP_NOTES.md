@@ -1,5 +1,13 @@
 # Natura Synth DSP measurements
 
+## M10 unchanged-runtime FX observation · 2026-11-13
+
+Runtime 65766d1, native executable, both WASM modules and 17 historical WAVs remain unchanged. No DSP, clock, parameter, bridge, dependency, graphics rate or UI-design change. Three CSS probes were rejected; no performance speedup is claimed. Fresh FX CPU is 4.38717% isolated and **5.13549%** in the eight-tab sweep (range **4.00240–5.13549%**). Sustained FX UI CPU is **4.70554%**, 60.00540 RAF callbacks/s / 20.00180 actual scope draws/s. No M1 or physical-frame acceptance.
+
+Engine clock passes **600.512 seconds / 225,192 quanta / 28,824,576 frames**, zero misses/divergence/event/control/page errors/watchdog records. **Local Chrome/Mac output diagnostic fails: two underruns / 0.04625 seconds**, first by context time 170.960 seconds, second by 601.280 seconds; cause unestablished. Keep all older zero-underrun local observations and failed Linux diagnostics, plus WebKit 8.974501 ms late delivery. Full FX varies four to eight voices, not constant-held-eight.
+
+All 190 selected local files freshly match the previous SHA-verified CI artifact. Its native/WASM parity and 153 native / 261 browser / 38 unit validation are reused, not rerun. Native M3 CPU remains bound to the identical executable: **2.38177% mono / 20.9483% FX**. Reused CI native CPU is **3.56187% / 34.1582%**, verify hardware unrecorded. No reference acceptance follows. [Measured report](measurements/M10_FX_IDLE.md) · [identity](measurements/m10-fx-idle-identity.json) · [raw local FX observation](measurements/m10-fx-idle-soak.json).
+
 ## M10 transport layout boundary; sound unchanged · 2026-11-13
 
 Application `65766d1b4b0e7d29f4266594ff00251c280116fa` changes the transport output's layout boundary and adds UI regressions. DSP, clock, EngineBridge, parameters, dependencies and update rates are unchanged. Audio WASM remains `fa6b4ef638ac6b0b3b265bf8920383560d5112e2c60f835727e4992241c2b0cb`; clock WASM is `30b260b729d9f87148aa3202534ab24845447c6c6fe35660d392c2c236f2d6d4`. The native renderer and 17 historical WAVs retain their SHA-256. Reuse M3 native medians **2.38177% mono / 20.9483% full FX**. Fresh CI native observations are **3.56187% mono / 34.1582% FX**, ten warm-up plus sixty audio seconds, High 4x; verify CPU model is unrecorded, distinct from the soak host.

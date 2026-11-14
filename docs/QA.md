@@ -1,5 +1,13 @@
 # Natura Synth QA
 
+## M10 FX verification without runtime changes · 2026-11-13
+
+No application change ships; runtime remains 65766d1. Temporary CSS probes did not establish a useful layer-cost reduction and were rejected. The fresh isolated FX CPU is 4.38717%; eight tabs measure **4.00240–5.13549%**, FX above five. Sustained FX UI CPU is **4.70554%**, 60.00540 RAF callbacks/s and 20.00180 scope draws/s. Source, update rates and visual/sound behavior are unchanged.
+
+Local engine clock passes **600.512 seconds / 225,192 quanta / 28,824,576 frames**, zero clock/event/control/page/watchdog errors, but **Mac output diagnostic fails: two underruns / 0.04625 seconds**. No cause is established. Preserve it beside every prior local/Linux/WebKit observation; physical playback is not approved.
+
+Fresh identity check matches all **190 local release files** to the prior SHA-verified CI artifact and confirms unchanged runtime paths/native hash. Reuse the original green CI (153 native, 261 browser, 38 unit, parity/clock) and earlier 90 local functional checks; **no new CI or functional suite is claimed**. Native M3 CPU is reused 2.38177% mono / 20.9483% FX; CI figures 3.56187% / 34.1582% remain reused on an unrecorded verify host. [Report](measurements/M10_FX_IDLE.md) · [fresh bytes](measurements/m10-fx-idle-build-parity.json) · [local output failure](measurements/m10-fx-idle-soak.json). M10, feature decisions, reference/physical/hosted, owner sounds/groove and visual acceptance stay open.
+
 ## M10 transport readout verification · 2026-11-13
 
 Application `65766d1b4b0e7d29f4266594ff00251c280116fa` contains transport glyph layout inside the fixed output slot. The corrected regression fails the old build with a 6-pixel boundary shift; six theme/zoom cases pass in each of five local browsers. All **90/90 local checks / 245.179327 seconds** pass without retries/skips. Text Range rectangles and computed font/line-height/color match all six baseline combinations; twelve MOD/FX control-geometry comparisons match, with small retained raster differences. Original status/name/aria-live semantics, selection and unclipped text remain verified.
