@@ -2,6 +2,14 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## M10 transport readout candidate · 2026-11-13
+
+- Isolate transport text in its fixed output slot: no transport document-root layouts in the diagnostic trace; preserve ordinary selectable/status text, typography, alignment and update rates.
+- Add six count-in/play/stop theme/zoom regressions. All 90 focused checks pass in five local browsers; exact-source CI passes 153 native, 261 browser and 38 unit checks, parity and clock gate. All 190 selected package files match.
+- CPU gain is not established: paired MOD median 4.74305% to 4.83575%, 1.954% higher. Sustained MOD-view UI CPU is 4.36534%; the short FX observation remains above five percent.
+- Local 600.298667-second run has zero reported headless underruns; retain the separate CI Linux output failure (98 / 1.045265 seconds) beside its successful clock gate and all earlier failures.
+- [Ready private preview](https://natura-synth-piber6aeo-campus-chaos.vercel.app/) requires normal Vercel sign-in; hosted UI remains unverified. Sound, 17 historical WAVs and visual design are unchanged. M10 acceptance stays open; no Phase 2 work. [Report](docs/measurements/M10_TRANSPORT_READOUT.md).
+
 ## M10 live-graphics layer candidate · 2026-11-13
 
 - Let the browser choose layers for the scope, modulation dots, source/output meters and lamp. Preserve drawing/update rates and sound; reject the inconclusive transport-containment experiment.

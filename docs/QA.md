@@ -1,5 +1,15 @@
 # Natura Synth QA
 
+## M10 transport readout verification · 2026-11-13
+
+Application `65766d1b4b0e7d29f4266594ff00251c280116fa` contains transport glyph layout inside the fixed output slot. The corrected regression fails the old build with a 6-pixel boundary shift; six theme/zoom cases pass in each of five local browsers. All **90/90 local checks / 245.179327 seconds** pass without retries/skips. Text Range rectangles and computed font/line-height/color match all six baseline combinations; twelve MOD/FX control-geometry comparisons match, with small retained raster differences. Original status/name/aria-live semantics, selection and unclipped text remain verified.
+
+[All three CI jobs pass](https://github.com/standing-order/natura-synth/actions/runs/43534393397): **153 native cases / 844.46 seconds**, **261 Linux browser checks / 27.4 minutes**, **38 unit tests**, type/licence/generation/docs checks and exact parity. All **190 selected local/CI release files match** the SHA-verified artifact. Both WASM modules, local native renderer and 17 historical WAVs are unchanged.
+
+There is **no established CPU speedup**: matched MOD medians are **4.74305% baseline / 4.83575% candidate**, 1.954% higher, with two slower pairs and one faster. Eight tabs measure **4.00550–5.05219%**, FX above five. The local MOD-view run passes **600.298667 seconds** with zero clock/errors/watchdog/reported headless underruns, observing **4.36534% UI CPU**, 60.00493 RAF callbacks/s and 20.00053 scope draws/s. M1/physical delivery remains open. Reused M3 native figures are **2.38177% mono / 20.9483% FX**; fresh CI is **3.56187% / 34.1582%**, verify hardware unrecorded.
+
+CI clock passes **600.469333 seconds**, but Linux virtual output **fails 98 underruns / 1.045265 seconds**, EPYC 7763 64-Core; preserve all earlier Linux failures and the WebKit late pulse. The [Ready private preview](https://natura-synth-piber6aeo-campus-chaos.vercel.app/) reaches normal Vercel authentication in the background browser; signed-in hosted UI/full matrix/asset bytes remain open. No bypass or auth extraction. [Measured report](measurements/M10_TRANSPORT_READOUT.md) · [CI](measurements/m10-transport-ci.json) · [package](measurements/m10-transport-build-parity.json) · [progress/checklist](../PROGRESS.md). M10, hardware/physical/listening/groove, absent MTS-ESP/live CPU and visual acceptance remain open.
+
 ## M10 live-graphics layer verification · 2026-11-13
 
 Frozen application `937ec692334e82b1a6e04cbbf58f5f2a262c98b8` removes only explicit live-graphics compositor hints. All **60/60 local panel/FX checks / 172.447817 seconds** pass in Chromium 158.0.8127.18, Chrome 157.0.8103.78, Edge 157.0.4341.42, Firefox 159.0 and WebKit 27.2, serially without retries/skips. This includes every Mix drag and offscreen 200% editing. All 38 unit checks, zero type errors/warnings, 120 licences, generation and documentation checks pass locally. Twelve theme/zoom comparisons preserve selected rectangles/scroll dimensions, with small raster differences. Live scope, three dots and complete transport text are visible.
