@@ -108,7 +108,8 @@ export class WebEngineBridge implements EngineBridge {
       if(generation!==this.mtsGeneration)return;
       const abort=new AbortController();this.mtsAbort=abort;const timeout=setTimeout(()=>abort.abort(),2000);
       try {
-        const response=await fetch('http://127.0.0.1:32179/v1/tuning',{headers:{Authorization:`Bearer ${key}`},mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
+        const options:RequestInit&{targetAddressSpace:'loopback'}={headers:{Authorization:`Bearer ${key}`},mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal,targetAddressSpace:'loopback'};
+        const response=await fetch('http://127.0.0.1:32179/v1/tuning',options);
         if(!response.ok)throw Error('The relay did not authorize this origin and pairing key.');
         const text=await response.text();if(text.length>262144)throw Error('The relay snapshot is too large.');
         const packet=JSON.parse(text) as {schema:number;master:boolean;name:string;libraryUpdate:boolean;values:number[]};

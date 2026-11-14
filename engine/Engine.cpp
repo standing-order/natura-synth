@@ -476,7 +476,8 @@ void Engine::changeTuning(const tuning::State& state)noexcept {
 }
 bool Engine::applyTuning(const tuning::State& state,bool reset,bool live)noexcept {
   if(recorder_.armed||!state.valid()||pendingPatch_!=~0u||crossfade_)return false;
-  if(!live)beginEdit();changeTuning(state);
+  if(!live){beginEdit();}
+  changeTuning(state);
   if(reset){const bool wasRestoring=restoring_;restoring_=true;for(auto p:{Param::master_reference,Param::master_tune})setParameter(index(p),definition(p).initial);restoring_=wasRestoring;}
   if(!live){++stateRevision_;endEdit();}return true;
 }
