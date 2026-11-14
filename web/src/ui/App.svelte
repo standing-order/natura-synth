@@ -21,6 +21,7 @@
   import KeyboardStrip from './KeyboardStrip.svelte';
   import LibraryPanel from './LibraryPanel.svelte';
   import SystemSettings from './SystemSettings.svelte';
+  import CpuMeter from './CpuMeter.svelte';
   import type {SoundMetadata} from '../store/library';
   import * as uiStorage from '../store/library';
   import './panel.css';
@@ -157,7 +158,9 @@
         <div class="top-macros">{#each [1,2,3,4] as number}{@render bank(['macro'+number+'.value'],'','s')}{/each}</div>
         {@render bank(['voice.dna'],'top-dna','s')}
         <div class="output-hud"><span>OUTPUT</span><div class="output-meter"><i bind:this={outputMeter}></i></div><i class="clip-led" role="img" bind:this={clipLed} aria-label="No clip"></i></div>
-        <button aria-label="Help" onclick={()=>show(manualDialog)}>?</button><button class="settings-button" aria-label="Settings" onclick={()=>show(settingsDialog)}>⚙</button>
+        <button aria-label="Help" onclick={()=>show(manualDialog)}>?</button>
+        <CpuMeter {bridge} active={powered&&(!phone||topModal==='settings-overlay')}/>
+        <button class="settings-button" aria-label="Settings" onclick={()=>show(settingsDialog)}>⚙</button>
       </header>
       <div class="transport-bar" role="group" aria-label="Transport">
         <button disabled={!powered} aria-label="Play" onclick={()=>safe(()=>bridge.transport('play'))}>▶</button><button disabled={!powered} aria-label="Stop" onclick={()=>safe(()=>bridge.transport('stop'))}>■</button><button disabled={!powered} aria-label="Restart" onclick={()=>safe(()=>bridge.transport('restart'))}>↻</button>

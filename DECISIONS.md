@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## 2026-11-14 · M10 header CPU meter
+
+Put the render-load meter beside Settings as specified in §8.4. It uses existing panel tokens, a fixed layout slot and the sampled WASM render load already available through EngineBridge. The header rounds to whole percentages and exposes an accessible description without live announcements. Settings retains the detailed reading and sample count.
+
+The header component owns the sampling request while the powered instrument is visible. Settings reads the same sampler, including when the dialog covers the header. Hidden pages and power-off stop the worker. Missing shared memory and stale samples display a dash with a descriptive state. Keep the current sampler and callback instrumentation and compare the added cost during ordinary playback against the previous build.
+
 ## 2026-11-13 · M10 required live diagnostics and MTS-ESP
 
 The owner rejected both proposed deferrals and requested implementation. Keep both required for Phase 1. This withdraws the historical proposal; it is not written deferral approval. Visual design and all other acceptance gates remain open. No Phase 2 work.

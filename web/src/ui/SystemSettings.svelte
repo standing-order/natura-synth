@@ -9,9 +9,7 @@
   let offline=$state<OfflineState>({message:'Checking offline support…',ready:false,update:false,bytes:0});
   let message=$state(''),systemInfo=$state(''),busy=$state(false),report=$state<BenchmarkReport>(),progress=$state(''),output=$state(''),input=$state(''),inputPending=$state(false);
   let installEvent=$state<(Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:string}>})|undefined>();
-  let pageVisible=$state(true);
   $effect(()=>{if(active){audio=bridge.audioDiagnostics();window.dispatchEvent(new Event('natura-offline-check'));}});
-  $effect(()=>{bridge.monitorEngineCpu(active&&powered&&pageVisible);return()=>bridge.monitorEngineCpu(false);});
   const ms=(value:number|null)=>value===null?'Not reported':value.toFixed(2)+' ms';
   async function refreshDevices(){try{devices=await bridge.audioDevices();message='Available devices refreshed. Names may require audio-input permission.';}catch(cause){message=String(cause);}}
   async function selectInput(){inputPending=true;try{const label=await bridge.connectInput(input||undefined);onInput(label);audio=bridge.audioDiagnostics();message=label;}catch(cause){onInput(null);message=String(cause);}finally{inputPending=false;}}
@@ -26,11 +24,10 @@
   }
   async function install(){try{await installEvent?.prompt();const result=await installEvent?.userChoice;message=result?.outcome==='accepted'?'Installation requested.':'You can install later from the browser menu.';installEvent=undefined;}catch{message='Use your browser menu to install Natura.';}}
   onMount(()=>{
-    const visibility=()=>{pageVisible=!document.hidden;};visibility();document.addEventListener('visibilitychange',visibility);
     let cleanup=()=>{},closed=false;void startOffline(state=>{offline=state;}).then(stop=>{if(closed)stop();else cleanup=stop;});
     const timer=setInterval(()=>{if(active)audio=bridge.audioDiagnostics();},1000);
     const installPrompt=(event:Event)=>{event.preventDefault();installEvent=event as typeof installEvent;};window.addEventListener('beforeinstallprompt',installPrompt);
-    return()=>{closed=true;cleanup();clearInterval(timer);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('beforeinstallprompt',installPrompt);if(busy)bridge.cancelBenchmark();};
+    return()=>{closed=true;cleanup();clearInterval(timer);window.removeEventListener('beforeinstallprompt',installPrompt);if(busy)bridge.cancelBenchmark();};
   });
 </script>
 <section class="system-settings" aria-label="System settings">
@@ -43,7 +40,7 @@
   {#if devices.length}<ul>{#each devices as device}<li>{device.kind==='audioinput'?'Input':'Output'}: {device.name}</li>{/each}</ul>{/if}
   <h3>ENGINE CPU</h3>
   <p data-testid="live-engine-cpu">Live render load: {audio.liveCpu.status==='sampling'&&audio.liveCpu.percent!==null?`about ${audio.liveCpu.percent.toFixed(1)}%`:audio.liveCpu.status==='warming'?'Sampling…':audio.liveCpu.status==='unavailable'?'Unavailable in this session':'Turn POWER on to measure'}</p>
-  {#if audio.liveCpu.status==='sampling'}<small>{audio.liveCpu.samples.toLocaleString()} observations over {audio.liveCpu.seconds.toFixed(1)} seconds. This samples time spent rendering the engine; it is approximate and excludes UI, device and other apps. Monitoring stops when Settings closes.</small>{/if}
+  {#if audio.liveCpu.status==='sampling'}<small>{audio.liveCpu.samples.toLocaleString()} observations over {audio.liveCpu.seconds.toFixed(1)} seconds. This estimates the time spent rendering the engine. The header meter uses the same samples.</small>{/if}
   <p>Measure silent offline engine cost below. Elapsed render time divided by audio duration includes scheduling pauses. Neither measurement establishes the M1 reference target.</p>
   <button disabled={powered||busy} onclick={measure}>Measure offline CPU</button>{#if busy}<button onclick={()=>bridge.cancelBenchmark()}>Cancel CPU measurement</button>{/if}<p role="status">{progress}</p>
   {#if report}<p>48 kHz · High 4x · {report.audioSeconds} seconds per fixture · one quick trial</p><dl class="system-values">{#each report.results as result}<div><dt>{result.name}</dt><dd>{result.medianWallAudioPercent.toFixed(2)}%</dd></div>{/each}</dl><a href="/benchmark.html" target="_blank" rel="noreferrer">Run the full warmed-up benchmark ↗</a>{/if}

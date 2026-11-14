@@ -7,15 +7,52 @@ test.beforeEach(async({page})=>{await preparePanel(page);await page.addInitScrip
  const counts={started:0,stopped:0};(window as unknown as {cpuWorkers:typeof counts}).cpuWorkers=counts;const Base=window.Worker;
  window.Worker=class extends Base {private measured=false;constructor(...args:ConstructorParameters<typeof Worker>){super(...args);this.measured=String(args[0]).includes('live-load.worker');if(this.measured)counts.started++;}override terminate(){if(this.measured){counts.stopped++;this.measured=false;}super.terminate();}};
 });await page.goto('/');await flipPower(page);});
-test('live engine load samples playback and stops when Settings closes',async({page})=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await settings(page);
- const meter=page.getByTestId('live-engine-cpu');await expect(meter).toContainText('about',{timeout:15000});await expect(page.getByText(/observations over/)).toBeVisible();
- await page.getByRole('button',{name:'Copy system info',exact:true}).click();const info=JSON.parse(await page.getByLabel('System info',{exact:true}).inputValue());expect(info.audio.liveCpu.percent).toBeGreaterThanOrEqual(0);expect(info.audio.liveCpu.percent).toBeLessThanOrEqual(100);expect(info.audio.liveCpu.samples).toBeGreaterThan(100);
- await page.getByRole('button',{name:'Close settings',exact:true}).click();await expect.poll(()=>page.evaluate(()=>(window as unknown as {cpuWorkers:{stopped:number}}).cpuWorkers.stopped)).toBe(1);
- await settings(page);await expect(meter).toContainText('about',{timeout:15000});await page.getByRole('button',{name:'Close settings',exact:true}).click();await flipPower(page);await settings(page);await expect(meter).toContainText('Turn POWER on');expect(await page.evaluate(()=>(window as unknown as {cpuWorkers:unknown}).cpuWorkers)).toEqual({started:2,stopped:2});expect(errors).toEqual([]);
+test('header and Settings share one engine load sampler during playback',async({page})=>{
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const counts=()=>page.evaluate(()=>(window as unknown as {cpuWorkers:{started:number;stopped:number}}).cpuWorkers);
+ const header=page.getByTestId('top-cpu-meter');
+ await expect(header).toHaveAttribute('data-status','sampling',{timeout:15000});
+ await expect(header).toHaveAccessibleName(/Engine render load, about \d+ percent/);
+ await expect(header).toHaveAttribute('aria-live','off');
+ expect(await counts()).toEqual({started:1,stopped:0});
+ await settings(page);
+ const meter=page.getByTestId('live-engine-cpu');
+ await expect(meter).toContainText('about',{timeout:15000});
+ await expect(page.getByText(/observations over/)).toBeVisible();
+ await page.getByRole('button',{name:'Copy system info',exact:true}).click();
+ const info=JSON.parse(await page.getByLabel('System info',{exact:true}).inputValue());
+ expect(info.audio.liveCpu.percent).toBeGreaterThanOrEqual(0);
+ expect(info.audio.liveCpu.percent).toBeLessThanOrEqual(100);
+ expect(info.audio.liveCpu.samples).toBeGreaterThan(100);
+ await page.getByRole('button',{name:'Close settings',exact:true}).click();
+ await expect(header).toHaveAttribute('data-status','sampling');
+ expect(await counts()).toEqual({started:1,stopped:0});
+
+ await page.evaluate(()=>{
+  Object.defineProperty(document,'hidden',{configurable:true,value:true});
+  document.dispatchEvent(new Event('visibilitychange'));
+ });
+ await expect.poll(counts).toEqual({started:1,stopped:1});
+ await expect(header).toHaveAttribute('data-status','off');
+ await page.evaluate(()=>{
+  Object.defineProperty(document,'hidden',{configurable:true,value:false});
+  document.dispatchEvent(new Event('visibilitychange'));
+ });
+ await expect(header).toHaveAttribute('data-status','sampling',{timeout:15000});
+ expect(await counts()).toEqual({started:2,stopped:1});
+
+ await flipPower(page);
+ await expect(header).toHaveAttribute('data-status','off');
+ expect(await counts()).toEqual({started:2,stopped:2});
+ await settings(page);
+ await expect(meter).toContainText('Turn POWER on');
+ expect(errors).toEqual([]);
 });
 test('MessagePort audio remains playable and live CPU is honestly unavailable',async({page})=>{
- await page.addInitScript(()=>Object.defineProperty(globalThis,'crossOriginIsolated',{value:false}));await page.reload();await flipPower(page);await settings(page);await expect(page.getByTestId('live-engine-cpu')).toContainText('Unavailable');await expect(page.getByTestId('audio-state')).toHaveText('running');
+ await page.addInitScript(()=>Object.defineProperty(globalThis,'crossOriginIsolated',{value:false}));await page.reload();await flipPower(page);
+ await expect(page.getByTestId('top-cpu-meter')).toHaveAccessibleName('Engine render load unavailable');
+ await settings(page);await expect(page.getByTestId('live-engine-cpu')).toContainText('Unavailable');await expect(page.getByTestId('audio-state')).toHaveText('running');
 });
 test('MTS relay follows changes, freezes on loss, saves snapshots and resets',async({page,baseURL})=>{
  const token=randomBytes(32).toString('base64url');
