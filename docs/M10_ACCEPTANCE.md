@@ -8,6 +8,14 @@ Record the exact commit, engine hash, browser/version, operating system, device 
 
 The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with its report at `2c27769`. Its three CI jobs pass: 146 native cases, 225 browser checks, 38 unit tests, exact native/WASM parity and a 600.512-second clock soak. The virtual output failed with 18 underruns / 0.191985 seconds. Those are starting evidence, not fresh M10 results.
 
+## Live Settings latency candidate
+
+Safari 26.4 on macOS 15.7.5 played Tar Pit without MIDI, advanced the master capture timer and opened the Cutoff guide. Safari requested site permission at WAV save, leaving installed-browser downloads and reimport unverified. The revised Settings reports the live total from both components. The installed-Safari retest shows 30.79 ms total at 48 kHz and zero observed quantum gaps before power-off. All five browser projects pass the targeted latency regression. Six portable Edge timeouts recur across both builds. [Browser evidence](measurements/m10-latency-browser.json) · [Private preview](https://natura-synth-hfmutc4eg-campus-chaos.vercel.app/).
+
+All three CI jobs pass for the latency build, including 273 browser checks and native/WASM parity. All 198 compared files match the verified artifact. The Linux engine-clock gate passes over 600.384 seconds, while its virtual output reports 119 underruns totaling 1.269 seconds. [CI summary](measurements/m10-latency-ci.json) · [Linux soak](measurements/m10-latency-ci-soak.json).
+
+Two 30-second M3 Chrome FX observations measure 5.96% and 5.54% main-thread CPU, with a 5.32% baseline between them. Each exceeds the five-percent target. All three have startup underruns and zero additional underruns in the measured windows. [FX profiles](measurements/m10-latency-fx-profile.json).
+
 ## Header CPU meter candidate
 
 The header CPU meter is deployed at `2de313399302050651b9e277d1b8c53b2d3d21c7` and shares the Settings sampler. The 45 focused checks pass across five browsers. In the matched M3 Chrome FX tests, median main-thread CPU is 4.96% before and 4.77% after with about 60 animation callbacks per second. [Preview](https://natura-synth-2q2p7f00y-campus-chaos.vercel.app/) · [measurements](measurements/m10-top-bar-profile.json) · [progress](../PROGRESS.md).
@@ -66,8 +74,8 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | The header meter build passes 45 focused checks across five local browsers. Both clock runs pass. The local headless output reports zero underruns, and the Linux virtual output reports 121. | Actual Windows/Safari and physical output. Earlier Mac, WebKit and Linux failures remain in the record. |
-| Every test in 11.2–11.4 passes in CI | All three jobs pass for the header meter build, including native, browser, parity and the owner-selected clock gate. | Reference hardware, physical output, visual and physical clock-loopback acceptance. |
+| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | Installed Safari starts playback without MIDI and shows the corrected latency. Four local browser projects pass all 13 focused checks. Portable Edge reports six startup timeouts. The current Linux virtual output reports 119 underruns. | Full Mac and Windows matrix, installed Safari export and physical output. Earlier Mac, WebKit and Linux failures remain in the record. |
+| Every test in 11.2–11.4 passes in CI | All three jobs pass for the latency build, including native, browser, parity and the owner-selected clock gate. | Reference hardware, physical output, visual and physical clock-loopback acceptance. |
 | Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage. The live integration candidate includes MTS-ESP and sampled AudioWorklet render load. | Real DAW master interoperability and signed-in hosted loopback remain open. M1 reference performance remains open. |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
 | Sequencer timing and groove approved | Native sample timing, MIDI and export checks | Explicit producer groove verdict |

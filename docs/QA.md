@@ -1,5 +1,11 @@
 # Natura Synth QA
 
+## M10 installed Safari and live Settings latency · 2026-11-14
+
+Safari 26.4 on macOS 15.7.5 runs the Tar Pit pattern without MIDI, advances master capture and opens built-in Help. The WAV save reaches Safari’s local-site download prompt. On the corrected build, Settings shows **30.79 ms total** from the same browser readings as the base and output rows, at **48 kHz**. Two readings show increasing frame counts and zero quantum gaps. Power-off leaves the total unreported. The installed-browser WAV/MIDI file check, project reimport, physical device matrix and reference performance remain open.
+
+The focused automated latency check passes in five browser projects. The local run passes **59/65** overall, with six portable Edge startup timeouts. The previous release reproduces five POWER timeouts and one Edge launch timeout across the same set of tests. [Browser evidence](measurements/m10-latency-browser.json) · [Progress and listening check](../PROGRESS.md).
+
 ## M10 FX verification without runtime changes · 2026-11-13
 
 No application change ships; runtime remains 65766d1. Temporary CSS probes did not establish a useful layer-cost reduction and were rejected. The fresh isolated FX CPU is 4.38717%; eight tabs measure **4.00240–5.13549%**, FX above five. Sustained FX UI CPU is **4.70554%**, 60.00540 RAF callbacks/s and 20.00180 scope draws/s. Source, update rates and visual/sound behavior are unchanged.

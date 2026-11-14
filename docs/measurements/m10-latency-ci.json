@@ -1,0 +1,65 @@
+{
+  "sourceCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+  "runId": 43615419468,
+  "attempt": 1,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "soak",
+      "id": 132509283329,
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "id": 132509283537,
+      "conclusion": "success"
+    },
+    {
+      "name": "native",
+      "id": 132509283657,
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "cases": 156,
+    "seconds": 549.49,
+    "relayTests": 3
+  },
+  "verify": {
+    "browserCases": 273,
+    "browserMinutes": 25,
+    "unitTests": 38,
+    "matchedReleaseFiles": 198,
+    "artifactId": 14123350740
+  },
+  "soak": {
+    "seconds": 600.384,
+    "renderBlocks": 225144,
+    "clockMisses": 0,
+    "clockGatePassed": true,
+    "outputUnderruns": 119,
+    "outputUnderrunSeconds": 1.26925,
+    "outputDiagnosticPassed": false,
+    "artifactId": 14122108336
+  },
+  "artifacts": [
+    {
+      "name": "panel-results",
+      "id": 14123350740,
+      "bytes": 110753728,
+      "digest": "sha256:317648e2b735d5586cc0dd83f338a35594af29d6e5ae8b51f078c2936acdb290"
+    },
+    {
+      "name": "panel-soak-results",
+      "id": 14122108336,
+      "bytes": 4776,
+      "digest": "sha256:583e44ecc6b3ea8c3f6c74245f9de673799c4acd42aa89ef8396921f64cf2a12"
+    },
+    {
+      "name": "panel-native-results",
+      "id": 14121799376,
+      "bytes": 17319,
+      "digest": "sha256:ef4219dbfc4caf7ddc5b5dabbbcfba8cc5da943cf2d5a6834ae99ee8b5ec94a5"
+    }
+  ]
+}

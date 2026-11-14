@@ -1,0 +1,261 @@
+{
+  "sourceCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+  "baselineCommit": "2de313399302050651b9e277d1b8c53b2d3d21c7",
+  "installedSafari": {
+    "version": "26.4 (20624.1.16.18.2)",
+    "macOS": "15.7.5 (24G624)",
+    "host": "Apple M3",
+    "baseline": {
+      "sampleRate": 44100,
+      "startupSummaryMs": 276.1,
+      "baseLatencyMsDisplayed": 2.9,
+      "outputLatencyMsDisplayed": 28.13,
+      "pitchSource": "MIDI disconnected",
+      "pattern": "Tar Pit",
+      "recordingTimerShown": "0:02",
+      "wavDownload": "Browser site-download permission prompt, canceled",
+      "help": "filter.cutoff search returned and opened the User Manual entry",
+      "offlineReady": true
+    },
+    "candidate": {
+      "sampleRate": 48000,
+      "baseLatencyMsDisplayed": 2.67,
+      "outputLatencyMsDisplayed": 28.13,
+      "totalLatencyMsDisplayed": 30.79,
+      "framesObserved": [
+        314368,
+        671744
+      ],
+      "observedQuantumGaps": 0,
+      "transport": "SharedArrayBuffer",
+      "powerOffState": "suspended",
+      "powerOffTotal": "Not reported",
+      "offlineReady": true
+    },
+    "scope": "Local installed-browser checks. Display values are independently rounded from browser readings. Device rate differed between sessions. Physical audibility, underrun soak, signed-in Vercel use and installed-browser exports remain unverified."
+  },
+  "baselineRegression": {
+    "project": "webkit",
+    "simulatedStartupMs": 276,
+    "simulatedUpdatedOutputMs": 28,
+    "expectedCurrentTotalMs": 31,
+    "result": "Updated output was visible beside the stale 276.0 ms startup summary."
+  },
+  "candidateBrowserRun": {
+    "stats": {
+      "startTime": "2026-11-14T16:23:45.992Z",
+      "duration": 753175.836,
+      "expected": 59,
+      "skipped": 0,
+      "unexpected": 6,
+      "flaky": 0
+    },
+    "projects": {
+      "chromium": {
+        "expected": 13
+      },
+      "firefox": {
+        "expected": 13
+      },
+      "webkit": {
+        "expected": 13
+      },
+      "chrome": {
+        "expected": 13
+      },
+      "edge-portable": {
+        "expected": 7,
+        "unexpected": 6
+      }
+    },
+    "latencyRegressionPassed": [
+      "chromium",
+      "firefox",
+      "webkit",
+      "chrome",
+      "edge-portable"
+    ],
+    "failures": [
+      {
+        "project": "edge-portable",
+        "title": "audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact",
+        "errors": [
+          "Test timeout of 30000ms exceeded.",
+          "Error: expect(locator).toHaveAttribute(expected) failed"
+        ]
+      },
+      {
+        "project": "edge-portable",
+        "title": "a new offline release waits for every playing window to close",
+        "errors": [
+          "Error: expect(locator).toHaveAttribute(expected) failed"
+        ]
+      },
+      {
+        "project": "edge-portable",
+        "title": "help focus preserves held MIDI and releases computer keys inside the frame",
+        "errors": [
+          "Error: expect(locator).toHaveAttribute(expected) failed"
+        ]
+      },
+      {
+        "project": "edge-portable",
+        "title": "header and Settings share one engine load sampler during playback",
+        "errors": [
+          "Error: expect(locator).toHaveAttribute(expected) failed"
+        ]
+      },
+      {
+        "project": "edge-portable",
+        "title": "MessagePort audio remains playable and live CPU is honestly unavailable",
+        "errors": [
+          "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.",
+          "Error: expect(locator).toHaveAttribute(expected) failed"
+        ]
+      },
+      {
+        "project": "edge-portable",
+        "title": "MTS relay follows changes, freezes on loss, saves snapshots and resets",
+        "errors": [
+          "Error: expect(locator).toHaveAttribute(expected) failed"
+        ]
+      }
+    ]
+  },
+  "edgeRepeats": {
+    "version": "157.0.4341.42",
+    "baseline": {
+      "stats": {
+        "startTime": "2026-11-14T16:36:54.063Z",
+        "duration": 1099952.6360000002,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 6,
+        "flaky": 0
+      },
+      "projects": {
+        "edge-portable": {
+          "unexpected": 6
+        }
+      },
+      "latencyRegressionPassed": [],
+      "failures": [
+        {
+          "project": "edge-portable",
+          "title": "audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact",
+          "errors": [
+            "TimeoutError: browserType.launch: Timeout 180000ms exceeded."
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "a new offline release waits for every playing window to close",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "help focus preserves held MIDI and releases computer keys inside the frame",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "header and Settings share one engine load sampler during playback",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "MessagePort audio remains playable and live CPU is honestly unavailable",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed",
+            "Tearing down \"context\" exceeded the test timeout of 30000ms.",
+            "Error: browserContext.close: Test ended."
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "MTS relay follows changes, freezes on loss, saves snapshots and resets",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "stats": {
+        "startTime": "2026-11-14T16:55:14.377Z",
+        "duration": 2335891.7309999997,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 6,
+        "flaky": 0
+      },
+      "projects": {
+        "edge-portable": {
+          "unexpected": 6
+        }
+      },
+      "latencyRegressionPassed": [],
+      "failures": [
+        {
+          "project": "edge-portable",
+          "title": "audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact",
+          "errors": [
+            "Test timeout of 30000ms exceeded.",
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "a new offline release waits for every playing window to close",
+          "errors": [
+            "Test timeout of 90000ms exceeded.",
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "help focus preserves held MIDI and releases computer keys inside the frame",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "header and Settings share one engine load sampler during playback",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "MessagePort audio remains playable and live CPU is honestly unavailable",
+          "errors": [
+            "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.",
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "project": "edge-portable",
+          "title": "MTS relay follows changes, freezes on loss, saves snapshots and resets",
+          "errors": [
+            "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.",
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        }
+      ]
+    }
+  },
+  "preview": {
+    "url": "https://natura-synth-hfmutc4eg-campus-chaos.vercel.app/",
+    "deploymentId": "dpl_DPfuvzZeh3uE4tkdLm68TRzt3Fuq",
+    "state": "READY",
+    "anonymousStatus": 302,
+    "signedInPlaybackVerified": false
+  }
+}
