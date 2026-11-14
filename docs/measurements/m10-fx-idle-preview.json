@@ -1,0 +1,20 @@
+{
+  "applicationSource": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "deployment": {
+    "id": "dpl_B9proN7ZRJNM8NMBcueptmECotVA",
+    "url": "natura-synth-piber6aeo-campus-chaos.vercel.app",
+    "readyState": "READY",
+    "target": "preview",
+    "createdAt": 1794616093829
+  },
+  "sameImmutableDeploymentAs": "m10-transport-preview.json",
+  "anonymousHttpStatus": 302,
+  "anonymousRedirect": {
+    "host": "vercel.com",
+    "path": "/sso-api",
+    "queryNotRetained": true
+  },
+  "hostedUiVerified": false,
+  "freshSignedInBrowserCheck": false,
+  "access": "Existing private preview retained. Normal sign-in is required; no bypass, saved authentication, cookie/profile extraction or access-setting change. Prior unsigned-in browser observation is in m10-transport-preview.json. Authenticated hosted UI/matrix/asset bytes remain open."
+}

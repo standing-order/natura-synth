@@ -1,0 +1,70 @@
+{
+  "browser": "157.0.8103.78",
+  "applicationSource": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "method": "Diagnostic CSS application check after accepted profiling; all probes are temporary, actual app unchanged. This is not a CPU observation or design acceptance.",
+  "results": [
+    {
+      "name": "before",
+      "css": "",
+      "data": {
+        "hiddenDots": 82,
+        "hiddenDotsDisplayNone": 0,
+        "emptyRanges": 45,
+        "emptyRangesDisplayNone": 0,
+        "activeDots": 3,
+        "drawnActiveDots": 3,
+        "controlContainments": [
+          "size layout",
+          "strict"
+        ]
+      }
+    },
+    {
+      "name": "dots",
+      "css": ".mod-live[visibility=\"hidden\"] {display:none;}",
+      "data": {
+        "hiddenDots": 82,
+        "hiddenDotsDisplayNone": 82,
+        "emptyRanges": 45,
+        "emptyRangesDisplayNone": 0,
+        "activeDots": 3,
+        "drawnActiveDots": 3,
+        "controlContainments": [
+          "size layout",
+          "strict"
+        ]
+      }
+    },
+    {
+      "name": "empty",
+      "css": ".mod-live[visibility=\"hidden\"],.knob-overlay:has(.mod-range[d=\"\"]) {display:none;}",
+      "data": {
+        "hiddenDots": 82,
+        "hiddenDotsDisplayNone": 82,
+        "emptyRanges": 45,
+        "emptyRangesDisplayNone": 45,
+        "activeDots": 3,
+        "drawnActiveDots": 3,
+        "controlContainments": [
+          "size layout",
+          "strict"
+        ]
+      }
+    },
+    {
+      "name": "controls",
+      "css": ".knob-control,.rotary-select,.knob-overlay {contain:size;}",
+      "data": {
+        "hiddenDots": 82,
+        "hiddenDotsDisplayNone": 0,
+        "emptyRanges": 45,
+        "emptyRangesDisplayNone": 0,
+        "activeDots": 3,
+        "drawnActiveDots": 3,
+        "controlContainments": [
+          "size"
+        ]
+      }
+    }
+  ]
+}

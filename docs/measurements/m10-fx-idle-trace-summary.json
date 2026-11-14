@@ -1,0 +1,146 @@
+{
+  "applicationSource": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "method": "Twelve-second FX diagnostic traces after ten warm-up seconds; main renderer pid/tid filtered. Tracing adds overhead, event durations overlap and are not additive CPU. Temporary CSS application verified separately; no probe ships. No consistent reduction established; leave runtime unchanged. Raw traces/DOM snapshots remain ignored local evidence.",
+  "traces": [
+    {
+      "variant": "before",
+      "injectedCss": null,
+      "traceSha256": "84691b964821bfe1dc52b734226fadce26636eeb4b9fa5fcbe07e2780e3320ae",
+      "mainThreadEvents": {
+        "FunctionCall": {
+          "count": 1940,
+          "milliseconds": 114.33100000000032
+        },
+        "PrePaint": {
+          "count": 824,
+          "milliseconds": 33.770000000000024
+        },
+        "Layerize": {
+          "count": 723,
+          "milliseconds": 176.60800000000071
+        },
+        "UpdateLayoutTree": {
+          "count": 354,
+          "milliseconds": 51.32300000000001
+        },
+        "Paint": {
+          "count": 1128,
+          "milliseconds": 54.764000000000145
+        },
+        "Layout": {
+          "count": 101,
+          "milliseconds": 12.301000000000004
+        }
+      },
+      "layoutRoots": {
+        "OUTPUT": 101
+      },
+      "diagnosticUiPercent": 5.303649002190432
+    },
+    {
+      "variant": "dots",
+      "injectedCss": ".mod-live[visibility=\"hidden\"] {display:none;}",
+      "traceSha256": "9b25d6acb12313853f695a88996b24b49c78ffe4aba57c7645ec9100e3e74d7c",
+      "mainThreadEvents": {
+        "FunctionCall": {
+          "count": 1934,
+          "milliseconds": 117.52800000000036
+        },
+        "PrePaint": {
+          "count": 822,
+          "milliseconds": 35.48399999999997
+        },
+        "Layerize": {
+          "count": 721,
+          "milliseconds": 182.42400000000072
+        },
+        "UpdateLayoutTree": {
+          "count": 361,
+          "milliseconds": 51.96300000000002
+        },
+        "Paint": {
+          "count": 1125,
+          "milliseconds": 53.632000000000154
+        },
+        "Layout": {
+          "count": 101,
+          "milliseconds": 11.333000000000006
+        }
+      },
+      "layoutRoots": {
+        "OUTPUT": 101
+      },
+      "diagnosticUiPercent": 5.480786147554104
+    },
+    {
+      "variant": "empty",
+      "injectedCss": ".mod-live[visibility=\"hidden\"],.knob-overlay:has(.mod-range[d=\"\"]) {display:none;}",
+      "traceSha256": "2c3ee23fae109cfbda757112f900ddbe4955c623568361d6e01473fb7a9082ae",
+      "mainThreadEvents": {
+        "FunctionCall": {
+          "count": 1938,
+          "milliseconds": 105.49400000000011
+        },
+        "UpdateLayoutTree": {
+          "count": 356,
+          "milliseconds": 48.68700000000004
+        },
+        "PrePaint": {
+          "count": 823,
+          "milliseconds": 32.47500000000002
+        },
+        "Layerize": {
+          "count": 722,
+          "milliseconds": 171.98400000000072
+        },
+        "Paint": {
+          "count": 1127,
+          "milliseconds": 54.016000000000076
+        },
+        "Layout": {
+          "count": 101,
+          "milliseconds": 12.190000000000003
+        }
+      },
+      "layoutRoots": {
+        "OUTPUT": 101
+      },
+      "diagnosticUiPercent": 5.038504055697443
+    },
+    {
+      "variant": "controls",
+      "injectedCss": ".knob-control,.rotary-select,.knob-overlay {contain:size;}",
+      "traceSha256": "561f04a3360442b29661fb97d3eeb37597e5da3d1ce8317f63861ec238ddf93f",
+      "mainThreadEvents": {
+        "FunctionCall": {
+          "count": 1934,
+          "milliseconds": 109.02900000000042
+        },
+        "PrePaint": {
+          "count": 822,
+          "milliseconds": 32.30600000000003
+        },
+        "Layerize": {
+          "count": 721,
+          "milliseconds": 179.09400000000062
+        },
+        "UpdateLayoutTree": {
+          "count": 356,
+          "milliseconds": 49.41700000000004
+        },
+        "Paint": {
+          "count": 1120,
+          "milliseconds": 53.4060000000002
+        },
+        "Layout": {
+          "count": 101,
+          "milliseconds": 12.616000000000003
+        }
+      },
+      "layoutRoots": {
+        "OUTPUT": 101
+      },
+      "diagnosticUiPercent": 5.135780023098494
+    }
+  ]
+}

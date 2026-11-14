@@ -1,0 +1,27 @@
+{
+  "recordedAtUtc": "2026-11-14T02:19:32.673573+00:00",
+  "applicationSource": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+  "measurementRepositoryHead": "691f612fc1e084916a1ec3b805388927762204eb",
+  "trackedRuntimeChangesSinceApplicationSource": [],
+  "workingRuntimeChanges": [],
+  "nativeRendererSha256": "8961c338ccc2cda8a4871f0e4f4b135542ec14d86d0a7d7ca49659c28c0ab0a1",
+  "nativeM3MeasurementsReused": {
+    "monoPercent": 2.38177,
+    "fullFxPercent": 20.9483,
+    "evidence": "m10-tuning-native.json"
+  },
+  "runtimeUnchanged": true,
+  "ciEvidenceReused": {
+    "runId": 43534393397,
+    "runAttempt": 1,
+    "applicationSource": "65766d1b4b0e7d29f4266594ff00251c280116fa",
+    "nativeCases": 153,
+    "nativeSeconds": 844.46,
+    "browserCases": 261,
+    "browserMinutesDisplay": "27.4m",
+    "unitTests": 38,
+    "freshCiRun": false
+  },
+  "packageComparison": "m10-fx-idle-build-parity.json",
+  "previousIdentity": "m10-transport-identity.json"
+}
