@@ -64,7 +64,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $manifest = Get-Content web/dist/offline-manifest.json -Raw | ConvertFrom-Json
           if ($manifest.version -ne '3ebf9774f86f93073fae') { throw 'Windows package does not match the local Help candidate.' }
-      - name: Trace worker activation and compare verification timing
+      - name: Compare script dispatch with a static cache route
         run: node tools/windows-offline-diagnostic.mjs
       - uses: actions/upload-artifact@v4
         if: always()

@@ -10,12 +10,11 @@ const mime = {
 };
 const worker = await readFile('web/dist/sw.js', 'utf8');
 const root = resolve('web/dist');
-const modes = ['original', 'skip-second-settings', 'cache-key-verification', 'disable-worker-termination'];
-const repeats = Number(process.env.DIAGNOSTIC_REPEATS ?? 4);
+const modes = ['original', 'static-root', 'static-root-offline'];
+const repeats = Number(process.env.DIAGNOSTIC_REPEATS ?? 6);
 const channel = process.env.DIAGNOSTIC_CHANNEL ?? 'chrome';
 const launch = {channel,args:['--mute-audio']};
 const browser = await chromium.launch(launch);
-const alternate = await chromium.launch({...launch,args:[...launch.args,'--disable-features=ServiceWorkerTerminationOnNoControllee']});
 const tracer = await browser.newBrowserCDPSession();
 await mkdir('test-results',{recursive:true});
 async function traceReopen(report) {
@@ -32,7 +31,7 @@ async function traceReopen(report) {
   } finally {
     await tracer.send('IO.close',{handle:stream});
   }
-  if (!report.reopened) await writeFile(`test-results/${channel}-reopen-${report.trial}.json`,Buffer.concat(chunks));
+  if (!report.reopened) await writeFile(`test-results/${channel}-${report.mode}-reopen-${report.trial}.json`,Buffer.concat(chunks));
 }
 try {
   for (let trial = 0; trial < repeats; trial++) for (const mode of modes) {
@@ -53,15 +52,15 @@ try {
         let bytes = await readFile(resolve(root, '.' + file));
         if (file === '/sw.js') {
           let source = worker.replace(/natura-offline-/, 'natura-offline-test'+revision+'-');
-          if (mode === 'cache-key-verification') {
-            const prior = 'let ready=true,bytes=0;';
-            if (!source.includes(prior)) throw new Error('Missing verify handler');
-            source = source.replace(prior, `let ready=true,bytes=0;
-              if(event.data.type==='VERIFY_OFFLINE') {
-                const available = new Set((await cache.keys()).map(request=>new URL(request.url).pathname));
-                for(const entry of manifest.entries){if(!available.has(entry.url)){ready=false;break;}bytes+=entry.bytes;}
-                event.ports[0].postMessage({ready,bytes,version:manifest.version});return;
-              }`);
+          if (mode.startsWith('static-root')) {
+            const installEnd = "  }catch(error){await caches.delete(name);throw error;}";
+            if (!source.includes(installEnd)) throw new Error('Missing install handler');
+            source = source.replace(installEnd, `    await cache.put('/', await cache.match('/index.html'));
+${installEnd}`).replace("self.addEventListener('install',event=>event.waitUntil", `self.addEventListener('install',event=>{
+  if(typeof event.addRoutes!=='function') throw Error('Static routes are unavailable');
+  event.waitUntil(event.addRoutes({condition:{urlPattern:new URLPattern({baseURL:self.location.origin,pathname:'/',search:''}),requestMethod:'GET',requestMode:'navigate'},source:{cacheName:name}}));
+});
+self.addEventListener('install',event=>event.waitUntil`);
           }
           bytes = Buffer.from(source);
         }
@@ -73,8 +72,7 @@ try {
     await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
     const origin = 'http://127.0.0.1:'+server.address().port;
     const viewport = {width:1280,height:800};
-    const sourceBrowser = mode === 'disable-worker-termination' ? alternate : browser;
-    const context = await sourceBrowser.newContext({viewport});
+    const context = await browser.newContext({viewport});
     const settings = page => page.getByRole('button',{name:'Settings',exact:true});
     const close = page => page.getByRole('button',{name:'Close settings',exact:true});
     const power = page => page.getByRole('switch',{name:'POWER',exact:true});
@@ -92,18 +90,17 @@ try {
       revision++;
       await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
       await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting);
-      if (mode !== 'skip-second-settings') {
-        await settings(page).click();
-        await page.getByText(/An update is ready/).waitFor();
-        await close(page).click();
-      }
+      await settings(page).click();
+      await page.getByText(/An update is ready/).waitFor();
+      await close(page).click();
       record('worker','waiting');
       await power(page).click();
       await page.waitForFunction(()=>document.querySelector('[aria-label=POWER]')?.getAttribute('aria-checked')==='false');
-      if (mode === 'original') {
+      if (trial === 0) {
         await tracer.send('Tracing.start',{categories:'ServiceWorker,loading,navigation',options:'record-continuously',transferMode:'ReturnAsStream'});
         tracing = true;
       }
+      if (mode === 'static-root-offline') await context.setOffline(true);
       await page.close();
       record('client','closed');
       const reopened = await context.newPage();
@@ -118,6 +115,10 @@ try {
       report.reopened = true;
       await settings(reopened).click({timeout:5000});
       await ready(reopened);
+      report.navigationSource = await reopened.evaluate(() => {
+        const navigation = performance.getEntriesByType('navigation')[0];
+        return {matched:navigation.matchedSourceType ?? null,actual:navigation.actualSourceType ?? null,delivery:navigation.deliveryType ?? null};
+      });
       const state = () => reopened.evaluate(async()=>{
         const registration = await navigator.serviceWorker.getRegistration();
         return {caches:await caches.keys(), active:registration?.active?.state ?? null, waiting:registration?.waiting?.state ?? null};
@@ -138,5 +139,4 @@ try {
   }
 } finally {
   await browser.close();
-  await alternate.close();
 }
