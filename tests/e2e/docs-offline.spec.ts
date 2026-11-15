@@ -4,6 +4,25 @@ import {preparePanel,flipPower,settings,closeOverlays,deck,editor} from './panel
 import {parameters} from '../../web/src/generated/parameters';
 test.beforeEach(async({page})=>{await preparePanel(page);});
 
+test('Help accepts a guide choice as soon as its data is ready', async ({page}) => {
+  let releaseGuides!: () => void;
+  const guideDelay = new Promise<void>(resolve => { releaseGuides = resolve; });
+  await page.route('**/help/documents.json', async route => {
+    await guideDelay;
+    await route.continue();
+  });
+  await page.goto('/help/', {waitUntil: 'commit'});
+  const chooser = page.getByRole('combobox', {name: 'Guide', exact: true});
+  try {
+    await expect(chooser).toBeDisabled();
+    await expect(page.getByRole('searchbox')).toBeDisabled();
+  } finally {
+    releaseGuides();
+  }
+  await chooser.selectOption('user-manual');
+  await expect(page.getByRole('heading', {name: 'User Manual', exact: true})).toBeVisible();
+});
+
 test('help searches every generated parameter and serves seven real PDFs without opening audio',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/');await page.getByRole('button',{name:'Help',exact:true}).click();
  const help=page.frameLocator('iframe[title="Natura user guides"]');await expect(help.getByRole('heading',{name:'Quick Start',exact:true})).toBeVisible();

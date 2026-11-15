@@ -2,6 +2,10 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## M10 Help loading fix · 2026-11-15
+
+- Wait for the guide data before enabling the guide picker and search. You can close Help while it loads. If loading fails, Help tells you how to retry.
+
 ## M10 FX verification · 2026-11-13
 
 - Keep application 65766d1 unchanged after three CSS probes fail to establish useful layer-cost reductions; no sound or design change.

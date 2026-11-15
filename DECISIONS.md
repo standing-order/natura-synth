@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## 2026-11-15 · Help loading
+
+The Windows Edge selection trace completes 71 ms before the guide data arrives. Disable the guide picker and search in the initial HTML and enable them after the data and handlers are ready. Set up the Help frame’s keyboard and focus handlers at startup so it can close and relay key releases during loading. Keep the direct PDF link available and show a retry instruction if guide data fails.
+
 ## 2026-11-15 · Windows browser review
 
 Use GitHub’s Windows Server 2025 runner to exercise the byte-verified latency release on installed Chrome, installed Edge and Playwright Firefox. Keep the existing engine-clock pass criterion and retain the browser’s output counters when available. Windows Server results cover browser behavior in a VM. The desktop Windows and physical output checks remain open. The review uses the existing Playwright dependency, the runner’s built-in GitHub CLI and current repository Actions.
