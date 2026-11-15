@@ -36,8 +36,14 @@ for (const [trial, pauseMs] of scopes.entries()) {
   const profile = await mkdtemp(join(tmpdir(), 'natura-reopen-'));
   const report = {channel, headless, trial, pauseMs};
   let context;
+  let browser;
   try {
-    context = await chromium.launchPersistentContext(profile, launch);
+    if (headless) {
+      browser = await chromium.launch({headless,args:launch.args});
+      context = await browser.newContext({viewport:launch.viewport});
+    } else {
+      context = await chromium.launchPersistentContext(profile, launch);
+    }
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
     report.browser = (await cdp.send('Browser.getVersion')).product;
@@ -47,11 +53,20 @@ for (const [trial, pauseMs] of scopes.entries()) {
     await page.getByRole('button',{name:'Settings',exact:true}).click();
     await page.getByTestId('offline-status').filter({hasText:'Ready offline'}).waitFor({timeout:60000});
     await page.getByRole('button',{name:'Close settings',exact:true}).click();
+    const power = page.getByRole('switch',{name:'POWER',exact:true});
+    await power.click();
+    await page.waitForFunction(() => document.querySelector('[aria-label=POWER]')?.getAttribute('aria-checked') === 'true');
     revision++;
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update().then(() => true));
     await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting);
     await page.getByRole('button',{name:'Settings',exact:true}).click();
     await page.getByText(/An update is ready/).waitFor();
+    const audioState = page.getByTestId('audio-state');
+    report.audioBeforeClose = await audioState.textContent();
+    if (report.audioBeforeClose !== 'running') throw new Error('Audio worklet did not stay running while the update waited');
+    await page.getByRole('button',{name:'Close settings',exact:true}).click();
+    await power.click();
+    await page.waitForFunction(() => document.querySelector('[aria-label=POWER]')?.getAttribute('aria-checked') === 'false');
     await page.close();
     const closedAt = Date.now();
     if (pauseMs) await new Promise(resolve => setTimeout(resolve, pauseMs));
@@ -70,6 +85,7 @@ for (const [trial, pauseMs] of scopes.entries()) {
   } finally {
     console.log(JSON.stringify(report));
     await context?.close();
+    await browser?.close();
     await rm(profile, {recursive:true,force:true,maxRetries:3});
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
