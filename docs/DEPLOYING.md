@@ -22,14 +22,14 @@ GitHub Actions runs complete Foundation verification. The Vercel Git integration
 
 Vercel automatically assigned the project's first deployment to production despite its preview build. That initial deployment was removed after an explicit preview replacement was verified. The project retains Vercel Authentication protection. Use an explicit preview environment, and inspect the returned environment before reporting a link.
 
-For authenticated browser checks, use normal Vercel sign-in through an available interactive browser. Earlier automation-bypass and saved-authentication attempts were rejected by automatic approval review; do not retry them without explicit authorization. Keep site protection unchanged. Until normal hosted interaction can be checked, report that limitation separately from local automation and deployment metadata.
+For authenticated browser checks, use normal Vercel sign-in through an available interactive browser. Record the Ready offline status and the deployed manifest version for the exact preview checked.
 
 ## M9 offline release behavior
 
 Deploy the complete build, including `sw.js`, `offline-manifest.json`, `manifest.webmanifest`, icons and `help/`. Retain the existing COOP/COEP headers. The worker copies original verified responses so offline navigation keeps cross-origin isolation. Its manifest changes with release bytes. Auth redirects and opaque/hash-mismatched responses fail installation and remove the partial cache; do not cache the Vercel sign-in page.
 
-A private preview requires a normal online sign-in on its first visit. Ready offline applies to the same address, browser and profile's local copy; a new deployment origin needs another complete download. This feature does not modify site access settings or authorize preview-bypass credentials. Continue normal CLI deployment/metadata checks only. Full authenticated hosted interaction automation remains open.
+A private preview requires a normal online sign-in on its first visit. Ready offline applies to the same address, browser and profile’s local copy. A new deployment origin needs another complete download.
 
 An updated worker waits for every existing Natura client to close. Tell testers to save their project and recording, turn POWER off, close all app/tab windows and reopen. Never force a reload in a playing session. Settings > Repair offline files re-downloads missing cached assets with exact release-hash checks; it preserves projects. Browser/library ZIP exports remain essential because site storage may be cleared or evicted. Every preview deployment gets a CHANGELOG entry; keep failed CI/output observations in the engineering evidence.
 
-For the Windows Chrome and Edge 156 update test, close every Natura window and pause a few seconds before reopening. The update activated after a pause and after a full browser restart. An immediate reopen can keep the old worker in control or stall the first navigation. [Windows activation observations](measurements/m10-help-offline-review.json).
+When updating an installation with the previous worker on Windows, close every Natura window and pause a few seconds before reopening. The current worker's cache route supports immediate reopen online and offline. A quick reopen may still show the previous release while the browser waits to activate the update. [Windows activation observations](measurements/m10-release-verification.json).

@@ -1,0 +1,560 @@
+{
+  "sourceCommit": "f6482f4a523ef654627a7856c41f5893a710ebdb",
+  "offlineVersion": "3ebf9774f86f93073fae",
+  "recheckedLocalReleaseFiles": 198,
+  "signedInPreview": {
+    "url": "https://natura-synth-d0yupn6vu-campus-chaos.vercel.app/",
+    "deploymentId": "dpl_7j2q35rwBXA66aGh3qgBpoUf3LP6",
+    "browser": "Chrome 157.0.8103.78",
+    "session": "Normal signed-in browser session",
+    "crossOriginIsolation": "Active",
+    "offlineStatus": "Ready offline",
+    "selectedHelpGuide": "User Manual",
+    "silentBenchmark": {
+      "completed": true,
+      "sampleRate": 48000,
+      "quality": "High 4x",
+      "secondsPerFixture": 2,
+      "trials": 1
+    }
+  },
+  "installedSafari": {
+    "browser": "Safari 26.4",
+    "macOS": "15.7.5",
+    "host": "Apple M3",
+    "build": "Verified local and exact CI package",
+    "factoryProject": "Tar Pit with its demo pattern",
+    "firstImport": "File identity was unconfirmed in the picker. App reported invalid JSON.",
+    "confirmedImport": "Selecting the exported project explicitly restored Tar Pit on the original build.",
+    "confirmedReExport": {
+      "identical": true,
+      "bytes": 194301,
+      "patterns": 16,
+      "sha256": "4ddee37c339ab0cda2c0649061ba109f11a1be815bb8f98395a75b753d049c29"
+    },
+    "offlineWav": {
+      "bytes": 2500652,
+      "channels": 2,
+      "sampleRate": 48000,
+      "bitsPerSample": 24,
+      "frames": 416768,
+      "nonzeroPcm": true,
+      "sha256": "0c2fb49a37c1c71db6ff107fcb7de5e6528d48f90dcabffca4a4e5adcd800a84"
+    },
+    "midi": {
+      "bytes": 120,
+      "validHeader": true,
+      "sha256": "fa50762e5068d3b269f526ecea0dedddf38a6d73caabadb57a5ac88f9941356c"
+    },
+    "transportStayedStopped": true
+  },
+  "windowsReopenComparison": {
+    "runId": 43747267112,
+    "chromeJobId": 132913216093,
+    "edgeJobId": 132913216332,
+    "os": "Windows Server 2025",
+    "results": [
+      {
+        "browser": "156.0.8078.80",
+        "groups": {
+          "original": {
+            "trials": 6,
+            "loaded": 2,
+            "timedOutBeforeCommit": 4,
+            "newWorkerOnly": 1
+          },
+          "no-audio": {
+            "trials": 6,
+            "loaded": 5,
+            "timedOutBeforeCommit": 1,
+            "newWorkerOnly": 0
+          },
+          "no-claim": {
+            "trials": 6,
+            "loaded": 0,
+            "timedOutBeforeCommit": 6,
+            "newWorkerOnly": 0
+          },
+          "no-activation-work": {
+            "trials": 6,
+            "loaded": 4,
+            "timedOutBeforeCommit": 2,
+            "newWorkerOnly": 0
+          }
+        }
+      },
+      {
+        "browser": "156.0.4314.58",
+        "groups": {
+          "original": {
+            "trials": 6,
+            "loaded": 4,
+            "timedOutBeforeCommit": 2,
+            "newWorkerOnly": 3
+          },
+          "no-audio": {
+            "trials": 6,
+            "loaded": 2,
+            "timedOutBeforeCommit": 4,
+            "newWorkerOnly": 1
+          },
+          "no-claim": {
+            "trials": 6,
+            "loaded": 4,
+            "timedOutBeforeCommit": 2,
+            "newWorkerOnly": 3
+          },
+          "no-activation-work": {
+            "trials": 6,
+            "loaded": 2,
+            "timedOutBeforeCommit": 4,
+            "newWorkerOnly": 0
+          }
+        }
+      }
+    ]
+  },
+  "windowsWorkerTraces": {
+    "runId": 43748204982,
+    "browserJobs": {
+      "chrome": 132916098407,
+      "edge": 132916098141
+    },
+    "observations": {
+      "chrome": {
+        "artifactId": 14175695801,
+        "archiveSha256": "33b8161271a0d1dd479322a7f9bcee3a8824c74c6af003173adebc161f919de5",
+        "cases": [
+          {
+            "trace": "chrome-reopen-0.json",
+            "stopRelativeToFetchDispatchMs": 0.485,
+            "abortAfterDispatchMs": 36.087
+          },
+          {
+            "trace": "chrome-reopen-1.json",
+            "stopRelativeToFetchDispatchMs": 1.459,
+            "abortAfterDispatchMs": 36.854
+          },
+          {
+            "trace": "chrome-reopen-3.json",
+            "stopRelativeToFetchDispatchMs": 0.175,
+            "abortAfterDispatchMs": 36.761
+          }
+        ]
+      },
+      "edge": {
+        "artifactId": 14174904830,
+        "archiveSha256": "f6c90d8d703fd6e271531eb648b43df3835d85636e6ef8c680f170b82b20c42f",
+        "cases": [
+          {
+            "trace": "msedge-reopen-0.json",
+            "stopRelativeToFetchDispatchMs": -0.204,
+            "abortAfterDispatchMs": 42.791
+          },
+          {
+            "trace": "msedge-reopen-1.json",
+            "stopRelativeToFetchDispatchMs": 0.537,
+            "abortAfterDispatchMs": 43.894
+          },
+          {
+            "trace": "msedge-reopen-2.json",
+            "stopRelativeToFetchDispatchMs": 0.871,
+            "abortAfterDispatchMs": 51.136
+          },
+          {
+            "trace": "msedge-reopen-3.json",
+            "stopRelativeToFetchDispatchMs": 0.088,
+            "abortAfterDispatchMs": 45.499
+          }
+        ]
+      }
+    },
+    "navigationCommitTimeoutMs": 12000,
+    "interpretation": "In the seven failed navigations, the browser dispatched or was about to dispatch the main request when it began stopping the outgoing service worker. The request aborted before a document response or navigation commit."
+  },
+  "desktopBaseline": {
+    "runId": 43748969952,
+    "headfulChromeAndEdge": "12/12 immediate windows reopened, with the old release active. All four paused windows opened the new release.",
+    "headlessChromium158": "6/6 immediate and 2/2 delayed windows loaded the new release."
+  },
+  "poweredBaseline": {
+    "runId": 43749386086,
+    "results": [
+      {
+        "jobId": 132919712039,
+        "browser": "Chrome/156.0.8078.80",
+        "headless": false,
+        "engineRunningBeforePowerOff": true,
+        "immediate": {
+          "trials": 6,
+          "passed": 6,
+          "pendingUpdates": 6,
+          "activatedNewCacheOnly": 0
+        },
+        "paused": {
+          "trials": 2,
+          "passed": 2,
+          "pendingUpdates": 0,
+          "activatedNewCacheOnly": 2
+        }
+      },
+      {
+        "jobId": 132919712225,
+        "browser": "HeadlessChrome/158.0.8127.18",
+        "headless": true,
+        "engineRunningBeforePowerOff": true,
+        "immediate": {
+          "trials": 6,
+          "passed": 6,
+          "pendingUpdates": 0,
+          "activatedNewCacheOnly": 6
+        },
+        "paused": {
+          "trials": 2,
+          "passed": 2,
+          "pendingUpdates": 0,
+          "activatedNewCacheOnly": 2
+        }
+      },
+      {
+        "jobId": 132919712272,
+        "browser": "Edg/156.0.4314.58",
+        "headless": false,
+        "engineRunningBeforePowerOff": true,
+        "immediate": {
+          "trials": 6,
+          "passed": 6,
+          "pendingUpdates": 6,
+          "activatedNewCacheOnly": 0
+        },
+        "paused": {
+          "trials": 2,
+          "passed": 2,
+          "pendingUpdates": 0,
+          "activatedNewCacheOnly": 2
+        }
+      }
+    ]
+  },
+  "routeExperiment": {
+    "runId": 43749085213,
+    "results": [
+      {
+        "channel": "chrome",
+        "browser": "156.0.8078.80",
+        "results": {
+          "original": {
+            "trials": 6,
+            "passed": 2,
+            "pendingUpdates": 2,
+            "activatedNewCacheOnly": 0
+          },
+          "static-root": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 6,
+            "activatedNewCacheOnly": 0
+          },
+          "static-root-offline": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 6,
+            "activatedNewCacheOnly": 0
+          }
+        }
+      },
+      {
+        "channel": "edge",
+        "browser": "156.0.4314.58",
+        "results": {
+          "original": {
+            "trials": 6,
+            "passed": 4,
+            "pendingUpdates": 0,
+            "activatedNewCacheOnly": 4
+          },
+          "static-root": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 5,
+            "activatedNewCacheOnly": 1
+          },
+          "static-root-offline": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 5,
+            "activatedNewCacheOnly": 1
+          }
+        }
+      }
+    ]
+  },
+  "exactRelease": {
+    "runId": 43749907080,
+    "windows": "Windows Server 2025",
+    "packageVersion": "a2bb28e77362bcc080c3",
+    "traces": [
+      {
+        "id": 14176026146,
+        "name": "windows-reopen-chrome-traces",
+        "size": 330859,
+        "digest": "sha256:0c6bea26092a06bdfe31a7beeb56d65edc1a4f6a5391ff33b7d4918ccc6ed69f"
+      },
+      {
+        "id": 14174984579,
+        "name": "windows-reopen-edge-traces",
+        "size": 247517,
+        "digest": "sha256:6c027420193ad3332bb964d13626c008a0587055936c5ddf330576606462c6a9"
+      }
+    ],
+    "traceCases": 6,
+    "traceObservation": "All six captured main-page requests use the browser's cache matcher and return HTTP 200. The browser dispatches no worker JavaScript fetch event for the home navigation.",
+    "results": [
+      {
+        "jobId": 132921361853,
+        "browser": "156.0.4314.58",
+        "results": {
+          "release-online": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 1,
+            "activatedNewCacheOnly": 5,
+            "navigationMs": [
+              86,
+              123
+            ],
+            "cacheStorageResponses": 6
+          },
+          "release-offline": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 5,
+            "activatedNewCacheOnly": 1,
+            "navigationMs": [
+              92,
+              102
+            ],
+            "cacheStorageResponses": 6
+          },
+          "release-after-pause": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 0,
+            "activatedNewCacheOnly": 6,
+            "navigationMs": [
+              33,
+              71
+            ],
+            "cacheStorageResponses": 6
+          }
+        }
+      },
+      {
+        "jobId": 132921362201,
+        "browser": "156.0.8078.80",
+        "results": {
+          "release-online": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 5,
+            "activatedNewCacheOnly": 1,
+            "navigationMs": [
+              47,
+              98
+            ],
+            "cacheStorageResponses": 6
+          },
+          "release-offline": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 6,
+            "activatedNewCacheOnly": 0,
+            "navigationMs": [
+              24,
+              201
+            ],
+            "cacheStorageResponses": 6
+          },
+          "release-after-pause": {
+            "trials": 6,
+            "passed": 6,
+            "pendingUpdates": 0,
+            "activatedNewCacheOnly": 6,
+            "navigationMs": [
+              21,
+              61
+            ],
+            "cacheStorageResponses": 6
+          }
+        }
+      }
+    ]
+  },
+  "supersededCi": {
+    "commit": "9fc539fc88d9dc6536f91a99fc32b2a7bfa084bd",
+    "runId": 43748127320,
+    "verifyJobLimitMinutes": 60,
+    "soak": {
+      "hardware": "AMD EPYC 9V74 80-Core Processor",
+      "seconds": 600.4693333333333,
+      "renderedQuanta": 225176,
+      "missedQuanta": 0,
+      "clockDifferenceFrames": 0,
+      "underrunEvents": 3,
+      "underrunDuration": 0.032,
+      "acceptance": {
+        "mode": "engine-clock",
+        "minimumSeconds": 600,
+        "clockPassed": true,
+        "playbackPassed": false,
+        "passed": true
+      },
+      "artifactId": 14175223433,
+      "archiveSha256": "39fb42eeacba1ee10e71c3c0fc3637aaf429a9a274ed5ac7ba1edf8063d1a603"
+    },
+    "outcome": "Superseded by the offline reopen release while its browser job was running"
+  },
+  "release": {
+    "sourceCommit": "eab18b6958f38b4e0703bcb430d54574c5da7d82",
+    "offlineVersion": "a2bb28e77362bcc080c3",
+    "offlineFiles": 162,
+    "offlineBytes": 7651553,
+    "workerSha256": "bac883b1de8a85fcff59a265133d250827d129bc2cd00ee1342e9a7f21f01d62",
+    "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
+    "baselineFilesCompared": 198,
+    "filesChangedFromHelpPackage": [
+      "offline-manifest.json",
+      "sw.js"
+    ],
+    "installedSafari": {
+      "readyOffline": true,
+      "crossOriginIsolation": "Active",
+      "importedProject": "Tar Pit"
+    },
+    "localTests": {
+      "repairAndHelpChecks": 12,
+      "offlinePlaybackAndHandoffChecks": 6,
+      "unitChecks": 38,
+      "typeErrors": 0,
+      "typeWarnings": 0
+    },
+    "signedInPreview": {
+      "url": "https://natura-synth-26r90d3g1-campus-chaos.vercel.app/",
+      "deploymentId": "dpl_5DaQyWF6WNbeBYpVs9siBAz9saRs",
+      "state": "READY",
+      "target": "preview",
+      "browser": "Chrome 157.0.8103.78",
+      "engineFrames": [
+        18432,
+        520192
+      ],
+      "transportStayedStopped": true,
+      "readyOffline": true,
+      "crossOriginIsolation": "Active",
+      "helpGuide": "User Manual",
+      "manifestMatchesLocal": true,
+      "anonymousHttpStatus": 302
+    },
+    "ci": {
+      "runId": 43749822165,
+      "verifyJobLimitMinutes": 60,
+      "nativeJobId": 132921232697,
+      "verifyJobId": 132921232986,
+      "soakJobId": 132921233067,
+      "soak": {
+        "hardware": "AMD EPYC 9V45 96-Core Processor",
+        "seconds": 600.448,
+        "renderedQuanta": 225168,
+        "missedQuanta": 0,
+        "clockDifferenceFrames": 0,
+        "underrunEvents": 3,
+        "underrunDuration": 0.032,
+        "acceptance": {
+          "mode": "engine-clock",
+          "minimumSeconds": 600,
+          "clockPassed": true,
+          "playbackPassed": false,
+          "passed": true
+        },
+        "artifactId": 14175977435,
+        "archiveSha256": "1ce793e443281e4db1338abee7bc3f57a0bfdf21f0f98d0db615e7b24d520636"
+      },
+      "native": {
+        "cases": 156,
+        "passed": 156,
+        "seconds": 845.24,
+        "relayTests": 3
+      },
+      "panelArtifactId": 14177046839,
+      "panelArtifactBytes": 110762740,
+      "panelArtifactSha256": "9666d8546f02d605132feb1ac054addda1d4e91f99ae48a9dd975ed369257cef",
+      "identicalReleaseFiles": 198,
+      "parity": {
+        "stereo": {
+          "cases": 396,
+          "allBitIdentical": true
+        },
+        "midi": {
+          "cases": 5,
+          "allBitIdentical": true
+        },
+        "advancedExports": {
+          "cases": 2,
+          "allBitIdentical": true
+        },
+        "canonicalDocuments": {
+          "cases": 102,
+          "allBitIdentical": true
+        },
+        "libraryPcm24": {
+          "cases": 29,
+          "allBitIdentical": true
+        },
+        "guideDocuments": {
+          "cases": 8,
+          "allBitIdentical": true
+        },
+        "guidePcm24": {
+          "cases": 8,
+          "allBitIdentical": true
+        },
+        "scala": {
+          "cases": 60,
+          "allBitIdentical": true
+        },
+        "scalaExports": {
+          "cases": 2,
+          "allBitIdentical": true
+        },
+        "mtsEsp": {
+          "cases": 240,
+          "allBitIdentical": true
+        }
+      },
+      "nativeMonoCpu": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 2.18049,
+        "cpuSeconds": 2.18029,
+        "oneCorePercent": 3.63382,
+        "oversampling": 4
+      },
+      "nativeFxCpu": {
+        "audioSeconds": 60,
+        "warmupSeconds": 10,
+        "renderSeconds": 20.4883,
+        "cpuSeconds": 20.485,
+        "oneCorePercent": 34.1417,
+        "oversampling": 4
+      },
+      "conclusion": "success",
+      "browser": {
+        "passed": 276,
+        "durationMinutes": 30.1
+      },
+      "unit": {
+        "passed": 38
+      }
+    }
+  }
+}
