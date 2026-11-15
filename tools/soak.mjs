@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { chromium, firefox } from '@playwright/test';
 import { mkdirSync,writeFileSync,readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
@@ -29,7 +29,18 @@ if((requestedRate!==0&&![44100,48000,96000,192000].includes(requestedRate))||!Nu
 if(![0,512,1024].includes(outputBufferFrames))throw Error('Invalid output buffer size');
 if(!Number.isFinite(warmupSeconds)||warmupSeconds<0||warmupSeconds>60)throw Error('Invalid warm-up duration');
 if(!soakAcceptanceModes.includes(acceptanceMode))throw Error('Invalid soak acceptance mode');
-const browser=await chromium.launch({channel:process.env.SOAK_CHROME?'chrome':undefined,args:outputBufferFrames?['--audio-buffer-size='+outputBufferFrames]:[]});
+const browserName = process.env.SOAK_BROWSER ?? (process.env.SOAK_CHROME ? 'chrome' : 'chromium');
+const chromeChannels = {chromium: undefined, chrome: 'chrome', edge: 'msedge'};
+if (browserName === 'firefox' && (process.env.SOAK_PROFILE || outputBufferFrames)) {
+  throw Error('CPU profiling and host buffer overrides require a Chromium browser');
+}
+if (browserName !== 'firefox' && !Object.hasOwn(chromeChannels, browserName)) {
+  throw Error('Choose chromium, chrome, edge or firefox for SOAK_BROWSER');
+}
+const browser = browserName === 'firefox' ? await firefox.launch() : await chromium.launch({
+  channel: chromeChannels[browserName],
+  args: outputBufferFrames ? ['--audio-buffer-size=' + outputBufferFrames] : [],
+});
 try{
   const context=await browser.newContext({viewport:{width:parseFloat(uiTokens.layout['panel-width']),height:parseFloat(uiTokens.layout['panel-height'])},storageState:process.env.PREVIEW_STORAGE_STATE||undefined});
   await context.addInitScript(({requestedRate})=>{
@@ -83,6 +94,7 @@ try{
     report.underrunDuration=(lastStats.underrunDuration??lastStats.fallbackFramesDuration)-(firstStats?.underrunDuration??firstStats?.fallbackFramesDuration??0);
   }
   report.warmupSeconds=warmupSeconds;
+  report.browser = {name: browserName, version: browser.version()};
   report.fullEffectsObserved=effect===9?samples.every(fullEffects):null;
   if(failure)report.failure=failure;
   report.acceptance=assessSoak(report,acceptanceMode,seconds);

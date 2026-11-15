@@ -1,0 +1,103 @@
+name: Windows browser review
+on:
+  push:
+    branches: ['codex/m10-windows']
+    paths: ['.github/workflows/windows-review.yml', 'tools/soak.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: windows-2025
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, edge, firefox]
+    env:
+      TEST_STATIC: '1'
+      TEST_CHROME: '1'
+      TEST_EDGE: '1'
+      PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/windows-browser.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Download and verify the release package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $record = Get-Content docs/measurements/m10-latency-build-parity.json -Raw | ConvertFrom-Json
+          gh run download $record.runId --name panel-results --dir .tools/verified-release
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the verified release.' }
+          foreach ($entry in $record.files) {
+            $file = Join-Path '.tools/verified-release/web/dist' $entry.file
+            if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $entry.ciSha256) {
+              throw "Release hash differs for $($entry.file)"
+            }
+          }
+          Move-Item -LiteralPath .tools/verified-release/web/dist -Destination web/dist
+          [ordered]@{
+            buildCommit = $record.sourceCommit
+            releaseCiRun = $record.runId
+            matchedFiles = $record.files.Count
+            engineSha256 = $record.engineSha256
+            operatingSystem = Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber
+            imageVersion = $env:ImageVersion
+          } | ConvertTo-Json | Set-Content .tools/windows-release.json -Encoding utf8
+      - name: Start Windows Audio
+        run: |
+          foreach ($name in @('AudioEndpointBuilder', 'Audiosrv')) {
+            $service = Get-Service -Name $name
+            if ($service.StartType -eq 'Disabled') { Set-Service -Name $name -StartupType Manual }
+            if ($service.Status -ne 'Running') { Start-Service -Name $name }
+          }
+          Get-Service AudioEndpointBuilder, Audiosrv
+      - if: matrix.browser == 'firefox'
+        run: npx playwright install firefox
+      - name: Run browser workflows
+        id: browser_tests
+        run: >-
+          npm run test:e2e -- --project=${{ matrix.browser }} --workers=1 --reporter=line,json
+          foundation.spec.ts docs-offline.spec.ts advanced-sequencer.spec.ts library.spec.ts live-integrations.spec.ts
+      - name: Run ten-minute audio soak
+        if: ${{ !cancelled() && (steps.browser_tests.outcome == 'success' || steps.browser_tests.outcome == 'failure') }}
+        env:
+          PREVIEW_URL: http://127.0.0.1:5174
+          SOAK_BROWSER: ${{ matrix.browser }}
+          SOAK_SAMPLE_RATE: '48000'
+          SOAK_EFFECT: '9'
+          SOAK_UI_TAB: FX
+          SOAK_WARMUP_SECONDS: '10'
+          SOAK_ACCEPTANCE: engine-clock
+          SOAK_OUTPUT: test-results/windows-soak.json
+        run: |
+          $server = Start-Process -FilePath node -ArgumentList @(
+            'node_modules/vite/bin/vite.js', 'preview', '--config', 'web/vite.config.ts', '--port', '5174'
+          ) -PassThru
+          try {
+            $ready = $false
+            foreach ($attempt in 1..30) {
+              try {
+                $response = Invoke-WebRequest -Uri $env:PREVIEW_URL -TimeoutSec 2
+                if ($response.StatusCode -eq 200) { $ready = $true; break }
+              } catch { Start-Sleep -Seconds 1 }
+            }
+            if (!$ready) { throw 'The release preview did not start.' }
+            if ($env:SOAK_BROWSER -ne 'firefox') { $env:SOAK_PROFILE = '1' }
+            npm run test:soak
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Stop-Process -Id $server.Id -ErrorAction SilentlyContinue
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-${{ matrix.browser }}-results
+          path: |
+            .tools/windows-release.json
+            test-results/

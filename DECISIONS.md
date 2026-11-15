@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## 2026-11-15 · Windows browser review
+
+Use GitHub’s Windows Server 2025 runner to exercise the byte-verified latency release on installed Chrome, installed Edge and Playwright Firefox. Keep the existing engine-clock pass criterion and retain the browser’s output counters when available. Windows Server results cover browser behavior in a VM. The desktop Windows and physical output checks remain open. The review uses the existing Playwright dependency, the runner’s built-in GitHub CLI and current repository Actions.
+
 ## 2026-11-14 · Live Settings latency
 
 The installed Safari 26.4 build reported 276.1 ms in the startup summary alongside live readings of 2.90 ms base and 28.13 ms output. Remove the startup summary and show the total next to its two components. The three values use the same existing Settings diagnostics snapshot. Sum finite readings when audio is running, including a reported zero. If either component is unavailable, show the available component and mark the total as unreported. A stopped device also leaves the total unreported. Retain the EngineBridge status contract for existing callers.
