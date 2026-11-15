@@ -10,6 +10,19 @@ jobs:
   inspect:
     runs-on: windows-2025
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - channel: chrome
+            project: chrome
+          - channel: msedge
+            project: edge
+    env:
+      TEST_STATIC: '1'
+      TEST_CHROME: '1'
+      TEST_EDGE: '1'
+      DIAGNOSTIC_CHANNEL: ${{ matrix.channel }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,3 +46,23 @@ jobs:
           }
       - name: Compare service worker activation paths
         run: node tools/windows-offline-diagnostic.mjs
+      - name: Overlay the Help candidate and verify the offline package
+        run: |
+          git fetch --depth=1 origin f6482f4a523ef654627a7856c41f5893a710ebdb
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git restore --source f6482f4a523ef654627a7856c41f5893a710ebdb -- tests/e2e/docs-offline.spec.ts web/public/help/index.html web/public/help/help.js tools/offline-worker.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item web/public/help/index.html, web/public/help/help.js web/dist/help/
+          node tools/package-offline.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $manifest = Get-Content web/dist/offline-manifest.json -Raw | ConvertFrom-Json
+          if ($manifest.version -ne '3ebf9774f86f93073fae') { throw 'Windows package does not match the local Help candidate.' }
+      - name: Verify delayed guide selection and cached Help
+        run: >-
+          npm run test:e2e -- --project=${{ matrix.project }} --workers=1 tests/e2e/docs-offline.spec.ts
+          -g 'Help accepts a guide choice|a verified release reloads offline'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: windows-help-${{ matrix.project }}-failures
+          path: test-results/
