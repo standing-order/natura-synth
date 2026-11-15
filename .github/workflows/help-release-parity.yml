@@ -1,0 +1,63 @@
+name: Help release parity verification
+on:
+  push:
+    branches: ['codex/m10-windows-audio-probe']
+    paths: ['.github/workflows/help-release-parity.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PREVIEW_URL: http://127.0.0.1:5174
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f6482f4a523ef654627a7856c41f5893a710ebdb
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Unpack the build from the passing browser run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/standing-order/natura-synth/actions/artifacts/14157166149/zip > /tmp/natura-help-release.zip
+          printf '%s\n' '48d7c626de6cc3435442d18b9e4b5656345a2a299426feb2a21109072c9b5c48  /tmp/natura-help-release.zip' | sha256sum --check
+          unzip -q /tmp/natura-help-release.zip 'web/dist/*'
+      - run: cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+      - run: cmake --build build/native --parallel 4
+      - run: npx playwright install --with-deps chromium
+      - name: Compare native and WebAssembly output
+        run: |
+          npm exec vite preview -- --config web/vite.config.ts --port 5174 > /tmp/natura-vite.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent "$PREVIEW_URL" > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:parity
+          node tools/parity-advanced-sequencer.mjs
+          node tools/parity-library.mjs
+          node tools/parity-tuning.mjs
+          node tools/parity-mts.mjs
+      - name: Observe native engine CPU
+        run: |
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --patch 0 | tee renders/m6/native-cpu.json
+          build/native/natura-render --benchmark --seconds 60 --warmup 10 --fx 9 | tee renders/m6/native-poly-cpu.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: help-parity-results
+          path: |
+            renders/m6/parity.json
+            renders/m6/midi-parity.json
+            renders/m6/native-cpu.json
+            renders/m6/native-poly-cpu.json
+            renders/m7/export-parity.json
+            renders/m8/library-parity.json
+            renders/m9/document-parity.json
+            renders/m10-tuning/parity.json
+            renders/m10-mts/parity.json
