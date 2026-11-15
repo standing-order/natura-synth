@@ -44,15 +44,16 @@ jobs:
             if ($service.StartType -eq 'Disabled') { Set-Service $name -StartupType Manual }
             if ($service.Status -ne 'Running') { Start-Service $name }
           }
-      - name: Compare service worker activation paths
-        run: node tools/windows-offline-diagnostic.mjs
       - name: Overlay the Help candidate and verify the offline package
         run: |
           git fetch --depth=1 origin f6482f4a523ef654627a7856c41f5893a710ebdb
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git restore --source f6482f4a523ef654627a7856c41f5893a710ebdb -- tests/e2e/docs-offline.spec.ts web/public/help/index.html web/public/help/help.js tools/offline-worker.js
+          git archive --format=zip --output=.tools/help-candidate.zip f6482f4a523ef654627a7856c41f5893a710ebdb tests/e2e/docs-offline.spec.ts web/public/help/index.html web/public/help/help.js tools/offline-worker.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item web/public/help/index.html, web/public/help/help.js web/dist/help/
+          Expand-Archive -LiteralPath .tools/help-candidate.zip -DestinationPath .tools/help-candidate
+          Copy-Item .tools/help-candidate/web/public/help/index.html, .tools/help-candidate/web/public/help/help.js web/dist/help/
+          Copy-Item .tools/help-candidate/tests/e2e/docs-offline.spec.ts tests/e2e/
+          Copy-Item .tools/help-candidate/tools/offline-worker.js tools/
           node tools/package-offline.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $manifest = Get-Content web/dist/offline-manifest.json -Raw | ConvertFrom-Json
