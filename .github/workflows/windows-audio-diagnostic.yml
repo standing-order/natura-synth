@@ -1,0 +1,31 @@
+name: Windows audio startup diagnostic
+on:
+  push:
+    branches: ['codex/m10-windows-audio-probe']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install firefox
+      - name: Inspect audio endpoints and start Windows Audio
+        run: |
+          foreach ($name in @('AudioEndpointBuilder', 'Audiosrv')) {
+            $service = Get-Service -Name $name
+            if ($service.StartType -eq 'Disabled') { Set-Service -Name $name -StartupType Manual }
+            if ($service.Status -ne 'Running') { Start-Service -Name $name }
+          }
+          Get-Service AudioEndpointBuilder, Audiosrv
+          $endpoints = @(Get-PnpDevice -Class AudioEndpoint -PresentOnly -ErrorAction SilentlyContinue)
+          Write-Output "Present audio endpoints: $($endpoints.Count)"
+          $endpoints | Group-Object Status | Select-Object Name, Count
+      - name: Compare a minimal Web Audio graph in each browser
+        run: node tools/windows-audio-diagnostic.mjs

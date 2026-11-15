@@ -1,7 +1,6 @@
 name: Panel
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 concurrency:
   group: natura-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
