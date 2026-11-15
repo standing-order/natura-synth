@@ -1,5 +1,15 @@
 # Natura Synth progress
 
+## Milestone 10 · Edge startup retest · Acceptance open
+
+The unchanged latency build at `7b42e3e` passes all 13 focused Edge checks in 45.04 seconds with zero retries or skips. That covers all six cases that previously timed out, including POWER cycling, project and audio capture offline, Help key release and MTS-ESP. The Mac entered clamshell sleep during the first timeout and both comparison runs overlapped maintenance sleep. Fresh startup probes used the same Edge executable and observed the normal user gesture, worklet startup and advancing audio clock. The interrupted results remain in the record. [Retest and sleep timeline](docs/measurements/m10-edge-retest.json) · [Private preview](https://natura-synth-hfmutc4eg-campus-chaos.vercel.app/).
+
+Edge 157.0.4341.42 on the M3 passes the strict headless playback check at 48 kHz High. In **601.515 seconds** it renders **225,568 blocks** with zero missed blocks, clock drift, event errors, watchdog records or reported output underruns. The full-FX sequencer fixture shows six to eight active voices in the samples. The FX view averages **4.71%** main-thread CPU, 60.00 animation callbacks and 20.00 scope draws per second. Earlier Chrome CPU observations above 5% and 119 Linux virtual-output underruns remain in the record. [Edge playback and CPU](docs/measurements/m10-edge-soak.json) · [Linux output](docs/measurements/m10-latency-ci-soak.json).
+
+All 198 checked release files, including the 19 listening WAVs, match the verified package from the existing green CI run. It covers 156 native tests, 273 browser checks, 38 unit tests and exact native/WASM parity. The identical native renderer retains the measured M3 figures of 2.51% mono and 21.87% full FX. Windows, physical playback and MIDI, M1, owner sound and groove reviews and visual approval remain open. [CI run](https://github.com/standing-order/natura-synth/actions/runs/43615419468) · [Package hashes](docs/measurements/m10-latency-build-parity.json).
+
+For the listening check in Edge, play Living Canopy from FX and let it run through a few pattern cycles. Listen for a steady pulse, then stop and hear whether the delay and reverb fade cleanly. [Render index](https://natura-synth-hfmutc4eg-campus-chaos.vercel.app/renders/m10/INDEX.md).
+
 ## Milestone 10 · Live Settings latency · Deployed, CI green, acceptance open
 
 Installed Safari 26.4 exposed a stale startup estimate of 276.1 ms while live diagnostics showed 2.90 ms base and 28.13 ms output. Settings now sums both values from its current diagnostics sample and shows the total as unreported when a component is unavailable or audio is off. Installed Safari retest at 48 kHz showed 30.79 ms total, 2.67 ms base and 28.13 ms output before display rounding, with advancing frames and zero observed quantum gaps. After POWER off, the total showed “Not reported.” [Private preview](https://natura-synth-hfmutc4eg-campus-chaos.vercel.app/) · [Safari and browser observations](docs/measurements/m10-latency-browser.json).

@@ -10,6 +10,10 @@ The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with 
 
 ## Live Settings latency candidate
 
+The unchanged build passes all 13 focused Edge checks on an awake Mac. The earlier six timeouts and their repeats overlapped clamshell and maintenance sleep. The installed Windows matrix and physical output checks remain open. [Edge retest](measurements/m10-edge-retest.json).
+
+The 48 kHz High Edge soak on the M3 passes 601.515 seconds with all effects active, zero missed blocks and zero reported headless output underruns. Main-thread CPU is 4.71% in the FX view. [Edge soak](measurements/m10-edge-soak.json).
+
 Safari 26.4 on macOS 15.7.5 played Tar Pit without MIDI, advanced the master capture timer and opened the Cutoff guide. Safari requested site permission at WAV save, leaving installed-browser downloads and reimport unverified. The revised Settings reports the live total from both components. The installed-Safari retest shows 30.79 ms total at 48 kHz and zero observed quantum gaps before power-off. All five browser projects pass the targeted latency regression. Six portable Edge timeouts recur across both builds. [Browser evidence](measurements/m10-latency-browser.json) · [Private preview](https://natura-synth-hfmutc4eg-campus-chaos.vercel.app/).
 
 All three CI jobs pass for the latency build, including 273 browser checks and native/WASM parity. All 198 compared files match the verified artifact. The Linux engine-clock gate passes over 600.384 seconds, while its virtual output reports 119 underruns totaling 1.269 seconds. [CI summary](measurements/m10-latency-ci.json) · [Linux soak](measurements/m10-latency-ci-soak.json).
@@ -74,7 +78,7 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | Installed Safari starts playback without MIDI and shows the corrected latency. Four local browser projects pass all 13 focused checks. Portable Edge reports six startup timeouts. The current Linux virtual output reports 119 underruns. | Full Mac and Windows matrix, installed Safari export and physical output. Earlier Mac, WebKit and Linux failures remain in the record. |
+| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | Installed Safari starts playback without MIDI. All five local browser projects pass their 13 focused checks, including the portable Edge retest on the unchanged build. The Edge headless soak passes with zero underruns. The Linux virtual output reports 119 underruns. | Full Mac and Windows matrix, installed Safari export and physical output. Earlier Edge, Mac, WebKit and Linux observations remain in the record. |
 | Every test in 11.2–11.4 passes in CI | All three jobs pass for the latency build, including native, browser, parity and the owner-selected clock gate. | Reference hardware, physical output, visual and physical clock-loopback acceptance. |
 | Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage. The live integration candidate includes MTS-ESP and sampled AudioWorklet render load. | Real DAW master interoperability and signed-in hosted loopback remain open. M1 reference performance remains open. |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |

@@ -1,5 +1,11 @@
 # Natura Synth QA
 
+## M10 Edge retest · 2026-11-15
+
+The same portable Edge 157.0.4341.42 executable passes **13/13** focused checks in **45.04 seconds** on the unchanged latency build on macOS. The earlier first timeout overlapped clamshell sleep and both comparison runs overlapped maintenance sleep. Keep the Mac awake with the lid open during elapsed-time tests, and check the host power log when a run spans unexpected gaps. The test clocks and thresholds use their normal settings. [Edge evidence](measurements/m10-edge-retest.json).
+
+The M3 Edge headless 48 kHz High soak passes both clock and browser output criteria over **601.515 seconds**, with **225,568** render blocks and zero missed blocks or reported underruns. FX main-thread CPU averages **4.71%**, with 60.00 animation callbacks per second. This is one headless macOS observation. The Windows matrix, physical output, M1 and earlier Linux output failure stay open. [Edge soak](measurements/m10-edge-soak.json).
+
 ## M10 installed Safari and live Settings latency · 2026-11-14
 
 Safari 26.4 on macOS 15.7.5 runs the Tar Pit pattern without MIDI, advances master capture and opens built-in Help. The WAV save reaches Safari’s local-site download prompt. On the corrected build, Settings shows **30.79 ms total** from the same browser readings as the base and output rows, at **48 kHz**. Two readings show increasing frame counts and zero quantum gaps. Power-off leaves the total unreported. The installed-browser WAV/MIDI file check, project reimport, physical device matrix and reference performance remain open.

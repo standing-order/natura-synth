@@ -1,0 +1,468 @@
+{
+  "sourceCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+  "diagnosticHead": "30bde0cbf72f180080de8ee86f8cfa953380cb2e",
+  "host": "Apple M3",
+  "macOS": "15.7.5 (24G624)",
+  "edge": "157.0.4341.42",
+  "testRuns": {
+    "m10-safari-browser": {
+      "stats": {
+        "startTime": "2026-11-14T16:23:45.992Z",
+        "duration": 753175.836,
+        "expected": 59,
+        "skipped": 0,
+        "unexpected": 6,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "test": "audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact",
+          "startedAtUtc": "2026-11-14T16:26:49.298Z",
+          "durationMs": 260719
+        },
+        {
+          "test": "a new offline release waits for every playing window to close",
+          "startedAtUtc": "2026-11-14T16:31:10.990Z",
+          "durationMs": 8450
+        },
+        {
+          "test": "help focus preserves held MIDI and releases computer keys inside the frame",
+          "startedAtUtc": "2026-11-14T16:31:26.717Z",
+          "durationMs": 6072
+        },
+        {
+          "test": "header and Settings share one engine load sampler during playback",
+          "startedAtUtc": "2026-11-14T16:31:33.447Z",
+          "durationMs": 7404
+        },
+        {
+          "test": "MessagePort audio remains playable and live CPU is honestly unavailable",
+          "startedAtUtc": "2026-11-14T16:31:42.251Z",
+          "durationMs": 265284
+        },
+        {
+          "test": "MTS relay follows changes, freezes on loss, saves snapshots and resets",
+          "startedAtUtc": "2026-11-14T16:36:09.028Z",
+          "durationMs": 7942
+        }
+      ]
+    },
+    "m10-safari-edge-baseline": {
+      "stats": {
+        "startTime": "2026-11-14T16:36:54.063Z",
+        "duration": 1099952.6360000002,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 6,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "test": "audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact",
+          "startedAtUtc": "2026-11-14T16:36:54.328Z",
+          "durationMs": 4
+        },
+        {
+          "test": "a new offline release waits for every playing window to close",
+          "startedAtUtc": "2026-11-14T16:51:55.550Z",
+          "durationMs": 7435
+        },
+        {
+          "test": "help focus preserves held MIDI and releases computer keys inside the frame",
+          "startedAtUtc": "2026-11-14T16:52:06.444Z",
+          "durationMs": 7181
+        },
+        {
+          "test": "header and Settings share one engine load sampler during playback",
+          "startedAtUtc": "2026-11-14T16:52:15.207Z",
+          "durationMs": 6309
+        },
+        {
+          "test": "MessagePort audio remains playable and live CPU is honestly unavailable",
+          "startedAtUtc": "2026-11-14T16:52:22.822Z",
+          "durationMs": 161029
+        },
+        {
+          "test": "MTS relay follows changes, freezes on loss, saves snapshots and resets",
+          "startedAtUtc": "2026-11-14T16:55:05.283Z",
+          "durationMs": 7445
+        }
+      ]
+    },
+    "m10-safari-edge-candidate": {
+      "stats": {
+        "startTime": "2026-11-14T16:55:14.377Z",
+        "duration": 2335891.7309999997,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 6,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "test": "audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact",
+          "startedAtUtc": "2026-11-14T16:55:14.589Z",
+          "durationMs": 219380
+        },
+        {
+          "test": "a new offline release waits for every playing window to close",
+          "startedAtUtc": "2026-11-14T16:58:55.391Z",
+          "durationMs": 906512
+        },
+        {
+          "test": "help focus preserves held MIDI and releases computer keys inside the frame",
+          "startedAtUtc": "2026-11-14T17:14:03.744Z",
+          "durationMs": 9345
+        },
+        {
+          "test": "header and Settings share one engine load sampler during playback",
+          "startedAtUtc": "2026-11-14T17:14:16.078Z",
+          "durationMs": 8785
+        },
+        {
+          "test": "MessagePort audio remains playable and live CPU is honestly unavailable",
+          "startedAtUtc": "2026-11-14T17:14:27.270Z",
+          "durationMs": 274089
+        },
+        {
+          "test": "MTS relay follows changes, freezes on loss, saves snapshots and resets",
+          "startedAtUtc": "2026-11-14T17:19:02.938Z",
+          "durationMs": 905620
+        }
+      ]
+    },
+    "m10-edge-first-repeat": {
+      "stats": {
+        "startTime": "2026-11-15T05:23:10.624Z",
+        "duration": 45042.270000000004,
+        "expected": 13,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": []
+    }
+  },
+  "sleepEventsDuringEarlierRuns": [
+    {
+      "localTime": "2026-11-14T11:26:55-05:00",
+      "reason": "Clamshell Sleep",
+      "seconds": 254
+    },
+    {
+      "localTime": "2026-11-14T11:31:15-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 3
+    },
+    {
+      "localTime": "2026-11-14T11:31:26-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 2
+    },
+    {
+      "localTime": "2026-11-14T11:31:38-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 2
+    },
+    {
+      "localTime": "2026-11-14T11:31:46-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 261
+    },
+    {
+      "localTime": "2026-11-14T11:36:23-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 15
+    },
+    {
+      "localTime": "2026-11-14T11:36:52-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 903
+    },
+    {
+      "localTime": "2026-11-14T11:52:16-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 1
+    },
+    {
+      "localTime": "2026-11-14T11:52:27-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 157
+    },
+    {
+      "localTime": "2026-11-14T11:55:09-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 4
+    },
+    {
+      "localTime": "2026-11-14T11:55:18-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 215
+    },
+    {
+      "localTime": "2026-11-14T11:59:00-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 902
+    },
+    {
+      "localTime": "2026-11-14T12:14:22-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 1
+    },
+    {
+      "localTime": "2026-11-14T12:14:31-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 270
+    },
+    {
+      "localTime": "2026-11-14T12:19:07-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 902
+    },
+    {
+      "localTime": "2026-11-14T12:34:30-05:00",
+      "reason": "Maintenance Sleep",
+      "seconds": 904
+    }
+  ],
+  "freshStartupProbes": [
+    {
+      "mode": "edge",
+      "browser": "157.0.4341.42",
+      "errors": [],
+      "elapsedMs": 2315,
+      "power": "true",
+      "alert": [],
+      "audio": {
+        "visibility": "visible",
+        "steps": [
+          {
+            "ms": 619,
+            "step": "context constructed",
+            "active": true,
+            "state": "running",
+            "rate": 44100
+          },
+          {
+            "ms": 619,
+            "step": "resume called",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 620,
+            "step": "resume fulfilled",
+            "active": true,
+            "state": "running",
+            "clock": 0
+          },
+          {
+            "ms": 658,
+            "step": "context state change",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 665,
+            "step": "addModule called",
+            "active": true
+          },
+          {
+            "ms": 676,
+            "step": "addModule fulfilled",
+            "active": true
+          },
+          {
+            "ms": 677,
+            "step": "node constructed",
+            "active": true
+          },
+          {
+            "ms": 700,
+            "step": "processor ready",
+            "active": true
+          },
+          {
+            "ms": 702,
+            "step": "node connect",
+            "active": true
+          },
+          {
+            "ms": 702,
+            "step": "resume called",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 702,
+            "step": "resume fulfilled",
+            "active": true,
+            "state": "running",
+            "clock": 0
+          }
+        ],
+        "state": "running",
+        "contextSeconds": 0.1219047619047619
+      }
+    },
+    {
+      "mode": "chrome",
+      "browser": "157.0.8103.78",
+      "errors": [],
+      "elapsedMs": 764,
+      "power": "true",
+      "alert": [],
+      "audio": {
+        "visibility": "visible",
+        "steps": [
+          {
+            "ms": 682,
+            "step": "context constructed",
+            "active": true,
+            "state": "running",
+            "rate": 44100
+          },
+          {
+            "ms": 683,
+            "step": "resume called",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 683,
+            "step": "resume fulfilled",
+            "active": true,
+            "state": "running",
+            "clock": 0
+          },
+          {
+            "ms": 727,
+            "step": "context state change",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 732,
+            "step": "addModule called",
+            "active": true
+          },
+          {
+            "ms": 744,
+            "step": "addModule fulfilled",
+            "active": true
+          },
+          {
+            "ms": 746,
+            "step": "node constructed",
+            "active": true
+          },
+          {
+            "ms": 760,
+            "step": "processor ready",
+            "active": true
+          },
+          {
+            "ms": 762,
+            "step": "node connect",
+            "active": true
+          },
+          {
+            "ms": 762,
+            "step": "resume called",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 762,
+            "step": "resume fulfilled",
+            "active": true,
+            "state": "running",
+            "clock": 0.005804988662131519
+          }
+        ],
+        "state": "running",
+        "contextSeconds": 0.3308843537414966
+      }
+    },
+    {
+      "mode": "edge-no-gesture",
+      "browser": "157.0.4341.42",
+      "errors": [],
+      "elapsedMs": 690,
+      "power": "true",
+      "alert": [],
+      "audio": {
+        "visibility": "visible",
+        "steps": [
+          {
+            "ms": 501,
+            "step": "context constructed",
+            "active": true,
+            "state": "running",
+            "rate": 44100
+          },
+          {
+            "ms": 502,
+            "step": "resume called",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 502,
+            "step": "resume fulfilled",
+            "active": true,
+            "state": "running",
+            "clock": 0
+          },
+          {
+            "ms": 538,
+            "step": "context state change",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 547,
+            "step": "addModule called",
+            "active": true
+          },
+          {
+            "ms": 560,
+            "step": "addModule fulfilled",
+            "active": true
+          },
+          {
+            "ms": 561,
+            "step": "node constructed",
+            "active": true
+          },
+          {
+            "ms": 591,
+            "step": "processor ready",
+            "active": true
+          },
+          {
+            "ms": 592,
+            "step": "node connect",
+            "active": true
+          },
+          {
+            "ms": 592,
+            "step": "resume called",
+            "active": true,
+            "state": "running"
+          },
+          {
+            "ms": 592,
+            "step": "resume fulfilled",
+            "active": true,
+            "state": "running",
+            "clock": 0.005804988662131519
+          }
+        ],
+        "state": "running",
+        "contextSeconds": 0.34249433106575966
+      }
+    }
+  ],
+  "interpretation": "The first failure was underway when the Mac entered clamshell sleep. The follow-up trials ran through maintenance wakes. The same Edge and application passed all 13 checks on an awake host. These observations identify an interrupted test environment and do not prove a cause for each timeout."
+}
