@@ -44,27 +44,29 @@ jobs:
             if ($service.StartType -eq 'Disabled') { Set-Service $name -StartupType Manual }
             if ($service.Status -ne 'Running') { Start-Service $name }
           }
-      - name: Overlay the Help candidate and verify the offline package
+      - name: Rebuild and verify the exact release worker
         run: |
-          git fetch --depth=1 origin f6482f4a523ef654627a7856c41f5893a710ebdb
+          git fetch --depth=1 origin eab18b6958f38b4e0703bcb430d54574c5da7d82
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           @'
           import {execFileSync} from 'node:child_process';
           import {writeFileSync} from 'node:fs';
-          const commit = 'f6482f4a523ef654627a7856c41f5893a710ebdb';
+          const commit = 'eab18b6958f38b4e0703bcb430d54574c5da7d82';
           for (const [source, target] of [
             ['web/public/help/index.html','web/dist/help/index.html'],
             ['web/public/help/help.js','web/dist/help/help.js'],
             ['tests/e2e/docs-offline.spec.ts','tests/e2e/docs-offline.spec.ts'],
             ['tools/offline-worker.js','tools/offline-worker.js'],
+            ['tools/package-offline.mjs','tools/package-offline.mjs'],
           ]) writeFileSync(target, execFileSync('git', ['cat-file', 'blob', commit + ':' + source]));
           '@ | node --input-type=module
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/package-offline.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $manifest = Get-Content web/dist/offline-manifest.json -Raw | ConvertFrom-Json
-          if ($manifest.version -ne '3ebf9774f86f93073fae') { throw 'Windows package does not match the local Help candidate.' }
-      - name: Compare script dispatch with a static cache route
+          if ($manifest.version -ne 'a2bb28e77362bcc080c3' -or $manifest.entries.Length -ne 162) { throw 'Windows package identity mismatch' }
+          if ((Get-FileHash web/dist/sw.js -Algorithm SHA256).Hash.ToLower() -ne 'bac883b1de8a85fcff59a265133d250827d129bc2cd00ee1342e9a7f21f01d62') { throw 'Windows worker identity mismatch' }
+      - name: Verify the release reopens immediately and activates after the last window closes
         run: node tools/windows-offline-diagnostic.mjs
       - uses: actions/upload-artifact@v4
         if: always()

@@ -10,7 +10,7 @@ const mime = {
 };
 const worker = await readFile('web/dist/sw.js', 'utf8');
 const root = resolve('web/dist');
-const modes = ['original', 'static-root', 'static-root-offline'];
+const modes = ['release-online', 'release-offline', 'release-after-pause'];
 const repeats = Number(process.env.DIAGNOSTIC_REPEATS ?? 6);
 const channel = process.env.DIAGNOSTIC_CHANNEL ?? 'chrome';
 const launch = {channel,args:['--mute-audio']};
@@ -31,7 +31,7 @@ async function traceReopen(report) {
   } finally {
     await tracer.send('IO.close',{handle:stream});
   }
-  if (!report.reopened) await writeFile(`test-results/${channel}-${report.mode}-reopen-${report.trial}.json`,Buffer.concat(chunks));
+  await writeFile(`test-results/${channel}-${report.mode}-reopen-${report.trial}.json`,Buffer.concat(chunks));
 }
 try {
   for (let trial = 0; trial < repeats; trial++) for (const mode of modes) {
@@ -51,17 +51,7 @@ try {
         if (url.pathname === '/' || url.pathname === '/sw.js') record('network', file);
         let bytes = await readFile(resolve(root, '.' + file));
         if (file === '/sw.js') {
-          let source = worker.replace(/natura-offline-/, 'natura-offline-test'+revision+'-');
-          if (mode.startsWith('static-root')) {
-            const installEnd = "  }catch(error){await caches.delete(name);throw error;}";
-            if (!source.includes(installEnd)) throw new Error('Missing install handler');
-            source = source.replace(installEnd, `    await cache.put('/', await cache.match('/index.html'));
-${installEnd}`).replace("self.addEventListener('install',event=>event.waitUntil", `self.addEventListener('install',event=>{
-  if(typeof event.addRoutes!=='function') throw Error('Static routes are unavailable');
-  event.waitUntil(event.addRoutes({condition:{urlPattern:new URLPattern({baseURL:self.location.origin,pathname:'/',search:''}),requestMethod:'GET',requestMode:'navigate'},source:{cacheName:name}}));
-});
-self.addEventListener('install',event=>event.waitUntil`);
-          }
+          const source = worker.replace(/natura-offline-/, 'natura-offline-test'+revision+'-');
           bytes = Buffer.from(source);
         }
         response.writeHead(200, {'Content-Type':mime[extname(file)] ?? 'application/octet-stream',
@@ -100,9 +90,10 @@ self.addEventListener('install',event=>event.waitUntil`);
         await tracer.send('Tracing.start',{categories:'ServiceWorker,loading,navigation',options:'record-continuously',transferMode:'ReturnAsStream'});
         tracing = true;
       }
-      if (mode === 'static-root-offline') await context.setOffline(true);
+      if (mode === 'release-offline') await context.setOffline(true);
       await page.close();
       record('client','closed');
+      if (mode === 'release-after-pause') await new Promise(resolve=>setTimeout(resolve,1800));
       const reopened = await context.newPage();
       reopened.on('request', request => {if (request.isNavigationRequest()) record('navigation', 'requested');});
       reopened.on('response', response => {if (response.request().isNavigationRequest()) record('navigation', `response:${response.status()}:${response.fromServiceWorker()}`);});
@@ -124,10 +115,14 @@ self.addEventListener('install',event=>event.waitUntil`);
         return {caches:await caches.keys(), active:registration?.active?.state ?? null, waiting:registration?.waiting?.state ?? null};
       });
       report.firstWorkerState=await state();
+      if(mode==='release-after-pause' && (report.firstWorkerState.waiting || !report.firstWorkerState.caches.every(key=>key.startsWith('natura-offline-test1-')))){
+        throw new Error('Previous cache retained after the release activated');
+      }
       await new Promise(resolve=>setTimeout(resolve,1500));
       report.laterWorkerState=await state();
     } catch (error) {
       report.error = String(error).split('\n')[0];
+      process.exitCode = 1;
     } finally {
       if (tracing) await traceReopen(report);
       await context.close();
