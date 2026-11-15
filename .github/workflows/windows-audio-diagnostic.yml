@@ -2,6 +2,7 @@ name: Windows audio startup diagnostic
 on:
   push:
     branches: ['codex/m10-windows-audio-probe']
+    paths: ['.github/workflows/windows-audio-diagnostic.yml', 'tools/windows-audio-diagnostic.mjs']
 permissions:
   contents: read
 jobs:
