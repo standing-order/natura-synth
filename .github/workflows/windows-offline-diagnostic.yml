@@ -64,10 +64,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $manifest = Get-Content web/dist/offline-manifest.json -Raw | ConvertFrom-Json
           if ($manifest.version -ne '3ebf9774f86f93073fae') { throw 'Windows package does not match the local Help candidate.' }
-      - name: Verify delayed guide selection and cached Help
-        run: >-
-          npm run test:e2e -- --project=${{ matrix.project }} --workers=1 tests/e2e/docs-offline.spec.ts
-          -g 'Help accepts a guide choice|a verified release reloads offline'
+      - name: Compare the activation handler and audio lifetime on immediate reopen
+        run: node tools/windows-offline-diagnostic.mjs
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
