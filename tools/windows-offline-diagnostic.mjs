@@ -1,6 +1,6 @@
 import {chromium} from '@playwright/test';
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve, extname} from 'node:path';
 
 const mime = {
@@ -10,11 +10,30 @@ const mime = {
 };
 const worker = await readFile('web/dist/sw.js', 'utf8');
 const root = resolve('web/dist');
-const modes = ['original', 'no-audio', 'no-claim', 'no-activation-work'];
-const repeats = Number(process.env.DIAGNOSTIC_REPEATS ?? 6);
+const modes = ['original', 'skip-second-settings', 'cache-key-verification', 'disable-worker-termination'];
+const repeats = Number(process.env.DIAGNOSTIC_REPEATS ?? 4);
 const channel = process.env.DIAGNOSTIC_CHANNEL ?? 'chrome';
 const launch = {channel,args:['--mute-audio']};
 const browser = await chromium.launch(launch);
+const alternate = await chromium.launch({...launch,args:[...launch.args,'--disable-features=ServiceWorkerTerminationOnNoControllee']});
+const tracer = await browser.newBrowserCDPSession();
+await mkdir('test-results',{recursive:true});
+async function traceReopen(report) {
+  const finished = new Promise(resolve => tracer.once('Tracing.tracingComplete',resolve));
+  await tracer.send('Tracing.end');
+  const {stream} = await finished;
+  const chunks = [];
+  try {
+    while (true) {
+      const chunk = await tracer.send('IO.read',{handle:stream});
+      chunks.push(Buffer.from(chunk.data,chunk.base64Encoded?'base64':'utf8'));
+      if (chunk.eof) break;
+    }
+  } finally {
+    await tracer.send('IO.close',{handle:stream});
+  }
+  if (!report.reopened) await writeFile(`test-results/${channel}-reopen-${report.trial}.json`,Buffer.concat(chunks));
+}
 try {
   for (let trial = 0; trial < repeats; trial++) for (const mode of modes) {
     let revision = 0;
@@ -34,15 +53,15 @@ try {
         let bytes = await readFile(resolve(root, '.' + file));
         if (file === '/sw.js') {
           let source = worker.replace(/natura-offline-/, 'natura-offline-test'+revision+'-');
-          if (revision && mode === 'no-claim') {
-            if (!source.includes('await self.clients.claim();')) throw new Error('Missing activate claim');
-            source = source.replace('await self.clients.claim();', '');
-          }
-          if (revision && mode === 'no-activation-work') {
-            const start = source.indexOf("self.addEventListener('activate'");
-            const end = source.indexOf('function resourcePath', start);
-            if (start < 0 || end < 0) throw new Error('Missing activate handler');
-            source = source.slice(0, start) + source.slice(end);
+          if (mode === 'cache-key-verification') {
+            const prior = 'let ready=true,bytes=0;';
+            if (!source.includes(prior)) throw new Error('Missing verify handler');
+            source = source.replace(prior, `let ready=true,bytes=0;
+              if(event.data.type==='VERIFY_OFFLINE') {
+                const available = new Set((await cache.keys()).map(request=>new URL(request.url).pathname));
+                for(const entry of manifest.entries){if(!available.has(entry.url)){ready=false;break;}bytes+=entry.bytes;}
+                event.ports[0].postMessage({ready,bytes,version:manifest.version});return;
+              }`);
           }
           bytes = Buffer.from(source);
         }
@@ -54,32 +73,36 @@ try {
     await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
     const origin = 'http://127.0.0.1:'+server.address().port;
     const viewport = {width:1280,height:800};
-    const context = await browser.newContext({viewport});
+    const sourceBrowser = mode === 'disable-worker-termination' ? alternate : browser;
+    const context = await sourceBrowser.newContext({viewport});
     const settings = page => page.getByRole('button',{name:'Settings',exact:true});
     const close = page => page.getByRole('button',{name:'Close settings',exact:true});
     const power = page => page.getByRole('switch',{name:'POWER',exact:true});
     const ready = page => page.getByTestId('offline-status').filter({hasText:'Ready offline'}).waitFor({timeout:60000});
     await context.addInitScript(()=>localStorage.setItem('natura.ui.v1',JSON.stringify({welcomeDismissed:true})));
     const report = {browser:browser.version(),trial,mode,reopened:false,events};
+    let tracing = false;
     try {
       const page = await context.newPage();
       await page.goto(origin);
       await settings(page).click(); await ready(page); await close(page).click();
-      if (mode !== 'no-audio') {
-        await power(page).click();
-        await page.waitForFunction(()=>document.querySelector('[aria-label=POWER]')?.getAttribute('aria-checked')==='true');
-        record('power','on');
-      }
+      await power(page).click();
+      await page.waitForFunction(()=>document.querySelector('[aria-label=POWER]')?.getAttribute('aria-checked')==='true');
+      record('power','on');
       revision++;
       await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
       await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting);
-      await settings(page).click();
-      await page.getByText(/An update is ready/).waitFor();
+      if (mode !== 'skip-second-settings') {
+        await settings(page).click();
+        await page.getByText(/An update is ready/).waitFor();
+        await close(page).click();
+      }
       record('worker','waiting');
-      await close(page).click();
-      if (mode !== 'no-audio') {
-        await power(page).click();
-        await page.waitForFunction(()=>document.querySelector('[aria-label=POWER]')?.getAttribute('aria-checked')==='false');
+      await power(page).click();
+      await page.waitForFunction(()=>document.querySelector('[aria-label=POWER]')?.getAttribute('aria-checked')==='false');
+      if (mode === 'original') {
+        await tracer.send('Tracing.start',{categories:'ServiceWorker,loading,navigation',options:'record-continuously',transferMode:'ReturnAsStream'});
+        tracing = true;
       }
       await page.close();
       record('client','closed');
@@ -105,6 +128,7 @@ try {
     } catch (error) {
       report.error = String(error).split('\n')[0];
     } finally {
+      if (tracing) await traceReopen(report);
       await context.close();
       if (mode === 'new-profile-window') await rm(profile,{recursive:true,force:true});
       server.closeAllConnections();
@@ -114,4 +138,5 @@ try {
   }
 } finally {
   await browser.close();
+  await alternate.close();
 }
