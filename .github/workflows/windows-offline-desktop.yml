@@ -1,0 +1,40 @@
+name: Windows offline desktop reopen
+on:
+  push:
+    branches: ['codex/m10-windows-audio-probe']
+    paths: ['.github/workflows/windows-offline-desktop.yml', 'tools/windows-offline-desktop.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, msedge, bundled-chromium]
+    env:
+      DIAGNOSTIC_CHANNEL: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Download the verified Help release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Path .tools -Force | Out-Null
+          cmd /d /c 'gh api repos/standing-order/natura-synth/actions/artifacts/14157166149/zip > .tools\windows-help.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $expected = '48d7c626de6cc3435442d18b9e4b5656345a2a299426feb2a21109072c9b5c48'
+          if ((Get-FileHash .tools/windows-help.zip -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'Unexpected Help release artifact' }
+          tar -xf .tools/windows-help.zip web/dist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: matrix.browser == 'bundled-chromium'
+        run: npx playwright install chromium
+      - name: Test immediate reopen and a short pause
+        run: node tools/windows-offline-desktop.mjs
