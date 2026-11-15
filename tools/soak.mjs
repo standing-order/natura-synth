@@ -37,7 +37,10 @@ if (browserName === 'firefox' && (process.env.SOAK_PROFILE || outputBufferFrames
 if (browserName !== 'firefox' && !Object.hasOwn(chromeChannels, browserName)) {
   throw Error('Choose chromium, chrome, edge or firefox for SOAK_BROWSER');
 }
-const browser = browserName === 'firefox' ? await firefox.launch() : await chromium.launch({
+const browser = browserName === 'firefox' ? await firefox.launch({
+  // Headless Firefox still sends audio to the host. Mute this test profile's output stream.
+  firefoxUserPrefs: {'media.volume_scale': '0.0'},
+}) : await chromium.launch({
   channel: chromeChannels[browserName],
   args: outputBufferFrames ? ['--audio-buffer-size=' + outputBufferFrames] : [],
 });

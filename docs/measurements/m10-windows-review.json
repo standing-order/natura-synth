@@ -1,0 +1,473 @@
+{
+  "buildCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+  "workflowCommit": "831d3464f89c371f9e1203f76199d3726522f395",
+  "runId": 43692577646,
+  "workflowConclusion": "failure",
+  "jobs": [
+    {
+      "name": "browser (edge)",
+      "id": 132746125797,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Run browser workflows",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run ten-minute audio soak",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "browser (firefox)",
+      "id": 132746125984,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Run browser workflows",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run ten-minute audio soak",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "name": "browser (chrome)",
+      "id": 132746126068,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Run browser workflows",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run ten-minute audio soak",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "windows-edge-results",
+      "id": 14153801367,
+      "bytes": 19720404,
+      "digest": "sha256:6ae4e2db3550798996a8f5ed5dd9f73c7a0ff5aa6b5175ffafc58ee527452411"
+    },
+    {
+      "name": "windows-firefox-results",
+      "id": 14153405750,
+      "bytes": 105065393,
+      "digest": "sha256:32850ce1c5f610b2801a9ac36603a0c2248b6407528e43a90e96550e1fe7da1d"
+    },
+    {
+      "name": "windows-chrome-results",
+      "id": 14153183318,
+      "bytes": 9233926,
+      "digest": "sha256:f17efdce9d69ff047ece71af12f23f553c19c2db0217a8531e293dcece543eb0"
+    }
+  ],
+  "plainWebAudio": {
+    "runId": 43693705273,
+    "jobId": 132749525759,
+    "conclusion": "success",
+    "presentAudioEndpoints": 0,
+    "windowsAudioServices": "running",
+    "observations": [
+      {
+        "browser": "chrome",
+        "version": "156.0.8078.80",
+        "connectFirst": false,
+        "startState": "running",
+        "sampleRate": 44100,
+        "activation": true,
+        "resume": "resolved",
+        "endState": "running",
+        "clockSeconds": 0.5021315192743764,
+        "outputKinds": 0
+      },
+      {
+        "browser": "chrome",
+        "version": "156.0.8078.80",
+        "connectFirst": true,
+        "startState": "running",
+        "sampleRate": 44100,
+        "activation": true,
+        "resume": "resolved",
+        "endState": "running",
+        "clockSeconds": 0.5224489795918368,
+        "outputKinds": 0
+      },
+      {
+        "browser": "msedge",
+        "version": "156.0.4314.58",
+        "connectFirst": false,
+        "startState": "running",
+        "sampleRate": 44100,
+        "activation": true,
+        "resume": "resolved",
+        "endState": "running",
+        "clockSeconds": 0.5108390022675737,
+        "outputKinds": 0
+      },
+      {
+        "browser": "msedge",
+        "version": "156.0.4314.58",
+        "connectFirst": true,
+        "startState": "running",
+        "sampleRate": 44100,
+        "activation": true,
+        "resume": "resolved",
+        "endState": "running",
+        "clockSeconds": 0.5224489795918368,
+        "outputKinds": 0
+      },
+      {
+        "browser": "firefox",
+        "version": "159.0",
+        "connectFirst": false,
+        "startState": "suspended",
+        "sampleRate": 44100,
+        "activation": true,
+        "resume": "timeout",
+        "endState": "suspended",
+        "clockSeconds": 0,
+        "outputKinds": 0
+      },
+      {
+        "browser": "firefox",
+        "version": "159.0",
+        "connectFirst": true,
+        "startState": "suspended",
+        "sampleRate": 44100,
+        "activation": true,
+        "resume": "timeout",
+        "endState": "suspended",
+        "clockSeconds": 0,
+        "outputKinds": 0
+      }
+    ]
+  },
+  "localFirefox": {
+    "haltedAfterAudioSeconds": 360.496,
+    "missedBlocksAtLastSample": 0,
+    "stopReason": "The headless test sent audio to the host. Stopped at the user's interruption.",
+    "fixVerified": "The isolated Firefox launch sent a zero output-volume preference to Playwright's test profile. No audio was started during verification."
+  },
+  "browsers": {
+    "chrome": {
+      "version": "156.0.8078.80",
+      "release": {
+        "buildCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+        "releaseCiRun": 43615419468,
+        "matchedFiles": 198,
+        "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
+        "operatingSystem": {
+          "Caption": "Microsoft Windows Server 2025 Datacenter",
+          "Version": "10.0.26100",
+          "BuildNumber": "26100"
+        },
+        "imageVersion": "20261103.298.1"
+      },
+      "stats": {
+        "startTime": "2026-11-15T08:02:30.513Z",
+        "duration": 314518.23199999996,
+        "expected": 32,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "title": "a new offline release waits for every playing window to close",
+          "errors": [
+            "Test timeout of 90000ms exceeded.",
+            "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?"
+          ]
+        }
+      ],
+      "soak": {
+        "seconds": 600.32,
+        "renderedQuanta": 225120,
+        "missedQuanta": 0,
+        "clockDifferenceFrames": 0,
+        "eventErrors": 0,
+        "underrunEvents": 0,
+        "underrunDuration": 0,
+        "acceptance": {
+          "mode": "engine-clock",
+          "minimumSeconds": 600,
+          "clockPassed": true,
+          "playbackPassed": true,
+          "passed": true
+        },
+        "uiThreadOneCorePercent": 7.0658695442143085,
+        "framesPerWallSecond": 60.004064458310985
+      }
+    },
+    "edge": {
+      "version": "156.0.4314.58",
+      "release": {
+        "buildCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+        "releaseCiRun": 43615419468,
+        "matchedFiles": 198,
+        "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
+        "operatingSystem": {
+          "Caption": "Microsoft Windows Server 2025 Datacenter",
+          "Version": "10.0.26100",
+          "BuildNumber": "26100"
+        },
+        "imageVersion": "20261103.298.1"
+      },
+      "stats": {
+        "startTime": "2026-11-15T08:03:15.395Z",
+        "duration": 270301.346,
+        "expected": 31,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "title": "a verified release reloads offline with isolated playback, factory projects, audio capture and help",
+          "errors": [
+            "Error: expect(locator).toBeVisible() failed"
+          ]
+        },
+        {
+          "title": "a new offline release waits for every playing window to close",
+          "errors": [
+            "Test timeout of 90000ms exceeded.",
+            "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?"
+          ]
+        }
+      ],
+      "soak": {
+        "seconds": 600.2773333333333,
+        "renderedQuanta": 225104,
+        "missedQuanta": 0,
+        "clockDifferenceFrames": 0,
+        "eventErrors": 0,
+        "underrunEvents": 0,
+        "underrunDuration": 0,
+        "acceptance": {
+          "mode": "engine-clock",
+          "minimumSeconds": 600,
+          "clockPassed": true,
+          "playbackPassed": true,
+          "passed": true
+        },
+        "uiThreadOneCorePercent": 8.1972554108804,
+        "framesPerWallSecond": 60.004464642695304
+      }
+    },
+    "firefox": {
+      "version": "159.0",
+      "release": {
+        "buildCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+        "releaseCiRun": 43615419468,
+        "matchedFiles": 198,
+        "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
+        "operatingSystem": {
+          "Caption": "Microsoft Windows Server 2025 Datacenter",
+          "Version": "10.0.26100",
+          "BuildNumber": "26100"
+        },
+        "imageVersion": "20261103.298.1"
+      },
+      "stats": {
+        "startTime": "2026-11-15T08:03:00.066Z",
+        "duration": 415626.984,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 27,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "title": "range editing undo piano roll and song chain use the engine",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "master recording downloads non-silent stereo PCM24 (shared)",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "master recording downloads non-silent stereo PCM24 (fallback)",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "offline WAV and MIDI exports produce files and MIDI imports into a pattern",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "pattern breeding yields eight checked children and supports selection",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "a recorded take undoes together and panel knob locks preserve the base value",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "the M7 listening room decodes both original PCM24 renders",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "panel knob locking reports the eight-slot capacity instead of dropping an edit",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "song controls unlock automatically when the last entry finishes",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "Settings reports actual latency and private selectable system info when clipboard is denied",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "Settings keeps total latency in sync with the live browser readings",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "a verified release reloads offline with isolated playback, factory projects, audio capture and help",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "a new offline release waits for every playing window to close",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "help focus preserves held MIDI and releases computer keys inside the frame",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "POWER starts a WASM tone, controls work, and POWER suspends audio",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "MessagePort fallback plays and warns when isolation is unavailable",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "C++ patch bank, held notes, demo phrase and panic work through EngineBridge",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "factory browser searches filters favorites and restores a user sound after reload",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "a complete project exports imports and round trips through the engine",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "invalid imports preserve the current sound and expose a useful error",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "sound breeding returns eight checked children and keeps lineage in the library",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "A/B and saved Evolve parents survive a project round trip",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "the standard ZIP backup restores saved sounds in an empty browser database",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "header and Settings share one engine load sampler during playback",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "MessagePort audio remains playable and live CPU is honestly unavailable",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        },
+        {
+          "title": "MTS relay follows changes, freezes on loss, saves snapshots and resets",
+          "errors": [
+            "Error: expect(locator).toHaveAttribute(expected) failed"
+          ]
+        }
+      ],
+      "soak": {
+        "startup": "The Basic patch control remained disabled. The run produced no soak samples."
+      }
+    }
+  },
+  "edgeHelpTrace": {
+    "artifactId": 14153801367,
+    "selectionMs": 72578.003,
+    "documentRequestFinishedMs": 72649.37400000001,
+    "selectionBeforeDataMs": 71.37100000001374,
+    "selected": "User Manual",
+    "finalHeading": "Quick Start",
+    "controlledReproduction": {
+      "browser": "macOS Chrome 157.0.8103.78",
+      "engineStarted": false,
+      "action": "Hold the guide data response, choose User Manual, then release the response.",
+      "selectedWhileWaiting": "user-manual",
+      "valueAfterGuideData": "quick-start"
+    }
+  }
+}

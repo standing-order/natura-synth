@@ -1,5 +1,11 @@
 # Natura Synth QA
 
+## M10 Windows Server review · 2026-11-15
+
+Windows Server 2025 tested the verified latency release. Chrome passed **32/33** and Edge **31/33**. Both timed out reopening the same origin after the old offline worker's last window closed. Edge also lost an early Help guide selection. Both passed a ten-minute 48 kHz High full-FX run with zero missed blocks or reported output underruns. Main-thread CPU averaged **7.07%** in Chrome and **8.20%** in Edge. [Windows results](measurements/m10-windows-review.json).
+
+Playwright Firefox passed **6/33** and did not start its soak. A plain Web Audio test reproduced the suspended context on a Windows Server VM with zero audio endpoints despite running Windows Audio services. Windows desktop playback and the physical device matrix remain open. [Audio startup diagnostic](https://github.com/standing-order/natura-synth/actions/runs/43693705273).
+
 ## M10 Edge retest · 2026-11-15
 
 The same portable Edge 157.0.4341.42 executable passes **13/13** focused checks in **45.04 seconds** on the unchanged latency build on macOS. The earlier first timeout overlapped clamshell sleep and both comparison runs overlapped maintenance sleep. Keep the Mac awake with the lid open during elapsed-time tests, and check the host power log when a run spans unexpected gaps. The test clocks and thresholds use their normal settings. [Edge evidence](measurements/m10-edge-retest.json).
