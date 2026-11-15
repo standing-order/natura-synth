@@ -8,6 +8,14 @@ Record the exact commit, engine hash, browser/version, operating system, device 
 
 The starting application is M9 `6981d207cfc3c5ac55f90191845753cb84fa6abf`, with its report at `2c27769`. Its three CI jobs pass: 146 native cases, 225 browser checks, 38 unit tests, exact native/WASM parity and a 600.512-second clock soak. The virtual output failed with 18 underruns / 0.191985 seconds. Those are starting evidence, not fresh M10 results.
 
+## Help loading fix and offline reopen
+
+The Help picker and search enable after guide data arrives. The delayed-data test reproduces the earlier failure and passes in five local browser projects and in Windows Chrome and Edge. Both Windows browsers also pass the cached Help workflow. The rapid reopen stall remains open. Closing all Natura windows and pausing briefly allows the update to activate in the Windows comparison. [Browser evidence](measurements/m10-help-offline-review.json) · [Private preview](https://natura-synth-d0yupn6vu-campus-chaos.vercel.app/).
+
+The Help build passes 156 native checks, 3 relay checks and the assigned Linux engine-clock gate. Its first Linux browser run passes 275/276, with a Firefox WAV timeout. The retry passes all 276 browser checks before the verify job reaches its 45-minute limit during parity. Its 198 sampled release files match the local build byte for byte. [Linux CI retry](https://github.com/standing-order/natura-synth/actions/runs/43695611873/attempts/2) · [Clock report](measurements/m10-help-ci-soak.json) · [Release hashes](measurements/m10-help-build-parity.json).
+
+The standalone job passes parity and both native CPU benchmarks against the same browser artifact. All 396 stereo comparisons and all MIDI, document, export and tuning comparisons are bit-identical. The combined Help CI run remains cancelled at its time limit. [Standalone parity CI](https://github.com/standing-order/natura-synth/actions/runs/43702232122) · [Measured results](measurements/m10-help-ci-parity.json).
+
 ## Windows Server browser review
 
 The verified latency package passes 32 of 33 functional tests in installed Chrome and 31 of 33 in installed Edge. Both ten-minute engine and browser-counter checks pass with zero reported underruns. Both browsers timed out on the offline update's first reopen. Edge also missed a Help selection made before its data arrived. Playwright Firefox passes six of 33 checks and stalls at POWER. The follow-up VM has zero audio endpoints and reproduces the stall in plain Web Audio. Firefox desktop playback with an endpoint and physical output remain open. [Windows results](measurements/m10-windows-review.json).
@@ -82,8 +90,8 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 | Requirement | Current evidence | Acceptance still needed |
 | --- | --- | --- |
-| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | Safari starts playback without MIDI. The Mac Edge soak and Windows Server Chrome and Edge soaks pass the browser counters. Windows Server Firefox stalls before the soak on the endpoint-free VM. The Linux release run reports 119 virtual-output underruns. | Desktop Windows and physical output, Windows offline regressions and installed Safari export. Earlier failures remain in the record. |
-| Every test in 11.2–11.4 passes in CI | All three jobs pass for the latency build, including native, browser, parity and the owner-selected clock gate. | Reference hardware, physical output, visual and physical clock-loopback acceptance. |
+| Current Chrome, Edge and Firefox on macOS and Windows, Safari without MIDI, zero output underruns | Safari starts playback without MIDI. The Mac Edge soak and Windows Server Chrome and Edge soaks pass the browser counters. Windows Chrome and Edge pass the Help fix. Windows Server Firefox stalls before the soak on the endpoint-free VM. The Linux latency release run reports 119 virtual-output underruns. | Desktop Windows and physical output, rapid Windows offline reopen and installed Safari export. Earlier failures remain in the record. |
+| Every test in 11.2–11.4 passes in CI | All three jobs pass for the latency build. The Help build has passing native, browser, parity and engine-clock results across the combined and standalone runs. | A green combined run for the Help build, reference hardware, physical output, visual and physical clock-loopback acceptance. |
 | Sections 3–9 work, or have written deferral approval | Core sound, modulation, sequencing, FX, library, capture, Help and offline workflows have automated coverage. The live integration candidate includes MTS-ESP and sampled AudioWorklet render load. | Real DAW master interoperability and signed-in hosted loopback remain open. M1 reference performance remains open. |
 | At least 64 fit factory presets, each approved by DJ Natural Selection | 64 recipes / 128 C3-and-demo fitness auditions pass | All 64 individual listening decisions in `SOUND_REVIEW.md` |
 | Sequencer timing and groove approved | Native sample timing, MIDI and export checks | Explicit producer groove verdict |

@@ -1,0 +1,1339 @@
+{
+  "sourceCommit": "f6482f4a523ef654627a7856c41f5893a710ebdb",
+  "baselineCommit": "7b42e3e394bf2fe36177b9e5d72e8a1181f0b43f",
+  "offlineVersion": "3ebf9774f86f93073fae",
+  "helpPreview": {
+    "url": "https://natura-synth-d0yupn6vu-campus-chaos.vercel.app/",
+    "deploymentId": "dpl_7j2q35rwBXA66aGh3qgBpoUf3LP6",
+    "state": "READY",
+    "anonymousStatus": 302,
+    "signedInVerified": false
+  },
+  "reopenDiagnostics": {
+    "initialRunId": 43695342177,
+    "comparisonRunId": 43695548308,
+    "edgeAndChromeRepeatRunId": 43695764631,
+    "minimalWorkerRunId": 43695852091,
+    "diagnosticsAreAgainstBaseline": true,
+    "instrumented": [
+      {
+        "browser": "156.0.8078.80",
+        "mode": "original",
+        "reopened": false,
+        "events": [
+          {
+            "ms": 984,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 2476,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3542,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 5852,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 6512,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 6789,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 6904,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 7750,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "error": "TimeoutError: page.goto: Timeout 12000ms exceeded."
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "diagnostic",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 149,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 505,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 1518,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 1524,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2102,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 2286,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 2382,
+            "stage": "client",
+            "detail": "reopening"
+          }
+        ],
+        "caches": [
+          "natura-offline-test0-2c778440b35b6ec4d0ab",
+          "natura-offline-test1-2c778440b35b6ec4d0ab"
+        ]
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "no-claim",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 159,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 408,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 1479,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 1485,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2064,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 2265,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 2357,
+            "stage": "client",
+            "detail": "reopening"
+          }
+        ],
+        "caches": [
+          "natura-offline-test0-2c778440b35b6ec4d0ab",
+          "natura-offline-test1-2c778440b35b6ec4d0ab"
+        ]
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "no-cleanup",
+        "reopened": false,
+        "events": [
+          {
+            "ms": 168,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 410,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 1424,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 1431,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2035,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 2258,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 2350,
+            "stage": "client",
+            "detail": "reopening"
+          }
+        ],
+        "error": "TimeoutError: page.goto: Timeout 12000ms exceeded."
+      }
+    ],
+    "closeTimingChrome": [
+      {
+        "browser": "156.0.8078.80",
+        "mode": "original",
+        "reopened": false,
+        "events": [
+          {
+            "ms": 1189,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 2394,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 4225,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 4951,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 6619,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 6854,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 7001,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 7813,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "error": "TimeoutError: page.goto: Timeout 12000ms exceeded."
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "blank-tab",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 234,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 589,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2170,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 2198,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3420,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 3696,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 3696,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 5571,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test0-2c778440b35b6ec4d0ab",
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": "installed"
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test0-2c778440b35b6ec4d0ab",
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": "installed"
+        }
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "after-one-second",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 276,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 714,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2481,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 2484,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3929,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 4195,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 5652,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 7527,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "after-three-seconds",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 275,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 714,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2319,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 2325,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3168,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 3472,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 6577,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 8490,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "new-profile-window",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 894,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 1345,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3219,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 5000,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 6721,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 6978,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 7897,
+            "stage": "client",
+            "detail": "reopening"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      }
+    ],
+    "repeatedChrome": [
+      {
+        "browser": "156.0.8078.80",
+        "mode": "original",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 1130,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 2433,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 4070,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 4891,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 6349,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 6685,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 6789,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 8728,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "blank-tab",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 232,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 593,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2482,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 2485,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3885,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 4135,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 4135,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 5050,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 6060,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test0-2c778440b35b6ec4d0ab",
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": "installed"
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test0-2c778440b35b6ec4d0ab",
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": "installed"
+        }
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "after-one-second",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 259,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 615,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2329,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 2332,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3267,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 3500,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 4897,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 6773,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "after-three-seconds",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 243,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 606,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2290,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 2295,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3100,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 3373,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 6477,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 8356,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.8078.80",
+        "mode": "new-profile-window",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 901,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 1387,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 3511,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 4019,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 5839,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 6063,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 6901,
+            "stage": "client",
+            "detail": "reopening"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      }
+    ],
+    "closeTimingEdge": [
+      {
+        "browser": "156.0.4314.58",
+        "mode": "original",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 1792,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 3264,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 4888,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 4891,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 6050,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 6266,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 6413,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 8270,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.4314.58",
+        "mode": "blank-tab",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 233,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 457,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 1726,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 1731,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2567,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 2871,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 2871,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 4668,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test0-2c778440b35b6ec4d0ab",
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": "installed"
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test0-2c778440b35b6ec4d0ab",
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": "installed"
+        }
+      },
+      {
+        "browser": "156.0.4314.58",
+        "mode": "after-one-second",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 244,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 504,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2098,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 2103,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2892,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 3116,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 4517,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 6326,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.4314.58",
+        "mode": "after-three-seconds",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 209,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 495,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 1630,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 1633,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2407,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 2604,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 5709,
+            "stage": "client",
+            "detail": "reopening"
+          },
+          {
+            "ms": 7480,
+            "stage": "network",
+            "detail": "/sw.js"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      },
+      {
+        "browser": "156.0.4314.58",
+        "mode": "new-profile-window",
+        "reopened": true,
+        "events": [
+          {
+            "ms": 799,
+            "stage": "network",
+            "detail": "/index.html"
+          },
+          {
+            "ms": 1184,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 2788,
+            "stage": "power",
+            "detail": "on"
+          },
+          {
+            "ms": 3878,
+            "stage": "network",
+            "detail": "/sw.js"
+          },
+          {
+            "ms": 4785,
+            "stage": "worker",
+            "detail": "waiting"
+          },
+          {
+            "ms": 5025,
+            "stage": "client",
+            "detail": "closed"
+          },
+          {
+            "ms": 5925,
+            "stage": "client",
+            "detail": "reopening"
+          }
+        ],
+        "firstWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        },
+        "laterWorkerState": {
+          "caches": [
+            "natura-offline-test1-2c778440b35b6ec4d0ab"
+          ],
+          "active": "activated",
+          "waiting": null
+        }
+      }
+    ],
+    "minimalWorker": [
+      {
+        "channel": "chrome",
+        "version": "156.0.8078.80",
+        "pauseMs": 0,
+        "reopenedAfterMs": 109,
+        "heading": "Release 0"
+      },
+      {
+        "channel": "chrome",
+        "version": "156.0.8078.80",
+        "pauseMs": 0,
+        "reopenedAfterMs": 147,
+        "heading": "Release 1"
+      },
+      {
+        "channel": "chrome",
+        "version": "156.0.8078.80",
+        "pauseMs": 1500,
+        "reopenedAfterMs": 1588,
+        "heading": "Release 1"
+      },
+      {
+        "channel": "msedge",
+        "version": "156.0.4314.58",
+        "pauseMs": 0,
+        "reopenedAfterMs": 833,
+        "heading": "Release 0"
+      },
+      {
+        "channel": "msedge",
+        "version": "156.0.4314.58",
+        "pauseMs": 0,
+        "reopenedAfterMs": 139,
+        "heading": "Release 1"
+      },
+      {
+        "channel": "msedge",
+        "version": "156.0.4314.58",
+        "pauseMs": 1500,
+        "reopenedAfterMs": 1598,
+        "heading": "Release 1"
+      }
+    ],
+    "shippedWorkerWithoutInstrumentStartup": {
+      "runId": 43697045472,
+      "jobId": 132759827249,
+      "observations": [
+        {
+          "channel": "chrome",
+          "version": "156.0.8078.80",
+          "pauseMs": 0,
+          "reopenedAfterMs": 176,
+          "worker": {
+            "active": "activated",
+            "waiting": "installed",
+            "caches": [
+              "natura-offline-test0-2c778440b35b6ec4d0ab",
+              "natura-offline-test1-2c778440b35b6ec4d0ab"
+            ]
+          }
+        },
+        {
+          "channel": "chrome",
+          "version": "156.0.8078.80",
+          "pauseMs": 0,
+          "reopenedAfterMs": 166,
+          "worker": {
+            "active": "activated",
+            "caches": [
+              "natura-offline-test0-2c778440b35b6ec4d0ab",
+              "natura-offline-test1-2c778440b35b6ec4d0ab"
+            ]
+          }
+        },
+        {
+          "channel": "chrome",
+          "version": "156.0.8078.80",
+          "pauseMs": 1500,
+          "reopenedAfterMs": 1603,
+          "worker": {
+            "active": "activated",
+            "caches": [
+              "natura-offline-test1-2c778440b35b6ec4d0ab"
+            ]
+          }
+        },
+        {
+          "channel": "msedge",
+          "version": "156.0.4314.58",
+          "pauseMs": 0,
+          "reopenedAfterMs": 253,
+          "worker": {
+            "active": "activated",
+            "caches": [
+              "natura-offline-test0-2c778440b35b6ec4d0ab",
+              "natura-offline-test1-2c778440b35b6ec4d0ab"
+            ]
+          }
+        },
+        {
+          "channel": "msedge",
+          "version": "156.0.4314.58",
+          "pauseMs": 0,
+          "reopenedAfterMs": 185,
+          "worker": {
+            "active": "activated",
+            "caches": [
+              "natura-offline-test0-2c778440b35b6ec4d0ab",
+              "natura-offline-test1-2c778440b35b6ec4d0ab"
+            ]
+          }
+        },
+        {
+          "channel": "msedge",
+          "version": "156.0.4314.58",
+          "pauseMs": 1500,
+          "reopenedAfterMs": 1617,
+          "worker": {
+            "active": "activated",
+            "caches": [
+              "natura-offline-test1-2c778440b35b6ec4d0ab"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "localBrowserTests": {
+    "delayedGuideBaseline": {
+      "startTime": "2026-11-15T08:35:07.743Z",
+      "duration": 7691.650000000001,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "twoHelpChecksInFiveProjects": {
+      "startTime": "2026-11-15T08:37:43.790Z",
+      "duration": 14238.283,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "offlineHelpAndLiveIntegrationInFourMutedProjects": {
+      "startTime": "2026-11-15T08:38:19.376Z",
+      "duration": 176358.40899999999,
+      "expected": 56,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "typeErrors": 0,
+    "typeWarnings": 0,
+    "unitTests": 38,
+    "verifiedLicenses": 120
+  },
+  "localComparedFiles": 198,
+  "localChangesFromBaseline": [
+    "help/help.js",
+    "help/index.html",
+    "offline-manifest.json",
+    "sw.js"
+  ],
+  "windowsHelpTests": {
+    "runId": 43696077318,
+    "package": "3ebf9774f86f93073fae",
+    "chrome": {
+      "jobId": 132756774727,
+      "passed": 2,
+      "seconds": 30
+    },
+    "edge": {
+      "jobId": 132756774935,
+      "passed": 2,
+      "seconds": 27.3
+    },
+    "setupFailures": [
+      {
+        "runId": 43695764631,
+        "reason": "Windows checkout added CRLF to the 21 Help source lines."
+      },
+      {
+        "runId": 43695950868,
+        "reason": "Git archive also converted those paths to the Windows worktree representation."
+      }
+    ],
+    "setupCorrection": "Read the committed source as bytes with git cat-file, verified the offline manifest version, and ran the delayed-guide and offline playback/Help tests."
+  },
+  "signedInPreviewBehavior": "Anonymous request redirects to the normal Vercel sign-in.",
+  "linuxVerifyFirstAttempt": {
+    "runId": 43695611873,
+    "jobId": 132755338276,
+    "browserPassed": 275,
+    "browserFailed": 1,
+    "failure": "Firefox timed out waiting for a WAV download while the panel still displayed Starting export\u2026",
+    "artifactId": 14154564793,
+    "archiveDigest": "571ca7407420c86072719fb31fc0ca53c38b98f166acaac0777bf41e398150e8",
+    "matchedLocalReleaseFiles": 198,
+    "parityStep": "Skipped after browser failure"
+  },
+  "localFirefoxExportRepeat": {
+    "startTime": "2026-11-15T09:14:37.961Z",
+    "duration": 25554.387,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "linuxVerifySecondAttempt": {
+    "runId": 43695611873,
+    "runAttempt": 2,
+    "jobId": 132763292117,
+    "browserPassed": 276,
+    "browserFailed": 0,
+    "browserDurationMinutes": 36.4,
+    "verifyOutcome": "Cancelled at the configured 45-minute limit during parity",
+    "artifactId": 14157166149,
+    "archiveBytes": 110667138,
+    "archiveDigest": "48d7c626de6cc3435442d18b9e4b5656345a2a299426feb2a21109072c9b5c48",
+    "matchedLocalReleaseFiles": 198
+  },
+  "standaloneParity": {
+    "supersededRunId": 43701968472,
+    "runId": 43702232122,
+    "jobId": 132775648701,
+    "verifiedBrowserPackageArtifactId": 14157166149,
+    "conclusion": "success",
+    "artifactId": 14156998739,
+    "report": "m10-help-ci-parity.json"
+  }
+}

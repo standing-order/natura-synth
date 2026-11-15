@@ -4,6 +4,8 @@
 
 The Windows Edge selection trace completes 71 ms before the guide data arrives. Disable the guide picker and search in the initial HTML and enable them after the data and handlers are ready. Set up the Help frame’s keyboard and focus handlers at startup so it can close and relay key releases during loading. Keep the direct PDF link available and show a retry instruction if guide data fails.
 
+The Windows rapid reopen runs show a timeout, a return to the old release with the update still waiting, and a successful new release. Waits of about 1.4 and 3.1 seconds allow both Chrome and Edge to activate the update. A full browser restart also activates the update. The minimal worker reproduces both early release choices and completes each navigation. Keep the service-worker lifecycle and the immediate-reopen regression, and record the Windows pause in the deployment instructions. [Reopen evidence](docs/measurements/m10-help-offline-review.json).
+
 ## 2026-11-15 · Windows browser review
 
 Use GitHub’s Windows Server 2025 runner to exercise the byte-verified latency release on installed Chrome, installed Edge and Playwright Firefox. Keep the existing engine-clock pass criterion and retain the browser’s output counters when available. Windows Server results cover browser behavior in a VM. The desktop Windows and physical output checks remain open. The review uses the existing Playwright dependency, the runner’s built-in GitHub CLI and current repository Actions.

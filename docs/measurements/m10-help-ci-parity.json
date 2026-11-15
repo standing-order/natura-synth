@@ -1,0 +1,74 @@
+{
+  "sourceCommit": "f6482f4a523ef654627a7856c41f5893a710ebdb",
+  "runId": 43702232122,
+  "jobId": 132775648701,
+  "artifactId": 14156998739,
+  "artifactBytes": 46710,
+  "artifactSha256": "aac11f8c6bad69d85522818d00344e340f154cd487142a5e2b55edbe0d404d93",
+  "githubArtifactDigestMatched": true,
+  "verifiedBrowserPackageArtifactId": 14157166149,
+  "verifiedBrowserPackageSha256": "48d7c626de6cc3435442d18b9e4b5656345a2a299426feb2a21109072c9b5c48",
+  "engineSha256": "8a13f5101db82a605d57d95d880556cb8650afd1d1a4e6382f95ef2ff7b81b7a",
+  "memoryBytes": 67108864,
+  "imports": 0,
+  "checks": {
+    "stereo": {
+      "cases": 396,
+      "allBitIdentical": true
+    },
+    "midi": {
+      "cases": 5,
+      "allBitIdentical": true
+    },
+    "advanced": {
+      "cases": 2,
+      "allBitIdentical": true
+    },
+    "canonical": {
+      "cases": 102,
+      "allBitIdentical": true
+    },
+    "libraryPcm24": {
+      "cases": 29,
+      "allBitIdentical": true
+    },
+    "guidesCanonical": {
+      "cases": 8,
+      "allBitIdentical": true
+    },
+    "guidesPcm24": {
+      "cases": 8,
+      "allBitIdentical": true
+    },
+    "tuning": {
+      "cases": 60,
+      "allBitIdentical": true
+    },
+    "tuningExports": {
+      "cases": 2,
+      "allBitIdentical": true
+    },
+    "mts": {
+      "cases": 240,
+      "allBitIdentical": true
+    }
+  },
+  "guideChecksAreSubsetOfLibraryCases": true,
+  "nativeMonoCpu": {
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "renderSeconds": 2.60186,
+    "cpuSeconds": 2.59994,
+    "oneCorePercent": 4.33323,
+    "oversampling": 4
+  },
+  "nativeFxCpu": {
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "renderSeconds": 25.0996,
+    "cpuSeconds": 25.088,
+    "oneCorePercent": 41.8133,
+    "oversampling": 4
+  },
+  "nativeCpuHardware": "GitHub-hosted Linux parity runner. The CPU model is unavailable in the job report."
+}

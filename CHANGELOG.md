@@ -4,7 +4,7 @@ Notable changes are grouped by release using Added, Changed and Fixed. Preview r
 
 ## M10 Help loading fix · 2026-11-15
 
-- Wait for the guide data before enabling the guide picker and search. You can close Help while it loads. If loading fails, Help tells you how to retry.
+- Wait for the guide data before enabling the guide picker and search. You can close Help while it loads. If loading fails, Help tells you how to retry. [Private preview](https://natura-synth-d0yupn6vu-campus-chaos.vercel.app/).
 
 ## M10 FX verification · 2026-11-13
 
