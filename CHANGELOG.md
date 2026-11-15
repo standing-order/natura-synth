@@ -2,6 +2,10 @@
 
 Notable changes are grouped by release using Added, Changed and Fixed. Preview releases remain Phase 1 engineering builds.
 
+## M10 offline reopen · 2026-11-15
+
+- Serve the verified offline home page directly from Cache Storage in browsers with static service worker routes. The browser can reopen Natura while its previous worker is shutting down. Repair offline files also restores this cached page.
+
 ## M10 Help loading fix · 2026-11-15
 
 - Wait for the guide data before enabling the guide picker and search. You can close Help while it loads. If loading fails, Help tells you how to retry. [Private preview](https://natura-synth-d0yupn6vu-campus-chaos.vercel.app/).

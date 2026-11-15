@@ -87,10 +87,22 @@ test('a verified release reloads offline with isolated playback, factory project
  await closeOverlays(page);await flipPower(page);await settings(page);await page.getByRole('button',{name:'Measure offline CPU',exact:true}).click();await expect(page.getByText('Measurement complete',{exact:true})).toBeVisible({timeout:40000});await expect(page.getByText('48 kHz · High 4x · 2 seconds per fixture · one quick trial',{exact:true})).toBeVisible();await context.setOffline(false);
 });
 
-test('a missing cached engine is reported as incomplete rather than ready',async({page})=>{
- test.setTimeout(90000);await page.goto('/');await settings(page);await expect(page.getByTestId('offline-status')).toContainText('Ready offline',{timeout:60000});
- await page.evaluate(async()=>{for(const name of await caches.keys())if(name.startsWith('natura-offline-')){const cache=await caches.open(name);await cache.delete('/engine/natura-wasm.wasm');}});
- await closeOverlays(page);await settings(page);await expect(page.getByTestId('offline-status')).toContainText('Offline files are incomplete');await page.getByRole('button',{name:'Repair offline files',exact:true}).click();await expect(page.getByTestId('offline-status')).toContainText('Ready offline');
+test('repair restores a missing cached engine or home page',async({page,context})=>{
+ test.setTimeout(90000);
+ await page.goto('/');await settings(page);
+ await expect(page.getByTestId('offline-status')).toContainText('Ready offline',{timeout:60000});
+ for(const path of ['/engine/natura-wasm.wasm','/']){
+  await page.evaluate(async path=>{
+   for(const name of await caches.keys())if(name.startsWith('natura-offline-'))await (await caches.open(name)).delete(path);
+  },path);
+  await closeOverlays(page);await settings(page);
+  await expect(page.getByTestId('offline-status')).toContainText('Offline files are incomplete');
+  await page.getByRole('button',{name:'Repair offline files',exact:true}).click();
+  await expect(page.getByTestId('offline-status')).toContainText('Ready offline');
+ }
+ await context.setOffline(true);
+ await page.goto('/');
+ await expect(page.getByRole('switch',{name:'POWER',exact:true})).toBeVisible();
 });
 
 test('audio device listing asks no permission, output changes wait for POWER off, and chosen input is exact',async({page})=>{
