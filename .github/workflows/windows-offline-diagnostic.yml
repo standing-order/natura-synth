@@ -1,0 +1,35 @@
+name: Windows offline activation diagnostic
+on:
+  push:
+    branches: ['codex/m10-windows-audio-probe']
+    paths: ['.github/workflows/windows-offline-diagnostic.yml', 'tools/windows-offline-diagnostic.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Download the tested release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 43615419468 --name panel-results --dir .tools/windows-release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item -LiteralPath .tools/windows-release/web/dist -Destination web/dist
+      - name: Start Windows Audio
+        run: |
+          foreach ($name in @('AudioEndpointBuilder','Audiosrv')) {
+            $service = Get-Service $name
+            if ($service.StartType -eq 'Disabled') { Set-Service $name -StartupType Manual }
+            if ($service.Status -ne 'Running') { Start-Service $name }
+          }
+      - name: Compare service worker activation paths
+        run: node tools/windows-offline-diagnostic.mjs
