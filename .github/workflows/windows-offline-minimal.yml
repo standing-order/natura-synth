@@ -1,0 +1,19 @@
+name: Windows minimal service-worker reopen
+on:
+  push:
+    branches: ['codex/m10-windows-audio-probe']
+    paths: ['.github/workflows/windows-offline-minimal.yml', 'tools/windows-offline-minimal.mjs']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node tools/windows-offline-minimal.mjs
