@@ -83,6 +83,11 @@ test('the instrument and both header layouts fit all supported canvas extremes',
         });
       }));
       expect(collisions).toEqual([]);
+      const middleC=button(page,'Play C3');
+      await expect(middleC.locator('kbd')).toHaveText('A');
+      const keyGap=await middleC.evaluate(node=>
+        node.querySelector('kbd')!.getBoundingClientRect().top-node.querySelector('span')!.getBoundingClientRect().bottom);
+      expect(keyGap).toBeGreaterThanOrEqual(0);
     }
   }
   await page.setViewportSize({width:1280,height:800});

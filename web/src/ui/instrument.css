@@ -140,7 +140,7 @@ body {background:var(--color-lcd);}
 .portrait .habitat {object-position:right;}
 .sound-caption {position:relative;display:grid;gap:var(--space-md);margin:var(--space-section) var(--space-xl);width:var(--layout-modal-width);max-width:48%;}
 .folio {font:500 var(--size-legend) var(--font-mono);letter-spacing:var(--instrument-caption);color:var(--instrument-fern);text-transform:uppercase;}
-.sound-caption h2 {font:500 var(--instrument-cover-title)/1 var(--font-display);letter-spacing:var(--instrument-tight);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.sound-caption h2 {font:500 var(--instrument-cover-title)/1.18 var(--font-display);letter-spacing:var(--instrument-tight);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
 .sound-caption p {font:400 var(--size-preset)/1.4 var(--font-body);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;}
 .performance-controls {padding:var(--space-lg);display:grid;grid-template-rows:auto 1fr auto 1fr;align-items:center;background:var(--skin);}
 .instrument .performance-controls h3,.instrument :is(.voice-deck,.lfo-deck,.arp-deck) h3 {color:var(--color-muted);font:600 var(--size-small) var(--font-body);text-transform:uppercase;letter-spacing:var(--instrument-caption);display:flex;align-items:center;gap:var(--space-md);}
@@ -313,8 +313,8 @@ body {background:var(--color-lcd);}
 .instrument .voice-deck .hardware label>span {text-transform:capitalize;}
 .instrument .piano-key:disabled {opacity:1;}
 .instrument .piano-key.accidental {color:var(--instrument-key);}
-.piano-key kbd {font:500 var(--size-scale) var(--font-mono);pointer-events:none;}
+.piano-key kbd {font:500 var(--size-scale)/1 var(--font-mono);pointer-events:none;}
 .piano-key span:not(:empty) {position:absolute;left:var(--space-xs);bottom:var(--space-xs);font-size:var(--size-scale);}
-.piano-key:has(kbd) span {bottom:var(--space-xl);}
+.instrument .piano-key:has(kbd) span:not(:empty) {inset-inline:0;bottom:calc(var(--space-lg) + var(--size-rule));line-height:1;text-align:center;}
 .piano-key:not(.accidental) kbd {opacity:.77;}
 .instrument .piano-key[data-playing=true] span,.instrument .piano-key[data-playing=true] kbd {opacity:1;}
