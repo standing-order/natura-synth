@@ -31,6 +31,27 @@
   import './panel.css';
   import './organic-oscillators.css';
   import './instrument.css';
+  import PollenPrint from './PollenPrint.svelte';
+  import AbyssForm from './AbyssForm.svelte';
+  import './directions.css';
+
+  const designs=['Strata','Pollen','Abyss'] as const;
+  const requested=new URLSearchParams(window.location.search).get('compare');
+  const initialDesign=designs.find(name=>name.toLowerCase()===requested)?.toLowerCase()??'';
+  const comparing=!!initialDesign;
+  const comparisonHeight=comparing?parseFloat(tokens.comparison.height):0;
+  let direction=$state(initialDesign);
+  const fixedPalette=$derived(direction==='pollen'||direction==='abyss');
+  function chooseDesign(name:typeof designs[number]){
+    if(direction===name.toLowerCase())return;
+    direction=name.toLowerCase();
+    theme=direction==='pollen'?'light':'strata';
+    applyPreferences();
+    const url=new URL(window.location.href);
+    url.searchParams.set('compare',direction);
+    history.replaceState(history.state,'',url);
+  }
+
   const bridge=new WebEngineBridge(message=>error=message);
   const designReview=new URLSearchParams(window.location.search).has('design');
   const requestedDesign=new URLSearchParams(window.location.search).get('design');
@@ -47,7 +68,7 @@
   let libraryPanel=$state<LibraryPanel>();
   let compareSounds=$state<(SoundMetadata|undefined)[]>([]);
   let libraryMode=$state(false);
-  let perform=$state(false),libraryVisited=$state(false),playing=$state(false);
+  let perform=$state(comparing),libraryVisited=$state(false),playing=$state(false);
   let introSound=$state('factory-47');
   let savingFavorite=$state(false);
   async function favorite(){
@@ -99,7 +120,7 @@
   async function dropFile(event:DragEvent){event.preventDefault();const file=event.dataTransfer?.files[0];if(!file||!file.name.match(/\.(natura|naturaproj|zip)$/i))return;await openLibrary('save');await libraryPanel?.importFile(file);}
   const tabs=['MOD','LFO','SEQ','ARP','VOICE','FX','TUNE','BROWSER'] as const;
   let topModal=$state('');
-  let activeTab=$state<typeof tabs[number]>('SEQ'),theme=$state('strata'),zoom=$state('fit'),scale=$state(1),phone=$state(false),reduceMotion=$state(false),systemMotion=$state(false),welcomeDismissed=$state(false);
+  let activeTab=$state<typeof tabs[number]>('SEQ'),theme=$state<string>(initialDesign==='pollen'?'light':'strata'),zoom=$state('fit'),scale=$state(1),phone=$state(false),reduceMotion=$state(false),systemMotion=$state(false),welcomeDismissed=$state(comparing);
   let contextIndex=$state<number|null>(null),contextSource=$state(1),learnLow=$state(0),learnHigh=$state(100),learnPerPatch=$state(false),learnOmni=$state(true),copiedValue=$state<number|null>(null),lcdIndex=$state<number|null>(null);
   let midiInputs=$state<readonly {id:string;name:string}[]>([]),midiOutputs=$state<readonly {id:string;name:string}[]>([]),midiId=$state(''),midiOutputId=$state(''),midiStatus=$state('MIDI disconnected'),inputStatus=$state('Audio input disconnected'),inputConnected=$state(false),devicePending=$state(false);
   let settingsDialog:HTMLDialogElement,welcomeDialog:HTMLDialogElement,aboutDialog:HTMLDialogElement,helpDialog:HTMLDialogElement,manualDialog:HTMLDialogElement,editorDialog:HTMLDialogElement;
@@ -131,14 +152,20 @@
   async function connectInput(){devicePending=true;try{inputStatus=await bridge.connectInput();inputConnected=true;error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   async function exportMidi(){try{const text=await bridge.exportMappings(),url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='natura-midi.naturamidi';link.click();URL.revokeObjectURL(url);}catch(cause){error=String(cause);}}
   async function importMidi(event:Event){const input=event.currentTarget as HTMLInputElement,file=input.files?.[0];if(!file)return;try{await bridge.importMappings(await file.text());error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{input.value='';}}
-  function fit(){const l=tokens.layout;phone=window.innerWidth<parseFloat(l.phone);scale=zoom==='fit'?Math.max(Number(l['zoom-min']),Math.min(Number(l['zoom-max']),window.innerWidth/parseFloat(l['panel-width']),window.innerHeight/parseFloat(l['panel-height']))):Number(zoom);}
+  function fit(){
+    const l=tokens.layout,panelHeight=parseFloat(l['panel-height']);
+    phone=window.innerWidth<parseFloat(l.phone);
+    const available=(window.innerHeight-comparisonHeight)/panelHeight;
+    const minimum=Number(l['zoom-min'])-comparisonHeight/panelHeight;
+    scale=zoom==='fit'?Math.max(minimum,Math.min(Number(l['zoom-max']),window.innerWidth/parseFloat(l['panel-width']),available)):Number(zoom);
+  }
   let preferenceRevision=0;
-  function restorePreferences(saved:Record<string,unknown>){perform=saved.perform===true;if(['strata','light','classic','night','highContrast'].includes(String(saved.theme)))theme=String(saved.theme);if(saved.zoom==='fit'||[.75,1,1.25,1.5,1.75,2].includes(Number(saved.zoom)))zoom=String(saved.zoom);reduceMotion=saved.reduceMotion===true;welcomeDismissed=saved.welcomeDismissed===true;if(!explicitAppearance)oscillatorAppearance=parseOscillatorAppearance(typeof saved.oscillatorAppearance==='string'?saved.oscillatorAppearance:null);}
-  function preferences(){preferenceRevision++;const saved={theme,perform,zoom,reduceMotion,welcomeDismissed,oscillatorAppearance};try{localStorage.setItem('natura.ui.v1',JSON.stringify(saved));}catch{/* The fast startup mirror is optional. */}void uiStorage.setSetting('ui.v1',saved).catch(()=>{/* File exports remain available when site storage is denied. */});}
+  function restorePreferences(saved:Record<string,unknown>){if(comparing){reduceMotion=saved.reduceMotion===true;return;}perform=saved.perform===true;if(['strata','light','classic','night','highContrast'].includes(String(saved.theme)))theme=String(saved.theme);if(saved.zoom==='fit'||[.75,1,1.25,1.5,1.75,2].includes(Number(saved.zoom)))zoom=String(saved.zoom);reduceMotion=saved.reduceMotion===true;welcomeDismissed=saved.welcomeDismissed===true;if(!explicitAppearance)oscillatorAppearance=parseOscillatorAppearance(typeof saved.oscillatorAppearance==='string'?saved.oscillatorAppearance:null);}
+  function preferences(){if(comparing)return;preferenceRevision++;const saved={theme,perform,zoom,reduceMotion,welcomeDismissed,oscillatorAppearance};try{localStorage.setItem('natura.ui.v1',JSON.stringify(saved));}catch{/* The fast startup mirror is optional. */}void uiStorage.setSetting('ui.v1',saved).catch(()=>{/* File exports remain available when site storage is denied. */});}
 
   function updateStudyUrl(){if(!designReview)return;const url=new URL(window.location.href);url.searchParams.set('design',organicStudy?oscillatorStyle:'classic');if(organicStudy&&oscillatorStyle==='strata')url.searchParams.set('appearance',oscillatorAppearance);else url.searchParams.delete('appearance');history.replaceState(history.state,'',url);}
   function changeAppearance(appearance:OscillatorAppearance){oscillatorAppearance=appearance;preferences();updateStudyUrl();}
-  function applyPreferences(){if(reduceMotion||systemMotion)scope?.paint();document.documentElement.dataset.theme=theme;document.documentElement.dataset.reduceMotion=String(reduceMotion||systemMotion);preferences();fit();}
+  function applyPreferences(){if(comparing)document.documentElement.dataset.direction=direction;if(reduceMotion||systemMotion)scope?.paint();document.documentElement.dataset.theme=theme;document.documentElement.dataset.reduceMotion=String(reduceMotion||systemMotion);preferences();fit();}
   function dismissWelcome(){welcomeDismissed=true;preferences();welcomeDialog.close();}
   async function firstAction(action:'browse'|'demo'|'midi'){
     const fresh=!welcomeDismissed;
@@ -151,6 +178,9 @@
     perform=true;preferences();
     // Reopening tips must never replace the user's existing pattern.
     if(!fresh){await audition();return;}
+    await loadDemo();
+  }
+  async function loadDemo(){
     try{
       libraryCurrent(await bridge.loadSound(introSound,true));
       bridge.setParameter('seq.enabled',1);
@@ -263,7 +293,24 @@
 <main aria-hidden={topModal?true:undefined} class="panel-workspace" class:phone style={'--panel-scale:'+scale}>
   {#if !phone}<h1 class="sr-only">NATURA</h1>{/if}
   {#if phone}<div class="bigger-screen"><img src="/brand/symbol-bone.svg" alt=""/><h1>Natura needs a bigger screen</h1><p>Open Natura Synth on a desktop or laptop. The panel needs at least 960 × 600 pixels.</p><p>Survival of the Fattest.</p>{#if powered}<button disabled={pending} onclick={togglePower}>Turn sound off</button>{/if}</div>{/if}
-  <div class="panel-stage" style={'width:'+parseFloat(tokens.layout['panel-width'])*scale+'px;height:'+parseFloat(tokens.layout['panel-height'])*scale+'px'}>
+  <div class="panel-stage" style={'width:'+parseFloat(tokens.layout['panel-width'])*scale+'px;height:'+(comparisonHeight+parseFloat(tokens.layout['panel-height'])*scale)+'px'}>
+    {#if comparing}
+      <div class="compare-strip">
+        <span class="compare-title">Natura <i></i> Design study</span>
+        <div class="directions" role="group" aria-label="Compare designs">
+          {#each designs as name,i}
+            <button aria-label={name} aria-pressed={direction===name.toLowerCase()} onclick={()=>chooseDesign(name)}>
+              <span aria-hidden="true">{'ABC'[i]}</span>{name}
+            </button>
+          {/each}
+        </div>
+        {#if !powered}
+          <button class="compare-play" disabled={pending} onclick={async()=>{if(await ensurePower())await loadDemo();}}><PanelIcon name="play"/>Play demo</button>
+        {:else}
+          <button class="compare-play" onclick={()=>safe(()=>bridge.transport(playing?'stop':'play'))}><PanelIcon name={playing?'stop':'play'}/>{playing?'Stop playback':'Play pattern'}</button>
+        {/if}
+      </div>
+    {/if}
     <div class="instrument" class:perform data-powered={powered} data-testid="instrument" aria-label="Natura Synth panel">
       <div class="metal-trim"></div>
       <header class="top-bar">
@@ -305,7 +352,7 @@
         {/if}
         <div class="utilities">
           <CpuMeter {bridge} active={powered&&(!phone||topModal==='settings-overlay')}/>
-          <button aria-label={theme==='light'?'Switch to dark theme':'Switch to light theme'} title="Switch light or dark" onclick={swapLight}><PanelIcon name={theme==='light'?'moon':'sun'}/></button>
+          {#if !fixedPalette}<button aria-label={theme==='light'?'Switch to dark theme':'Switch to light theme'} title="Switch light or dark" onclick={swapLight}><PanelIcon name={theme==='light'?'moon':'sun'}/></button>{/if}
           <button aria-label="Help" title="Help" onclick={()=>show(manualDialog)}>?</button>
           <button class="settings-button" aria-label="Settings" title="Settings" onclick={()=>show(settingsDialog)}><PanelIcon name="settings"/></button>
         </div>
@@ -326,10 +373,12 @@
         {#if perform}
           <section class="performance-surface" aria-label="Performance">
             <div class="portrait">
-              <Habitat family={libraryMode?currentSound.category:''}/>
+              {#if direction==='pollen'}<PollenPrint/>
+              {:else if direction==='abyss'}<AbyssForm/>
+              {:else}<Habitat family={libraryMode?currentSound.category:''}/>{/if}
               <div class="sound-caption">
                 <span class="folio">{libraryMode?currentSound.category:'Studio patch'}{libraryMode&&currentSound.tags.length?'  /  '+currentSound.tags.slice(0,2).join('  ·  '):''}</span>
-                <h2 title={displayedName}>{displayedName}</h2>
+                <h2 class:long-title={displayedName.length>16} title={displayedName}>{displayedName}</h2>
                 <p>{displayedDetail.split('Recipe variation')[0]||'Switch on the instrument to play this sound.'}</p>
               </div>
             </div>
@@ -410,7 +459,7 @@
   </nav><button onclick={()=>settingsDialog.close()}>Close settings</button></header>
   {#if error}<p class="error" role="alert">{error}</p>{/if}<button disabled={!powered} onclick={panic}>All notes off</button>
   {#if designReview}<div class="study-settings"><label class="inline-label"><input type="checkbox" checked={organicStudy} onchange={(event)=>{organicStudy=event.currentTarget.checked;updateStudyUrl();}}/>Organic oscillator study</label><label>Oscillator design<select aria-label="Oscillator design" value={oscillatorStyle} onchange={(event)=>{oscillatorStyle=oscillatorStudy(event.currentTarget.value);updateStudyUrl();}} disabled={!organicStudy}>{#each oscillatorStudies as study}<option value={study.id}>{study.name}</option>{/each}</select></label>{#if oscillatorStyle==='strata'}<label>Strata appearance<select aria-label="Strata appearance" value={oscillatorAppearance} onchange={(event)=>changeAppearance(parseOscillatorAppearance(event.currentTarget.value))} disabled={!organicStudy}>{#each oscillatorAppearances as appearance}<option value={appearance.id}>{appearance.name}</option>{/each}</select></label>{/if}</div>{/if}
-  <div class="settings-grid" id="prefs-display"><section><h3>DISPLAY</h3><label>Theme<select aria-label="Theme" bind:value={theme} onchange={applyPreferences}><option value="strata">Strata</option><option value="light">Strata Light</option><option value="classic">Classic</option><option value="night">Night</option><option value="highContrast">High Contrast</option></select></label><label>Panel zoom<select aria-label="Panel zoom" bind:value={zoom} onchange={applyPreferences}><option value="fit">Fit window</option>{#each [.75,1,1.25,1.5,1.75,2] as at}<option value={String(at)}>{at*100}%</option>{/each}</select></label><label class="inline-label"><input type="checkbox" aria-label="Reduce Motion" bind:checked={reduceMotion} onchange={applyPreferences}/>Reduce Motion</label><button onclick={fullscreen}>Fullscreen</button><button onclick={()=>show(welcomeDialog)}>Show first-run tips</button><button onclick={()=>show(helpDialog)}>Keyboard shortcuts</button><button onclick={()=>show(manualDialog)}>Open help</button></section>
+  <div class="settings-grid" id="prefs-display"><section><h3>DISPLAY</h3>{#if fixedPalette}<label>Theme<select disabled aria-label="Theme"><option>{direction==='pollen'?'Pollen':'Abyss'}</option></select></label>{:else}<label>Theme<select aria-label="Theme" bind:value={theme} onchange={applyPreferences}><option value="strata">Strata</option><option value="light">Strata Light</option><option value="classic">Classic</option><option value="night">Night</option><option value="highContrast">High Contrast</option></select></label>{/if}<label>Panel zoom<select aria-label="Panel zoom" bind:value={zoom} onchange={applyPreferences}><option value="fit">Fit window</option>{#each [.75,1,1.25,1.5,1.75,2] as at}<option value={String(at)}>{at*100}%</option>{/each}</select></label><label class="inline-label"><input type="checkbox" aria-label="Reduce Motion" bind:checked={reduceMotion} onchange={applyPreferences}/>Reduce Motion</label><button onclick={fullscreen}>Fullscreen</button><button onclick={()=>show(welcomeDialog)}>Show first-run tips</button><button onclick={()=>show(helpDialog)}>Keyboard shortcuts</button><button onclick={()=>show(manualDialog)}>Open help</button></section>
     <section><h3>AUDIO &amp; MIDI</h3><button disabled={!powered||devicePending} onclick={connectMidi}>Connect MIDI</button>{#if midiInputs.length}<label>MIDI input<select aria-label="MIDI input" bind:value={midiId} onchange={()=>safe(()=>bridge.selectMidi(midiId))}>{#each midiInputs as input}<option value={input.id}>{input.name}</option>{/each}</select></label><button onclick={()=>{bridge.disconnectMidi();midiInputs=[];midiOutputs=[];midiStatus='MIDI disconnected';}}>Disconnect MIDI</button>{/if}{#if midiOutputs.length}<label>MIDI clock output<select aria-label="MIDI clock output" value={midiOutputId} onchange={selectMidiOutput}><option value="">None</option>{#each midiOutputs as output}<option value={output.id}>{output.name}</option>{/each}</select></label>{/if}<p data-testid="midi-status">{midiStatus}</p><button disabled={!powered||devicePending||inputConnected} onclick={connectInput}>Connect audio input</button>{#if inputConnected}<button onclick={()=>{bridge.disconnectInput();inputConnected=false;inputStatus='Audio input disconnected';}}>Disconnect audio input</button>{/if}<p data-testid="input-status">{inputStatus}</p><small>For external audio: select External, enable the fifth mixer channel, raise its level and hold a note. Use headphones.</small><a href="/benchmark.html" target="_blank" rel="noreferrer">Measure engine CPU silently ↗</a><div class="patch-row"><button disabled={!powered} aria-label="Play" onclick={()=>safe(()=>bridge.transport('play'))}>Play</button><button disabled={!powered} aria-label="Stop" onclick={()=>safe(()=>bridge.transport('stop'))}>Stop</button></div>{@render bank(['quality.mode','master.limiter',...parameters.filter(p=>p.group==='Clock Reference'||p.group==='Transport').map(p=>p.id)],'settings-controls','s')}</section></div>
   <details><summary>Diagnostics</summary>{@render bank(parameters.filter(p=>p.group==='Diagnostics').map(p=>p.id),'settings-controls','s')}</details>
   <SystemSettings {bridge} {powered} active={topModal==='settings-overlay'} onInput={(label)=>{inputConnected=label!==null;inputStatus=label??'Audio input disconnected';}}/>

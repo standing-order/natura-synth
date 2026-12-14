@@ -1,0 +1,244 @@
+/* The audition bar stays outside the scaled instrument, in a neutral surround. */
+html[data-direction] body {background:var(--comparison-ground);}
+html[data-direction] .panel-stage {overflow:clip;}
+.compare-strip {
+  height:var(--comparison-height);display:grid;grid-template-columns:1fr auto 1fr;
+  padding-inline:var(--space-lg);align-items:center;background:var(--comparison-ground);
+  color:var(--comparison-text);position:relative;z-index:1;
+}
+.compare-title {font:500 var(--size-legend) var(--font-mono);letter-spacing:var(--comparison-tracking);text-transform:uppercase;color:var(--comparison-muted);}
+.compare-title i {display:inline-block;width:var(--size-hit);height:var(--size-rule);margin:0 var(--space-xs);vertical-align:middle;background:var(--comparison-line);}
+.directions {display:flex;gap:var(--space-xs);}
+.compare-strip button {
+  font:600 var(--size-body) var(--font-body);letter-spacing:normal;color:var(--comparison-muted);
+  background:none;border:var(--size-rule) solid transparent;border-radius:var(--radius-card);
+  min-height:var(--layout-transport-height);padding:0 var(--space-md);justify-content:center;gap:var(--space-sm);
+}
+.directions button {min-width:var(--size-scope-width);}
+.directions button span {
+  font:600 var(--size-small) var(--font-mono);color:var(--badge);border:var(--size-rule) solid var(--badge);
+  width:var(--size-heading);line-height:var(--size-heading);border-radius:var(--radius-button);
+}
+.directions button:first-child {--badge:var(--instrument-fern);}
+.directions button:nth-child(2) {--badge:var(--pollen-paper);}
+.directions button:last-child {--badge:var(--abyss-glow);}
+.directions button[aria-pressed=true] {background:var(--comparison-selected);border-color:var(--comparison-line);color:var(--comparison-text);}
+.directions button[aria-pressed=true] span {background:var(--badge);color:var(--comparison-ground);}
+.compare-strip button.compare-play {justify-self:end;background:var(--comparison-text);color:var(--comparison-ground);min-width:var(--size-deck-control-min);}
+.compare-play .panel-icon {height:var(--size-body);width:var(--size-body);stroke:currentColor;stroke-width:2;}
+.compare-strip button:hover {border-color:var(--comparison-text);}
+.compare-strip button:focus-visible {outline-color:var(--comparison-text);}
+
+/* Full-bleed performance faces. The synth and the rack keep their own hit targets. */
+html:is([data-direction=pollen],[data-direction=abyss]) {
+  --instrument-dial-ink:var(--color-panel);
+  --instrument-teal:var(--color-line);
+}
+:is([data-direction=pollen],[data-direction=abyss]) .instrument :is(.metal-trim,.walnut,.hex-screw) {display:none;}
+:is([data-direction=pollen],[data-direction=abyss]) .instrument.perform .main-panel,
+:is([data-direction=pollen],[data-direction=abyss]) .instrument .deck {left:0;width:100%;}
+:is([data-direction=pollen],[data-direction=abyss]) .instrument .keyboard-strip {padding-inline:var(--space-lg);}
+:is([data-direction=pollen],[data-direction=abyss]) .instrument :is(.knob-control,.rotary-select):before {box-shadow:none;}
+:is([data-direction=pollen],[data-direction=abyss]) .instrument .machined circle {fill:none;}
+:is([data-direction=pollen],[data-direction=abyss]) .instrument .hardware-section:not(.organic-oscillators) {background:var(--color-panel);}
+
+:is([data-direction=pollen],[data-direction=abyss]) .main-panel:before {display:none;}
+
+/* Pollen. Flat, offset-print graphics, vertical macro faders and inked rotaries. */
+html[data-direction=pollen] {
+  --color-panel:var(--pollen-paper);--color-raised:var(--pollen-paper);--color-lcd:var(--pollen-subtle);
+  --color-text:var(--pollen-black);--color-muted:var(--pollen-muted);--color-line:var(--pollen-line);
+  --color-alert:var(--pollen-dark-red);--color-mod:var(--pollen-dark-red);
+  --color-active:var(--pollen-blue);--color-time:var(--pollen-black);--color-skirt:var(--pollen-muted);
+  --color-metal:var(--pollen-paper);--instrument-key-ink:var(--pollen-black);
+  --instrument-key:var(--pollen-paper);--instrument-key-edge:var(--pollen-black);
+  --surface:var(--pollen-paper);--radius-button:0;
+  --press-rule:var(--size-rule) solid var(--pollen-black);
+}
+[data-direction=pollen] .instrument .top-bar {border-top:var(--size-focus) solid var(--pollen-red);}
+[data-direction=pollen] .instrument .preset-bank {border:var(--press-rule);background:transparent;}
+[data-direction=pollen] .instrument .transport-bar {border-block:var(--press-rule);}
+[data-direction=pollen] .instrument .mode-button {color:var(--pollen-blue);}
+[data-direction=pollen] .instrument .performance-surface {grid-template-columns:60% 40%;border-right:var(--press-rule);}
+[data-direction=pollen] .portrait {
+  background:var(--pollen-paper);color:var(--ink);display:grid;
+  grid-template-columns:var(--pollen-art-width) 1fr;border-right:var(--press-rule);
+}
+.pollen-print {display:block;width:100%;height:100%;}
+[data-direction=pollen] .sound-caption {
+  margin:var(--space-xl);align-content:start;max-width:none;width:auto;gap:var(--space-md);
+}
+[data-direction=pollen] .folio {color:var(--pollen-blue);letter-spacing:var(--size-labelTrack);}
+[data-direction=pollen] .sound-caption h2 {
+  font:600 var(--pollen-name)/1.04 var(--font-display);letter-spacing:var(--pollen-tracking);
+  padding-bottom:var(--size-meter);text-wrap:balance;
+}
+[data-direction=pollen] .sound-caption h2.long-title {font-size:var(--instrument-cover-title);}
+[data-direction=pollen] .sound-caption p {font-weight:500;-webkit-line-clamp:4;}
+[data-direction=pollen] .perform .scope-frame {
+  left:calc(var(--pollen-art-width) + var(--space-xl));width:calc(60% - var(--layout-output-width) * .6 - var(--pollen-art-width) - var(--space-section));
+  height:var(--size-control);bottom:var(--space-xl);background:transparent;border:0;border-block:var(--press-rule);
+  --color-active:var(--pollen-blue);--instrument-edge:var(--size-focus);
+}
+[data-direction=pollen] .performance-controls {padding:var(--space-lg) var(--space-xl);grid-template-rows:auto 1.28fr auto 1fr;}
+[data-direction=pollen] .instrument .performance-controls h3 {
+  color:var(--pollen-black);font:600 var(--size-small) var(--font-mono);letter-spacing:var(--size-labelTrack);
+}
+[data-direction=pollen] .performance-controls h3:after {height:var(--size-focus);background:currentColor;}
+[data-direction=pollen] .performance-controls h3:before {
+  content:'01';display:grid;place-items:center;background:var(--pollen-red);color:var(--pollen-black);
+  width:var(--size-button);height:var(--size-heading);letter-spacing:normal;
+}
+[data-direction=pollen] .performance-controls h3:last-of-type:before {content:'02';background:var(--pollen-blue);color:var(--pollen-paper);}
+[data-direction=pollen] .main-panel .performance-bank .hardware label>span:not(.on-label) {
+  font:600 var(--size-body) var(--font-body);letter-spacing:normal;text-transform:capitalize;
+}
+[data-direction=pollen] .performance-bank:last-child .hardware[data-size=l] .knob-control {width:var(--size-tempo-width);height:var(--size-tempo-width);}
+[data-direction=pollen] .performance-bank .control-value {font-weight:600;color:var(--pollen-blue);}
+[data-direction=pollen] .main-panel .performance-bank:first-of-type .hardware label {gap:var(--space-sm);}
+[data-direction=pollen] .performance-bank:first-of-type .hardware .knob-control {
+  --fader-travel:var(--pollen-slider-height);height:calc(var(--fader-travel) + var(--size-hit));width:var(--size-tempo-width);border-radius:0;
+  --cap:var(--pollen-red);
+}
+[data-direction=pollen] .performance-bank:first-of-type .hardware .knob-control svg {display:none;}
+[data-direction=pollen] .performance-bank:first-of-type .hardware .knob-control:before {
+  inset:var(--space-md) var(--space-sm);border-radius:0;
+  background:
+    linear-gradient(var(--pollen-black) 0 0) center/var(--size-meter) 100% no-repeat,
+    linear-gradient(var(--pollen-paper) 0 0) center/58% 100% no-repeat,
+    repeating-linear-gradient(var(--pollen-black) 0 var(--size-rule),transparent var(--size-rule) 10%);
+  border-bottom:var(--press-rule);
+}
+[data-direction=pollen] .performance-bank:first-of-type .hardware .knob-control:after {
+  content:'';position:absolute;pointer-events:none;left:50%;bottom:var(--fader-position);
+  transform:translate(-50%,var(--fader-position));height:var(--size-hit);width:var(--pollen-slider-width);
+  background:linear-gradient(var(--cap) 45%,var(--pollen-black) 45% 55%,var(--cap) 55%);
+  border:var(--press-rule);box-sizing:border-box;box-shadow:var(--size-focus) var(--size-focus) var(--pollen-black);
+}
+[data-direction=pollen] .performance-bank:first-of-type .hardware .knob-control:hover {--cap:var(--pollen-yellow);}
+[data-direction=pollen] .instrument .machined circle:last-of-type {fill:var(--pollen-black);}
+[data-direction=pollen] .machined .dial-pointer {stroke:var(--pollen-paper);stroke-linecap:square;}
+[data-direction=pollen] .machined .value-arc {stroke:var(--pollen-blue);stroke-linecap:butt;stroke-width:var(--space-xs);}
+[data-direction=pollen] .machined .detent-track {stroke:var(--pollen-line);}
+[data-direction=pollen] .machined .dial-ticks {stroke:var(--pollen-black);}
+[data-direction=pollen] .instrument .deck {border-top:var(--press-rule);}
+[data-direction=pollen] .instrument .deck-strip {border-bottom:var(--press-rule);}
+[data-direction=pollen] .instrument .deck [role=tab] {color:var(--pollen-black);border-right:var(--press-rule);}
+[data-direction=pollen] .instrument .deck [role=tab][aria-selected=true] {color:var(--pollen-paper);background:var(--pollen-blue);border-top-color:transparent;}
+[data-direction=pollen] .instrument .rhythm {--rhythm-light:var(--pollen-blue);--rhythm-line:var(--pollen-black);}
+[data-direction=pollen] .rhythm .compact-step .step-gate[aria-pressed=true] {background:var(--pollen-red);color:var(--pollen-black);}
+[data-direction=pollen] .rhythm .compact-step .step-gate i {border-radius:0;}
+[data-direction=pollen] .instrument .keyboard-strip {background:var(--pollen-subtle);border-top:var(--press-rule);}
+[data-direction=pollen] .instrument .piano-key,[data-direction=pollen] .instrument .piano-off i {background:var(--pollen-paper);}
+[data-direction=pollen] .instrument .piano-key.accidental,[data-direction=pollen] .instrument .piano-off i:after {background:var(--pollen-black);box-shadow:none;}
+
+/* Abyss. A central luminous specimen with two mirrored pairs of control columns. */
+html[data-direction=abyss] {
+  --color-panel:var(--abyss-ground);--color-raised:var(--abyss-well);--color-lcd:var(--abyss-ground);
+  --color-text:var(--abyss-white);--color-muted:var(--abyss-muted);--color-line:var(--abyss-line);
+  --color-alert:var(--abyss-flare);--color-mod:var(--abyss-ice);--color-active:var(--abyss-lilac);
+  --color-time:var(--abyss-glow);--color-metal:var(--abyss-lilac);--color-skirt:var(--abyss-ground);
+  --surface:var(--abyss-panel);--instrument-key-ink:var(--abyss-white);--instrument-key-edge:var(--abyss-ground);
+  --instrument-key:var(--abyss-white);--radius-button:var(--radius-card);
+  --dial-accent:var(--abyss-lilac);
+}
+[data-direction=abyss] .instrument .top-bar {background:var(--abyss-ground);border-bottom:var(--stroke);}
+[data-direction=abyss] .instrument .preset-bank {background:var(--abyss-well);border-radius:var(--size-title);}
+[data-direction=abyss] .instrument .main-panel {top:var(--layout-top-height);}
+[data-direction=abyss] .instrument .transport-bar {top:calc(var(--layout-main-height) + var(--layout-top-height));background:var(--abyss-well);}
+[data-direction=abyss] .instrument .transport-patterns button {border-radius:50%;}
+[data-direction=abyss] .perform .performance-surface {
+  grid-template-columns:1fr var(--abyss-art-width) 1fr;grid-template-rows:var(--size-control) 1fr;
+  background:radial-gradient(ellipse at 0% 48%,color-mix(in srgb,var(--abyss-ice) 6%,transparent),transparent 34%),
+    radial-gradient(ellipse at 100% 48%,color-mix(in srgb,var(--abyss-violet) 10%,transparent),transparent 35%);
+}
+[data-direction=abyss] .portrait {
+  grid-area:1/2/3/3;background:var(--abyss-ground);color:var(--ink);text-align:center;
+}
+.abyss-form {position:absolute;top:var(--space-sm);left:0;width:var(--abyss-art-width);height:var(--abyss-art-height);mask-image:linear-gradient(90deg,transparent,var(--abyss-ground) 12% 88%,transparent);}
+[data-direction=abyss] .sound-caption {
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  margin:0;max-width:none;width:auto;gap:var(--space-xs);
+}
+[data-direction=abyss] .sound-caption .folio {
+  position:absolute;top:var(--space-lg);font-size:var(--size-scale);
+  color:var(--abyss-ice);letter-spacing:var(--comparison-tracking);
+}
+[data-direction=abyss] .sound-caption h2 {
+  margin-top:calc(var(--abyss-art-height) - var(--space-xs));font:italic var(--abyss-name)/1.16 var(--abyss-type);
+  letter-spacing:var(--abyss-tracking);max-width:100%;padding-inline:var(--space-sm);
+  white-space:nowrap;text-overflow:ellipsis;display:block;
+}
+[data-direction=abyss] .sound-caption p {color:var(--abyss-muted);font-size:var(--size-body);padding:0 var(--space-xl);-webkit-line-clamp:2;text-wrap:balance;}
+[data-direction=abyss] .performance-controls {display:contents;}
+[data-direction=abyss] .instrument .performance-controls h3 {
+  grid-area:1/1;justify-content:center;align-self:end;margin-bottom:var(--space-sm);
+  font:500 var(--size-legend) var(--font-mono);color:var(--abyss-ice);letter-spacing:var(--comparison-tracking);
+}
+[data-direction=abyss] .instrument .performance-controls h3:last-of-type {grid-column:3;color:var(--abyss-lilac);}
+[data-direction=abyss] .performance-controls h3:before,[data-direction=abyss] .performance-controls h3:after {
+  content:'';height:var(--size-rule);width:var(--layout-cheek);background:var(--color-line);flex:none;
+}
+[data-direction=abyss] .performance-bank {
+  grid-area:2/1;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 var(--space-xl) var(--space-lg);
+  align-items:center;--dial-accent:var(--abyss-ice);
+}
+[data-direction=abyss] .performance-bank:last-child {grid-column:3;--dial-accent:var(--abyss-glow);}
+[data-direction=abyss] .instrument .performance-bank .hardware label {position:relative;flex-direction:column-reverse;gap:var(--space-sm);}
+[data-direction=abyss] .main-panel .performance-bank .hardware label>span:not(.on-label) {
+  font:500 var(--size-body) var(--font-body);letter-spacing:var(--size-labelTrack);text-transform:capitalize;
+}
+[data-direction=abyss] .performance-bank .hardware[data-size=l] .knob-control {
+  width:var(--size-scope-width);height:var(--size-scope-width);border-radius:50%;
+  background:radial-gradient(circle,transparent 55%,color-mix(in srgb,var(--dial-accent) 5%,transparent) 62%,transparent 70%);
+}
+[data-direction=abyss] .main-panel .performance-bank .control-value {
+  position:absolute;top:calc(var(--size-scope-width) / 2);transform:translateY(-50%);
+  color:var(--ink);font:500 var(--size-body) var(--font-mono);pointer-events:none;z-index:1;
+}
+[data-direction=abyss] .instrument .machined .value-arc {
+  stroke-width:var(--size-focus);filter:drop-shadow(0 0 var(--size-focus) color-mix(in srgb,var(--dial-accent) 60%,transparent));
+}
+[data-direction=abyss] .instrument .machined .detent-track {stroke:var(--abyss-line);stroke-width:var(--instrument-edge);}
+[data-direction=abyss] .instrument .machined .dial-ticks {stroke:var(--dial-accent);opacity:.65;}
+[data-direction=abyss] .instrument .machined .dial-pointer {stroke:var(--dial-accent);stroke-width:var(--size-focus);}
+[data-direction=abyss] .instrument .performance-bank .machined .dial-pointer {
+  d:path("M32 5v.01");stroke:var(--abyss-white);stroke-width:var(--space-xs);
+  filter:drop-shadow(0 0 var(--instrument-arc) var(--dial-accent));
+}
+[data-direction=abyss] .instrument .machined circle:last-of-type {
+  stroke:color-mix(in srgb,var(--dial-accent) 24%,var(--abyss-ground));stroke-width:var(--size-rule);
+  fill:color-mix(in srgb,var(--dial-accent) 5%,var(--abyss-ground));
+}
+[data-direction=abyss] .instrument .hardware .knob-control:before {
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--dial-accent) 16%,transparent),transparent 60%);
+  box-shadow:inset 0 var(--size-rule) var(--space-sm) var(--abyss-ground);
+}
+[data-direction=abyss] .perform .scope-frame {
+  position:relative;inset:auto;width:var(--size-scope-width);height:var(--size-control);
+  --color-active:var(--abyss-ice);background:none;border:0;padding:0;
+}
+[data-direction=abyss] .perform .scope-frame:before {display:none;}
+[data-direction=abyss] .perform .scope-frame canvas {inset:0;width:100%;height:100%;}
+[data-direction=abyss] .main-panel .power-rocker {border-radius:var(--size-button);}
+[data-direction=abyss] .instrument .deck {background:var(--abyss-ground);border:0;}
+[data-direction=abyss] .instrument .deck [role=tab][aria-selected=true] {
+  background:none;border-top-color:transparent;box-shadow:inset 0 calc(-1 * var(--size-focus)) var(--abyss-ice);color:var(--abyss-ice);
+}
+[data-direction=abyss] .instrument .rhythm {--rhythm-light:var(--abyss-ice);--rhythm-line:var(--abyss-line);}
+[data-direction=abyss] .rhythm .beat {gap:var(--space-xs);background:none;}
+[data-direction=abyss] .rhythm .compact-step {background:var(--abyss-well);border-radius:var(--radius-card);}
+[data-direction=abyss] .rhythm .compact-step .step-gate {background:var(--abyss-well);}
+[data-direction=abyss] .rhythm .compact-step .step-gate[aria-pressed=true] {
+  color:var(--abyss-lilac);background:color-mix(in srgb,var(--abyss-violet) 23%,var(--abyss-ground));
+}
+[data-direction=abyss] .rhythm .compact-step .step-gate[aria-pressed=true] i {background:var(--abyss-ice);box-shadow:0 0 var(--space-sm) var(--abyss-ice);}
+[data-direction=abyss] .rhythm .compact-step .pitch-mark {border-radius:var(--radius-card);box-shadow:0 0 var(--space-sm) color-mix(in srgb,var(--abyss-ice) 38%,transparent);}
+[data-direction=abyss] .instrument .keyboard-strip {background:var(--abyss-ground);}
+[data-direction=abyss] .instrument .piano-key,[data-direction=abyss] .instrument .piano-off i {
+  background:linear-gradient(var(--abyss-panel),var(--abyss-line));border-radius:var(--radius-card);
+}
+[data-direction=abyss] .instrument .piano-key.accidental,[data-direction=abyss] .instrument .piano-off i:after {background:var(--abyss-ground);border-bottom:var(--size-focus) solid var(--abyss-line);box-shadow:none;}
+[data-direction=abyss] .instrument .piano-key:is([data-playing=true],[aria-pressed=true],:active):not(:disabled) {
+  background:linear-gradient(var(--abyss-violet),var(--abyss-ice));color:var(--abyss-ground);
+}

@@ -20,16 +20,23 @@
   let strataZero=$derived(parameter.min<0&&parameter.max>0?((0-parameter.min)/(parameter.max-parameter.min))**parameter.skew:null);
   let editing=$state(false),draft=$state(''),tip=$state(false),dragging=$state(false);
   let root=$state<HTMLDivElement>(),tooltipNode=$state<HTMLElement>(),editorPanel=$state<HTMLDivElement>(),rangeInput=$state<HTMLInputElement>();let editor=$state<HTMLInputElement>();let tipTimer:ReturnType<typeof setTimeout>|undefined;
-  let gesture=false,custom=false,right=false,moved=false,lastX=0,lastY=0,dragValue=0;
+  let gesture=false,custom=false,right=false,moved=false,lastX=0,lastY=0,dragValue=0,faderTravel=0;
   function fromPosition(at: number) {const value=parameter.scale==='log'?parameter.min*(parameter.max/parameter.min)**at:parameter.min+at**(1/parameter.skew)*(parameter.max-parameter.min);return parameter.step?Math.round(value/parameter.step)*parameter.step:parameter.kind==='integer'?Math.round(value):value;}
   function finish(){window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',stop);if(gesture){gesture=false;dragging=false;end();}}
   function start(event:MouseEvent){
     if(disabled)return;right=event.button===2;moved=false;
     if(event.ctrlKey||event.metaKey){event.preventDefault();void editValue();return;}
     gesture=true;dragging=true;begin();custom=presentation==='knob'||event.shiftKey||right;
-    if(custom){event.preventDefault();const target=event.currentTarget as HTMLInputElement;target.focus({preventScroll:true});if('pointerId' in event)target.setPointerCapture((event as PointerEvent).pointerId);lastX=event.clientX;lastY=event.clientY;dragValue=normalized;}
+    if(custom){event.preventDefault();const target=event.currentTarget as HTMLInputElement;target.focus({preventScroll:true});if('pointerId' in event)target.setPointerCapture((event as PointerEvent).pointerId);lastX=event.clientX;lastY=event.clientY;dragValue=normalized;
+      // Convert the printed fader travel into screen pixels once per grab.
+      faderTravel=0;
+      if(parameter.id.startsWith('macro')){
+        const track=parseFloat(getComputedStyle(target).getPropertyValue('--fader-travel'));
+        if(track>0&&target.offsetHeight)faderTravel=track*target.getBoundingClientRect().height/target.offsetHeight;
+      }
+    }
   }
-  function move(event:MouseEvent){if(!gesture||!custom)return;const dx=event.clientX-lastX,dy=lastY-event.clientY;lastX=event.clientX;lastY=event.clientY;if(dx||dy)moved=true;const delta=Math.abs(dx)>Math.abs(dy)?dx:dy;dragValue=Math.max(0,Math.min(1,dragValue+delta/tokens.interaction['drag-pixels']*(event.shiftKey||right?tokens.interaction.fine:1)));change(fromPosition(dragValue));}
+  function move(event:MouseEvent){if(!gesture||!custom)return;const dx=event.clientX-lastX,dy=lastY-event.clientY;lastX=event.clientX;lastY=event.clientY;if(dx||dy)moved=true;const delta=faderTravel?dy:Math.abs(dx)>Math.abs(dy)?dx:dy;dragValue=Math.max(0,Math.min(1,dragValue+delta/(faderTravel||tokens.interaction['drag-pixels'])*(event.shiftKey||right?tokens.interaction.fine:1)));change(fromPosition(dragValue));}
   // WebKit can omit the first pointerdown after native HTML drag-and-drop.
   // Compatibility mouse events preserve the same gesture rather than losing it.
   function mouseStart(event:MouseEvent){if(gesture||disabled||editing)return;start(event);if(gesture){window.addEventListener('mousemove',move);window.addEventListener('mouseup',stop,{once:true});}}
@@ -136,7 +143,8 @@
     <label><span>{legend}</span><EngineNumber label={parameter.name} min={parameter.min} max={parameter.max} step={parameter.step??'any'} {value} {revision} {change} {disabled} /></label>
   {:else}
     <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span><output class="control-value" aria-hidden="true">{botanical&&botanicalVariant==='strata'?strataReadout:presentation==='knob'&&parameter.id!=='clock.tempo'?faceValue:display}</output>
-      <div class={presentation==='knob'?'knob-control':'slider-control'}>
+      <div class={presentation==='knob'?'knob-control':'slider-control'}
+        style:--fader-position={parameter.id.startsWith('macro')?position+'%':undefined}>
         {#if presentation==='knob'}
           {#if botanical}{@render botanicalKnob()}{:else}{@render machinedKnob()}{/if}
           <svg class="knob-overlay" viewBox="0 0 64 64" aria-hidden="true"><path class="mod-range" d=""/></svg><svg class="mod-live knob-live" viewBox="0 0 64 64" aria-hidden="true" visibility="hidden"><circle cx="32" cy="5" r="2"/></svg>

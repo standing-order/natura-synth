@@ -22,7 +22,7 @@
       width=Math.max(1,Math.round(rect.width*ratio));height=Math.max(1,Math.round(rect.height*ratio));canvas.width=width;canvas.height=height;
       if(context){context.strokeStyle=style.getPropertyValue('--color-active').trim();context.lineJoin='round';context.lineWidth=ratio*parseFloat(style.getPropertyValue('--instrument-edge'));}
     };
-    const resize=new ResizeObserver(configure),theme=new MutationObserver(configure);resize.observe(canvas);theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});theme.observe(canvas.closest('.panel-workspace')!,{attributes:true,attributeFilter:['style']});window.addEventListener('resize',configure);configure();
+    const resize=new ResizeObserver(configure),theme=new MutationObserver(configure);resize.observe(canvas);theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-direction']});theme.observe(canvas.closest('.panel-workspace')!,{attributes:true,attributeFilter:['style']});window.addEventListener('resize',configure);configure();
     return()=>{resize.disconnect();theme.disconnect();window.removeEventListener('resize',configure);};
   });
 </script>
