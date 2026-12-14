@@ -6,11 +6,13 @@ import path from 'node:path';
 import os from 'node:os';
 
 const tabs=(process.env.UI_PROFILE_TABS??'MOD,LFO,SEQ,ARP,VOICE,FX,TUNE,BROWSER').split(',');
+const theme=process.env.UI_PROFILE_THEME??'strata',perform=process.env.UI_PROFILE_PERFORM==='1';
+if(!['strata','light','classic','night','highContrast'].includes(theme)) throw Error('Unknown profile theme.');
 const seconds=Number(process.env.UI_PROFILE_SECONDS??30),warmup=Number(process.env.UI_PROFILE_WARMUP??10);
 if(tabs.some(t=>!['MOD','LFO','SEQ','ARP','VOICE','FX','TUNE','BROWSER'].includes(t))||!Number.isFinite(seconds)||seconds<3||seconds>300||!Number.isFinite(warmup)||warmup<0||warmup>60)throw Error('Invalid profile settings.');
 const build=process.env.UI_PROFILE_BUILD_DIR??'web/dist';
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
-const report={date:new Date().toISOString(),revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),trackedChanges:execFileSync('git',['diff','HEAD','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean),hardware:os.cpus()[0].model,platform:os.platform(),buildDirectory:build,buildRevision:process.env.UI_PROFILE_BUILD_REVISION??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),previewUrl:process.env.PREVIEW_URL??'http://127.0.0.1:5174',engineSha256:sha(path.join(build,'engine/natura-wasm.wasm')),offlineVersion:JSON.parse(readFileSync(path.join(build,'offline-manifest.json'),'utf8')).version,method:'Sequential fresh installed-Chrome contexts, 1280 x 800, normal Classic panel, full-FX C++ fixture 9, 48 kHz High 4x, ten-second warm-up and thirty-second observation by default. CPU is CDP main-thread ThreadTime / wall time; TaskDuration and raw metrics are separate. RAF cadence is not physical display delivery. Musical fixture varies 4–8 voices; not constant-held-eight, M1, UI design or physical-output acceptance.',seconds,warmup,results:[]};
+const report={date:new Date().toISOString(),revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),trackedChanges:execFileSync('git',['diff','HEAD','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean),hardware:os.cpus()[0].model,platform:os.platform(),buildDirectory:build,buildRevision:process.env.UI_PROFILE_BUILD_REVISION??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),previewUrl:process.env.PREVIEW_URL??'http://127.0.0.1:5174',engineSha256:sha(path.join(build,'engine/natura-wasm.wasm')),offlineVersion:JSON.parse(readFileSync(path.join(build,'offline-manifest.json'),'utf8')).version,theme,perform,method:'Sequential fresh muted installed-Chrome contexts, 1280 x 800, selected view and theme, full-FX C++ fixture 9, 48 kHz High 4x, ten-second warm-up and thirty-second observation by default. CPU is CDP main-thread ThreadTime / wall time; TaskDuration and raw metrics are separate. RAF cadence is not physical display delivery. Musical fixture varies 4–8 voices; not constant-held-eight, M1, UI design or physical-output acceptance.',seconds,warmup,results:[]};
 const definitions=JSON.parse(readFileSync('params/parameters.json','utf8'));
 const layout={state:80+2*definitions.parameters.length+definitions.modulation.sources.length};
 layout.timing=layout.state+4;
@@ -20,18 +22,19 @@ report.layout=layout;
 const output=process.env.UI_PROFILE_OUTPUT??'renders/m10/ui-profile.json';
 mkdirSync(path.dirname(output),{recursive:true});
 const save=()=>writeFileSync(output,JSON.stringify(report,null,2)+'\n');
-const browser=await chromium.launch({channel:process.env.UI_PROFILE_CHANNEL??'chrome'});
+const browser=await chromium.launch({channel:process.env.UI_PROFILE_CHANNEL??'chrome',args:['--mute-audio']});
 report.browser=browser.version();
 try{
   for(const tab of tabs){
     const context=await browser.newContext({viewport:{width:1280,height:800}}),page=await context.newPage(),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.addInitScript(()=>{
-      localStorage.setItem('natura.ui.v1',JSON.stringify({welcomeDismissed:true,zoom:'1',theme:'classic',reduceMotion:false}));
+    await page.addInitScript(({theme,perform})=>{
+      localStorage.setItem('natura.ui.v1',JSON.stringify({welcomeDismissed:true,zoom:'1',theme,perform,reduceMotion:false}));
       const NativeContext=AudioContext,NativeNode=AudioWorkletNode;
       Object.assign(window,{AudioContext:class extends NativeContext{constructor(options){super({...options,sampleRate:48000});window.__profileContext=this;}},AudioWorkletNode:class extends NativeNode{constructor(context,name,options){super(context,name,options);window.__profileTelemetry=options.processorOptions.telemetry;}}});
-    });
+    },{theme,perform});
     await page.goto(process.env.PREVIEW_URL??'http://127.0.0.1:5174');
+    await page.waitForFunction(({theme,perform})=>document.documentElement.dataset.theme===theme&&document.querySelector('.instrument')?.classList.contains('perform')===perform,{theme,perform});
     await page.getByRole('switch',{name:'POWER',exact:true}).click();
     await page.getByRole('switch',{name:'POWER',exact:true}).waitFor({state:'visible'});
     await page.waitForFunction(()=>document.querySelector('[aria-label="POWER"]')?.getAttribute('aria-checked')==='true');

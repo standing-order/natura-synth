@@ -2,6 +2,7 @@ export interface OfflineState {message:string;ready:boolean;update:boolean;bytes
 export async function startOffline(changed:(state:OfflineState)=>void):Promise<()=>void> {
   let disposed=false,registration:ServiceWorkerRegistration|undefined;
   const unavailable={message:'Offline storage is unavailable. Keep this page online.',ready:false,update:false,bytes:0};
+  if(import.meta.env.DEV){changed({...unavailable,message:'Offline storage is available in the built instrument.'});return()=>{};}
   if(!('serviceWorker' in navigator)||!window.isSecureContext){changed(unavailable);return()=>{};}
   const refresh=async(repair=false)=>{
     const worker=registration?.active;
