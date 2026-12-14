@@ -65,6 +65,32 @@ test('cold browsing stays silent until explicit power and search hands the keys 
   await expect(button(page,'Play')).toHaveAttribute('aria-pressed','false');
 });
 
+test('reading a guide above the editor preserves focus and blocks background edits',async({page})=>{
+  await preparePanel(page);
+  await page.goto('/');
+  await flipPower(page);
+  await button(page,'About Natura Synth').click();
+  await page.keyboard.press('Control+s');
+  await page.keyboard.press('Shift+r');
+  await page.keyboard.press('Control+e');
+  await button(page,'Close About').click();
+  await expect(button(page,'Record sequence')).toHaveAttribute('aria-pressed','false');
+  await expect(page.getByRole('tab',{name:'SEQ',exact:true})).toHaveAttribute('aria-selected','true');
+  await button(page,'Step editor').click();
+  const editor=page.getByRole('dialog',{name:'Step editor',exact:true});
+  const close=button(page,'Close step editor');
+  await close.focus();
+  await page.keyboard.press('?');
+  const guide=page.frameLocator('iframe[title="Natura user guides"]');
+  await expect(guide.getByRole('heading',{name:'Quick Start',exact:true})).toBeVisible();
+  await expect(editor).toHaveCount(0);
+  await guide.getByRole('searchbox').press('Escape');
+  await expect(editor).toBeVisible();
+  await expect(close).toBeFocused();
+  await close.click();
+  await expect(button(page,'Step editor')).toBeVisible();
+});
+
 test('the instrument and both header layouts fit all supported canvas extremes',async({page})=>{
   await preparePanel(page);
   await page.goto('/');

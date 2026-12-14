@@ -163,8 +163,19 @@
   function checkHelpFocus(){setTimeout(()=>{if(!document.hasFocus())panic();},0);}
   function helpMessage(event:MessageEvent){if(event.origin!==location.origin||event.source!==manualDialog?.querySelector('iframe')?.contentWindow)return;if(event.data?.type==='natura-close-help')manualDialog.close();else if(event.data?.type==='natura-help-keyup'&&typeof event.data.code==='string')safe(()=>{bridge.keyboard(event.data.code,false);});else if(event.data?.type==='natura-help-focus-check')checkHelpFocus();}
   function trapFocus(event:KeyboardEvent){if(event.key!=='Tab')return;const dialog=event.currentTarget as HTMLDialogElement,items=Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],iframe,[tabindex]:not([tabindex="-1"])')).filter(node=>node.getClientRects().length>0&&getComputedStyle(node).visibility!=='hidden'),first=items[0],last=items.at(-1);if(!first)return;if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last?.focus();}else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus();}}
-  function syncDialogs(){topModal=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog:modal')).at(-1)?.id??'';}
-  function show(dialog:HTMLDialogElement){dialog.showModal();syncDialogs();}
+  // Native dialogs stack in opening order, independent of their DOM order.
+  let dialogs:HTMLDialogElement[]=[];
+  function syncDialogs(){
+    dialogs=dialogs.filter(dialog=>dialog.open);
+    topModal=dialogs.at(-1)?.id??'';
+  }
+  function show(dialog:HTMLDialogElement){
+    if(dialog.open)return;
+    dialog.showModal();
+    dialogs=dialogs.filter(item=>item!==dialog);
+    dialogs.push(dialog);
+    syncDialogs();
+  }
   function openEditor(selected:number,locks=false){compact?.releaseLocks();sequencePanel?.selectStep(selected,locks);show(editorDialog);}
   function tabKey(event:KeyboardEvent,at:number){let next=at;if(event.key==='ArrowRight')next=(at+1)%tabs.length;else if(event.key==='ArrowLeft')next=(at+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activeTab=tabs[next];void tick().then(()=>document.getElementById('tab-'+tabs[next])?.focus());}
   const write=(node:HTMLElement|undefined,text:string)=>{if(!node)return;const child=node.firstChild;if(child?.nodeType===Node.TEXT_NODE&&!child.nextSibling){if(child.nodeValue!==text)child.nodeValue=text;}else if(node.textContent!==text)node.textContent=text;};
@@ -201,8 +212,44 @@
       }
       raf=requestAnimationFrame(paint);
     }
-    const keyDown=(event:KeyboardEvent)=>{const target=event.target as HTMLElement;if(!event.repeat&&(event.metaKey||event.ctrlKey)&&event.code==='KeyS'){event.preventDefault();if(powered)void libraryAction(event.shiftKey?'saveAs':'save');else error='Turn POWER on before saving a sound.';return;}if(event.code==='Escape'&&contextIndex!==null){contextIndex=null;return;}if(powered&&!event.repeat&&!target.isContentEditable&&!target.closest('textarea,input:not([type="range"]):not([type="checkbox"])')){if((event.metaKey||event.ctrlKey)&&event.code==='KeyZ'&&!sequenceState?.recording){event.preventDefault();safe(()=>event.shiftKey?bridge.redo():bridge.undo());return;}if((event.metaKey||event.ctrlKey)&&event.code==='KeyE'){event.preventDefault();openEditor(sequenceState?.entryStep??0);sequencePanel?.showGrid();return;}if(event.shiftKey&&event.code==='KeyR'){event.preventDefault();safe(()=>bridge.setRecording(!sequenceState?.recording,sequenceState?.quantize??100));return;}}if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||target.isContentEditable||target.closest('textarea,select,input:not([type="range"]):not([type="checkbox"])'))return;if(event.key==='?'){event.preventDefault();show(manualDialog);return;}if(welcomeDialog.open||aboutDialog.open||helpDialog.open||manualDialog.open)return;if(event.code==='Space'&&powered&&!event.defaultPrevented&&
-      (!target.closest('button,input')||target.closest('.transport-key,.mode-button,[role="option"]'))){event.preventDefault();safe(()=>bridge.transport(event.shiftKey?'restart':running?'stop':'play'));return;}if(bridge.keyboard(event.code,true))event.preventDefault();};
+    const keyDown=(event:KeyboardEvent)=>{
+      const target=event.target as HTMLElement,command=event.metaKey||event.ctrlKey;
+      // Reading a guide or a tip must never edit the patch behind it. Key-up
+      // still goes to the engine so a note held before the dialog can end.
+      if(welcomeDialog.open||aboutDialog.open||helpDialog.open||manualDialog.open){
+        if(command&&(event.code==='KeyS'||event.code==='KeyE'))event.preventDefault();
+        return;
+      }
+      if(command&&event.code==='KeyS'){
+        event.preventDefault();
+        if(event.repeat||settingsDialog.open||editorDialog.open)return;
+        if(powered)void libraryAction(event.shiftKey?'saveAs':'save');
+        else error='Turn POWER on before saving a sound.';
+        return;
+      }
+      if(event.code==='Escape'&&contextIndex!==null){contextIndex=null;return;}
+      if(event.repeat||target.isContentEditable||target.closest('textarea,select,input:not([type="range"]):not([type="checkbox"])'))return;
+      if(powered&&!settingsDialog.open){
+        if(command&&event.code==='KeyZ'&&!sequenceState?.recording){
+          event.preventDefault();safe(()=>event.shiftKey?bridge.redo():bridge.undo());return;
+        }
+        if(command&&event.code==='KeyE'){
+          event.preventDefault();
+          if(!editorDialog.open)openEditor(sequenceState?.entryStep??0);
+          sequencePanel?.showGrid();return;
+        }
+        if(!command&&event.shiftKey&&event.code==='KeyR'){
+          event.preventDefault();safe(()=>bridge.setRecording(!sequenceState?.recording,sequenceState?.quantize??100));return;
+        }
+      }
+      if(event.altKey||command)return;
+      if(event.key==='?'){event.preventDefault();show(manualDialog);return;}
+      if(event.code==='Space'&&powered&&!event.defaultPrevented&&
+        (!target.closest('button,input')||target.closest('.transport-key,.mode-button,[role="option"]'))){
+        event.preventDefault();safe(()=>bridge.transport(event.shiftKey?'restart':running?'stop':'play'));return;
+      }
+      if(bridge.keyboard(event.code,true))event.preventDefault();
+    };
     const keyUp=(event:KeyboardEvent)=>{if(bridge.keyboard(event.code,false))event.preventDefault();};
     const visibility=()=>{if(document.hidden)panic();};window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',checkAppFocus);document.addEventListener('visibilitychange',visibility);raf=requestAnimationFrame(paint);
     return()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',checkAppFocus);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('resize',fit);document.removeEventListener('fullscreenchange',fit);media.removeEventListener('change',motion);void bridge.dispose();};
