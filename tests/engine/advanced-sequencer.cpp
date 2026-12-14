@@ -17,6 +17,23 @@ namespace {
 unsigned field(StepField f){return static_cast<unsigned>(f);}
 void advance(Engine& engine,unsigned frames){while(frames){const auto n=std::min(frames,4096u);REQUIRE(engine.render(n));frames-=n;}}
 }
+TEST_CASE("Loading a song while stopped keeps the chain editable until Play", "[m10][song]"){
+  Engine engine;
+  REQUIRE(engine.prepare(48000));
+  REQUIRE(engine.loadSongFixture());
+  advance(engine,512);
+  REQUIRE(engine.songMode());
+  CHECK_FALSE(engine.transportClock().running());
+  CHECK_FALSE(engine.songPlayer().running());
+  REQUIRE(engine.sequenceCommand(18,0,2,1,0,0,0));
+  REQUIRE(engine.transport(Engine::Transport::Restart));
+  advance(engine,128);
+  CHECK(engine.transportClock().running());
+  CHECK(engine.songPlayer().running());
+  REQUIRE(engine.transport(Engine::Transport::Stop));
+  advance(engine,128);
+  CHECK_FALSE(engine.songPlayer().running());
+}
 TEST_CASE("Range edits preserve step data and remap lock slots atomically", "[m7][editor]"){
   Pattern source,destination;source.steps[2].set(field(StepField::on),1);source.steps[2].notes[0]=60;source.steps[2].lanes[0]=.8;
   source.lockParameters[0]=index(Param::filter_cutoff);source.steps[2].locked[0]=true;source.steps[2].locks[0]=1000;

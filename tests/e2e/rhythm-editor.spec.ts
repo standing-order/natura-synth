@@ -55,7 +55,8 @@ test('song reordering moves a complete entry and one undo restores the chain',as
   await panel.getByRole('button',{name:'Load song study',exact:true}).click();
   const entry=(index:number)=>panel.getByRole('combobox',{name:'Song entry '+index+' pattern'});
   await expect(entry(3)).toHaveValue('2');
-  await panel.getByRole('button',{name:'Stop',exact:true}).click();
+  await expect(entry(3)).toBeEnabled();
+  await expect(panel.getByRole('status',{name:'Transport position'})).toContainText('Stopped');
   const transpose=await panel.getByRole('spinbutton',{name:'Song entry 3 transpose'}).inputValue();
   await panel.getByRole('button',{name:'Move entry 3 earlier'}).click();
   await expect(entry(2)).toHaveValue('2');

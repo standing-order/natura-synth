@@ -354,7 +354,16 @@ void Engine::timing()noexcept {
   if(route!=lastInputRoute_){for(unsigned channel=0;channel<18;channel++){bank_.channelOff(channel,soundValues());oldBank_.channelOff(channel,oldValues_);if(stepEntry_)arp_.clearChannel(channel);}if(stepEntry_&&!arp_.hasNotes())arp_.release([&](seq::Event event){arpEvent(event);});transposeHeld_={};sequencer_.transpose(0);lastInputRoute_=route;}
 
   const bool sequence=targets_[index(Param::seq_enabled)]>.5,arp=soundTarget(index(Param::arp_enabled))>.5,send=targets_[index(Param::clock_send)]>.5;
-  if(sequence!=sequenceEnabled_){sequencer_.release([&](seq::Event e){sequenceEvent(e);});sequencer_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));sequenceEnabled_=sequence;if(sequence&&songMode_)songPlayer_.start(song_,sequencer_,std::max(sequenceStartBeat_,transportClock_.beat()),[&](seq::Event e){sequenceEvent(e);});}
+  if(sequence!=sequenceEnabled_){
+    sequencer_.release([&](seq::Event e){sequenceEvent(e);});
+    const double start=std::max(sequenceStartBeat_,transportClock_.beat());
+    sequencer_.reset(start);
+    sequenceEnabled_=sequence;
+    // Enabling a stopped song must leave its entries editable. Play and
+    // Restart already enter the first entry when the transport starts.
+    if(sequence&&songMode_&&transportClock_.running())
+      songPlayer_.start(song_,sequencer_,start,[&](seq::Event e){sequenceEvent(e);});
+  }
   if(arp!=arpEnabled_){arp_.clearChannel(18);arp_.release([&](seq::Event e){arpEvent(e);});bank_.channelOff(18,soundValues());bank_.channelOff(19,soundValues());arp_.reset(std::max(sequenceStartBeat_,transportClock_.beat()));arpEnabled_=arp;
     const auto& current=sequencer_.patterns[sequencer_.selected()].steps[sequencer_.step()];
     if(sequence)for(unsigned n=0;n<128;n++)if(sequencer_.active(n))sequenceEvent({seq::Kind::On,n,static_cast<unsigned>(current.get(seq::StepField::velocity)),0,false,current.get(seq::StepField::accent)>.5});
