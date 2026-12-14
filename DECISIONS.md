@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## 2026-12-14 · Three playable directions for instrument review
+
+The Phase 1 design review lives on an opt-in comparison branch. A valid compare URL starts silently in Perform with a separate switcher. Keep the default entry, welcome, display preferences and audio engine intact. The switcher changes presentation in place. It must never load a sound, reset an edit or start playback. Only the player's explicit demo action loads the same introductory phrase as the welcome screen.
+
+Keep Strata as the baseline. Pollen combines a botanical print with calibrated vertical macro faders. Abyss places an original, statically drawn jellyfish between two banks of ring dials. Each alternative uses one hero illustration across sounds during review. Keep the final choice open. The study bar occupies a separate row and the full instrument fits in the remaining height down to the desktop minimum. No external assets, audio or dependencies were added.
+
 ## 2026-12-14 · Perform and Design in one instrument
 
 The owner reopened the Phase 1 interface design. Keep the fixed desktop canvas, signal path and existing controls from sections 8 and 9. Give first-time players a choice of four actual factory patterns. Make the current sound the subject of Perform, with its four macros, a short description and an original engraved landscape. Reuse those parameters in Design. Both views share transport, playback, history, selection, keyboard and file controls. Store the view with local preferences, outside presets and projects.
