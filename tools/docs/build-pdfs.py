@@ -12,15 +12,15 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle, Image, KeepTogether
 from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parents[2]
-tokens=json.loads((ROOT/'brand/tokens.json').read_text());C=tokens['color'];S=tokens['size'];P=tokens['space']
+tokens=json.loads((ROOT/'brand/tokens.json').read_text());C=tokens['themes']['light'];S=tokens['size'];P=tokens['space']
 px=lambda x:float(x.rstrip('px'))*.75
 for name in ['Body','Bold','Legend','Mono','Display']:pdfmetrics.registerFont(TTFont(name,str(ROOT/f'.tools/docs-fonts/{name}.ttf')))
 pdfmetrics.registerFontFamily('Body',normal='Body',bold='Bold',italic='Body',boldItalic='Bold')
-ink=colors.HexColor(C['panel']);paper=colors.HexColor(C['text']);muted=colors.HexColor(C['line']);accent=colors.HexColor(C['active'])
+ink=colors.HexColor(C['text']);paper=colors.HexColor(C['lcd']);muted=colors.HexColor(C['muted']);accent=colors.HexColor(C['active'])
 styles={
 'p':ParagraphStyle('body',fontName='Body',fontSize=px(S['body']),leading=px(S['body'])*1.28,textColor=ink,spaceAfter=px(P['sm'])),
 'h1':ParagraphStyle('title',fontName='Display',fontSize=px(S['title']),leading=px(S['title'])*1.15,textColor=ink,spaceAfter=px(P['lg'])),
-'h2':ParagraphStyle('chapter',fontName='Display',fontSize=px(S['heading']),leading=px(S['heading'])*1.2,textColor=ink,spaceAfter=px(P['md']),keepWithNext=True),
+'h2':ParagraphStyle('chapter',fontName='Display',fontSize=px(S['heading']),leading=px(S['heading'])*1.2,textColor=accent,spaceAfter=px(P['md']),keepWithNext=True),
 'h3':ParagraphStyle('section',fontName='Legend',fontSize=px(S['preset']),leading=px(S['preset'])*1.2,textColor=ink,spaceAfter=px(P['sm']),keepWithNext=True),
 'cell':ParagraphStyle('cell',fontName='Body',fontSize=px(S['small']),leading=px(S['small'])*1.17,textColor=ink,spaceAfter=0),
 'caption':ParagraphStyle('caption',fontName='Body',fontSize=px(S['small']),leading=px(S['small'])*1.2,textColor=muted,spaceAfter=px(P['sm'])),
@@ -29,7 +29,7 @@ def clean(text):
  return text.replace('−','-').replace('–','-').replace('—',' - ').replace('‑','-').replace('\u202f',' ').replace('\u00a0',' ').replace('↗','').replace('′',"'").replace('•••','...')
 def rich(text):
  text=html.escape(clean(text))
- text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:'<link href="'+html.escape('https://natura-synth-git-codex-m9-docs-offline-campus-chaos.vercel.app'+m[2] if m[2].startswith('/') else m[2],quote=True)+'" color="'+C['wood']+'">'+m[1]+'</link>',text)
+ text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:'<link href="'+html.escape('https://natura-synth-26r90d3g1-campus-chaos.vercel.app'+m[2] if m[2].startswith('/') else m[2],quote=True)+'" color="'+C['active']+'">'+m[1]+'</link>',text)
  text=re.sub(r'\*\*([^*]+)\*\*',lambda m:'<font name="Legend">'+m[1].upper()+'</font>',text)
  text=re.sub(r'`([^`]+)`',r'<font name="Mono">\1</font>',text)
  return text
@@ -43,7 +43,7 @@ def page(canvas,doc):
  canvas.saveState();w,h=doc.pagesize;canvas.setFillColor(paper);canvas.rect(0,0,w,h,fill=1,stroke=0)
  canvas.setFillColor(ink);canvas.setFont('Legend',px(S['small']));canvas.drawString(doc.leftMargin,h-30,'NATURA  /  '+doc.title.upper())
  canvas.setStrokeColor(accent);canvas.setLineWidth(px(S['focus']));canvas.line(doc.leftMargin,h-38,w-doc.rightMargin,h-38)
- canvas.setFont('Body',px(S['small']));canvas.setFillColor(muted);canvas.drawString(doc.leftMargin,25,'Embryo 0.9  |  Phase 1  |  Provisional visual identity');canvas.drawRightString(w-doc.rightMargin,25,str(doc.page));canvas.restoreState()
+ canvas.setFont('Body',px(S['small']));canvas.setFillColor(muted);canvas.drawString(doc.leftMargin,25,'DJ Natural Selection   /   Natura Synth   /   Embryo 0.9');canvas.drawRightString(w-doc.rightMargin,25,str(doc.page));canvas.restoreState()
 
 def build(guide):
  destination=ROOT/'web/public/help/pdf'/f"{guide['id']}.pdf";destination.parent.mkdir(parents=True,exist_ok=True)
@@ -64,7 +64,7 @@ def build(guide):
   elif kind=='table':
    flush();rows=[[Paragraph(rich(cell),styles['cell']) for cell in row] for row in b['rows']];n=len(rows[0]);widths=[516/n]*n
    if n==2:widths=[225,291]
-   table=Table(rows,colWidths=widths,repeatRows=1,hAlign='LEFT');table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(-1,0),colors.HexColor(C['metal'])),('LINEBELOW',(0,0),(-1,0),.7,ink),('LINEBELOW',(0,1),(-1,-1),.25,colors.HexColor(C['muted'])),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),3),('BOTTOMPADDING',(0,0),(-1,-1),3)]));story.extend([table,Spacer(1,8)]);continue
+   table=Table(rows,colWidths=widths,repeatRows=1,hAlign='LEFT');table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(-1,0),colors.HexColor(C['raised'])),('LINEBELOW',(0,0),(-1,0),.7,ink),('LINEBELOW',(0,1),(-1,-1),.25,colors.HexColor(C['muted'])),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),3),('BOTTOMPADDING',(0,0),(-1,-1),3)]));story.extend([table,Spacer(1,8)]);continue
   # Keep one parameter/preset entry together. Ordinary paragraphs can reflow.
   if kind=='p' and (b['text'].startswith('Tip:') or b['text'].startswith('Choices:')):continue
   if pending and not any(isinstance(x,Paragraph) and x.style.name=='section' for x in pending):flush()

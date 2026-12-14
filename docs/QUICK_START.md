@@ -1,38 +1,35 @@
 # Quick Start
 
-Natura Synth · Embryo 0.9 · Phase 1 preview
+## Hear a sound, then make it yours
 
-## Your first five minutes
+Open the private preview in desktop Chrome, Edge or Firefox. Sign in if prompted. Start at a quiet level with wired headphones or an audio interface. Safari supports screen and computer keys.
 
-Open your private preview address in a current desktop browser. Sign in to Vercel if asked. Use wired headphones or an audio interface. Start with a quiet listening level. Chrome and Edge offer the widest device support; Firefox also plays the instrument. Safari can play from the screen and computer keyboard; Web MIDI is usually unavailable there.
+1. Choose a **First sound** and press **Play a Demo**. Try Night Pollinator for a rhythmic line. The demo starts in **Perform**. Turn a macro while it plays, then press **Stop** and listen to the tail.
+2. To start quietly, choose **Open instrument** instead. Switch **POWER** on in Output. Click a piano key or play **A W S E D F T G Y H U J K**. **Z / X** shift the octave and **C / V** change velocity.
+3. For a controller, open **Settings > Connect MIDI**, allow access and choose the input. MIDI is optional.
+4. Open **Sounds** and search for **Tar Pit**. Click the name to load it. Try **Apex Predator**, **Primordial Soup**, **Missing Link** and **Galapagos Pluck**. Keep **Load with pattern** off to play the same line with different sounds. **Play demo** loads that sound's own pattern and starts it.
+5. Choose **Design** to see the signal path. Try lowering **Cutoff** until the attack softens. **Perform** brings the large controls back. The sun and moon switch between light and dark.
 
-1. Close the first-run tips. Flip **POWER**. Wait until the switch is enabled again. No audio device opens before this gesture.
-2. Press a key on the screen, or play **A W S E D F T G Y H U J K**. These computer keys form a chromatic keyboard. **Z / X** change octave; **C / V** change velocity. Raise **Master volume** gradually.
-3. Open **Settings > Connect MIDI**. Allow the browser request. Choose **MIDI input**. Play your controller. You do not need MIDI to use Natura.
-4. Open **SOUNDS**. Search for **Tar Pit**, then load it. Repeat with **Apex Predator**, **Primordial Soup**, **Missing Link** and **Galapagos Pluck**; the generated Preset Guide lists the full library. Turn the four macros and compare attack, body, motion and release. If you want each sound's phrase, enable **Load with pattern** before loading.
-5. Press **Play** to hear the loaded demo. Press **Stop** to release the notes and hear the effect tail. An empty pattern makes no sound.
-
-A preset stores a sound and an optional demo. A project stores the full workspace, including every pattern and the song chain. Loading a sound without **Load with pattern** keeps your current phrase.
-
-![Panel tour: numbered signal-flow regions](guide-assets/panel-tour.png)
+![Design view. Follow the top panel from Controllers (1) to Output (5). The Deck (6) and keyboard (7) stay within reach.](guide-assets/panel-tour.png)
 
 <!-- page -->
 
 ## Keep your first idea
 
-1. Open **SEQ > Step editor > Recording & export**. Choose **Record audio**. Play for a few seconds, then choose **Stop and save WAV**. This records the master output at your device's rate, including live playing and external audio.
-2. To render a programmed phrase instead, choose **Current pattern**, set **Loop bars**, and choose **Export WAV**. Offline export uses Ultra quality and includes the release and effect tails. It cannot capture a live microphone; use Record audio for that.
-3. Open **SOUNDS**. Enter a name and choose **Save project to library**. Choose **Export project** too. Keep the downloaded `.naturaproj` outside the browser. **Save As** makes another version; ordinary Save updates your user entry.
-4. Choose **Back up library** after a session. Browser data belongs to this preview address and profile. Another deployment address has another library. Downloaded projects and library ZIP backups let you move your work.
+1. Open **Sequencer**. Click a step number to turn it on or off. Drag the value up or down to edit the selected lane. Turn **SEQ** on and press **Play** to hear the phrase.
+2. Open **Export / Rec**. Choose **Record audio**, play for a few seconds, then choose **Stop and save WAV**. This records the master output at your device's rate, including live playing and external audio.
+3. To render a programmed phrase, choose the pattern in **Source**, set **Loop bars**, and choose **Export WAV**. Offline export uses Ultra quality and includes release and effect tails. Use Record audio for a live microphone.
+4. Click the save icon beside **Sounds**. Enter a name in **Save & files**. Choose **Save project to library** to keep the entire arrangement, then **Export project** to download a portable `.naturaproj`. A preset saves one sound with an optional demo.
+5. Choose **Back up library** after a session. Each preview address and browser profile has separate storage. Keep your projects and library ZIP outside the browser.
 
 ## Use it offline
 
-Keep the page online until **Settings > OFFLINE & INSTALL** says **Ready offline**. Then disconnect the network and reopen this exact address in the same browser/profile. The synth, factory sounds, guides, PDFs and silent benchmark are cached. The listening archive still needs the network. Use the browser's Install app or Add to Dock command when offered.
+Stay online until **Settings > Offline & install** says **Ready offline**. Reopen this exact address in the same browser and profile. The synth, factory sounds, guides, PDFs and silent benchmark work offline. The listening archive needs a connection. Use the browser's Install app or Add to Dock command when offered.
 
-Updates wait for all Natura windows to close. Save a project and any recording before closing. Exported backups protect against cleared or evicted site storage; installing the app does not replace a backup.
+Updates wait for all Natura windows to close. Save projects and recordings first. Keep downloaded backups in case the browser clears site storage.
 
 ## If you hear nothing
 
-Check POWER, Master volume and your operating system's output. Load a sound and press an on-screen key before troubleshooting MIDI. Disable the diagnostic tone for normal synthesis. **All notes off** releases stuck notes. Stop and save a recording before turning POWER off.
+Check POWER, Master volume and the system output. Play a screen key before troubleshooting MIDI. An empty pattern makes no sound. **All notes off** in Settings releases stuck notes. Save a recording before turning POWER off.
 
-Open **?** for the full manual and searchable parameter reference. In **Settings**, inspect **Base latency**, **Output latency**, and device state. Choose **Copy system info** and include that text, the browser, your steps and the expected result when reporting a problem.
+Open **?** to search by control name. For a problem report, choose **Settings > Copy system info** and include your steps, what you expected and what happened.

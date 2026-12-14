@@ -3,63 +3,63 @@
     "id": "quick-start",
     "title": "Quick Start",
     "pages": 2,
-    "bytes": 276399,
-    "sha256": "a2a6a4c49d578bdd2447825632a0b07cac59c1dd675e2ca6851333a1ad47b2da",
-    "textCharacters": 3759,
-    "sourceSha256": "03c65898b281eb6012264ead4a82348a90e3dcc8c1d34610c817c21fd98c9445"
+    "bytes": 316806,
+    "sha256": "e4125d00efcc81f5b4ea2dc0b659b214105a45983cab7ca4c79e67905cec2735",
+    "textCharacters": 3286,
+    "sourceSha256": "d50ba78a1e79a22cd9d29669ab50ea160658134662d7bf71f13775bff07e96cc"
   },
   {
     "id": "user-manual",
     "title": "User Manual",
     "pages": 62,
-    "bytes": 1572612,
-    "sha256": "0db4c79c1bab8bd84f5837d60bb5f9ca10df7af3550a1a842fa6e68dadcccc4e",
-    "textCharacters": 93371,
-    "sourceSha256": "03c65898b281eb6012264ead4a82348a90e3dcc8c1d34610c817c21fd98c9445"
+    "bytes": 1159041,
+    "sha256": "1add1fafe3840464dd88d8792e57f3c3bdf6f4e4fa64a2a489acc80ee255bca0",
+    "textCharacters": 94528,
+    "sourceSha256": "d50ba78a1e79a22cd9d29669ab50ea160658134662d7bf71f13775bff07e96cc"
   },
   {
     "id": "sound-design-guide",
     "title": "Sound Design Guide",
     "pages": 15,
-    "bytes": 68408,
-    "sha256": "16f6874089fc79503c70f99e6e575be9bd1265d5d52f1aa452f7534fbc3ddadf",
-    "textCharacters": 20688,
-    "sourceSha256": "03c65898b281eb6012264ead4a82348a90e3dcc8c1d34610c817c21fd98c9445"
+    "bytes": 68196,
+    "sha256": "fa9db480087fe6bac31d69009183040b9c82803363445ba3177a322cda7045be",
+    "textCharacters": 20765,
+    "sourceSha256": "d50ba78a1e79a22cd9d29669ab50ea160658134662d7bf71f13775bff07e96cc"
   },
   {
     "id": "groove-guide",
     "title": "Groove Guide",
     "pages": 10,
-    "bytes": 54299,
-    "sha256": "9f8f0600e1d982e1366c697acace91cb2dcee849af0b951c25c80aa65f1a56a7",
-    "textCharacters": 11843,
-    "sourceSha256": "03c65898b281eb6012264ead4a82348a90e3dcc8c1d34610c817c21fd98c9445"
+    "bytes": 54631,
+    "sha256": "87fb4dfd1eb315861d17039ddd1ecf3b700f7fe3eafbe2cdb48e5f545f4c3fdc",
+    "textCharacters": 12077,
+    "sourceSha256": "d50ba78a1e79a22cd9d29669ab50ea160658134662d7bf71f13775bff07e96cc"
   },
   {
     "id": "preset-guide",
     "title": "Preset Guide",
     "pages": 14,
-    "bytes": 73405,
-    "sha256": "6ea2f24631a68b62b31bc4247271bde1fc5f6589288d44f758d3fb0d5587f9e1",
-    "textCharacters": 19865,
-    "sourceSha256": "03c65898b281eb6012264ead4a82348a90e3dcc8c1d34610c817c21fd98c9445"
+    "bytes": 72334,
+    "sha256": "6316ae9b2b9f63a2a62d45ee5bb7dd90c9853673dc12697d10241cfcde80cf39",
+    "textCharacters": 19893,
+    "sourceSha256": "d50ba78a1e79a22cd9d29669ab50ea160658134662d7bf71f13775bff07e96cc"
   },
   {
     "id": "midi-implementation",
     "title": "MIDI Implementation Chart",
     "pages": 1,
-    "bytes": 39574,
-    "sha256": "03c56d24715059d11fc5af11bce3a1dbb48a8edb2b00a803f52c8ff1186a34d9",
-    "textCharacters": 2248,
-    "sourceSha256": "03c65898b281eb6012264ead4a82348a90e3dcc8c1d34610c817c21fd98c9445"
+    "bytes": 39559,
+    "sha256": "79ac939fe7528de2084c9b4eca46d903eb15079ffd65ee6b3a4b1a33323f3bb9",
+    "textCharacters": 2252,
+    "sourceSha256": "d50ba78a1e79a22cd9d29669ab50ea160658134662d7bf71f13775bff07e96cc"
   },
   {
     "id": "tester-guide",
     "title": "Tester Guide",
     "pages": 1,
-    "bytes": 31324,
-    "sha256": "5ae57bf2f2d5d8fc110fbe1a0662e1312bc103caa843c6824e6902c692e22b1e",
-    "textCharacters": 2118,
-    "sourceSha256": "03c65898b281eb6012264ead4a82348a90e3dcc8c1d34610c817c21fd98c9445"
+    "bytes": 31450,
+    "sha256": "1126e777eb321e65b46b25b4c90cdd31d1bd340d9d6fdb5fa412944da4afd9a8",
+    "textCharacters": 2233,
+    "sourceSha256": "d50ba78a1e79a22cd9d29669ab50ea160658134662d7bf71f13775bff07e96cc"
   }
 ]

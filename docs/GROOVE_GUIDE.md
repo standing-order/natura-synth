@@ -4,7 +4,7 @@ Natura Synth · five complete rhythm exercises
 
 ## Set up a safe workspace
 
-Save and export your current project. These exercises replace pattern data. Turn POWER on, load Tar Pit or another bass with a short release, and open SEQ > Expand sequencer. Start at 120 BPM, internal clock, 4/4, straight swing and no arp. Stop between edits until you can hear one change clearly.
+Save and export your current project. These exercises replace pattern data. Turn POWER on, load Tar Pit or another bass with a short release, and open **Sequencer**. Turn **SEQ** on. Click a step number to toggle it. Choose a lane and drag a step value up or down. Open **Step editor** for detailed edits. Start at 120 BPM, internal clock, 4/4, straight swing and no arp. Stop between edits until you can hear one change clearly.
 
 A division is the distance between sequencer steps. A gate is a note's held portion of that distance. A tie connects articulation; an outgoing slide connects pitch into the next note. An accent increases the force of an event. A ratchet repeats it within the step. A condition decides on which cycle it plays.
 
@@ -40,7 +40,7 @@ Press Play. Listen to the unmodified line first. Increase Sequencer slide time u
 
 Stop. Set Cutoff to a dark starting position, Emphasis to a moderate value and Filter contour amount high enough to hear each attack. Use the generated reference if you need exact ranges. Keep the mixer and Master volume low while increasing resonance.
 
-Choose step 7, a free Lock slot and Cutoff as its destination. Enter 900 Hz and Set step lock. Choose step 11 in the same slot, enter 1800 Hz and set it. Leave step 13 unlocked. Play and hear the two bright accents return to the base cutoff on the next unlocked step.
+Under **Steps > Step parameter locks**, choose step 7, a free Lock slot and Cutoff as its destination. Enter 900 Hz and Set step lock. Choose step 11 in the same slot, enter 1800 Hz and set it. Leave step 13 unlocked. Play and hear the two bright accents return to the base cutoff on the next unlocked step.
 
 Now change the base cutoff while step 7 is locked. Its audible target stays locked. Step 13 uses the newly edited base. This is intentional: locks are temporary targets, not destructive replacements for the underlying sound.
 
@@ -66,7 +66,7 @@ Polymeter means layers repeat with different lengths. It differs from an irregul
 
 Set Lane 1 length to 5 and enter values 0.15, 0.8, 0.3, 0.65 and 0.4. Set Lane 2 length to 7 and enter 0.2, 0.35, 0.5, 0.65, 0.8, 0.6 and 0.4. Leave the note lane at 16.
 
-In MOD, route Seq Lane 1 to Cutoff at a modest depth. Route Seq Lane 2 to pan or another global destination at a gentle depth. Begin with stepped lanes so each boundary is obvious. Press Play and follow the four bass attacks while the filter and pan patterns move underneath.
+In Modulation, route Seq Lane 1 to Cutoff at a modest depth. Route Seq Lane 2 to pan or another global destination at a gentle depth. Begin with stepped lanes so each boundary is obvious. Press Play and follow the four bass attacks while the filter and pan patterns move underneath.
 
 The lengths 16, 5 and 7 realign after 560 sixteenth steps. You do not need to wait for that endpoint to hear the changing relationship. Export several bars and compare the beginning and end. Keep lane amounts small enough that the basic line remains recognizable.
 
@@ -86,7 +86,7 @@ Save as Polymeter arp 01. Export a WAV to preserve what you hear. Export MIDI as
 
 ## 4. Evolving pad: capture two parents
 
-Save the rhythm study before replacing its sound. Load Primordial Soup and capture A. Load Fern Cathedral and capture B. Choose Enable Evolve from A/B. At EVOLVE minimum you hear A; at maximum you hear B. Hold one chord while you move between them.
+Save the rhythm study before replacing its sound. Load Primordial Soup and choose **A/B > Capture A**. Load Fern Cathedral and choose **A/B > Capture B**. Choose Enable Evolve from A/B. At EVOLVE minimum you hear A; at maximum you hear B. Hold one chord while you move between them.
 
 Listen near the middle. Continuous parameters interpolate, while switches change at halfway. Different matrix routes fade between the parents. If a region becomes too loud or too dark, choose parents with closer levels and roles before trying to fix it with many locks.
 
@@ -122,7 +122,7 @@ Save both patterns in the same project. Play four cycles with and without Fill, 
 
 ## Song chain: finish a short arrangement
 
-Open Song. Add pattern 1 with repeat count 2 and transpose 0. Add pattern 2 with repeat count 1 and transpose 0. Add pattern 1 once more, with a transpose that suits your line, or leave it at zero for a clean return. Enable song mode. Choose whether Song loop repeats the whole arrangement.
+Open **Sequencer > Step editor > Song**. Add pattern 1 with repeat count 2 and transpose 0. Add pattern 2 with repeat count 1 and transpose 0. Add pattern 1 once more, with a transpose that suits your line, or leave it at zero for a clean return. Enable song mode. Choose whether Song loop repeats the whole arrangement.
 
 Restart from the beginning. Listen across every boundary, especially the last ratchet and first returning bass note. Check that conditions occur on the intended cycles. Try Stop and Continue so you know whether you want a resumed position or a complete restart during performance.
 

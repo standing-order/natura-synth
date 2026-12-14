@@ -8,9 +8,11 @@ You play an original three-oscillator instrument with a saturating mixer, two fi
 
 Start with the Quick Start. Use the Sound Design Guide for eight sound recipes and the Groove Guide for complete rhythmic exercises. The generated Preset Guide describes every factory entry. The parameter reference in the second half of this manual supplies every implemented control's exact range, default, choices, description and tip.
 
-The preview is an engineering instrument under active review. Final visual design, individual factory listening approval, physical-device tests and the Apple M1 reference acceptance remain open. This manual describes the current Phase 1 browser build. Plugin formats, activation, installers and host automation belong to a later phase and are not available here.
+Choose **Perform** for four large macros and the main tone controls. A macro moves several sound settings together. Try holding a chord and slowly turning a single macro. Choose **Design** when you want to trace the sound through the oscillators, mixer, filters and contours. Switching views keeps your sound and phrase.
 
-You can read without opening an audio device. Open **?**, choose a guide and search by a control name. Download a PDF for printing. Once Settings reports Ready offline, all seven guides also work without the network. The app never replaces a running release while you play.
+Open **?** without starting audio. Choose a guide, jump to a section or search by control name. Download a PDF for printing. All seven guides work after Settings reports **Ready offline**. For online files referenced in a PDF, open the same guide in Help if an older preview link expires.
+
+![Perform brings the large macros, filter and DNA controls together while the pattern stays editable.](guide-assets/perform.png)
 
 <!-- page -->
 
@@ -22,7 +24,9 @@ Use **Play** for the selected pattern. **Stop** releases its notes and retains p
 
 Begin at a quiet Master volume. A limiter controls output peaks, but it cannot make headphones safe at every interface setting. If the browser suspends audio after sleep or a device change, turn POWER off and on. Save a project before reloading.
 
-On first run, Browse Presets opens the browser without starting audio. Play a Demo opens audio and plays the original test phrase. Connect MIDI opens the required user permission flow. None of these actions approves a sound or changes the site's sign-in protection.
+At first launch choose **First sound** and **Play a Demo** to hear a factory pattern in Perform. **Open instrument** starts quietly. **Browse Presets** opens the library with audio off. **Connect MIDI** turns on audio and asks for permission. After you dismiss the welcome screen, reopening its tips offers a phrase using your current sound, preserving your pattern.
+
+The sun and moon above Output switch between **Strata** and **Strata Light**. **Settings > Theme** also offers Classic, Night and High Contrast. Your view, theme, zoom and Reduce Motion preference carry over to your next session in this browser.
 
 <!-- page -->
 
@@ -30,15 +34,15 @@ On first run, Browse Presets opens the browser without starting audio. Play a De
 
 Read the panel from left to right. Controllers shape how your playing reaches the sound. The three oscillators generate periodic waves. The mixer combines their levels with noise and feedback or external input. Modifiers filter the spectrum and shape the note contours. Output sets level and shows activity.
 
-1. **Controllers**: glide, playing behavior and performance sources.
-2. **Oscillators**: range, waveform, pulse width, tuning and sync.
-3. **Mixer**: source switches and level controls; high levels add saturation.
-4. **Modifiers**: ladder cutoff, emphasis, contour and loudness shaping.
-5. **Output**: Master volume, POWER, meter and scope.
-6. **Deck**: tabs open the deeper editing sections.
-7. **Keyboard**: audition, wheels and held-note feedback.
+1. **Controllers** shape glide, bends and performance modulation.
+2. **Oscillators** set pitch range, waveform, pulse width, tuning and sync.
+3. **Mixer** combines the sources. Higher levels add saturation.
+4. **Modifiers** shape the filter and loudness contours.
+5. **Output** holds Master volume, POWER, the meter and the waveform.
+6. The **Deck** opens the deeper editors.
+7. The **Keyboard** has pitch and modulation wheels, Hold and octave controls.
 
-The screenshot labels regions rather than promising a final visual identity. Most controls also have a full accessible name and a numerical value. When a short legend is ambiguous, focus the control or use the parameter reference. Settings zoom changes the whole panel while preserving each control's hit area.
+Choose **Design** when the large macros are showing. Hover over a knob for its full name, value and tip. Drag vertically or horizontally to adjust it. Hold Shift for a finer change, double-click to reset, or Cmd/Ctrl-click to enter a value.
 
 ![Numbered panel regions](guide-assets/panel-tour.png)
 
@@ -46,7 +50,7 @@ The screenshot labels regions rather than promising a final visual identity. Mos
 
 ## 4. Deck tour and editing focus
 
-The Deck presents one working area at a time. **MOD** contains the matrix and macros. **LFO** exposes the two cyclic modulation sources and the Mod Envelope. **SEQ** gives you pattern controls and the expanded editor. **ARP** repeats held notes. **VOICE** exposes allocation, DNA and input behavior. **FX** opens the effects rack. **TUNE** exposes reference pitch, bend and MPE controls. **BROWSER** stores sounds, projects and selection experiments.
+Choose a Deck tab to change what you edit. **Modulation** contains the matrix and macros. **LFO** opens two repeating modulation sources and the Mod Envelope. **Sequencer** edits patterns. **Arpeggiator** repeats held notes. **Voice** sets note allocation and DNA. **Effects** opens the rack. **Tuning** contains reference pitch and MPE. **Browser** stores sounds, projects and selection experiments.
 
 Use Left/Right while a tab has focus to choose its neighbors. Home and End reach the first and last tab. The keyboard strip remains available below the Deck. At small desktop sizes, Fit window scales the instrument; Settings also offers explicit zoom choices.
 
@@ -54,7 +58,7 @@ The expanded sequencer is a dialog with Steps, Piano roll, Song, Pattern selecti
 
 Open a guide from Help while audio plays if you need a reference. Help does not save your edits. Export a project before switching preview addresses or clearing site data.
 
-![Current SEQ Deck; provisional visual design](guide-assets/seq-deck.png)
+![Sequencer. Set the lane above the grid and edit the selected step below it.](guide-assets/seq-deck.png)
 
 <!-- page -->
 
@@ -120,15 +124,15 @@ Start with DNA reduced when tuning intervals or measuring a patch. Add variation
 
 ## 10. Controllers, MPE and tuning
 
-A controller is a changing performance signal such as wheel, pressure or velocity. Route these signals to destinations in MOD, or use the traditional controller mix. The on-screen wheel is a fallback until a channel receives a physical CC1 message.
+A controller is a changing performance signal such as wheel, pressure or velocity. Route these signals to destinations in Modulation, or use the traditional controller mix. The on-screen wheel is a fallback until a channel receives a physical CC1 message.
 
 MPE means MIDI Polyphonic Expression: notes use separate member channels so bend, pressure and slide can differ by finger. Enable MPE mode and match the lower or upper zone to your controller. The lower zone uses manager channel 1; the upper uses manager 16. RPN configuration can change zones and bend sensitivity. A zone change releases previous notes safely.
 
 CC74 is slide in MPE. Conventional CC74 controls ladder cutoff unless a learned binding replaces it. Manager expression applies to its zone; member expression follows that note, including a released tail when the channel is reused.
 
-TUNE imports a Scala .scl scale and an optional .kbm keyboard map. Choose both together, or load the map after its scale. A new scale clears the old map; unmapped keys are silent. Presets and projects retain tuning. A4 reference scales imported frequencies relative to 440 Hz. Reset to 12-TET restores equal temperament, A4 440 Hz and master tune zero in one undo gesture. Finish recording first. Physical-controller feel still needs hands-on testing.
+Tuning imports a Scala .scl scale and an optional .kbm keyboard map. Choose both together, or load the map after its scale. A new scale clears the old map; unmapped keys are silent. Presets and projects retain tuning. A4 reference scales imported frequencies relative to 440 Hz. Reset to 12-TET restores equal temperament, A4 440 Hz and master tune zero in one undo gesture. Finish recording first. Physical-controller feel still needs hands-on testing.
 
-MTS-ESP follows a master on the same computer through the optional local Natura tuning relay. Build and start the relay using the setup instructions linked in TUNE, pair its exact synth origin, then paste its temporary key and Connect. Browser local-network permission may be required. MIDI channels use their master channel tables; the panel keyboard, sequencer and arp use the global table. Leave A4 at 440 Hz and master tune at zero for exact master frequencies. Live updates pause during recording. Disconnect or master loss retains the last applied tuning; saved files retain all tables without reconnecting. Live changes add no undo steps and remain authoritative while connected. Disconnect before editing or undoing tuning; Scala import or Reset disconnects. The relay handles tuning only and requires a source build. Real-master and physical-controller interoperability remain hands-on checks.
+MTS-ESP follows a master on the same computer through the optional local Natura tuning relay. Build and start the relay using the setup instructions linked in Tuning, pair its exact synth origin, then paste its temporary key and Connect. Browser local-network permission may be required. MIDI channels use their master channel tables; the panel keyboard, sequencer and arp use the global table. Leave A4 at 440 Hz and master tune at zero for exact master frequencies. Live updates pause during recording. Disconnect or master loss retains the last applied tuning; saved files retain all tables without reconnecting. Live changes add no undo steps and remain authoritative while connected. Disconnect before editing or undoing tuning; Scala import or Reset disconnects. The relay handles tuning only and requires a source build. Real-master and physical-controller interoperability remain hands-on checks.
 
 <!-- page -->
 
@@ -142,13 +146,13 @@ Modulation can run per voice or globally according to the source and destination
 
 If you hear no modulation, inspect the source, destination, depth and any Via source. A Via source multiplies the route: a wheel at zero can intentionally silence its modulation. Clear one route at a time when diagnosing a complex sound.
 
-![Current LFO Deck; provisional visual design](guide-assets/lfo-deck.png)
+![LFO 1, LFO 2 and the modulation envelope.](guide-assets/lfo-deck.png)
 
 <!-- page -->
 
 ## 12. The modulation matrix
 
-A matrix route joins Source to Destination through an amount and optional Via/curve. You have sixteen fixed slots. Drag a green source jack onto a control for a quick assignment, or edit a row in MOD. All route interpretation and modulation run in the portable engine.
+A route connects a source to a destination. In **Modulation**, drag a source jack onto a knob. You can also click a jack and choose the destination from the menu above the routes. This fills the first empty slot. Escape cancels the picker. The numbered buttons jump between groups of four slots.
 
 Set a modest positive amount first. Negative amounts reverse the effect. A curve changes how the source traverses its range. Via multiplies depth by another source, which is useful for bringing vibrato in with the wheel. Select a valid destination rather than typing an unsupported parameter ID.
 
@@ -156,13 +160,13 @@ The control's modulation arc shows the reachable range. Its live indicator is a 
 
 For a focused experiment, load one sound, clear unrelated routes and route LFO 1 to ladder cutoff. Then use wheel as Via. Compare zero and full wheel. Save the sound, reload it and confirm the route returns. Use a project if you also want the pattern, locks and lane values restored.
 
-![Current MOD Deck; provisional visual design](guide-assets/mod-deck.png)
+![Modulation source jacks and route slots.](guide-assets/mod-deck.png)
 
 <!-- page -->
 
 ## 13. Macros and MIDI learn
 
-A macro is one named control that moves several destinations together. Each of the four macros supports up to eight targets. Assign a target, set its low and high endpoints and choose a short label that describes what you hear. A target may move downward as the macro rises by reversing its endpoints.
+Open **Modulation > Macro target ranges**. Select a macro number and edit its label. Choose up to eight destinations. Each row sets the target's low and high values. Reverse the endpoints to move a target downward as the macro rises. The label follows the knob in both Design and Perform.
 
 Factory macro labels are generated in the Preset Guide. They describe each saved sound rather than renaming the parameter registry. Use a macro to make an expressive range, not merely to duplicate a knob. Compare all four endpoints before saving.
 
@@ -186,21 +190,23 @@ To lead another device, choose MIDI clock output and enable Send MIDI clock. The
 
 ## 15. Sequencer steps and entry
 
-A pattern contains up to 64 steps. The project holds sixteen patterns. Choose a pattern, its length, division, direction, scale and root. Enable a step and enter its note. Step Entry sends played screen, computer or MIDI notes into the selected step. Poly steps hold up to four notes with a shared velocity and gate.
+A project holds sixteen patterns of up to 64 steps each. Open **Sequencer**, switch **SEQ** on and choose a pattern and page. Click a step number to toggle it. Choose a lane and drag a value up or down. The arrow keys move between steps horizontally and change the value vertically. The **S**, **A** and **T** buttons control slide, accent and tie.
+
+**Step entry** sends screen, computer or MIDI notes into the selected step. Poly steps hold up to four notes with a shared velocity and gate. Use **Lock knobs** to write knob turns to the selected step. Turn it off before changing the base sound. Right-click a locked step's value to clear its locks.
 
 Gate is the fraction of a step for which the note stays held. Velocity is attack strength. Tie connects articulation. Outgoing Slide holds and glides into the next note. Accent strengthens velocity and adds filter contour. Ratchet repeats a step. Probability is the seeded chance that it plays. Condition chooses a cycle or Fill rule. Micro-timing offsets the step within the allowed half-division window.
 
-Use Shift-click for a contiguous selection. Copy/Paste, Clear selected, Shift, Reverse, Double pattern and Randomize operate on the selected region according to their controls. A pattern direction can be Forward, Reverse, Ping-Pong, Random or Brownian.
+Open **Step editor > Steps** and Shift-click for a contiguous selection. Copy/Paste, Clear selected, Shift, Reverse, Double pattern and Randomize operate on the selected region according to their controls. A pattern direction can be Forward, Reverse, Ping-Pong, Random or Brownian.
 
 Queue pattern changes immediately or at beat, bar or pattern boundaries. The engine handles note cleanup and future events at that boundary. With an empty pattern, Play is correctly silent. Load a factory sound with its demo or a Test project to start from a working phrase.
 
-![Current SEQ Deck; provisional visual design](guide-assets/seq-deck.png)
+![Sequencer. Set the lane above the grid and edit the selected step below it.](guide-assets/seq-deck.png)
 
 <!-- page -->
 
 ## 16. Piano roll and live sequence recording
 
-Open **Expand sequencer**, then **Piano roll** for pitch and duration editing. Select notes, move or resize them, and use the editor's explicit tools for the current selection. The numerical step controls remain useful for precise values and accessible editing.
+Open **Sequencer > Step editor**, then **Piano roll** for pitch and duration editing. Select notes, move or resize them, and use the editor's explicit tools for the current selection. The numerical step controls remain useful for precise values and accessible editing.
 
 **Record sequence** captures notes, velocity, gates and knob gestures into the pattern. It is separate from Record audio. Choose Recording quantize, enable count-in if wanted, arm recording, then Play. Stop recording before using the shared Undo history. The most recent note release determines a poly step's shared gate.
 
@@ -212,7 +218,7 @@ Keep a project copy before recording over an idea. After a take, review the phra
 
 ## 17. Parameter locks and polymeter
 
-A parameter lock assigns an exact target to one step. Each pattern has eight destination slots. In the expanded editor, choose Lock slot and its destination, enter Lock value and choose Set step lock. Clear step lock removes that step's assignment. Reassigning a slot's destination clears its previous locks across the pattern.
+A parameter lock assigns an exact target to one step. Each pattern has eight destination slots. Under **Step editor > Steps > Step parameter locks**, choose Lock slot and its destination, enter Lock value and choose Set step lock. Clear step lock removes that step's assignment. Reassigning a slot's destination clears its previous locks across the pattern.
 
 The engine applies locks at the step boundary using the parameter's normal smoothing. Knob and MIDI edits update the base underneath. The next unlocked step or Stop restores that updated base. Transport and MPE zone configuration are excluded from lock destinations. If two slots target the same parameter, the later slot wins on that step.
 
@@ -232,7 +238,7 @@ When sequencer and arp are enabled together, sequencer notes feed the arp. Ties,
 
 Sustain can retain the arp keys until pedal release. If notes appear stuck, inspect latch, HOLD, sustain and transport before changing envelopes. All notes off is the recovery action. Direct MPE behavior has automated coverage, but per-finger expression through physical arp performance remains a manual check. MIDI export captures the programmed sequence before arp processing; choose WAV to preserve the actual arpeggiated result.
 
-![Current ARP Deck; provisional visual design](guide-assets/arp-deck.png)
+![Arpeggiator and chord capture.](guide-assets/arp-deck.png)
 
 <!-- page -->
 
@@ -250,15 +256,15 @@ Export Whole song as WAV to include the arrangement and tails. Export project to
 
 ## 20. Effects rack and tails
 
-The rack contains Drive, Ensemble, Phaser, Delay, Reverb, EQ and Comp. The first five can be reordered; EQ and Comp keep their final positions. Drag only a module's dedicated reorder handle, or use its Earlier/Later buttons. Dragging a Mix slider must adjust the sound without moving its card.
+The top strip shows all seven effects in signal order. Click a symbol to bring its controls into view. Turn the switch beside the processor name on or off. Move the first five effects with their arrows or drag the dotted grip onto another processor in the strip. EQ and Comp stay last. Drag the Mix slider to adjust the blend.
 
 Enable one effect at a time. Mix blends the effect with its input. Drive adds nonlinear color. Ensemble makes detuned layers. Phaser moves notches through the spectrum. Delay repeats sound; Reverb extends a diffuse tail. EQ shapes frequency bands. Comp controls dynamics.
 
-Order matters. Delay before distortion changes repeated attacks differently from distortion before delay. Keep Master volume low while exploring high feedback or drive. Bypass lets you compare the chain, but match perceived loudness before deciding which is better.
+Try Delay before Drive, then switch their order and listen to the attacks of the echoes. Keep Master volume low with high feedback. **Bypass** lets you compare the chain. Save before loading an **Effects study** because it replaces the sound and pattern.
 
 Stop releases notes and lets effect tails decay. Offline exports append the engine's bounded natural tail; their duration can exceed the requested musical bars. Record audio ends when you stop and save, so wait for the tail if you want it in the take. If you hear clipping, reduce source levels, drive, feedback or wet mix rather than relying only on the final limiter.
 
-![Current FX Deck; provisional visual design](guide-assets/fx-deck.png)
+![Effects. The strip shows the complete chain above the two visible processors.](guide-assets/fx-deck.png)
 
 <!-- page -->
 
@@ -266,11 +272,15 @@ Stop releases notes and lets effect tails decay. Offline exports append the engi
 
 A `.natura` preset stores a sound and optional demo. A `.naturaproj` project stores all sixteen patterns, the song chain, clock/meter, macro labels, MIDI scope and Evolve parents as well as the sound. Stable parameter IDs and versioned C++ migrations protect compatible older files.
 
-Open SOUNDS to search by name, category, tag or author. Favorites, ratings and Recently used help you narrow the list. Arrow keys browse the focused list. Factory entries are read-only originals; Save As creates your user copy.
+Open **Sounds**. Type a name, tone or tag, then use Up and Down to inspect the matches. Enter or a click loads the highlighted sound. Click its heart to add it to **Favorites**. **Recently used** sorts by last use. Use **All collections** to narrow the list to Factory, My library or Projects. **Clear filters** brings the full collection back.
 
-Load with pattern decides whether a sound's demo replaces the current phrase. Loading a project restores its complete workspace. Save updates the loaded user document's kind; Save project to library explicitly keeps a workspace. Export preset and Export project download portable files. Drop a valid Natura file onto the app to import it, then Save As if you want it in the local library.
+Enable **Load with pattern** to replace your phrase on load. **Play demo** always starts the chosen preset's own pattern. To hear an edited patch without replacing the sequence, use **Perform > Audition phrase**.
+
+The save icon opens **Save & files**. **Save As** makes a new library entry. Factory originals stay intact. **Save project to library** keeps the whole workspace. **Export preset** and **Export project** download files. Drop a Natura file onto the instrument to import it, then choose **Save As** to keep a copy.
 
 Files are bounded at 2 MiB. A malformed or unsupported document is rejected before replacing the active work. Keep the original file if a migration fails and include its format/schema numbers in a report without sharing private musical content unnecessarily. Use project export before any browser-storage maintenance.
+
+![Browser filters, results and sound details. Use the tabs above them to compare, breed or save.](guide-assets/browser-deck.png)
 
 <!-- page -->
 
@@ -288,11 +298,11 @@ History and A/B are session tools; they do not replace saved projects. A reload 
 
 ## 23. Natural Selection: mutate and breed
 
-Mutate makes variations from a parent. Breed crosses two parents. Choose a gentle amount, select the gene groups you want protected, generate candidates and audition them against their parents. Gene locks protect families such as pitch or rhythm; per-parameter protection gives finer control where exposed.
+Choose **Mutate** or **Breed** above the panel. In **Mutate & Breed**, protect the sound groups you want to keep. Select **Mutate sound** to make one variation. For a cross, choose a second parent or use **Browse** to find one without changing the current sound. **Breed sounds** generates eight children.
 
 The engine makes bounded candidates using a saved seed. Fitness rejects silence, runaway peaks and unacceptable DC, then matches audition loudness within the category rules. A fitness pass is a technical filter; it is not a musical approval. Compare bass weight, transient, movement and tail at the same playback volume.
 
-Keep promising children, then use Next Generation to continue from the survivors. Saved lineage records parent identities. A kept sound can become a new parent. Pattern selection performs related operations on note/rhythm genes and retains protected values. Do not assume sound breeding rewrites the whole arrangement.
+With a pattern playing, click **Audition** and use the arrow keys to compare children. **Keep** saves a sound and its parent history in your library. Choose **Next sound generation** to breed from the survivors. The pattern tools in **Step editor > Pattern selection** operate on rhythm and notes.
 
 Start with two related bass sounds. Lock pitch/register if you want a stable line, vary tone and contour, then compare eight offspring. Save the chosen sound and a project containing the phrase. The M8 listening room has original parent/offspring examples; the Sound Design Guide gives a reproducible bass exercise. Every factory entry still awaits its individual human listening approval.
 
@@ -300,7 +310,7 @@ Start with two related bass sounds. Lock pitch/register if you want a stable lin
 
 ## 24. Evolve: motion between parents
 
-Evolve projects two captured sounds into one playable instrument. Capture A and B in the browser, then choose Enable Evolve from A/B. Move **EVOLVE** to travel between them. Continuous values interpolate; discrete switches change around halfway. Different matrix routes fade between parents rather than pretending to be the same route.
+Evolve projects two captured sounds into one playable instrument. Open **A/B** above the panel, capture A, load a second sound and capture B. Choose **Enable Evolve from A/B**. Move **EVOLVE** to travel between them. Continuous values interpolate; discrete switches change around halfway. Different matrix routes fade between parents rather than pretending to be the same route.
 
 A knob edit commits the current blend as an ordinary sound; Undo restores the morph. Disable Evolve restores the base sound. Keep both parents in a saved project when you want the morph to survive reopening.
 
@@ -312,9 +322,9 @@ Fitness measurements describe fixed auditions, not every possible continuous per
 
 ## 25. Record, export and interchange
 
-Record audio captures the master at the device sample rate as stereo 24-bit WAV. It includes live notes, controllers, effects and external input. Start from Recording & export, perform, then choose Stop and save WAV. An overflow is a failed take; stop and reduce background work before trying again.
+Record audio captures the master at the device sample rate as stereo 24-bit WAV. It includes live notes, controllers, effects and external input. Open **Export / Rec**, choose **Record audio**, perform, then choose Stop and save WAV. An overflow is a failed take; stop and reduce background work before trying again.
 
-Export WAV renders Current pattern for Loop bars, or Whole song, in a silent worker using Ultra quality. It includes release and effect tails. Choose WAV when you need the arp, parameter locks, modulation and sound exactly as audio. Jobs can be canceled without replacing the active project.
+Export WAV renders the numbered pattern for Loop bars, or Whole song, in a silent worker using Ultra quality. It includes release and effect tails. Choose WAV when you need the arp, parameter locks, modulation and sound exactly as audio. Jobs can be canceled without replacing the active project.
 
 Export MIDI writes a Standard MIDI File representing the sequence's note events before the arp. It preserves supported note timing, swing, conditions, ratchets and accent velocity, but does not encode the synth sound, slide contour or effects. Import MIDI reads format 0/1, takes the first note track, quantizes into the current pattern and omits material beyond 64 steps. Over-capacity or unrepresentable shared poly gates are rejected.
 
@@ -360,7 +370,7 @@ Tab follows the panel order. Enter or Space activates a focused button. Deck tab
 
 ## 28. Frequently asked questions
 
-**Why is Play silent?** An empty pattern has no notes. Load a sound with Load with pattern or load a Test project. Check POWER and try a screen key before changing MIDI settings.
+**Why is Play silent?** Switch SEQ on and check that at least one step is enabled. Try Sounds > Play demo to load a pattern and play it. Check POWER and try a screen key before changing MIDI settings.
 
 **Why did a preset change my phrase?** Load with pattern was enabled. Turn it off to keep the current pattern. A project intentionally restores the complete workspace.
 

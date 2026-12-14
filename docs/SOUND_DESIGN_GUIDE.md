@@ -6,7 +6,7 @@ Natura Synth · eight tonal studies and a breeding exercise
 
 You build a sound by choosing a source, shaping its spectrum and controlling its lifetime. Start quietly. Save a project before a recipe so your existing patterns stay safe. Each downloadable recipe restores its sound, routes and macros. Enable Load with pattern for its demo; your clock, meter and quality remain current. The printed tables highlight the controls that matter; the file is the complete reproducible source.
 
-Open SOUNDS, import a recipe, enable Load with pattern when wanted and play. You can also reproduce the table from its named factory parent. Use Cmd/Ctrl-click to type exact values. A stored normalized value can be displayed as a percentage; follow the unit in the parameter reference. Stop between comparisons and use the same listening volume.
+In **Sounds**, turn on **Load with pattern** if you want the demo. Open **Save & files**, import the recipe and press **Play**. You can also reproduce the table from its named factory parent. Use Cmd/Ctrl-click to type exact values. A stored normalized value can be displayed as a percentage; follow the unit in the parameter reference. Stop between comparisons and use the same listening volume.
 
 A waveform is a repeating shape. Cutoff changes the filter boundary. Emphasis is resonance near cutoff. A contour changes a target over a note. Saturation adds harmonics as the mixer is driven. Detuning creates beating between nearby pitches. These definitions explain most of the recipes without requiring a DSP background.
 
@@ -52,7 +52,7 @@ Compare detached notes with a legato phrase. Choose glide deliberately: a sync t
 
 Capture the current state in A. Reduce OSC 2 level, then capture B. The quieter slave version should retain a clear root while losing some sync edge. Compare at matched loudness. Keep the version that leaves room for the rest of your arrangement.
 
-For wheel-controlled movement, open MOD and use the wheel as Via for a modest LFO-to-cutoff route. At zero wheel the lead remains stable; raising the wheel introduces motion. Do not confuse this route with learned CC1 actions. Save the route with the sound, then test zero and full wheel after reloading.
+For wheel-controlled movement, open Modulation and use the wheel as Via for a modest LFO-to-cutoff route. At zero wheel the lead remains stable; raising the wheel introduces motion. Do not confuse this route with learned CC1 actions. Save the route with the sound, then test zero and full wheel after reloading.
 
 Checkpoint: the root is easy to sing, the bright edge changes smoothly and the release does not hang over the next phrase. A correct sync implementation can still make an unsuitable patch; select by musical function.
 
@@ -154,11 +154,11 @@ Use the supplied Surf file for its complete sound state. Hold through the attack
 
 ## 8. Breed a new bass from two parents
 
-Save your current project. Load Tar Pit, capture A, then load Survival Bass and capture B. Open the sound selection controls. Choose Breed and these two captured parents. Begin with a low mutation amount and protect pitch/register genes if your line must stay in place.
+Save your current project. Load Tar Pit, choose **A/B > Capture A**, then load Survival Bass and capture B. Choose **Breed** above the panel. Set **Second parent** to **A/B compare slots**. Begin with a low mutation amount and protect pitch/register genes if your line must stay in place.
 
-Generate the candidates. Audition the two parents first, then each child with the same phrase and playback level. Fitness rejects technical failures and matches audition level; you decide whether a sound is useful. Listen for low-end weight, contour, articulation and how the tail meets the next note.
+Choose **Breed sounds**. Audition the two parents first, then each child with the same phrase and playback level. Fitness rejects technical failures and matches audition level; you decide whether a sound is useful. Listen for low-end weight, contour, articulation and how the tail meets the next note.
 
-Keep two promising children and try Next Generation. Compare the kept result against the original A before committing. Save As with a useful name, description and tags, then export the sound and a project containing its phrase. Saved lineage records its parents.
+Keep two promising children and try **Next sound generation**. Compare the kept result against the original A before committing. Save As with a useful name, description and tags, then export the sound and a project containing its phrase. Saved lineage records its parents.
 
 For an exact listening comparison, open the M8 Natural Selection room's two sound parents and eight children. That native seeded crossover is preserved with its source files and measurements. A new interactive generation is a new creative result, not a promise to reproduce those exact children without their saved seed/state.
 

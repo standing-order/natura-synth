@@ -20,7 +20,7 @@ Natura's browser instrument uses an optional local tuning relay. It is a read-on
    ```
 
    Local development can use an exact HTTP origin, for example `http://127.0.0.1:5176`. Keep the terminal open. Each launch creates a new temporary pairing key. Keep it private; it authorizes reading tuning data.
-4. Open Natura at that exact origin, turn POWER on, choose TUNE and paste the key into **Temporary relay key**. Click **Connect MTS-ESP**. If the browser asks for local-network access, allow it for this synth origin to reach your relay.
+4. Open Natura at that exact origin, turn POWER on, choose Tuning and paste the key into **Temporary relay key**. Click **Connect** under MTS-ESP. If the browser asks for local-network access, allow it for this synth origin to reach your relay.
 
 The status distinguishes waiting for a master, following, recording pauses and connection errors. A new preview origin must be paired explicitly. The relay accepts only its configured origin and key, and binds only to `127.0.0.1:32179`. Keys are never saved in projects, browser storage or system-info reports. Ctrl-C stops the relay.
 

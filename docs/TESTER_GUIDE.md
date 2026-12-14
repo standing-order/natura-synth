@@ -4,14 +4,14 @@ Natura Synth · private Phase 1 preview
 
 ## Open and listen
 
-Open the supplied private preview in a current desktop Chrome, Edge or Firefox. Complete normal Vercel sign-in if asked. Use wired headphones at a quiet level. Flip POWER, wait for readiness and play an on-screen key. Safari is best-effort for screen/computer-keyboard playing; Web MIDI is usually unavailable there.
+Open the supplied private preview in a current desktop Chrome, Edge or Firefox. Complete normal Vercel sign-in if asked. Use wired headphones at a quiet level. Choose **Open instrument**, flip **POWER** and play an on-screen key. Safari is best-effort for screen/computer-keyboard playing; Web MIDI is usually unavailable there.
 
 ## Try a short session
 
-1. Load Tar Pit with Load with pattern, then Play and Stop. Hear the tail.
-2. Play a chord sound, turn its macros and drag an FX Mix slider continuously. Its card should stay in place.
+1. Open Sounds. Search for Tar Pit, click Play demo and turn a macro in Perform. Stop and listen to the tail. Switch back to Design and try Strata Light.
+2. Play a chord sound, turn its macros and drag a Mix slider in Effects continuously. Its card should stay in place.
 3. Edit a step, add a lock and compare the next unlocked step.
-4. Save project to library, Export project, then reopen your downloaded copy.
+4. In Save & files, choose Save project to library, Export project, then reopen the downloaded copy.
 5. Record audio and stop/save the WAV. Export a programmed loop separately.
 6. Open ? and search for a control. Download a guide PDF.
 7. Wait for Settings > Ready offline. Disconnect the network and reopen this same address/profile. Try POWER, a factory demo, help and project export again. Reconnect before changing preview addresses.
