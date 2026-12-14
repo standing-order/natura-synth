@@ -1,6 +1,6 @@
 # Milestone 10 candidate acceptance
 
-Milestone 10 is in progress. This is the Phase 1 bug-bash and tester candidate, not a release sign-off. The owner authorized this pass after M9 and kept visual design deferred. Do not start Phase 2.
+Milestone 10 is in progress. This is the Phase 1 bug-bash and tester candidate, not a release sign-off. The owner reopened visual design on December 14. The Perform and Design views are candidates for review. The November evidence below describes earlier builds. Do not start Phase 2.
 
 ## Evidence rules
 
@@ -107,7 +107,7 @@ Keep the local **389/390** result and isolated WebKit **8.974501 ms late pulse**
 
 ## Performance pass
 
-Run `tools/profile-ui.mjs` against a built preview with no concurrent builds, tests or renders. Defaults: installed Chrome, 1280 × 800, Classic, full-FX fixture 9, 48 kHz High 4x; fresh contexts, ten warm-up and thirty observed seconds per Deck tab. Save raw CDP ThreadTime and TaskDuration separately, actual scope mutations, RAF intervals, audio frames, watchdog/errors and output statistics. A sub-five-percent M3 observation does not close the unavailable M1 requirement or establish physical 60 fps.
+Run `tools/profile-ui.mjs` against a built preview with no concurrent builds, tests or renders. Defaults: installed Chrome, 1280 × 800, Strata Design, full-FX fixture 9, 48 kHz High 4x; fresh contexts, ten warm-up and thirty observed seconds per Deck tab. Save raw CDP ThreadTime and TaskDuration separately, actual scope mutations, RAF intervals, audio frames, watchdog/errors and output statistics. A sub-five-percent M3 observation does not close the unavailable M1 requirement or establish physical 60 fps.
 
 Historical M9 matched native M3 observations are 2.33193% mono / 20.5578% full FX, unchanged engine hash `563cbc5d1f93d20ba04a8cba9d2b632a513153f9fb91f7b8fca59bde49189032`. The musical full-FX fixture varies 4–8 voices. UI-only changes require proof that the engine and listening bytes are unchanged; do not rerun native CPU merely to replace these numbers.
 

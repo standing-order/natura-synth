@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## 2026-12-14 · Perform and Design in one instrument
+
+The owner reopened the Phase 1 interface design. Keep the fixed desktop canvas, signal path and existing controls from sections 8 and 9. Give first-time players a choice of four actual factory patterns. Make the current sound the subject of Perform, with its four macros, a short description and an original engraved landscape. Reuse those parameters in Design. Both views share transport, playback, history, selection, keyboard and file controls. Store the view with local preferences, outside presets and projects.
+
+Strata and Strata Light use generated tokens. Preserve all previously saved finishes. Reserve the larger illustrations for open space, keep the edges engraved and remove decorative detail in High Contrast. A static plate avoids a second animation loop. Autoscale only the trace from the existing C++ samples, leaving the separate level meter absolute. The envelope diagrams reflect control positions. No sound processing, timing or preset generation moves into the UI.
+
+Make comparison reversible. Preserve search and offspring when switching tabs, keep a separate explicit save action for edited sounds, and keep an in-progress pattern when browsing sounds unless the user chooses a demo. Keep drag-to-reorder on dedicated grips so sliders and step edits always have their own gestures. A running clock with a populated but disabled sequencer offers a direct way to enable it. Never enable that route just because the user starts the clock.
+
 ## 2026-11-15 · Offline home navigation
 
 In seven failed Windows traces, Chromium starts stopping the outgoing worker while it is dispatching the main-page request. The static cache route reopens all 12 Chrome and all 12 Edge trials, including six offline trials per browser. Route the unqualified home navigation to its verified cached response when the browser supports static service worker routes. Use the existing fetch handler for other requests and browsers. Include worker source in the offline cache version so worker-only releases build in a fresh cache. Continue letting the browser activate the update after existing clients close. [Worker traces](https://github.com/standing-order/natura-synth/actions/runs/43748204982) · [Windows routing trial](https://github.com/standing-order/natura-synth/actions/runs/43749085213).
