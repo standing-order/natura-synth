@@ -9,7 +9,7 @@ async function bounds(output:Locator){
   });
 }
 
-for(const theme of ['classic','night','highContrast'])for(const zoom of [1,2]){
+for(const theme of ['strata','light','classic','night','highContrast'])for(const zoom of [1,2]){
   test(`transport text keeps its bounds through count-in, play and stop: ${theme} ${zoom*100}%`,async({page})=>{
     await preparePanel(page);await page.goto('/');await flipPower(page);await page.setViewportSize({width:1280*zoom,height:800*zoom});
     await settings(page);await page.getByRole('combobox',{name:'Theme',exact:true}).selectOption(theme);await page.getByRole('combobox',{name:'Panel zoom',exact:true}).selectOption(String(zoom));await closeOverlays(page);

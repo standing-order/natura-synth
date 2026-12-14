@@ -33,7 +33,7 @@
   });
 </script>
 <section class="system-settings" aria-label="System settings">
-  <h3>LATENCY &amp; DEVICES</h3>
+  <h3 id="prefs-devices">LATENCY &amp; DEVICES</h3>
   <dl class="system-values">
     <div><dt>Audio state</dt><dd data-testid="audio-state">{audio.state}</dd></div>
     <div><dt>Device sample rate</dt><dd>{audio.sampleRate?audio.sampleRate.toLocaleString()+' Hz':'Open POWER to measure'}</dd></div>
@@ -46,16 +46,16 @@
   {#if audio.canSelectOutput}<label>Audio output<select aria-label="Audio output" bind:value={output} disabled={powered} onchange={selectOutput}><option value="">System default</option>{#each devices.filter(d=>d.kind==='audiooutput'&&d.id&&d.id!=='default') as device}<option value={device.id}>{device.name}</option>{/each}</select></label><small>Turn POWER off before changing output. Refresh after granting audio-input permission to reveal other outputs.</small>{:else}<p>Choose your output in the operating system audio settings. This browser does not expose output selection, or POWER has not opened a device yet.</p>{/if}
   {#if devices.some(d=>d.kind==='audioinput')}<label>Audio input device<select aria-label="Audio input device" bind:value={input}><option value="">System default</option>{#each devices.filter(d=>d.kind==='audioinput'&&d.id) as device}<option value={device.id}>{device.name}</option>{/each}</select></label><button disabled={!powered||inputPending} onclick={selectInput}>Connect selected input</button>{/if}
   {#if devices.length}<ul>{#each devices as device}<li>{device.kind==='audioinput'?'Input':'Output'}: {device.name}</li>{/each}</ul>{/if}
-  <h3>ENGINE CPU</h3>
+  <h3 id="prefs-load">ENGINE CPU</h3>
   <p data-testid="live-engine-cpu">Live render load: {audio.liveCpu.status==='sampling'&&audio.liveCpu.percent!==null?`about ${audio.liveCpu.percent.toFixed(1)}%`:audio.liveCpu.status==='warming'?'Sampling…':audio.liveCpu.status==='unavailable'?'Unavailable in this session':'Turn POWER on to measure'}</p>
   {#if audio.liveCpu.status==='sampling'}<small>{audio.liveCpu.samples.toLocaleString()} observations over {audio.liveCpu.seconds.toFixed(1)} seconds. This estimates the time spent rendering the engine. The header meter uses the same samples.</small>{/if}
   <p>Measure silent offline engine cost below. Elapsed render time divided by audio duration includes scheduling pauses. Neither measurement establishes the M1 reference target.</p>
   <button disabled={powered||busy} onclick={measure}>Measure offline CPU</button>{#if busy}<button onclick={()=>bridge.cancelBenchmark()}>Cancel CPU measurement</button>{/if}<p role="status">{progress}</p>
   {#if report}<p>48 kHz · High 4x · {report.audioSeconds} seconds per fixture · one quick trial</p><dl class="system-values">{#each report.results as result}<div><dt>{result.name}</dt><dd>{result.medianWallAudioPercent.toFixed(2)}%</dd></div>{/each}</dl><a href="/benchmark.html" target="_blank" rel="noreferrer">Run the full warmed-up benchmark ↗</a>{/if}
-  <h3>OFFLINE &amp; INSTALL</h3><p data-testid="offline-status" role="status">{offline.message}{#if offline.ready} ({(offline.bytes/1048576).toFixed(1)} MiB){/if}</p>
+  <h3 id="prefs-storage">OFFLINE &amp; INSTALL</h3><p data-testid="offline-status" role="status">{offline.message}{#if offline.ready} ({(offline.bytes/1048576).toFixed(1)} MiB){/if}</p>
   <button onclick={()=>window.dispatchEvent(new Event('natura-offline-repair'))}>Repair offline files</button>
   {#if offline.update}<p>An update is ready. Save your project and recording, turn POWER off, then close every Natura window and reopen. Updates never interrupt a playing session.</p>{/if}
   {#if installEvent}<button disabled={!offline.ready} onclick={install}>Install Natura</button>{:else}<p>Use the browser menu’s Install app or Add to Dock command when available. You can also keep a bookmark; offline playback works in a normal tab.</p>{/if}
   <p>Private preview: sign in online once. After “Ready offline,” use this same address, browser and profile. New preview addresses need a new download. The listening archive is online only. Clearing site data removes offline files and your browser library; export a backup first.</p>
-  <h3>SYSTEM INFO</h3><button onclick={copyInfo}>Copy system info</button><p role="status">{message}</p>{#if systemInfo}<label>System info<textarea readonly value={systemInfo} aria-label="System info" rows="12"></textarea></label>{/if}
+  <h3 id="prefs-system">SYSTEM INFO</h3><button onclick={copyInfo}>Copy system info</button><p role="status">{message}</p>{#if systemInfo}<label>System info<textarea readonly value={systemInfo} aria-label="System info" rows="12"></textarea></label>{/if}
 </section>

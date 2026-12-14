@@ -1,5 +1,6 @@
 <script lang="ts">
   import type {ComponentProps} from 'svelte';
+  import {parameters} from '../generated/parameters';
   import ControlBank from './ControlBank.svelte';
   import type {OscillatorStudy,OscillatorAppearance} from './oscillator-studies';
   type Props = Pick<ComponentProps<typeof ControlBank>, 'values'|'change'|'begin'|'end'|'configure'|'assign'|'registerMod'> & {organic?:boolean;variant?:OscillatorStudy;appearance:OscillatorAppearance;changeAppearance:(appearance:OscillatorAppearance)=>void};
@@ -9,6 +10,9 @@
     ['osc2.range','osc2.tune','osc2.shape','osc2.width','osc2.sync'],
     ['osc3.range','osc3.tune','osc3.shape','osc3.width','osc3.keyboard'],
   ];
+  // Symbols for the marked positions on each shape dial. Only the Output
+  // oscilloscope displays measured samples.
+  const marks = ['M0 15 12 3 36 27 60 3 72 15','M0 18 17 3 24 27 59 3 66 27 72 22','M0 22 27 3V27L63 3V27L72 20','M0 27V3H18V27H36V3H54V27H72','M0 27V3H24V27H36V3H60V27H72','M0 27V3H8V27H36V3H44V27H72'];
 </script>
 
 <section class="hardware-section oscillator-bank" class:organic-oscillators={organic} data-study={organic?variant:'classic'} data-appearance={variant==='strata'?appearance:undefined} aria-label="Oscillator bank">
@@ -43,7 +47,14 @@
   <div class="section-body">
     {#each rows as ids,at}
       <div class="oscillator-row">
-        <h3>{#if organic}<span class="oscillator-number">0{at+1}</span><span class="sr-only">Oscillator {at+1}</span>{:else}OSC {at+1}{/if}</h3>
+        <h3>{#if organic}<span class="oscillator-number">0{at+1}</span><span class="sr-only">Oscillator {at+1}</span>{:else}
+          {@const i=parameters.findIndex(p=>p.id==='osc'+(at+1)+'.shape')}
+          <span>OSC {at+1}</span>
+          <svg class="wave-symbol" viewBox="0 0 72 30" aria-hidden="true">
+            <path d="M0 15H72M18 0V30M36 0V30M54 0V30" class="wire-grid"/>
+            <path d={marks[Math.round(values[i])]} class="wire-shape"/>
+          </svg>
+        {/if}</h3>
         <ControlBank {ids} {values} {change} {begin} {end} {configure} {assign} {registerMod} className="oscillator-controls" botanical={organic} botanicalVariant={variant}/>
       </div>
     {/each}

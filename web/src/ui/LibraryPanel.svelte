@@ -42,7 +42,7 @@
     if(stack.clientHeight) active=Math.max(0,Math.min(sections.length-1,Math.round(stack.scrollTop/stack.clientHeight)));
     if(active!==0&&choosingParent)closeParentBrowser();
   }
-  let {bridge,powered,current,onCurrent,values,slots=$bindable<(SoundMetadata|undefined)[]>([])}:{bridge:EngineBridge;powered:boolean;current:SoundMetadata;onCurrent:(metadata:SoundMetadata)=>void;values:number[];slots?:(SoundMetadata|undefined)[]}=$props();
+  let {bridge,powered,current,onCurrent,values,ensurePower,slots=$bindable<(SoundMetadata|undefined)[]>([])}:{bridge:EngineBridge;ensurePower:()=>Promise<boolean>;powered:boolean;current:SoundMetadata;onCurrent:(metadata:SoundMetadata)=>void;values:number[];slots?:(SoundMetadata|undefined)[]}=$props();
   let entries=$state<LibraryEntry[]>([]),query=$state(''),category=$state(''),tag=$state(''),author=$state(''),favorites=$state(false),recent=$state(false),selected=$state(''),withPattern=$state(false),busy=$state(false),message=$state(''),error=$state(''),backupDue=$state(false);
   let name=$state(''),saveAuthor=$state(''),saveCategory=$state('Bass'),description=$state(''),tags=$state('');
   $effect(()=>{selected=current.id;name=current.name;saveAuthor=current.author;saveCategory=current.category;description=current.description;tags=current.tags.join(', ');});
@@ -86,12 +86,22 @@
       focusResult(event.key==='ArrowDown'?0:filtered.length-1);
     }else if(event.key==='Enter'&&filtered.length){
       event.preventDefault();
-      void load(detail??filtered[0]);
+      const entry=detail??filtered[0];
+      focusResult(filtered.indexOf(entry));
+      void load(entry);
     }
+  }
+  async function powerAndLoad(entry:LibraryEntry){
+    if(pending)return;
+    busy=true;
+    const ready=await ensurePower();
+    busy=false;
+    if(ready)await load(entry);
   }
   async function demo(){
     const entry=detail;
     await run(async()=>{
+      if(!await ensurePower())return;
       if(entry){
         display(await bridge.loadSound(entry.id,true));
         compare=null;
@@ -168,7 +178,7 @@
         <p role="status" class="picking">Choose parent B for {current.name}. Your current sound stays loaded.</p>
         <button onclick={()=>openSection('breed')}>Cancel selection</button>
       {:else}
-        <p role="status">{!powered?'Switch POWER on to load a sound.':message||(active===0?'↑ ↓ to browse · Enter or click to load':current.name)}</p>
+        <p role="status">{!powered?'Select a sound, then power on to load it.':message||(active===0?'↑ ↓ to browse · Enter or click to load':current.name)}</p>
       {/if}
     </div>
     {#if backupDue&&!choosingParent&&entries.some(entry=>!entry.factory||entry.favorite||entry.rating)}
@@ -264,9 +274,13 @@
             <button class="primary" disabled={!detail||pending} onclick={()=>load(detail!)}>Use as parent B</button>
           {:else}
             {#if detail&&current.id!==detail.id}
-              <button disabled={!powered||pending} onclick={()=>load(detail!)}>Load {detail.project?'project':'sound'}</button>
+              {#if powered}
+                <button disabled={pending} onclick={()=>load(detail!)}>Load {detail.project?'project':'sound'}</button>
+              {:else}
+                <button disabled={pending} onclick={()=>powerAndLoad(detail!)}>Power &amp; load</button>
+              {/if}
             {/if}
-            <button class="primary" disabled={!powered||pending} title={detail?'Load this sound with its pattern and start playback':'Audition the current patch'} onclick={demo}>
+            <button class="primary" disabled={pending} title={detail?'Load this sound with its pattern and start playback':'Audition the current patch'} onclick={demo}>
               <PanelIcon name="play"/>Play demo
             </button>
           {/if}

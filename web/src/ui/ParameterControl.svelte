@@ -15,6 +15,8 @@
   let strataLegend=$derived(legend.length<=3?legend:legend.charAt(0)+legend.slice(1).toLowerCase());
   // Static panel formatting and arc geometry only; full engine values retain their units below.
   let strataReadout=$derived(parameter.options||parameter.marks?display:value.toLocaleString(undefined,{maximumFractionDigits:2}));
+  let faceValue=$derived(parameter.options||parameter.marks?display:
+    value.toLocaleString(undefined,{maximumFractionDigits:Math.abs(value)>100?0:Math.abs(value)>=.1?2:3,useGrouping:false}));
   let strataZero=$derived(parameter.min<0&&parameter.max>0?((0-parameter.min)/(parameter.max-parameter.min))**parameter.skew:null);
   let editing=$state(false),draft=$state(''),tip=$state(false),dragging=$state(false);
   let root=$state<HTMLDivElement>(),tooltipNode=$state<HTMLElement>(),editorPanel=$state<HTMLDivElement>(),rangeInput=$state<HTMLInputElement>();let editor=$state<HTMLInputElement>();let tipTimer:ReturnType<typeof setTimeout>|undefined;
@@ -43,6 +45,33 @@
   function leave(){clearTimeout(tipTimer);tip=false;}
   onDestroy(()=>{clearEditorListeners();leave();finish();});
 </script>
+{#snippet machinedKnob()}
+  <svg class="knob-art machined" class:stepped={!!parameter.options} viewBox="0 0 64 64" aria-hidden="true" data-mod-kind="knob">
+    <defs>
+      <linearGradient id={uid+'-bevel'} x1=".22" y1="0" x2=".8" y2="1">
+        <stop stop-color="var(--color-metal)"/><stop offset=".5" stop-color="var(--color-line)"/><stop offset="1" stop-color="var(--color-skirt)"/>
+      </linearGradient>
+      <linearGradient id={uid+'-cap'} x1=".26" y1="0" x2=".6" y2="1">
+        <stop stop-color="var(--instrument-dial-light)"/><stop offset="1" stop-color="var(--instrument-dial-dark)"/>
+      </linearGradient>
+    </defs>
+    <path class="detent-track" d={knobArc(0,1)}/>
+    <path class="value-arc" d={knobArc(strataZero??0,normalized)}/>
+    {#if parameter.options}
+      {#each parameter.options as option}
+        {@const at=(option.value-parameter.min)/(parameter.max-parameter.min)}
+        <path class="scale-index" d="M32 .5V3" transform={'rotate('+knobRotation(at)+' 32 32)'}/>
+      {/each}
+    {:else if size==='l'}
+      <path class="dial-ticks" d={knobArc(0,1)} transform="translate(32 32) scale(1.16) translate(-32 -32)" pathLength="40"/>
+    {/if}
+    <circle cx="32" cy="33.5" r="22.5" fill="var(--color-skirt)"/>
+    <circle cx="32" cy="32" r="22.5" fill={'url(#'+uid+'-bevel)'}/>
+    <circle cx="32" cy="32" r="21" fill={'url(#'+uid+'-cap)'}/>
+    <path class="dial-pointer" d="M32 11.5V26" transform={'rotate('+knobRotation(normalized)+' 32 32)'}/>
+  </svg>
+{/snippet}
+
 {#snippet botanicalKnob()}
   <svg class="knob-art botanical-art" viewBox="0 0 64 64" aria-hidden="true" data-mod-kind="knob">
     {#if botanicalVariant==='strata'}
@@ -92,13 +121,13 @@
   {#if configure}<button class="configure-control" aria-label={'Configure '+parameter.name} onclick={configure}>•••</button>{/if}
   {#if parameter.kind === 'switch'}
     <label class="switch-label"><input type="checkbox" {disabled} aria-label={parameter.name} checked={value>0.5} onchange={(e)=>{begin();change(e.currentTarget.checked?parameter.max:parameter.min);end();}} />
-      {#if botanical}<svg class="switch-art botanical-switch" viewBox="0 0 40 40" aria-hidden="true"><path class="switch-pod" d={botanicalVariant==='strata'?'M12 11C20 10 33 10 35 18C39 29 29 31 19 30C8 32 3 28 4 20C4 15 7 12 12 11Z':'M8 10C17 7 33 9 35 18C38 29 24 31 13 30C2 31 1 14 8 10Z'}/>{#if botanicalVariant!=='strata'}<path class="switch-stem" d="M9 22Q20 17 31 19"/>{/if}<circle cx={value>.5?28:12} cy="20" r="6"/></svg>{:else}<svg class="switch-art" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="1" width="38" height="22" rx="3" /><path d={value>.5?'M3 3H37V11H3Z':'M3 13H37V21H3Z'} /><circle cx={value>0.5?28:12} cy="12" r="7" /></svg>{/if}
+      {#if botanical}<svg class="switch-art botanical-switch" viewBox="0 0 40 40" aria-hidden="true"><path class="switch-pod" d={botanicalVariant==='strata'?'M12 11C20 10 33 10 35 18C39 29 29 31 19 30C8 32 3 28 4 20C4 15 7 12 12 11Z':'M8 10C17 7 33 9 35 18C38 29 24 31 13 30C2 31 1 14 8 10Z'}/>{#if botanicalVariant!=='strata'}<path class="switch-stem" d="M9 22Q20 17 31 19"/>{/if}<circle cx={value>.5?28:12} cy="20" r="6"/></svg>{:else}<svg class="switch-art" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="1" width="38" height="22" rx="11"/><circle cx={value>0.5?28:12} cy="12" r="7" /></svg>{/if}
       <span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span><span class="on-label" aria-hidden="true">{value>.5?'ON':'OFF'}</span>
     </label>
   {:else if parameter.options}
     <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span>
       <div class:rotary-select={presentation==='knob'}>
-        {#if presentation==='knob'}{#if botanical}{@render botanicalKnob()}{:else}<svg class="knob-art stepped" viewBox="0 0 64 64" aria-hidden="true"><circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-cap" cx="32" cy="32" r="18"/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+knobRotation(normalized)+' 32 32)'}/><path class="detent-track" d={knobArc(0,1)}/></svg>{/if}{/if}
+        {#if presentation==='knob'}{#if botanical}{@render botanicalKnob()}{:else}{@render machinedKnob()}{/if}{/if}
         <select {disabled} aria-label={parameter.name} value={value} onchange={(e)=>{begin();change(Number(e.currentTarget.value));end();}}>{#each parameter.options as option}<option value={option.value}>{option.label}</option>{/each}</select>
       </div>
       {#if presentation==='knob'}<output class="detent-value" aria-hidden="true">{display}</output>{/if}
@@ -106,13 +135,10 @@
   {:else if numeric}
     <label><span>{legend}</span><EngineNumber label={parameter.name} min={parameter.min} max={parameter.max} step={parameter.step??'any'} {value} {revision} {change} {disabled} /></label>
   {:else}
-    <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span><output class="control-value" aria-hidden="true">{botanical&&botanicalVariant==='strata'?strataReadout:display}</output>
+    <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span><output class="control-value" aria-hidden="true">{botanical&&botanicalVariant==='strata'?strataReadout:presentation==='knob'&&parameter.id!=='clock.tempo'?faceValue:display}</output>
       <div class={presentation==='knob'?'knob-control':'slider-control'}>
         {#if presentation==='knob'}
-          {#if botanical}{@render botanicalKnob()}{:else}<svg class="knob-art" viewBox="0 0 64 64" aria-hidden="true" data-mod-kind="knob">
-            <circle class="knob-skirt" cx="32" cy="32" r="24"/><circle class="knob-knurl" cx="32" cy="32" r="22"/><circle class="knob-cap" cx="32" cy="32" r="18"/>
-            <path class="detent-track" d={knobArc(0,1)}/><path class="value-arc" d={knobArc(0,normalized)}/><path class="knob-pointer" d="M32 7V17" transform={'rotate('+knobRotation(normalized)+' 32 32)'}/>
-          </svg>{/if}
+          {#if botanical}{@render botanicalKnob()}{:else}{@render machinedKnob()}{/if}
           <svg class="knob-overlay" viewBox="0 0 64 64" aria-hidden="true"><path class="mod-range" d=""/></svg><svg class="mod-live knob-live" viewBox="0 0 64 64" aria-hidden="true" visibility="hidden"><circle cx="32" cy="5" r="2"/></svg>
         {:else}<svg viewBox="0 0 112 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H106"/><path class="fill" d={'M6 12H'+(6+position)}/><path class="mod-range" d=""/><circle cx={6+position} cy="12" r="5"/></svg><svg class="mod-live" viewBox="0 0 112 24" preserveAspectRatio="none" aria-hidden="true" visibility="hidden"><circle cx="0" cy="0" r="3"/></svg>{/if}
         <input bind:this={rangeInput} type="range" {disabled} aria-label={parameter.name} aria-valuetext={display} min="0" max="1" step="any" value={normalized}

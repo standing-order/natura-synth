@@ -21,6 +21,7 @@
         onpointerup={(event)=>{event.currentTarget.dataset.uiHeld='false';safe(()=>bridge.noteOff(key.note));}} onpointercancel={(event)=>{event.currentTarget.dataset.uiHeld='false';safe(()=>bridge.noteOff(key.note));}} onlostpointercapture={(event)=>{event.currentTarget.dataset.uiHeld='false';safe(()=>bridge.noteOff(key.note));}}
         onkeydown={(event)=>{if((event.code==='Space'||event.code==='Enter')&&!event.repeat){event.preventDefault();event.currentTarget.dataset.uiHeld='true';safe(()=>bridge.noteOn(key.note));}}}
         onkeyup={(event)=>{if(event.code==='Space'||event.code==='Enter'){event.preventDefault();event.currentTarget.dataset.uiHeld='false';safe(()=>bridge.noteOff(key.note));}}} onblur={()=>safe(()=>bridge.noteOff(key.note))}>
+        {#if key.shortcut}<kbd aria-hidden="true">{key.shortcut}</kbd>{/if}
         <span>{key.label.startsWith('C')&&!key.black?key.label:''}</span>
       </button>
     {/each}

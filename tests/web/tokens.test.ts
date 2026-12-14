@@ -4,7 +4,7 @@ function luminance(hex: string) {
   const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
   return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
 }
-it('every panel text/background pairing exceeds 4.5:1 in all three themes', () => {
+it('every panel text/background pairing exceeds 4.5:1 in all themes', () => {
   for(const c of [tokens.color,...Object.values(tokens.themes).map(theme=>({...tokens.color,...theme}))]){
   for (const text of [c.text, c.muted, c.active, c.alert,c.mod,c.time]) for (const bg of [c.panel, c.raised,c.lcd]) {
     const a = luminance(text), b = luminance(bg);

@@ -219,7 +219,11 @@ export class WebEngineBridge implements EngineBridge {
           if (data.type === 'ready') {
             clearTimeout(timeout);
             if (data.parameterCount !== parameters.length) { reject(new Error('The engine and controls have different versions. Reload the page.')); return; }
-            this.patches = data.patches; this.keys = data.keys; this.keyboardBanks=data.keyboardBanks;this.keyboardCodes = data.keyboardCodes; resolve();
+            this.patches = data.patches; this.keys = data.keys; this.keyboardCodes = data.keyboardCodes;
+            // The engine publishes both chromatic keys and computer key codes.
+            // Attach only the playable letters, up to the octave controls.
+            const shortcuts=this.keyboardCodes.slice(0,this.keyboardCodes.indexOf('KeyZ'));
+            this.keyboardBanks=data.keyboardBanks.map((bank:AuditionKey[])=>bank.map((key,i)=>({...key,shortcut:shortcuts[i]?.replace('Key','')}))); resolve();
             this.acceptState(data.state);this.acceptSequence(data.sequenceData,0);this.sequenceFixtures=data.fixtures;this.effectFixtures=data.effectFixtures;this.noteNames=data.noteNames;
             this.storedMappingRevision=data.state.mappingRevision;
             if(!data.restored)this.onError('Saved MIDI mappings could not be restored. The stored copy has been preserved; import a valid backup or learn a new mapping.');

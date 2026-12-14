@@ -18,7 +18,7 @@ export interface BasicPatch {
   description: string;
   values: Float64Array;
 }
-export interface AuditionKey { note: number; label: string; }
+export interface AuditionKey { note: number; label: string; shortcut?: string; }
 export interface ModulationState {
   revision:number;
   sequence:number;

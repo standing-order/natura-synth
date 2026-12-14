@@ -1,0 +1,320 @@
+.library-mount {height:100%;}
+/* The faceplate and its on-screen controls share the same five finishes. */
+:root {color-scheme:dark;--well:var(--color-lcd);--surface:color-mix(in srgb,var(--color-raised) 84%,var(--color-line));--stroke:var(--size-rule) solid var(--color-line);--skin:var(--color-panel);--ink:var(--color-text);}
+[data-theme="light"] {color-scheme:light;}
+:is(body,.deck-content,.panel-dialog,.instrument *) {scrollbar-width:thin;scrollbar-color:var(--color-line) transparent;}
+body {background:var(--color-lcd);}
+.instrument {font:600 var(--size-small) var(--font-body);background:var(--skin);}
+.instrument button,.panel-dialog button,dialog.control-menu button {background:var(--surface);border:var(--stroke);color:var(--ink);letter-spacing:normal;font-family:var(--font-body);font-weight:600;}
+.instrument :where(button,input,select):disabled {cursor:default;}
+.instrument button:hover:not(:disabled),.panel-dialog button:hover:not(:disabled),.control-menu button:hover:not(:disabled) {background:color-mix(in srgb,var(--color-active) 10%,var(--skin));color:var(--color-active);border-color:var(--color-active);}
+.instrument button:active:not(:disabled),.panel-dialog button:active:not(:disabled) {box-shadow:inset 0 var(--size-rule) var(--space-xs) color-mix(in srgb,var(--color-skirt) 42%,transparent);}
+.instrument button[aria-pressed=true] {border-color:var(--color-active);color:var(--color-active);}
+:where(.instrument,.panel-dialog,.control-menu) :is(select,textarea,input:not([type=range],[type=checkbox],[type=file],[type=radio])) {border:var(--stroke);border-radius:var(--radius-button);background:var(--well);color:var(--ink);font:500 var(--size-small) var(--font-body);padding:var(--space-xs) var(--space-sm);}
+:where(.instrument,.panel-dialog) :is(select,input,textarea):focus-visible {outline:var(--size-focus) solid var(--color-active);}
+:where(.instrument,.panel-dialog) textarea {resize:vertical;}
+:where(.instrument,.panel-dialog) input[type=checkbox] {margin:0;}
+.instrument .panel-icon,.panel-dialog .panel-icon {width:var(--instrument-symbol);height:var(--instrument-symbol);stroke:currentColor;stroke-width:1.75;flex:none;}
+.instrument .metal-trim {height:var(--size-rule);background:var(--color-line);}
+.instrument .walnut {background:linear-gradient(90deg,var(--well),transparent 12%,transparent 88%,var(--well)),var(--color-wood);box-shadow:inset 0 0 0 var(--size-rule) var(--color-line);}
+.inlay {width:100%;height:100%;stroke:var(--color-grain);stroke-width:1;fill:none;opacity:.88;}
+.walnut.right .inlay {transform:rotate(180deg);}
+.hex-screw {border-radius:50%;clip-path:none;box-shadow:0 var(--size-rule) var(--size-focus) var(--color-skirt);background:var(--color-grain);}
+.hex-screw:after {transform:rotate(-40deg);inset:42% 10%;}
+.hex-screw.tl,.hex-screw.bl {left:var(--instrument-top-inset);}
+.hex-screw.tr,.hex-screw.br {right:var(--instrument-top-inset);}
+
+/* File and performance controls */
+.instrument .top-bar {top:0;height:var(--layout-top-height);padding:0 var(--space-md);gap:var(--space-sm);background:var(--color-raised);}
+.instrument .brand-lockup {padding:0;gap:0;align-items:center;border:0;background:none;}
+.brand-lockup img {width:var(--instrument-mark);height:var(--size-hit);}
+.brand-lockup small {font:600 var(--size-scale) var(--font-legend);letter-spacing:var(--size-labelTrack);}
+.instrument .top-bar button,.instrument .transport-bar button {white-space:nowrap;padding:0 var(--space-xs);border-color:transparent;background:none;}
+.instrument :is(.top-bar,.transport-bar) button:hover:not(:disabled) {background:color-mix(in srgb,var(--color-active) 9%,transparent);color:var(--color-active);}
+.top-bar .preset-bank,.history-tools,.selection-tools,.utilities,.play-actions {display:flex;gap:0;align-items:center;}
+.instrument .mode-button {flex:none;color:var(--color-active);font-size:var(--size-small);flex-direction:column;gap:0;width:var(--size-control);}
+.instrument .preset-bank {background:var(--well);border-radius:var(--radius-button);border:var(--stroke);height:var(--size-lcd-height);}
+.preset-bank .preset-lcd {height:100%;width:var(--instrument-top-display);border:0;}
+.instrument .preset-lcd :is(select,.preset-name) {font:500 var(--size-body) var(--font-display);letter-spacing:normal;color:var(--ink);background:none;padding:0 var(--space-xs);text-overflow:ellipsis;}
+.instrument .preset-lcd select:disabled {opacity:1;}
+.instrument .lcd-live {font-size:var(--size-legend);line-height:1.1;}
+.instrument .preset-bank .bank-button {color:var(--color-active);border-left:var(--stroke);border-radius:0;padding:0 var(--space-sm);}
+.top-bar .selection-tools {border-inline:var(--stroke);padding:0 var(--space-xs);}
+.instrument .selection-tools button {color:var(--color-mod);text-transform:capitalize;gap:var(--space-xs);font-size:var(--size-small);}
+.instrument .top-macros {margin:0;gap:0;}
+.top-bar .top-macros .control-bank {gap:0;}
+.top-bar .top-macros .hardware {width:calc(var(--size-knob-s) + var(--instrument-switch));}
+.top-bar .top-dna .hardware {width:var(--size-knob-l);}
+.instrument .top-macros .hardware label {gap:0;}
+.instrument .top-macros .hardware label>span {overflow:hidden;text-overflow:ellipsis;text-align:left;font:600 var(--size-legend) var(--font-legend);letter-spacing:normal;}
+.instrument .top-macros .top-dna {margin-left:var(--space-xs);}
+.top-bar .utilities {gap:var(--space-xs);}
+.instrument .utilities .cpu-meter {margin-right:var(--space-xs);width:var(--size-control);flex:none;}
+.instrument .transport-bar {background:var(--well);padding-inline:var(--space-lg);gap:var(--space-sm);font:600 var(--size-small) var(--font-body);}
+.instrument .transport-bar button[aria-label="Record sequence"] {color:var(--color-alert);}
+.instrument .transport-bar button[aria-pressed="true"] {background:var(--color-active);color:var(--color-panel);}
+.instrument .transport-bar button[aria-label="Record sequence"][aria-pressed=true] {background:var(--color-alert);color:var(--color-panel);}
+.instrument .transport-controls label {display:flex;flex-direction:row;gap:var(--space-xs);}
+.transport-bar .transport-controls .hardware {max-width:none;}
+.transport-bar .transport-choice {display:grid;grid-template-columns:auto minmax(var(--size-control),1fr);width:auto;align-items:center;gap:var(--space-xs);font-size:var(--size-legend);color:var(--color-muted);}
+.instrument .transport-choice select {font:600 var(--size-legend) var(--font-body);border-color:transparent;background:var(--color-raised);padding:0 var(--space-xs);}
+.instrument .transport-patterns {gap:var(--size-rule);}
+.instrument .transport-patterns button {border:var(--size-rule) solid transparent;background:var(--color-raised);color:var(--color-muted);font:500 var(--size-legend) var(--font-mono);border-radius:var(--radius-button);}
+.instrument .transport-patterns button:nth-child(4n+1):not(:first-child) {margin-left:var(--space-xs);}
+.instrument .transport-patterns button[data-status=filled] {border-color:var(--color-muted);color:var(--ink);}
+.instrument .transport-patterns button[data-status=current] {background:var(--color-active);color:var(--color-panel);}
+.instrument .transport-patterns button[data-status=queued] {border-color:var(--color-mod);}
+.instrument .tempo-control .knob-control {background:var(--color-raised);}
+.tempo-control .knob-control:before {display:none;}
+
+/* Individual dial drawings, etched legends, and two contour diagrams */
+.machined .detent-track,.machined .value-arc {stroke-width:var(--instrument-arc);stroke-linecap:round;}
+.machined .detent-track {stroke:color-mix(in srgb,var(--color-line) 78%,var(--color-muted));}
+.machined .value-arc {stroke:var(--dial-accent,var(--color-active));}
+.machined .dial-pointer {stroke:var(--instrument-dial-ink);stroke-width:var(--instrument-arc);stroke-linecap:round;}
+.machined .scale-index,.dial-ticks {stroke:var(--color-muted);fill:none;}
+.dial-ticks {stroke-width:var(--instrument-edge);stroke-dasharray:.2 1.79;}
+.knob-control:hover .machined,.rotary-select:hover .machined {filter:brightness(1.12);}
+.instrument .knob-overlay {transform:scale(1.13);overflow:visible;}
+.instrument .knob-live circle {r:var(--instrument-arc);}
+.instrument .hardware:not(:has(.botanical-art)) label>span {padding:0;letter-spacing:var(--size-labelTrack);}
+.instrument .hardware .configure-control {background:var(--color-raised);border:var(--stroke);right:calc(-1 * var(--space-xs));font-size:var(--size-scale);letter-spacing:normal;}
+.instrument :is(.top-bar,.transport-bar) .hardware .configure-control {right:0;left:auto;}
+.instrument .tempo-control .hardware .configure-control {top:0;right:auto;left:calc(-1 * var(--size-hit));}
+.instrument .hardware .switch-label {gap:var(--space-xs);align-items:center;}
+.hardware .switch-art:not(.botanical-switch) {height:var(--instrument-badge);width:var(--size-lcd-height);}
+.hardware .switch-art rect {fill:var(--well);stroke:var(--color-line);stroke-width:2;}
+.hardware input:checked+.switch-art rect {fill:color-mix(in srgb,var(--color-active) 18%,var(--well));stroke:var(--color-active);}
+.instrument .hardware-section:not(.organic-oscillators) {background:linear-gradient(180deg,var(--color-raised),var(--skin) 30%);padding:var(--space-md) var(--space-sm) var(--space-sm);}
+.instrument .hardware-section:not(.organic-oscillators)>h2 {height:var(--size-button);font:600 var(--size-section) var(--font-body);letter-spacing:var(--instrument-caption);color:var(--ink);border:0;text-align:center;display:flex;align-items:center;gap:var(--space-sm);padding:0;}
+.hardware-section:not(.organic-oscillators)>h2:after,.hardware-section:not(.organic-oscillators)>h2:before {content:'';flex:1;height:var(--size-rule);background:var(--color-line);}
+.main-panel .hardware-section:not(.organic-oscillators) .hardware label:not(.switch-label),.performance-bank .hardware label {gap:var(--size-focus);}
+.main-panel :is(.hardware-section:not(.organic-oscillators),.performance-bank) .hardware label>span:not(.on-label) {font:600 var(--size-small) var(--font-legend);color:var(--ink);}
+.main-panel :where(.hardware-section:not(.organic-oscillators),.performance-bank) .control-value,.main-panel .hardware .detent-value {order:3;display:block;font:500 var(--size-legend) var(--font-mono);color:var(--color-muted);white-space:nowrap;line-height:1.1;}
+.main-panel .hardware:is(:hover,:focus-within,.dragging) .control-value {color:var(--color-active);}
+.main-panel .controllers-bank {height:100%;align-items:center;grid-template-rows:repeat(4,1fr);gap:var(--space-xs);}
+.main-panel .controllers-bank>div:nth-child(3) {--dial-accent:var(--color-mod);position:relative;}
+.oscillator-bank:not(.organic-oscillators) .oscillator-row {display:flex;gap:var(--space-sm);align-items:center;height:33.3333%;padding:0 var(--space-xs);}
+.instrument .oscillator-bank:not(.organic-oscillators) .oscillator-row h3 {display:grid;justify-items:center;gap:var(--space-sm);margin:0;font:600 var(--size-section) var(--font-body);color:var(--color-active);}
+.oscillator-bank:not(.organic-oscillators) .oscillator-controls {flex:1;display:grid;grid-template-columns:repeat(2,1fr) 1.35fr 1fr 1fr;align-items:center;gap:0;}
+.oscillator-bank:not(.organic-oscillators) .oscillator-row:first-child .oscillator-controls>div:nth-child(2) {grid-column:3;}
+.instrument .oscillator-bank:not(.organic-oscillators) .oscillator-row:first-child .oscillator-controls>div:first-child {grid-column:1 / 3;}
+.wave-symbol {width:var(--instrument-track);height:var(--size-button);fill:none;color:var(--color-active);background:var(--well);border-radius:var(--radius-button);padding:var(--space-xs);}
+.wire-shape {stroke:currentColor;stroke-width:var(--instrument-arc);}
+.wire-grid {stroke:var(--color-line);}
+.main-panel .mixer-row {height:20%;padding-inline:var(--space-xs);}
+.mixer .mixer-controls {display:grid;grid-template-columns:var(--size-knob-m) var(--instrument-switch);justify-content:start;gap:var(--space-sm);}
+.main-panel .mixer-controls .hardware .knob-control {width:var(--instrument-switch);height:var(--instrument-switch);}
+.main-panel .mixer-controls .hardware label {gap:0;}
+.main-panel .mixer-controls .hardware .control-value {font-size:var(--size-scale);}
+.main-panel .mixer-controls .hardware .switch-label .on-label {display:block;}
+.main-panel .mixer-row .row-source {width:var(--instrument-track);right:var(--space-xs);bottom:auto;align-self:center;}
+.main-panel .row-source .detent-value {max-width:var(--instrument-track);font-size:var(--size-scale);}
+.main-panel .filter-row {display:flex;height:33%;align-items:center;padding:0;}
+.main-panel .filter-controls {width:100%;gap:0;justify-content:space-between;}
+.main-panel .filter-controls>div {flex:1;}
+.main-panel .filter-controls>div:first-child {flex:1.35;}
+.main-panel .contour-row {height:33%;padding:var(--space-xs) var(--space-xs) 0;}
+.main-panel .contour-row h3 {display:flex;gap:var(--space-md);align-items:center;font:600 var(--size-small) var(--font-body);letter-spacing:var(--size-labelTrack);color:var(--color-muted);}
+.contour-diagram {height:var(--size-hit);width:var(--size-deck-control-min);color:var(--color-time);}
+.contour-row:last-child .contour-diagram {color:var(--color-mod);}
+.main-panel .contour-row:not(:last-child) {--dial-accent:var(--color-time);}
+.main-panel .contour-row:last-child {--dial-accent:var(--color-mod);}
+.main-panel .envelope-controls>div:last-child {width:var(--instrument-switch);}
+.main-panel .output .section-body {justify-content:space-evenly;gap:0;}
+.main-panel .output-hud {display:flex;align-items:center;width:var(--size-scope-width);}
+.main-panel .output-meter {flex:1;border-radius:var(--size-rule);}
+.main-panel .output-meter i:not([data-level=clip],[data-level=hot]) {background:var(--color-active);}
+.main-panel .output-meter i[data-level=hot] {background:var(--color-mod);}
+.main-panel .panel-scope {background:linear-gradient(var(--color-line) var(--size-rule),transparent var(--size-rule)),linear-gradient(90deg,var(--color-line) var(--size-rule),transparent var(--size-rule)),var(--well);background-size:20% 25%;color:var(--color-time);opacity:.66;}
+.main-panel .panel-voice-leds {gap:var(--space-sm);}
+.main-panel .power-rocker {height:var(--size-lcd-height);width:100%;gap:var(--space-xs);background:var(--color-active);color:var(--color-panel);font:600 var(--size-small) var(--font-legend);padding:0;}
+.main-panel .power-rocker[aria-checked=true] {border:var(--size-rule) solid var(--color-active);background:var(--well);color:var(--color-active);}
+.main-panel .power-rocker:not([aria-checked=true]) .pilot-lamp {display:none;}
+
+/* The same instrument in performance view */
+.perform .main-panel {grid-template-columns:1fr var(--layout-output-width);}
+.performance-surface {display:grid;grid-template-columns:58% 42%;border-right:var(--stroke);}
+.portrait,.welcome-cover {position:relative;overflow:hidden;isolation:isolate;background:var(--instrument-bark);color:var(--instrument-dial-ink);}
+.habitat {position:absolute;inset:0;z-index:-1;width:100%;height:100%;}
+.portrait .habitat {object-position:right;}
+.sound-caption {position:relative;display:grid;gap:var(--space-md);margin:var(--space-section) var(--space-xl);width:var(--layout-modal-width);max-width:48%;}
+.folio {font:500 var(--size-legend) var(--font-mono);letter-spacing:var(--instrument-caption);color:var(--instrument-fern);text-transform:uppercase;}
+.sound-caption h2 {font:500 var(--instrument-cover-title)/1 var(--font-display);letter-spacing:var(--instrument-tight);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.sound-caption p {font:400 var(--size-preset)/1.4 var(--font-body);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;}
+.performance-controls {padding:var(--space-lg);display:grid;grid-template-rows:auto 1fr auto 1fr;align-items:center;background:var(--skin);}
+.instrument .performance-controls h3,.instrument :is(.voice-deck,.lfo-deck,.arp-deck) h3 {color:var(--color-muted);font:600 var(--size-small) var(--font-body);text-transform:uppercase;letter-spacing:var(--instrument-caption);display:flex;align-items:center;gap:var(--space-md);}
+:is(.performance-controls,.voice-deck,.lfo-deck,.arp-deck) h3:after {content:'';height:var(--size-rule);background:var(--color-line);flex:1;}
+.performance-bank {display:grid;grid-template-columns:repeat(4,1fr);--dial-accent:var(--color-mod);}
+.performance-bank:last-child {--dial-accent:var(--color-active);}
+.performance-bank .hardware[data-size=l] .knob-control {width:var(--instrument-dial);height:var(--instrument-dial);}
+.main-panel .performance-bank .control-value {font-size:var(--size-section);color:var(--ink);}
+.main-panel .performance-bank label>span {max-width:100%;text-overflow:ellipsis;overflow:hidden;}
+.perform .scope-frame {position:absolute;left:var(--space-xl);top:calc(var(--layout-main-height) - var(--instrument-echo));width:calc(var(--layout-oscillators-width) - var(--space-section));background:color-mix(in srgb,var(--instrument-bark) 77%,transparent);border-radius:var(--radius-button);--color-active:var(--instrument-fern);}
+.perform .scope-frame .panel-scope {width:100%;height:100%;background:none;border:0;}
+.perform .output {position:static;contain:none;}
+.perform .performance-surface {border-right:var(--stroke);}
+.perform .output>h2 {left:auto;width:var(--size-scope-width);}
+
+/* Deck, keys, and full-screen tools */
+.instrument .deck {background:var(--color-raised);}
+.instrument .deck-strip {display:flex;height:var(--size-lcd-height);background:var(--well);border-bottom:var(--size-rule) solid var(--color-line);}
+.instrument .deck [role=tablist] {height:100%;border:0;}
+.instrument .deck [role=tab] {gap:var(--space-xs);padding-inline:var(--space-md);color:var(--color-muted);font:600 var(--size-section) var(--font-body);background:none;letter-spacing:normal;}
+.instrument .deck [role=tab][aria-selected=true] {background:var(--color-raised);color:var(--color-active);}
+.instrument .deck [role=tab]:focus-visible {outline-offset:calc(-1 * var(--size-focus));}
+.instrument .deck .transport-readout>output {font-size:var(--size-legend);}
+.instrument .deck-content {outline-offset:calc(-1 * var(--size-focus));}
+.instrument :is(.lfo-deck,.voice-deck,.arp-deck) {gap:var(--space-sm);}
+.instrument :is(.lfo-deck,.voice-deck) section {padding:var(--space-xs) var(--space-sm);border-right:var(--stroke);}
+.instrument :is(.voice-deck,.lfo-deck) section:last-child {border:0;}
+.instrument :is(.lfo-deck,.voice-deck,.arp-deck) .deck-knobs {gap:var(--space-sm) var(--space-xs);grid-template-columns:repeat(auto-fit,minmax(var(--size-knob-l),1fr));}
+.instrument .deck-knobs .hardware label {gap:var(--size-focus);}
+.instrument .deck-knobs .hardware .control-value {display:block;order:3;font:var(--size-scale) var(--font-mono);color:var(--color-muted);}
+.instrument .deck-knobs .detent-value {white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden;}
+.instrument .keyboard-strip {background:var(--skin);}
+.instrument .piano-key,.instrument .piano-off i {background:linear-gradient(var(--instrument-key-bottom),var(--instrument-key-top) 18%,var(--instrument-key) 92%,var(--instrument-key-bottom) 96%);color:var(--instrument-key-ink);border:var(--size-rule) solid var(--instrument-key-edge);border-radius:0 0 var(--radius-button) var(--radius-button);}
+.instrument .piano-key.accidental,.instrument .piano-off i:after {background:linear-gradient(90deg,var(--instrument-key-edge),var(--instrument-key-black) 10%,var(--instrument-key-edge) 90%);border:var(--size-rule) solid var(--instrument-key-edge);box-shadow:0 var(--space-xs) var(--space-xs) color-mix(in srgb,var(--instrument-key-edge) 63%,transparent),inset 0 calc(-1 * var(--space-xs)) var(--instrument-key-black);border-radius:0 0 var(--radius-button) var(--radius-button);}
+.instrument .piano-key:hover:not(:disabled) {background:var(--color-time);color:var(--color-panel);}
+.instrument .piano-key:is([data-playing=true],[aria-pressed=true],:active):not(:disabled) {background:var(--color-active);border-color:var(--color-skirt);color:var(--color-panel);box-shadow:inset 0 var(--size-focus) var(--space-xs) var(--color-skirt);}
+.instrument .wheels input {accent-color:var(--color-active);background:var(--well);border-radius:var(--radius-card);}
+.keyboard-actions>button {font-family:var(--font-legend);}
+.keyboard-actions small {font:var(--size-scale) var(--font-mono);}
+
+/* First run, About, settings and menu surfaces */
+.panel-dialog::backdrop {background:color-mix(in srgb,var(--color-skirt) 70%,transparent);backdrop-filter:blur(var(--space-xs));}
+.panel-dialog,.control-menu {border:var(--stroke);box-shadow:0 var(--space-xl) var(--space-section) color-mix(in srgb,var(--color-skirt) 45%,transparent);}
+.panel-dialog header h2 {font-size:var(--size-hit);letter-spacing:var(--instrument-tight);}
+.panel-dialog a {color:var(--color-active);}
+.panel-dialog :is(button,select,input:not([type=checkbox])) {font-size:var(--size-section);}
+.panel-dialog.settings-dialog button {margin-block:var(--space-xs);}
+.settings-dialog .settings-grid>section {padding:var(--space-lg) 0;}
+.settings-dialog .settings-grid>section:first-child {border-right:var(--stroke);padding-right:var(--space-lg);}
+.settings-dialog h3 {font:600 var(--size-section) var(--font-body);letter-spacing:var(--instrument-caption);color:var(--color-active);}
+.settings-dialog .settings-grid select {width:100%;max-width:100%;}
+.settings-dialog .settings-grid .rotary-select select {width:100%;}
+.settings-dialog .settings-grid .switch-label input {min-height:0;}
+.panel-dialog.welcome-dialog {width:min(var(--instrument-art-width),calc(100vw - var(--space-section)));padding:0;overflow-x:hidden;border-color:var(--color-line);}
+.welcome-cover {height:var(--instrument-cover);}
+.welcome-cover button[aria-label] {position:absolute;top:var(--space-lg);right:var(--space-lg);border-color:transparent;background:var(--instrument-bark);color:var(--instrument-dial-ink);width:var(--size-lcd-height);height:var(--size-lcd-height);justify-content:center;padding:0;}
+.introduction {display:flex;flex-direction:column;align-items:start;justify-content:center;height:100%;padding:var(--space-xl) var(--space-section);}
+.introduction img {width:var(--instrument-face);height:auto;}
+.introduction .folio {letter-spacing:var(--size-labelTrack);margin-block:var(--space-sm) var(--space-xl);}
+.introduction label {font:600 var(--size-section) var(--font-body);color:var(--instrument-dial-ink);}
+.welcome-dialog .introduction select {height:var(--instrument-action);font:600 var(--size-body) var(--font-body);background:var(--instrument-bark);color:var(--instrument-dial-ink);border:var(--size-rule) solid var(--instrument-dusk);width:var(--instrument-preview);}
+.welcome-dialog .introduction button {justify-content:center;font:600 var(--size-body) var(--font-body);gap:var(--space-sm);height:var(--instrument-switch);width:var(--instrument-preview);background:var(--instrument-fern);color:var(--instrument-bark);border:0;}
+.welcome-dialog .introduction button:hover {background:var(--instrument-gleam);color:var(--instrument-bark);}
+.welcome-footer {padding:var(--space-xl) var(--space-section);background:var(--color-raised);}
+.intro-tips {display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-lg);padding-bottom:var(--space-xl);}
+.intro-tips p {margin:0;color:var(--color-muted);font:400 var(--size-body)/1.4 var(--font-body);}
+.intro-tips b {display:block;font:500 var(--size-preset) var(--font-display);color:var(--ink);margin-bottom:var(--space-xs);}
+.start-row {display:flex;gap:var(--space-md);padding-top:var(--space-lg);border-top:var(--stroke);}
+.start-row button {gap:var(--space-sm);min-height:var(--instrument-action);}
+.start-row button:first-child {margin-right:auto;color:var(--color-active);padding-inline:0;background:none;border-color:transparent;}
+[data-theme="light"] .about-symbol,[data-theme="light"] .bigger-screen img {filter:invert(1);}
+[data-theme="highContrast"] :is(.habitat,.inlay) {display:none;}
+[data-theme="highContrast"] .instrument .walnut {background:var(--color-panel);}
+[data-theme="highContrast"] {--color-line:var(--color-muted);--surface:var(--color-panel);--instrument-fern:var(--color-text);--instrument-bark:var(--color-panel);}
+
+/* Consistent control footprints from the smallest supported window to 2×. */
+.habitat.moon {--instrument-teal:var(--instrument-bark);--instrument-dusk:var(--color-grain);--instrument-gleam:var(--instrument-fern);--instrument-spore:var(--instrument-plate);}
+.habitat.haze {--instrument-mist:var(--instrument-gleam);--instrument-fern:var(--instrument-plate);--instrument-teal:var(--instrument-dusk);}
+.instrument .top-bar {justify-content:start;gap:var(--space-xs);}
+.instrument .top-bar>* {flex-shrink:0;}
+.instrument .top-bar .utilities {margin-left:auto;}
+.instrument .top-bar .play-actions {gap:var(--space-sm);margin-left:auto;}
+.instrument .play-actions [aria-pressed=true] .panel-icon path {fill:currentColor;}
+.instrument .top-macros {margin-inline:auto;}
+.instrument .top-macros .hardware label>span {font-size:var(--size-small);}
+.instrument .top-macros .hardware {width:calc(var(--size-knob-s) + var(--size-control));}
+.instrument .top-macros .top-dna .hardware {width:var(--size-knob-l);}
+.instrument .top-bar .brand-lockup {margin-right:var(--space-xs);}
+.instrument .mixer .mixer-controls {grid-template-columns:calc(var(--instrument-mark) - var(--space-xs)) var(--size-hit);gap:var(--space-xs);width:auto;}
+.main-panel .mixer .mixer-row {padding:0;border-bottom:var(--stroke);}
+.main-panel .mixer .mixer-row:last-child {border:0;}
+.main-panel .mixer .mixer-controls>div:first-child .hardware {width:100%;}
+.main-panel .mixer .mixer-controls>div:first-child label {display:grid;grid-template-columns:var(--instrument-switch) 1fr;grid-template-rows:repeat(2,1fr);gap:0;text-align:left;}
+.main-panel .mixer .mixer-controls .hardware .knob-control {grid-column:1;grid-row:1/3;}
+.main-panel .mixer .mixer-controls>div:first-child label>span {grid-column:2;grid-row:1;align-self:end;font-size:var(--size-legend);letter-spacing:normal;}
+.main-panel .mixer .mixer-controls .hardware .control-value {grid-column:2;grid-row:2;align-self:start;font-size:var(--size-legend);margin-top:var(--size-focus);}
+.main-panel .mixer .mixer-controls>div:last-child,.main-panel .mixer .mixer-controls .hardware:has(.switch-label) {width:var(--size-button);}
+.main-panel .mixer .mixer-controls .hardware .switch-label {gap:var(--size-focus);}
+.main-panel .mixer .mixer-controls .hardware .switch-art {width:var(--size-button);}
+.main-panel .mixer .row-source {right:0;width:var(--instrument-switch);}
+.main-panel .mixer .row-source .hardware {width:100%;}
+.main-panel .mixer .row-source .detent-value {font:var(--size-legend) var(--font-legend);overflow:visible;}
+.main-panel .mixer .row-source .hardware .rotary-select {height:var(--size-button);width:var(--size-button);}
+.main-panel .mixer .mixer-controls>div:first-child .configure-control {right:0;}
+.instrument .hardware:has(.switch-label) .configure-control,.instrument .transport-bar .hardware .configure-control,.main-panel .row-source .configure-control {right:0;top:auto;bottom:0;pointer-events:none;opacity:0;}
+.instrument .hardware:has(.switch-label) .configure-control:focus-visible,.instrument .transport-bar .hardware .configure-control:focus-visible,.main-panel .row-source .configure-control:focus-visible {pointer-events:auto;opacity:1;}
+.main-panel .oscillator-bank:not(.organic-oscillators) .oscillator-controls {grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;}
+.main-panel .oscillator-bank:not(.organic-oscillators) .oscillator-controls .control-value {font-size:var(--size-scale);}
+.main-panel .oscillator-bank:not(.organic-oscillators) .oscillator-controls .hardware[data-parameter$=".shape"] .control-value {letter-spacing:var(--instrument-tight);}
+.instrument .filter-controls .hardware label>span {font-size:var(--size-legend);letter-spacing:normal;}
+.main-panel .filter-controls>div:first-child {flex:1.46;}
+.main-panel .filter-controls>div:nth-child(2),.main-panel .filter-controls>div:nth-child(3) {flex:1.28;}
+.main-panel .contour-row h3 {justify-content:space-between;padding-right:var(--size-knob-m);}
+.main-panel .contour-row {padding-top:0;}
+.main-panel .controllers-bank {gap:var(--size-focus);}
+.perform .scope-frame {border:var(--size-rule) solid var(--instrument-teal);padding:var(--space-sm);bottom:var(--space-lg);top:auto;}
+.perform .scope-frame:before {content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--instrument-teal),var(--instrument-teal) var(--size-rule),transparent var(--size-rule),transparent 10%);opacity:.42;}
+.perform .scope-frame canvas {inset:var(--space-sm);width:calc(100% - var(--space-lg));height:calc(100% - var(--space-lg));}
+.perform .scope-frame .panel-scope path {stroke:var(--instrument-teal);}
+.perform .section-body {justify-content:center;gap:var(--space-lg);}
+.instrument .panel-scope {border-color:var(--color-line);}
+.instrument .deck-content .voice-deck {grid-template-columns:12fr 4fr 3fr;gap:0;}
+.instrument .voice-deck section:first-child .deck-knobs {grid-template-columns:repeat(12,minmax(0,1fr));}
+.instrument .voice-deck section:nth-child(2) .deck-knobs {grid-template-columns:repeat(4,minmax(0,1fr));--dial-accent:var(--color-mod);}
+.instrument .voice-deck section:last-child .deck-knobs {grid-template-columns:repeat(3,minmax(0,1fr));--dial-accent:var(--color-time);}
+.instrument .voice-deck .hardware label>span:not(.on-label),.instrument .arp-deck .hardware label>span:not(.on-label),.settings-dialog .settings-controls .hardware label>span:not(.on-label) {white-space:normal;display:flex;align-items:center;justify-content:center;height:var(--size-hit);line-height:1;letter-spacing:normal;font-size:var(--size-legend);}
+.instrument .voice-deck .hardware label>span {text-wrap:balance;}
+.instrument .voice-deck .hardware label {gap:0;}
+.instrument .voice-deck .hardware .switch-label {height:auto;}
+.instrument .voice-deck .hardware .switch-art {order:1;margin-block:var(--space-sm);}
+.instrument .voice-deck .on-label {order:2;}
+.instrument .voice-deck .hardware .detent-value,.instrument .lfo-deck .hardware .detent-value {white-space:normal;overflow:visible;text-align:center;line-height:1.05;}
+.instrument .voice-deck .deck-knobs,.instrument .lfo-deck .deck-knobs {row-gap:var(--space-xs);}
+.instrument .lfo-deck h3 {height:var(--size-hit);}
+.instrument .lfo-deck .deck-knobs {--dial-accent:var(--color-time);}
+.instrument .lfo-deck section:last-child .deck-knobs {grid-template-columns:repeat(4,1fr);--dial-accent:var(--color-mod);}
+.instrument .arp-deck {display:grid;grid-template-columns:2fr 1fr;align-items:stretch;padding:var(--space-md);height:100%;gap:var(--space-xl);}
+.instrument .arp-deck .deck-knobs {height:calc(100% - var(--size-hit));align-items:center;margin:0;--dial-accent:var(--color-time);}
+.instrument .arp-deck .chord-strip {display:flex;gap:var(--space-xl);align-items:center;height:calc(100% - var(--size-hit));}
+.instrument .arp-deck .chord-strip .deck-knobs {--dial-accent:var(--color-mod);flex:none;width:var(--instrument-echo);}
+.arp-deck .chord-strip p {margin-top:var(--space-sm);font:400 var(--size-body) var(--font-body);color:var(--color-muted);}
+.settings-dialog {padding-top:0;scroll-padding-top:var(--instrument-echo);}
+.settings-dialog header {position:sticky;top:0;z-index:4;flex-wrap:nowrap;background:var(--color-raised);padding-block:var(--space-lg);margin-bottom:var(--space-md);}
+.settings-nav {display:flex;gap:var(--space-xs);flex-wrap:wrap;}
+.settings-dialog .settings-nav button {padding-inline:var(--space-sm);background:none;border-color:transparent;}
+.settings-dialog .settings-grid {gap:var(--space-lg);}
+.settings-dialog .settings-grid>section,.settings-dialog .settings-grid>section:first-child {padding:var(--space-lg);border:0;border-radius:var(--radius-button);background:var(--color-panel);margin-bottom:var(--space-md);}
+.settings-dialog .settings-grid section:first-child button {width:100%;justify-content:center;}
+.settings-dialog :is(.settings-grid,.system-settings) h3 {margin-top:0;}
+.settings-dialog .system-settings h3:not(:first-child) {border-top:var(--stroke);margin-top:var(--space-xl);padding-top:var(--space-lg);}
+.settings-dialog .settings-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--size-tempo-width),1fr));gap:var(--space-md) var(--space-xs);padding-top:var(--space-md);border-top:var(--stroke);}
+.settings-dialog .settings-controls .hardware label {gap:var(--size-focus);}
+.settings-dialog .settings-controls .hardware .switch-label {height:auto;}
+.settings-dialog .settings-controls .control-value {order:3;display:block;font-size:var(--size-scale);color:var(--color-muted);}
+.instrument .top-bar .preset-bank {flex:1 1 var(--layout-oscillators-width);min-width:var(--instrument-preview);}
+.instrument .top-bar .preset-lcd {flex:1;min-width:0;}
+.instrument .top-bar .top-macros .hardware {width:calc(var(--size-knob-l) - var(--space-xs));}
+.instrument .top-bar .top-macros .hardware label {display:flex;flex-direction:column-reverse;gap:0;}
+.instrument .top-bar .top-macros .hardware label>span {font:600 var(--size-legend)/1 var(--font-legend);text-transform:uppercase;letter-spacing:var(--size-labelTrack);}
+.instrument .top-bar .top-macros .hardware .control-value {display:none;}
+.instrument .top-bar .top-macros .hardware .configure-control {top:auto;bottom:0;right:0;opacity:0;pointer-events:none;}
+.instrument .top-bar .top-macros .hardware .configure-control:focus-visible {opacity:1;pointer-events:auto;}
+.instrument .top-bar .top-macros .top-dna {border-left:var(--stroke);}
+.instrument .top-bar .selection-tools button {font:600 var(--size-section) var(--font-legend);letter-spacing:var(--size-labelTrack);text-transform:uppercase;}
+.instrument .hear-pattern {font-size:var(--size-small);color:var(--color-mod);align-self:center;white-space:nowrap;border-color:var(--color-mod);}
+.instrument .voice-deck .hardware .configure-control {top:0;}
+.instrument .voice-deck .hardware .on-label {font-size:var(--size-scale);}
+.instrument .voice-deck .hardware .detent-value {font:600 var(--size-legend)/1 var(--font-legend);}
+.instrument .voice-deck .hardware .control-value {font-size:var(--size-scale);}
+.instrument .voice-deck .hardware label>span {text-transform:capitalize;}
+.instrument .piano-key:disabled {opacity:1;}
+.instrument .piano-key.accidental {color:var(--instrument-key);}
+.piano-key kbd {font:500 var(--size-scale) var(--font-mono);pointer-events:none;}
+.piano-key span:not(:empty) {position:absolute;left:var(--space-xs);bottom:var(--space-xs);font-size:var(--size-scale);}
+.piano-key:has(kbd) span {bottom:var(--space-xl);}
+.piano-key:not(.accidental) kbd {opacity:.77;}
+.instrument .piano-key[data-playing=true] span,.instrument .piano-key[data-playing=true] kbd {opacity:1;}
