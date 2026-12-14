@@ -1,5 +1,23 @@
 # Natura Synth progress
 
+## Milestone 10 · Instrument design comparison, December 14
+
+[Open the private comparison](https://natura-synth-kiclunc6i-campus-chaos.vercel.app/?compare=pollen) · [Three performance panels](docs/screens/m10-directions/comparison.png) · [Tested source](https://github.com/standing-order/natura-synth/commit/f67afecd65c318f83ad5e1e55674f58b797db55c) · [GitHub checks](https://github.com/standing-order/natura-synth/actions/runs/49424168722)
+
+Choose **Play demo** once to hear Night Pollinator. Try the first macro and Cutoff. Switch designs while playing and compare how quickly you can find the same controls. Open **Design** to inspect the full signal path. The comparison does not save a theme choice or dismiss the normal welcome screen.
+
+| Full instrument | What to compare |
+| --- | --- |
+| [A · Strata](docs/screens/m10-directions/strata.png) | Landscape, grouped rotary controls and green faceplate |
+| [B · Pollen](docs/screens/m10-directions/pollen.png) | Printed poppy, numbered groups, vertical macro faders and flat black knobs |
+| [C · Abyss](docs/screens/m10-directions/abyss.png) | Luminous jellyfish, split dial banks and transport below the controls |
+
+The hosted comparison opened in Chrome with audio off and switched through all three designs. The Vercel build matched local package `40a4447eb4f8d233d682` with 166 files and 7,238,617 bytes. All 166 local manifest hashes matched. The screenshots show the built instrument at 1280 × 856 with 2× pixel density, captured during one muted playback session. The comparison image uses the performance panels only.
+
+The built UI passed 28/28 targeted tests in muted Chrome and Firefox, including continuous playback, Cutoff edits, fader travel at 960 × 600, view changes and an ordinary first visit. Both browsers fit all 64 factory captions in each new design after adjusting long titles. The 38 web unit tests, generated files, type checks, documentation and licenses passed. GitHub checks were in progress at review time.
+
+The two new concepts each have one static illustration. This is an isolated design review with no production change, engine change or new CPU measurement. Design approval and previous Milestone 10 acceptance items remain open.
+
 ## Milestone 10 · Strata instrument review, December 14
 
 [Private preview](https://natura-synth-exriiog6w-campus-chaos.vercel.app/) · [Review and screenshots](docs/INSTRUMENT_REVIEW.md) · [Source](https://github.com/standing-order/natura-synth/commit/02f479fdf02a86e6153ea2eff3921f807464686e) · [Verification](docs/measurements/m10-instrument.json) · [Listening index](https://natura-synth-exriiog6w-campus-chaos.vercel.app/renders/m10/) · [CI](https://github.com/standing-order/natura-synth/actions/runs/49239387197)
