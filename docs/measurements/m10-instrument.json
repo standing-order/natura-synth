@@ -1,0 +1,184 @@
+{
+  "source": "02f479fdf02a86e6153ea2eff3921f807464686e",
+  "date": "2026-12-14",
+  "phase": 1,
+  "milestone": 10,
+  "runtime": {
+    "os": "macOS 15.7.5",
+    "host": "Apple M3",
+    "engineSha256": "0ebe75dfc2d24905539cbfdae7fad294ffa19d270e6aedf1849ae1c45f325d63",
+    "offlineVersion": "20fa0cd44dd82c5cda7e",
+    "offlineFilesVerified": 166,
+    "offlineBytes": 7207382
+  },
+  "deploy": {
+    "privatePreview": "https://natura-synth-exriiog6w-campus-chaos.vercel.app/",
+    "ci": "https://github.com/standing-order/natura-synth/actions/runs/49239387197",
+    "verification": "Deployment reports READY at this revision. Build log matches local manifest version, file count and bytes. Signed-in Chrome opened the four choices with power off. Automated playback used the local release with output muted."
+  },
+  "local": {
+    "native": 157,
+    "relay": 3,
+    "unit": 38,
+    "typeErrors": 0,
+    "typeWarnings": 0,
+    "licenses": 120,
+    "guidePages": 105,
+    "presets": 64,
+    "parameters": 230,
+    "browserPasses": {
+      "Chrome 158.0.8127.108": 106,
+      "Playwright Firefox 159.0": 10,
+      "Edge 157.0.4341.42 on macOS": 10
+    },
+    "browserScope": "Full Chrome suite. The ten added workflow checks ran in all three browsers. The Firefox transport bounds also passed all ten theme and zoom pairs on the preceding header build.",
+    "engineTests": "The native tests and export checks cover the same new engine. Later changes were UI and verification metadata only."
+  },
+  "layout": {
+    "measurements": "m10-instrument-captures.json",
+    "reviewCaptures": 90,
+    "factoryNamesChecked": 64,
+    "headingOrDescriptionTruncated": 0,
+    "headerOverflows": 0,
+    "smallestCaptionToScopeGapPx": 43.015625,
+    "screens": {
+      "browser.png": "eefa6da181505eec15e95d44de0b23331f7581fda32b02c79fab1e0cff878480",
+      "design.png": "e8891c1c2e9a353803f574eb7e3d55d14ce196a8e4ae8aaa5aea9a000ef79688",
+      "light.png": "f6cc9b6d80424ceb519ec2521185cb55e481c09d376e1b39a1aba494f87c859b",
+      "perform.png": "8b0ce02b430345a7aa5288395cf56b1a27d0211151a264c1acc6130882cbc073",
+      "welcome.png": "6cff823aa28c069b47d78ce45354d46d78fd59518f58a6c4a9caf17fe36758ab"
+    }
+  },
+  "regressionHistory": [
+    "Firefox clipped Settings by failing to reserve a contained CPU meter width. Explicit sizing restored both views at 960, 1280 and 2560 pixels.",
+    "A song was marked running after enabling the sequencer with a stopped transport. Sending Stop from the UI did not correct that. The native pre-fix test failed on running state and an entry edit. Gating song start on running transport passed 14 assertions and the cold-load browser test.",
+    "Nested Help and background shortcuts were corrected after code review. The browser test opens Help above the editor, closes from the guide frame and checks focus and recording state."
+  ],
+  "parity": {
+    "stereo": 396,
+    "midi": 5,
+    "sequencer": 2,
+    "documents": 102,
+    "libraryAudio": 29,
+    "tuning": 60,
+    "mts": 240
+  },
+  "unchanged24BitReferences": {
+    "loop": {
+      "frames": 432768,
+      "sha256": "21b4ffb529b249de95430b67a0d7b025d6a9905f018fb58114ee600e74934206"
+    },
+    "song": {
+      "frames": 810696,
+      "sha256": "87f39b868f579e8144d04c1bd5c4c75296845617c2a922943aa1f893185c4743"
+    }
+  },
+  "status": "Phase 1 candidate only. Previous output underruns, reference M1, physical playback and MIDI, owner sound and groove, visual baselines and other acceptance ledger items remain open.",
+  "mono": {
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "renderSeconds": 1.52013,
+    "cpuSeconds": 1.51866,
+    "oneCorePercent": 2.53111,
+    "oversampling": 4
+  },
+  "fx": {
+    "audioSeconds": 60,
+    "warmupSeconds": 10,
+    "renderSeconds": 13.5037,
+    "cpuSeconds": 13.2502,
+    "oneCorePercent": 22.0837,
+    "oversampling": 4
+  },
+  "design": {
+    "evidence": "m10-instrument-design.json",
+    "rows": [
+      {
+        "tab": "MOD",
+        "oneCorePercent": 6.8801,
+        "rafHz": 59.99,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "LFO",
+        "oneCorePercent": 5.9482,
+        "rafHz": 60.0,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "SEQ",
+        "oneCorePercent": 6.1209,
+        "rafHz": 60.0,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "ARP",
+        "oneCorePercent": 6.1306,
+        "rafHz": 60.0,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "VOICE",
+        "oneCorePercent": 6.1202,
+        "rafHz": 60.0,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "FX",
+        "oneCorePercent": 6.7731,
+        "rafHz": 59.99,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "TUNE",
+        "oneCorePercent": 5.8949,
+        "rafHz": 59.99,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "BROWSER",
+        "oneCorePercent": 7.0164,
+        "rafHz": 59.99,
+        "missedQuanta": 0
+      }
+    ]
+  },
+  "perform": {
+    "evidence": "m10-instrument-perform.json",
+    "rows": [
+      {
+        "tab": "SEQ",
+        "oneCorePercent": 7.3307,
+        "rafHz": 59.99,
+        "missedQuanta": 0
+      },
+      {
+        "tab": "FX",
+        "oneCorePercent": 7.5859,
+        "rafHz": 60.03,
+        "missedQuanta": 0
+      }
+    ]
+  },
+  "ciEvidence": {
+    "clockJob": "https://github.com/standing-order/natura-synth/actions/runs/49239387197/job/151482082253",
+    "logObservations": [
+      {
+        "type": "playback-observation",
+        "available": true,
+        "underrunEvents": 125,
+        "underrunDuration": 1.33325,
+        "passed": false
+      },
+      {
+        "type": "complete",
+        "seconds": 600.4266666666666,
+        "renderedQuanta": 225160,
+        "missedQuanta": 0,
+        "clockDifferenceFrames": 0
+      }
+    ],
+    "jobResult": "Failed on upload-artifact after the engine-clock step passed. GitHub reported artifact storage quota exceeded. Playback diagnostic failed separately."
+  },
+  "uiTarget": "Every measured view exceeded five percent of one core in the M3 test. RAF cadence is not physical display delivery. Keep M1 acceptance open."
+}

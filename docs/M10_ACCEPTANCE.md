@@ -2,6 +2,12 @@
 
 Milestone 10 is in progress. This is the Phase 1 bug-bash and tester candidate, not a release sign-off. The owner reopened visual design on December 14. The Perform and Design views are candidates for review. The November evidence below describes earlier builds. Do not start Phase 2.
 
+## December 14 instrument candidate
+
+[Play the preview](https://natura-synth-exriiog6w-campus-chaos.vercel.app/) · [Review the views](INSTRUMENT_REVIEW.md) · [Measurements](measurements/m10-instrument.json) · [CI](https://github.com/standing-order/natura-synth/actions/runs/49239387197)
+
+Source `02f479f` adds Perform and Design, both Strata finishes, the new Deck and an engine fix for editing a stopped song. The recordings and presets retain their original audio. The local browser, native, document and parity checks pass. The UI still exceeds 5% of one core in every observed M3 view. The engine clock passes 600.427 seconds. The Linux virtual output records 125 underruns and the job fails on GitHub artifact storage. Keep visual and sound review, physical devices, the M1 measurement and CI open. The previous CI and device results below describe earlier revisions.
+
 ## Evidence rules
 
 Record the exact commit, engine hash, browser/version, operating system, device and observed result. A machine check cannot stand in for listening approval, a physical device, a different OS or reference hardware. Keep failed observations beside later results. The owner-selected headless engine-clock gate remains the CI gate; output underruns remain separately visible.

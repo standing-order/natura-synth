@@ -1,0 +1,1181 @@
+{
+  "date": "2026-12-14T07:57:08.167Z",
+  "revision": "02f479fdf02a86e6153ea2eff3921f807464686e",
+  "trackedChanges": false,
+  "browser": "158.0.8127.108",
+  "offlineVersion": "20fa0cd44dd82c5cda7e",
+  "engineSha256": "0ebe75dfc2d24905539cbfdae7fad294ffa19d270e6aedf1849ae1c45f325d63",
+  "method": "Muted Chromium, DPR 1. Full-FX fixture 9 loaded, stopped, panic, POWER on. Reduced motion, fonts ready. Five themes, eight tabs and Perform at 100% / 200%. Visual approval remains with the owner.",
+  "captures": [
+    {
+      "theme": "strata",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-mod-100.png",
+      "sha256": "4887c43fb186dfd1a4bf9ffd459682ac041e248200d25add0a08fc12ca2316e8"
+    },
+    {
+      "theme": "strata",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-lfo-100.png",
+      "sha256": "182ca52204802edc1de7523fa502cc84dc4efdf213bdcb3576db5a79c48282e0"
+    },
+    {
+      "theme": "strata",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-seq-100.png",
+      "sha256": "554b2ca2c7a391edd795d73ce62cdc54cf5a8f83b0fb2e6951b5faa09f9c33f4"
+    },
+    {
+      "theme": "strata",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-arp-100.png",
+      "sha256": "192c996f0164ec9e0aa3a2076afe1ac3bbbbed0ebe1b432a5ed255c84b6ceb30"
+    },
+    {
+      "theme": "strata",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-voice-100.png",
+      "sha256": "b0a2b0eb6cbc0e87b095cc1fbbc7e64131eaecc4e18e45ff0c13decc7606076b"
+    },
+    {
+      "theme": "strata",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-fx-100.png",
+      "sha256": "b7f4b813e7e80f0be56321ce0a0b3936e6aa2b54aeb6b87a56195f7de88c7004"
+    },
+    {
+      "theme": "strata",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-tune-100.png",
+      "sha256": "74de63b7a5e80fa62163138c26be4da1033207864b5660be2f9baf66e80fd22c"
+    },
+    {
+      "theme": "strata",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-browser-100.png",
+      "sha256": "a97e40d36fa6fe61b24a39adf7ee5e27522520be4def3c267c77ab8da73e8861"
+    },
+    {
+      "theme": "strata",
+      "tab": "PERFORM",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "strata-perform-100.png",
+      "sha256": "68d170eae0a4ea108f13b5a857b6eb38de5d477e5b1bb6dc897332581158157b"
+    },
+    {
+      "theme": "strata",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-mod-200.png",
+      "sha256": "d06d549da6e100786e3b06b845a3c2281783cd45875a58ae987f4829702cc9da"
+    },
+    {
+      "theme": "strata",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-lfo-200.png",
+      "sha256": "05f4f3ef343730d07da2c74a2c98b9a72d276163806fd8e4f3f2a0cc31dbebaa"
+    },
+    {
+      "theme": "strata",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-seq-200.png",
+      "sha256": "d79b97801d7b630d4c2c1b78c947811688aaf0970f372b16458b1e0166f5e663"
+    },
+    {
+      "theme": "strata",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-arp-200.png",
+      "sha256": "5525af2711495159e4797eda23ce666cbff66ba87a756376b2d20c7831e39669"
+    },
+    {
+      "theme": "strata",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-voice-200.png",
+      "sha256": "25bd5a321357318529fd6aa892527c5b1780e97b5240f74c783e3d322e84656a"
+    },
+    {
+      "theme": "strata",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-fx-200.png",
+      "sha256": "d3be91ab1ad4dc000f323fa598341ead64a0712da377b2f3ee3a399fd1d966e6"
+    },
+    {
+      "theme": "strata",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-tune-200.png",
+      "sha256": "95b961fd1240f41dd4f52ba531aff1b177aa01b21f40c44bed7988e095c09976"
+    },
+    {
+      "theme": "strata",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-browser-200.png",
+      "sha256": "950e854266df81285cffb0090018d2b8b377b4d9a3910514134be6e8c901dd48"
+    },
+    {
+      "theme": "strata",
+      "tab": "PERFORM",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "strata-perform-200.png",
+      "sha256": "50abf2c639316f88b1b88c1324308bdf1489c59279fe7e2881e34b0781fbbb69"
+    },
+    {
+      "theme": "light",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-mod-100.png",
+      "sha256": "94cf7120078ac9a8dfc83fe4a95c958347b0b5b55c562aa66e7fc42c5bda8c30"
+    },
+    {
+      "theme": "light",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-lfo-100.png",
+      "sha256": "36c4e445768b6327b19c6db3828e77bbb0eea5c0dc8613b1ef590d9d24e55515"
+    },
+    {
+      "theme": "light",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-seq-100.png",
+      "sha256": "41d8d6d7a22d7bf6c6547abc622fe89d4be20b0f635bdf0681b6dd6d8dfe265d"
+    },
+    {
+      "theme": "light",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-arp-100.png",
+      "sha256": "c07177d7fe43f0b0005ed32e456edbce95a6e11ed0c71b398d14af689b76a400"
+    },
+    {
+      "theme": "light",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-voice-100.png",
+      "sha256": "234bcdda44457af148fb15b95706e8a92936a8805025467709b6ec09862999a7"
+    },
+    {
+      "theme": "light",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-fx-100.png",
+      "sha256": "220819e9b4e2df6e3179ad82322ad5cc93b8f21859e026e66a2b592278891de2"
+    },
+    {
+      "theme": "light",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-tune-100.png",
+      "sha256": "239e1389e34d1e6210491f6c737bbb664e360dee33677b342756343348bd88f6"
+    },
+    {
+      "theme": "light",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-browser-100.png",
+      "sha256": "c43042e8dfe8eb2774e19c472c2029c4e4a19e07142f523dfc21540e2f5c7347"
+    },
+    {
+      "theme": "light",
+      "tab": "PERFORM",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-perform-100.png",
+      "sha256": "7471513e27ffe6df60e0515409c11126628cc341886c58aa80fe68621159d2bf"
+    },
+    {
+      "theme": "light",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-mod-200.png",
+      "sha256": "f1d321c3386b3a6ccfb8128bb314b13e3426b1da19d8a2b7774bc4e4ec13a198"
+    },
+    {
+      "theme": "light",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-lfo-200.png",
+      "sha256": "0cec20ea00b06b53ec965ae52371e67f97e567ad2aa26c0fbb2e10d273a62b76"
+    },
+    {
+      "theme": "light",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-seq-200.png",
+      "sha256": "1028663e1e3ebf832247932e7020982ef08532f2d16eb7eaa1fe6554da8aaa82"
+    },
+    {
+      "theme": "light",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-arp-200.png",
+      "sha256": "67cf901ddd886a308523f14e70759e010ad8df4a8d3760a8b7db4170f2efb5ba"
+    },
+    {
+      "theme": "light",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-voice-200.png",
+      "sha256": "65d25f4408cd3a3c1ad28851da9b24566f7d953fb2dd05499e37c923c6558367"
+    },
+    {
+      "theme": "light",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-fx-200.png",
+      "sha256": "4314b89aa9d15012b5558dd5ee7a79ff69910b09ff135c447282d300dce44b45"
+    },
+    {
+      "theme": "light",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-tune-200.png",
+      "sha256": "3d61de7033867ff820facc382cf5f0370d3c4c398953707f5a1993188e147441"
+    },
+    {
+      "theme": "light",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-browser-200.png",
+      "sha256": "8ad4c96fe14181372bd77f696f5d038c2debeb0563a00c48e92e1c464dbdcc38"
+    },
+    {
+      "theme": "light",
+      "tab": "PERFORM",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "light-perform-200.png",
+      "sha256": "c1198f12dd8651a56ab7e4c8e361bbb184d349bfc99e775fc5c8035706bc288a"
+    },
+    {
+      "theme": "classic",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-mod-100.png",
+      "sha256": "e7086d9ef715e29f6610ae03259febcde4e13b8b0d6b525ca5fd6b48420a6e22"
+    },
+    {
+      "theme": "classic",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-lfo-100.png",
+      "sha256": "8a99078564c39cdcd267e8c3241369d8b45cf6f0d2f5eaffe3ad25d8cc2cdd1c"
+    },
+    {
+      "theme": "classic",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-seq-100.png",
+      "sha256": "a98dc267c63e6958eb08c4eb8a7d1e884ce88b05569213f030448cf400239e79"
+    },
+    {
+      "theme": "classic",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-arp-100.png",
+      "sha256": "6206d878634a0ddadf3bd20aa857b3d2184526d5957ac1b1e84a30901ff989c3"
+    },
+    {
+      "theme": "classic",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-voice-100.png",
+      "sha256": "1bcd13226d45b64ffbd94f05eb54560ba46bd5d0a13e58c169c024b699dab225"
+    },
+    {
+      "theme": "classic",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-fx-100.png",
+      "sha256": "dfd079b3aa2de3611e280ea41e9ef0b4a58f2ac83cb2dfc0ea8126480be12479"
+    },
+    {
+      "theme": "classic",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-tune-100.png",
+      "sha256": "b0be38129dee24ce665eb5445e2acf2d41c68be7534636d8b20cc51014f9adef"
+    },
+    {
+      "theme": "classic",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-browser-100.png",
+      "sha256": "b4f0cfb555d409fa28cdabe6951f0029121b65ba03fafc69b14c389dbcdeba8e"
+    },
+    {
+      "theme": "classic",
+      "tab": "PERFORM",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "classic-perform-100.png",
+      "sha256": "6069fe01a103e49a5762c19ed4f8b6ca15e17f6da573d12c17e9a7320dc39e41"
+    },
+    {
+      "theme": "classic",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-mod-200.png",
+      "sha256": "3ec9fccc1c1f3f876e0030813464b514b2cc01e5a484c54d92efd7e3f3b1a0a7"
+    },
+    {
+      "theme": "classic",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-lfo-200.png",
+      "sha256": "7e037942c0bec48257db063f07451b3e582e794470e4e32a9e0c3ce8fdaf3c68"
+    },
+    {
+      "theme": "classic",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-seq-200.png",
+      "sha256": "adad6030f527cad1b1e799fb00eb5f67e1c067dff0b84f07fab9dfcd1d11a0eb"
+    },
+    {
+      "theme": "classic",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-arp-200.png",
+      "sha256": "d9a3b4f6477e626dc3eb293758d357d21f3affcb60b1c7d732a64832aa9bb854"
+    },
+    {
+      "theme": "classic",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-voice-200.png",
+      "sha256": "91ae8d4aa2d7af8dc28494294d9831b5aabd9fea753513b47153daebf1b4fbc9"
+    },
+    {
+      "theme": "classic",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-fx-200.png",
+      "sha256": "8a4143de31bbf8dded256342cb56687ecdb6d09cb7fee408e4bf98f184da240c"
+    },
+    {
+      "theme": "classic",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-tune-200.png",
+      "sha256": "f5e9ad7374257e67159becf12427b3baa5e66508ace48fe85770276b78e7b094"
+    },
+    {
+      "theme": "classic",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-browser-200.png",
+      "sha256": "98881d5821ab9806fccf5ff131612791624a7b61f6506e0a8323d7ef1f0f6de3"
+    },
+    {
+      "theme": "classic",
+      "tab": "PERFORM",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "classic-perform-200.png",
+      "sha256": "817eb476dc0978c81371398f15b9590d2d39bd786635d321790d2f99c950c538"
+    },
+    {
+      "theme": "night",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-mod-100.png",
+      "sha256": "d352a7a2da261e96c1d053ee0839454df3943f09b4d6572042763eedf539a23a"
+    },
+    {
+      "theme": "night",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-lfo-100.png",
+      "sha256": "e0d648052418465c301bb26179118d9f9881a256f06692cd393dfa5197199523"
+    },
+    {
+      "theme": "night",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-seq-100.png",
+      "sha256": "13d393d66cca71c806476c1ea2dc98aaae9da1c9e9092aa40fc1429ee8aae1ed"
+    },
+    {
+      "theme": "night",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-arp-100.png",
+      "sha256": "b2a7914c772fccd5440a392fe63525f101c27f2c6cc143b7dc774f562aaf7ce5"
+    },
+    {
+      "theme": "night",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-voice-100.png",
+      "sha256": "05e7fcc244b1f3042adb4d0ceec2622f1a6fcc2cf9b704bd55403b466ad7d5de"
+    },
+    {
+      "theme": "night",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-fx-100.png",
+      "sha256": "a051890c94de15375e085ab02e9d46d6f193addbdde013f42df9f8a0de5a50e3"
+    },
+    {
+      "theme": "night",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-tune-100.png",
+      "sha256": "846ab2e17eb1c86402292f3b9798ab3f72eed689caac81abf01e0cc7fd3cfbdf"
+    },
+    {
+      "theme": "night",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-browser-100.png",
+      "sha256": "6750ce864883ab0d2ee1608400879d0e62649f17ded91f61841ef114babc983a"
+    },
+    {
+      "theme": "night",
+      "tab": "PERFORM",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "night-perform-100.png",
+      "sha256": "b8e87fb6d1731213ec0a63560c26070c3423bc5b7c4baa696b3ee484908a0d7e"
+    },
+    {
+      "theme": "night",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-mod-200.png",
+      "sha256": "3881f2231da82975d5c24965bd8ae4865a2d6d1710ed31a230839217a0e0dff4"
+    },
+    {
+      "theme": "night",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-lfo-200.png",
+      "sha256": "09c2ed3bc4eab2ae3b9370eeeff59445857c8db88c55757f1e29af93d16e2bbd"
+    },
+    {
+      "theme": "night",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-seq-200.png",
+      "sha256": "80df4a585c343dae2befc554c63b516b6cc7f478cf3a7d3b2e668df1c51c1769"
+    },
+    {
+      "theme": "night",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-arp-200.png",
+      "sha256": "3d3e6cad23183657c929adb01c9298e1e2b5a07e0cf04fc9ba6b454de97715f7"
+    },
+    {
+      "theme": "night",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-voice-200.png",
+      "sha256": "a793bb20ecd757a85d53fbd7bf1e0c58cadd48595ffa7dc378fd26273ff6341d"
+    },
+    {
+      "theme": "night",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-fx-200.png",
+      "sha256": "9cd136ffc6f9603dedab046293aa042d7a1707c341c5a885ec2e854bd27e8876"
+    },
+    {
+      "theme": "night",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-tune-200.png",
+      "sha256": "fee186c1ba4a856ad77c61553aed39b245d6ca2a281680e57ef02c55cf7728cf"
+    },
+    {
+      "theme": "night",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-browser-200.png",
+      "sha256": "006d6f2e97ce6134bda47ff912d0f9ae0e08ca5bc5228a38930f879d32e68666"
+    },
+    {
+      "theme": "night",
+      "tab": "PERFORM",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "night-perform-200.png",
+      "sha256": "4e20fa33c9cb12002269e60c5e136de8c2da69ed7779bebd7d456e7695f3f537"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "MOD",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-mod-100.png",
+      "sha256": "d1b047966bc656f07266d437b48650de921131c99ec128201e288bde190e1bf9"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "LFO",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-lfo-100.png",
+      "sha256": "2dc7f909949fe672cb407aeae13cf583c6ba45a29f15516832f033ff4d2c6f29"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "SEQ",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-seq-100.png",
+      "sha256": "648a4c3e2a4ecbdbff2257148b13cc4a78674473ef1cfa8bf6d2e1c038f55003"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "ARP",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-arp-100.png",
+      "sha256": "fad9917199034198542bc762ede4fa1f0ba0a8cfae5a52de1059557067d8152d"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "VOICE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-voice-100.png",
+      "sha256": "be6a61f7ed7cc2cc01a93b632d0da3a6f9f098c8e550ea6d288c6a6e42c96b2b"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "FX",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-fx-100.png",
+      "sha256": "e62291b7e038114d7862080a975ec2d2065f82cf7ebf88e03a22432f0de1ae43"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "TUNE",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-tune-100.png",
+      "sha256": "3b748e18c74daf7d9f82bdda12b44f3539c0437ae7241c16d3e62743ce0d8dd3"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "BROWSER",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-browser-100.png",
+      "sha256": "b7d8467a0346e599776491a710859760b87511d6f8ae99c918742d9873abb371"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "PERFORM",
+      "zoom": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "file": "highContrast-perform-100.png",
+      "sha256": "6bf7eb73644461d1230dd8aa12a4753dd6bf358b7d9ba7830c7384d94ddb7895"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "MOD",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-mod-200.png",
+      "sha256": "6471452f7437a59876aea0f234255fa0f5d013a6c644ce68d26ee03f04cde239"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "LFO",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-lfo-200.png",
+      "sha256": "f5349e619e53391adf39c8692a10c2adf3ca1918071a81079fc5fce2032c7dd3"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "SEQ",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-seq-200.png",
+      "sha256": "e7b491f7c21beda2f06ae22bb9da9212c12beeb05c521c76d4bcd56c61f3cff4"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "ARP",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-arp-200.png",
+      "sha256": "ded764533300566bcaca11e77ddf41da211a96a4c2b5ac5244b37a4d9f6ff41b"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "VOICE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-voice-200.png",
+      "sha256": "82c4e4471b706f917386ea4bf406477e6545f1b8bd6315b0d16f15ed967ee3ea"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "FX",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-fx-200.png",
+      "sha256": "56596768f053e3e61c13c34b860ac677d7678505b70dba24370e03a8adb180fc"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "TUNE",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-tune-200.png",
+      "sha256": "9bae6e78bf3af676aa18f47ecd03ba5f11bd669b4dc4975210b8039b81e7edf0"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "BROWSER",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-browser-200.png",
+      "sha256": "153430c99c3281d13033ac59e65d4d4f49f0e109b2949cf7cd8c9343e18fbfde"
+    },
+    {
+      "theme": "highContrast",
+      "tab": "PERFORM",
+      "zoom": 2,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2560,
+        "height": 1600
+      },
+      "file": "highContrast-perform-200.png",
+      "sha256": "ee9bd4b734ec86ee7fec8bf2d5a7fa8b8f2c878bbfcd55525495dfe04ae83a05"
+    }
+  ]
+}
