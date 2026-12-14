@@ -1,0 +1,344 @@
+/* Every beat keeps the same four-column subdivision. Each number and each flag
+   is a separate target. The central pitch trace is an editable lane. */
+.instrument .rhythm {
+  --rhythm-line: color-mix(in srgb, var(--color-muted) 22%, transparent);
+  --rhythm-soft: color-mix(in srgb, var(--color-time) 8%, var(--color-panel));
+  --rhythm-light: var(--color-active);
+  display: grid;
+  height: 100%;
+  grid-template-rows: var(--size-button) auto 1fr;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.instrument .rhythm:is([data-lane="mod1"], [data-lane="mod2"]) {--rhythm-light:var(--color-time)}
+.instrument .rhythm[data-lane="locks"] {--rhythm-light:var(--color-mod)}
+.rhythm .compact-toolbar {
+  margin: 0;
+  gap: var(--space-md);
+  align-self: start;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: var(--size-small) var(--font-legend);
+  letter-spacing: var(--size-labelTrack);
+}
+.rhythm .compact-toolbar :is(button,label) {font:inherit; letter-spacing:inherit}
+.rhythm .compact-toolbar :is(button, select) {min-height:var(--size-button); border-color:var(--rhythm-line)}
+.rhythm .compact-toolbar .seq-route {
+  color:var(--color-text);
+  gap:var(--space-sm);
+  min-width:var(--size-tempo-width);
+  background:var(--color-lcd);
+}
+.rhythm .seq-route::before {
+  content:'';
+  display:inline-block;
+  width:var(--size-led);
+  height:var(--size-led);
+  border:var(--size-rule) solid currentColor;
+  border-radius:50%;
+}
+.rhythm .seq-route[aria-checked="true"] {color:var(--color-active)}
+.rhythm .seq-route[aria-checked="true"]::before {background:currentColor}
+.rhythm .compact-toolbar :is(label:not(.inline-label),.sequence-pages) {color:var(--color-muted)}
+.rhythm .compact-toolbar .sequence-pages {align-items:center; margin:0; gap:var(--size-rule)}
+.rhythm .sequence-pages button:first-child {margin-left:var(--space-xs)}
+.rhythm .sequence-pages button {padding:0; width:var(--size-button); font:var(--size-small) var(--font-mono)}
+.rhythm .seq-tools {display:flex; gap:var(--size-rule)}
+.rhythm .compact-toolbar button[aria-pressed="true"] {background:var(--color-active); color:var(--color-panel)}
+.rhythm .flag-key {
+  display:flex;
+  margin-inline:auto;
+  gap:var(--space-xs);
+  align-items:center;
+  color:var(--color-muted);
+  text-transform:none;
+  font:var(--size-small) var(--font-body);
+}
+.rhythm .flag-key b {font:var(--size-legend) var(--font-mono); color:var(--color-time); margin-left:var(--space-sm)}
+.rhythm .flag-key b:nth-child(2) {color:var(--color-mod)}
+.rhythm .flag-key b:nth-child(3) {color:var(--color-active)}
+.rhythm .compact-toolbar .inline-label {cursor:pointer; text-transform:none}
+.rhythm .compact-toolbar input[type="checkbox"],.rhythm .compact-settings input[type="checkbox"] {margin:0; width:var(--size-hit); height:var(--size-hit)}
+.rhythm .compact-toolbar .edit-sequence {color:var(--color-active); text-transform:uppercase; gap:var(--space-sm)}
+.rhythm .edit-sequence svg {width:var(--size-small); height:var(--size-small)}
+.rhythm .compact-steps, .rhythm .beat {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--space-sm);
+}
+.rhythm .beat {
+  gap:var(--size-rule);
+  border-radius:var(--radius-button);
+  background:var(--rhythm-line);
+}
+.rhythm .compact-step {
+  position:relative;
+  border:0;
+  border-radius:0;
+  overflow:visible;
+  background:var(--color-lcd);
+}
+.rhythm .compact-step:first-child {border-start-start-radius:var(--radius-button);border-end-start-radius:var(--radius-button)}
+.rhythm .compact-step:last-child {border-start-end-radius:var(--radius-button);border-end-end-radius:var(--radius-button)}
+.rhythm .compact-step button {border-radius:inherit;letter-spacing:0;min-height:var(--size-hit);padding:0}
+.instrument .rhythm .compact-step button:focus-visible {outline-offset:calc(-1 * var(--size-focus))}
+.rhythm .compact-step .step-gate {
+  height:var(--size-hit);
+  width:100%;
+  gap:var(--space-sm);
+  color:var(--color-muted);
+  font:var(--size-small) var(--font-mono);
+  border:0;
+  background:var(--rhythm-soft);
+}
+.rhythm .compact-step:first-child .step-gate {color:var(--color-text);background:color-mix(in srgb,var(--color-time) 16%,var(--color-panel))}
+.rhythm .compact-step .step-gate i {
+  width:var(--size-led);
+  height:var(--size-led);
+  border-radius:50%;
+  border:var(--size-rule) solid currentColor;
+}
+.rhythm .compact-step .step-gate[aria-pressed="true"] {background:var(--color-active);color:var(--color-panel)}
+.rhythm .compact-step .step-gate[aria-pressed="true"] i {background:currentColor}
+.rhythm .compact-step .step-gate em {
+  position:absolute;
+  right:var(--space-xs);
+  top:var(--space-xs);
+  width:var(--size-led);
+  height:var(--size-led);
+  transform:rotate(45deg);
+  background:currentColor;
+}
+.rhythm .compact-step .step-main {
+  height:var(--layout-step-height);
+  display:grid;
+  grid-template-rows:1fr var(--space-lg);
+  justify-content:stretch;
+  align-items:stretch;
+  justify-items:stretch;
+  grid-template-columns:1fr;
+  gap:var(--space-xs);
+  padding:var(--space-sm) var(--space-xs) var(--space-xs);
+  color:var(--color-muted);
+  background:transparent;
+  border:0;
+  touch-action:none;
+  cursor:ns-resize;
+}
+.rhythm[data-lane="locks"] .step-main {cursor:pointer}
+.rhythm .compact-step[data-on="true"] .step-main {color:var(--color-text)}
+.rhythm .compact-step.selected .step-main {background:color-mix(in srgb,var(--rhythm-light) 10%,var(--color-lcd));box-shadow:inset 0 0 0 var(--size-rule) var(--rhythm-light)}
+.rhythm .compact-step .step-main .lane-value {font:var(--size-small) var(--font-mono);text-align:center;align-self:center;justify-self:center;white-space:nowrap}
+.rhythm .compact-step.selected .step-main .lane-value {color:var(--rhythm-light)}
+.rhythm .step-main .lane-display {
+  background:linear-gradient(transparent calc(50% - var(--size-rule)),var(--rhythm-line) 50%,transparent calc(50% + var(--size-rule)));
+}
+.rhythm .lane-display i {position:absolute;bottom:0;left:0;background:var(--rhythm-light);border-radius:var(--size-rule);pointer-events:none}
+.rhythm .lane-display .pitch-mark {height:var(--space-xs);min-width:var(--size-focus);transform:translateY(50%)}
+.rhythm .lane-display .data-mark {inset-inline:var(--space-xs);border-top:var(--size-focus) solid var(--rhythm-light);background:color-mix(in srgb,var(--rhythm-light) 28%,transparent)}
+.rhythm .compact-step[data-on="false"] .data-mark {background:var(--rhythm-line);border-color:var(--color-muted)}
+.rhythm .compact-step[data-playing="true"]::after {content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 var(--size-focus) var(--color-time);z-index:2}
+.rhythm .compact-step[data-playing="true"] .step-main {background:var(--color-time);color:var(--color-panel)}
+.rhythm .compact-step[data-playing="true"] .step-main .lane-value {color:var(--color-panel)}
+.rhythm .compact-step[data-playing="true"] .lane-display i {background:var(--color-panel)}
+.rhythm .compact-step .step-flags button {
+  background:var(--color-panel);
+  border-color:var(--rhythm-line);
+  color:var(--color-muted);
+  height:var(--size-hit);
+  font:var(--size-legend) var(--font-mono);
+}
+.rhythm .compact-step .step-flags button[aria-pressed="true"] {color:var(--color-time)}
+.rhythm .compact-step .step-flags button:nth-child(2)[aria-pressed="true"] {color:var(--color-mod)}
+.rhythm .compact-step .step-flags button:nth-child(3)[aria-pressed="true"] {color:var(--color-active)}
+.rhythm .compact-step .step-gate:hover:enabled {background:var(--color-text);color:var(--color-panel)}
+.rhythm .compact-step.outside:not(:hover,:focus-within) {opacity:var(--layout-opacity-disabled)}
+.rhythm .compact-settings {
+  display:grid;
+  margin:0;
+  gap:var(--space-sm);
+  grid-template-columns:var(--size-hit) 1fr 1fr 1fr 1fr 1.5fr .7fr 1fr 1.2fr 1fr 2fr;
+  align-items:end;
+}
+.rhythm .compact-settings label {
+  font:var(--size-legend) var(--font-legend);
+  color:var(--color-muted);
+  letter-spacing:var(--size-labelTrack);
+  text-transform:uppercase;
+  white-space:nowrap;
+  max-width:none;
+}
+.rhythm .compact-settings :is(input[type="number"], select) {
+  font:var(--size-small) var(--font-body);
+  padding:0 var(--space-xs);
+  background:var(--color-panel);
+  border-color:var(--rhythm-line);
+  min-height:var(--size-hit);
+}
+.rhythm .compact-settings p {align-self:center;line-height:1.35;margin-inline-start:var(--space-sm)}
+.rhythm .compact-settings .power-tip {grid-column:1/-1;text-align:center;font:var(--size-section) var(--font-body)}
+.rhythm .power-tip b {color:var(--color-text);margin-right:var(--space-xs)}
+
+/* Expanded editor and the controls shared with the compact view. */
+.rhythm input[type="checkbox"], .rhythm-editor input[type="checkbox"] {
+  appearance:none;
+  cursor:pointer;
+  width:var(--size-hit);
+  height:var(--size-hit);
+  margin:0;
+  display:grid;
+  place-items:center;
+}
+:is(.rhythm,.rhythm-editor) input[type="checkbox"]::before {
+  content:'';
+  width:var(--size-section);
+  height:var(--size-section);
+  border-radius:var(--radius-button);
+  border:var(--size-rule) solid var(--color-muted);
+  background:var(--color-panel);
+}
+:is(.rhythm,.rhythm-editor) input[type="checkbox"]:checked::before {
+  background:var(--color-active);
+  border-color:var(--color-active);
+  box-shadow:inset 0 0 0 var(--size-focus) var(--color-panel);
+}
+:is(.rhythm,.rhythm-editor) input[type="checkbox"]:checked::after {
+  content:'';
+  position:absolute;
+  width:var(--size-led);
+  height:var(--radius-button);
+  margin-bottom:var(--size-focus);
+  border-left:var(--size-focus) solid var(--color-panel);
+  border-bottom:var(--size-focus) solid var(--color-panel);
+  transform:rotate(-45deg);
+}
+.panel-dialog.step-editor-dialog {
+  width:min(calc(100vw - var(--space-xl)),var(--layout-inner-width));
+  margin:var(--space-md) auto auto;
+  padding:0 var(--space-lg) var(--space-md);
+  border-color:var(--color-line);
+  background:var(--color-panel);
+  scrollbar-color:var(--color-line) var(--color-panel);
+  scroll-padding-top:calc(var(--size-control) + var(--size-scope-height) + var(--space-xl));
+}
+.panel-dialog.step-editor-dialog>header {
+  position:sticky;
+  top:0;
+  z-index:6;
+  padding:0;
+  height:var(--size-control);
+  margin-bottom:0;
+  background:var(--color-panel);
+}
+.step-editor-dialog>header h2 {margin:0 auto 0 0}
+.step-editor-dialog .rhythm-editor, .rhythm-editor section {
+  padding:0; border:none; border-radius:0; margin:0; background:none;
+}
+.rhythm-editor * {min-width:0}
+.rhythm-editor .rhythm-nav {
+  position:sticky;
+  top:var(--size-control);
+  background:var(--color-panel);
+  z-index:5;
+  padding-block:var(--space-sm);
+  margin-bottom:var(--space-sm);
+  border-bottom:var(--size-rule) solid var(--color-line);
+}
+.rhythm-editor :is(.editor-toolbar,.editor-transport,.record-tools,.pattern-selector) {
+  display:flex; align-items:center; gap:var(--space-xs); flex-wrap:wrap;
+}
+.rhythm-editor .editor-toolbar {justify-content:space-between;gap:var(--space-sm)}
+.rhythm-editor .editor-toolbar + .editor-toolbar {margin-top:var(--space-sm)}
+.rhythm-editor .editor-toolbar output {font:var(--size-small) var(--font-mono);color:var(--color-time)}
+.step-editor-dialog .rhythm-editor label {margin:0; gap:var(--space-xs); color:var(--color-muted); font:var(--size-small) var(--font-body)}
+.rhythm-editor .record-tools label,.rhythm-editor .pattern-tools label {flex-direction:row; align-items:center}
+.rhythm-editor .record-tools label {margin-inline:var(--space-sm)}
+.rhythm-editor .record-tools input {width:var(--size-tempo-width)}
+.rhythm-editor .patch-row {gap:var(--space-sm);align-items:center}
+.rhythm-editor .patch-row label {flex:initial;min-width:0}
+.step-editor-dialog button {
+  justify-content:center;
+  font:var(--size-section) var(--font-legend);
+  min-width:var(--size-hit);
+  padding:var(--space-xs) var(--space-sm);
+  gap:var(--space-xs);
+  background:var(--color-raised);
+  border-color:var(--color-line);
+}
+.step-editor-dialog button:hover:enabled {border-color:var(--color-active)}
+.step-editor-dialog button:disabled {opacity:var(--layout-opacity-disabled)}
+.step-editor-dialog .rhythm-editor :is(input,select,button):focus-visible {
+  outline:var(--size-focus) solid var(--color-active);outline-offset:calc(-1 * var(--size-focus));
+}
+.step-editor-dialog .rhythm-editor :is(input:not([type="checkbox"]),select) {
+  background:var(--color-lcd);
+  border:var(--size-rule) solid var(--color-line);
+  padding:var(--space-xs);
+  font:var(--size-small) var(--font-body);
+}
+.step-editor-dialog .rhythm-editor input[type="number"] {font-family:var(--font-mono)}
+.step-editor-dialog .rhythm-editor :is(.view-tabs,.sequence-pages) button[aria-pressed="true"],
+.rhythm-editor .editor-transport button:first-child, .rhythm-editor .primary {
+  color:var(--color-panel);background:var(--color-active);border-color:var(--color-active);
+}
+.rhythm-editor .record:before {
+  content:'';width:var(--size-led);height:var(--size-led);
+  background:var(--color-alert);border-radius:50%;margin-right:var(--space-xs);
+}
+.rhythm-editor .record[aria-pressed="true"] {color:var(--color-panel);background:var(--color-alert)}
+.rhythm-editor .record[aria-pressed="true"]:before {background:var(--color-panel);border-radius:0}
+.rhythm-editor p {font:var(--size-section)/1.35 var(--font-body);color:var(--color-muted)}
+.rhythm-editor p[role="alert"] {color:var(--color-alert)}
+.rhythm-editor p[role="status"] {color:var(--color-time)}
+.rhythm-editor h3,.rhythm-editor legend,.rhythm-editor summary {
+  font:var(--size-section) var(--font-legend); text-transform:uppercase;
+  letter-spacing:var(--size-labelTrack);margin:0;
+}
+.rhythm-editor .pattern-pads {flex:1;grid-template-columns:repeat(16,minmax(0,1fr));margin:0}
+.rhythm-editor .pattern-selector {gap:var(--space-md)}
+.rhythm-editor .pattern-pads button {flex-direction:row;font:var(--size-small) var(--font-mono);gap:var(--space-sm);padding:0}
+.rhythm-editor .pattern-pads button[data-status="current"] {color:var(--color-active);border-color:var(--color-active)}
+.rhythm-editor .pattern-pads button[data-status="queued"] {color:var(--color-mod);border-color:var(--color-mod)}
+.rhythm-editor .pad-light {width:var(--size-led);height:var(--size-led);border-radius:50%;border:var(--size-rule) solid currentColor}
+.rhythm-editor .pad-light[data-filled="true"] {background:currentColor}
+.rhythm-editor .sequence-pages {margin-block:var(--space-sm)}
+.rhythm-editor .sequence-pages label {margin-left:auto}
+.rhythm-editor .sequence-pages p {margin:0}
+.rhythm-editor .step-grid {grid-template-columns:repeat(16,minmax(0,1fr));margin:0}
+.rhythm-editor .step-cell {
+  position:relative; background:var(--color-raised);
+  border:0; padding:0; border-radius:var(--radius-button);
+}
+.rhythm-editor .step-cell button {height:var(--size-control);background:var(--color-lcd);font:var(--size-small) var(--font-mono)}
+.rhythm-editor .step-cell button[aria-pressed="true"] {border-color:var(--color-active);color:var(--color-active)}
+.rhythm-editor .step-cell button small {font:var(--size-small) var(--font-mono)}
+.rhythm-editor .step-cell[data-on="true"] button small {color:var(--color-active)}
+.rhythm-editor .step-cell[data-playing="true"] button,.rhythm-editor .step-cell[data-playing="true"] button small {background:var(--color-time);color:var(--color-panel)}
+.rhythm-editor .step-cell[data-on="true"] .velocity {position:absolute;top:0;left:0;height:var(--radius-button);background:var(--color-time);pointer-events:none}
+.rhythm-editor .step-cell.outside:not(:hover,:focus-within) {opacity:var(--layout-opacity-disabled)}
+.rhythm-editor h3.inspector-title {
+  display:flex;gap:var(--space-sm);align-items:center;
+  margin:var(--space-md) 0 var(--space-sm);color:var(--color-active);
+}
+.rhythm-editor .inspector-title::after {content:'';flex:1;height:var(--size-rule);background:var(--color-line)}
+.rhythm-editor .sequence-settings {margin:var(--space-sm) 0;gap:var(--space-sm);align-items:end}
+.rhythm-editor .sequence-settings label {
+  font:var(--size-small) var(--font-legend);
+  letter-spacing:var(--size-labelTrack);
+  white-space:nowrap;
+}
+.rhythm-editor .step-fields {grid-template-columns:.5fr 1.3fr 1fr 1fr .5fr .5fr .6fr .8fr 1.1fr 1.2fr 1.25fr 1.15fr 1fr 1fr}
+.rhythm-editor .step-fields:has(>label:nth-child(15)) {grid-template-columns:repeat(10,minmax(0,1fr))}
+.rhythm-editor .pattern-fields {grid-template-columns:1fr .9fr 1fr 1.5fr .7fr 1fr 1fr 1.4fr 1fr 1fr 1fr}
+.rhythm-editor .sequence-locks {margin:var(--space-sm) 0;padding:var(--space-sm);border-radius:var(--radius-button)}
+.rhythm-editor .sequence-locks summary {cursor:pointer;color:var(--color-mod);line-height:var(--size-hit)}
+.rhythm-editor .sequence-locks .controls {margin-block:var(--space-sm);gap:var(--space-sm)}
+.rhythm-editor .edit-tools label {flex:1;flex-direction:row;align-items:center;white-space:nowrap;min-width:var(--size-scope)}
+.rhythm-editor .edit-tools input[type="range"] {width:auto;flex:1;min-width:var(--size-tempo-width)}
+.rhythm-editor .studies {border-top:var(--size-rule) solid var(--color-line);padding-top:var(--space-md);margin-top:var(--space-md)}
+.rhythm-editor .studies label {flex-direction:row;align-items:center}
+.rhythm-editor .studies p {flex:1;min-width:var(--size-scope);margin:0}
+@media(max-width:1100px) {
+  .rhythm-editor .sequence-settings.step-fields,.rhythm-editor .sequence-settings.pattern-fields {grid-template-columns:repeat(8,minmax(0,1fr))}
+  .step-editor-dialog .rhythm-editor .editor-toolbar button {padding-inline:var(--space-xs)}
+}
