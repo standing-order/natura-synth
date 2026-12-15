@@ -7,7 +7,7 @@ import os from 'node:os';
 
 const tabs=(process.env.UI_PROFILE_TABS??'MOD,LFO,SEQ,ARP,VOICE,FX,TUNE,BROWSER').split(',');
 const theme=process.env.UI_PROFILE_THEME??'strata',perform=process.env.UI_PROFILE_PERFORM==='1';
-if(!['strata','light','classic','night','highContrast'].includes(theme)) throw Error('Unknown profile theme.');
+if(!['abyss','strata','light','classic','night','highContrast'].includes(theme)) throw Error('Unknown profile theme.');
 const seconds=Number(process.env.UI_PROFILE_SECONDS??30),warmup=Number(process.env.UI_PROFILE_WARMUP??10);
 if(tabs.some(t=>!['MOD','LFO','SEQ','ARP','VOICE','FX','TUNE','BROWSER'].includes(t))||!Number.isFinite(seconds)||seconds<3||seconds>300||!Number.isFinite(warmup)||warmup<0||warmup>60)throw Error('Invalid profile settings.');
 const build=process.env.UI_PROFILE_BUILD_DIR??'web/dist';

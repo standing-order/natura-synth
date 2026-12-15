@@ -11,7 +11,7 @@
   import {tokens} from '../generated/tokens';
   import {version} from '../generated/version';
   import {modulation} from '../generated/modulation';
-  import {TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,TIMING_OFFSET,NOTE_OFFSET} from '../audio/ring';
+  import {TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,TIMING_OFFSET,NOTE_OFFSET,SOUND_OFFSET} from '../audio/ring';
   import {knobArc,knobRotation,visualFrameSlot} from './geometry';
   import ControlBank from './ControlBank.svelte';
   import OscillatorBank from './OscillatorBank.svelte';
@@ -33,6 +33,7 @@
   import './instrument.css';
   import PollenPrint from './PollenPrint.svelte';
   import AbyssForm from './AbyssForm.svelte';
+  import {identity,settled} from './abyss/identity';
   import './directions.css';
 
   const designs=['Strata','Pollen','Abyss'] as const;
@@ -41,7 +42,7 @@
   const comparing=!!initialDesign;
   const comparisonHeight=comparing?parseFloat(tokens.comparison.height):0;
   let direction=$state(initialDesign);
-  const fixedPalette=$derived(direction==='pollen'||direction==='abyss');
+  const fixedPalette=$derived(comparing&&(direction==='pollen'||direction==='abyss'));
   function chooseDesign(name:typeof designs[number]){
     if(direction===name.toLowerCase())return;
     direction=name.toLowerCase();
@@ -89,8 +90,14 @@
     if(deckArea)deckArea.scrollTop=0;
   });
   function toggleView(){perform=!perform;preferences();}
-  function swapLight(){theme=theme==='light'?'strata':'light';applyPreferences();}
+  let darkFinish='abyss';
+  function swapLight(){
+    if(theme==='light')theme=comparing?'strata':darkFinish;
+    else {darkFinish=theme;theme='light';}
+    applyPreferences();
+  }
   async function openLibrary(key:'browse'|'save'|'compare'|'mutate'|'breed'|'evolve'){
+    if(direction==='abyss'&&['mutate','breed','evolve'].includes(key)&&!perform){perform=true;preferences();}
     activeTab='BROWSER';
     await tick();
     libraryPanel?.openSection(key);
@@ -114,13 +121,68 @@
   const stageMacros=['macro1.value','macro2.value','macro3.value','macro4.value'];
   const stageTone=['filter.cutoff','filter.emphasis','filter.contour','voice.dna'];
 
-  function libraryCurrent(metadata:SoundMetadata){currentSound=metadata;libraryMode=true;}
+  let creature=$state<AbyssForm>(),cover=$state<AbyssForm>();
+  let soundCode=$derived(identity(currentSound));
+  const firstChoices:Record<string,string>={'factory-47':'Sequence','factory-00':'Bass','factory-16':'Pad','factory-30':'Pluck'};
+  const introCode=$derived(identity({id:introSound,name:'',category:firstChoices[introSound]}));
+  // Committing Evolve is an edit inside the same document. Its undo history can
+  // contain both the live pair and the single portrait that edit produced.
+  const portraits=new Map<number,{single?:SoundMetadata;active?:SoundMetadata}>();
+  let currentStamp=0,awaitingStamp=false,lastBlend=-1;
+  function remember(stamp:number,meta:SoundMetadata){
+    const entry=portraits.get(stamp)??{};
+    if(meta.organism?.length===128)entry.active=meta;
+    else entry.single=meta;
+    portraits.set(stamp,entry);
+    // History is bounded. A visual reference is only needed while undo can reach it.
+    if(portraits.size>256)portraits.delete(portraits.keys().next().value!);
+  }
+  let requestStamp=0;
+  function libraryCurrent(metadata:SoundMetadata){
+    const request=bridge.soundStamp();
+    if(request!==requestStamp){
+      currentStamp=requestStamp=request;awaitingStamp=true;lastBlend=-1;
+    }
+    currentSound={...metadata,organism:identity(metadata)};
+    remember(currentStamp,currentSound);
+    libraryMode=true;
+  }
+  function basicSound(at:number){
+    currentSound={...currentSound,id:'',organism:undefined,project:false,name:patches[at]?.name??'First Light',
+      description:patches[at]?.description??'',category:'Bass',tags:[],favorite:false,parentIds:[]};
+    libraryMode=false;currentStamp=0;lastBlend=-1;
+  }
+  function followSound(stamp:number,blend:number,patch:number){
+    // The bridge drains its queue on read. Skip at most one older sample,
+    // since a rapid Undo can skip the acknowledged stamp altogether.
+    const stale=awaitingStamp&&stamp!==currentStamp;
+    awaitingStamp=false;
+    if(stale)return;
+    if(stamp!==currentStamp){
+      const entry=portraits.get(stamp);
+      const restored=blend>=0?entry?.active??entry?.single:entry?.single??entry?.active;
+      if(stamp===0)basicSound(patch);
+      else if(restored){currentSound=restored;libraryMode=true;currentStamp=stamp;}
+      else return; // Its document is still loading.
+      lastBlend=-1;
+    }else if(!stamp&&!libraryMode&&patch!==selectedPatch)basicSound(patch);
+    if(lastBlend>=0&&blend<0&&soundCode.length===128){
+      // An edit commits the current morph. Preserve the A/B pair for Undo.
+      currentSound={...currentSound,organism:settled(soundCode,lastBlend)};
+      remember(stamp,currentSound);
+    }else if(blend>=0&&lastBlend<0){
+      const restored=portraits.get(stamp)?.active;
+      if(restored)currentSound=restored;
+    }
+    lastBlend=blend;
+    creature?.morph(blend);
+  }
   async function previousNext(delta:number){try{if(!libraryMode){loadPatch((selectedPatch+patches.length+delta)%patches.length);return;}const sounds=(await bridge.library()).filter(e=>!e.project),at=sounds.findIndex(e=>e.id===currentSound.id);if(sounds.length)libraryCurrent(await bridge.loadSound(sounds[(at+sounds.length+delta)%sounds.length].id,false));}catch(cause){error=cause instanceof Error?cause.message:String(cause);}}
   async function libraryAction(action:'save'|'saveAs'){await openLibrary('save');await libraryPanel?.save(action==='saveAs');}
   async function dropFile(event:DragEvent){event.preventDefault();const file=event.dataTransfer?.files[0];if(!file||!file.name.match(/\.(natura|naturaproj|zip)$/i))return;await openLibrary('save');await libraryPanel?.importFile(file);}
   const tabs=['MOD','LFO','SEQ','ARP','VOICE','FX','TUNE','BROWSER'] as const;
   let topModal=$state('');
-  let activeTab=$state<typeof tabs[number]>('SEQ'),theme=$state<string>(initialDesign==='pollen'?'light':'strata'),zoom=$state('fit'),scale=$state(1),phone=$state(false),reduceMotion=$state(false),systemMotion=$state(false),welcomeDismissed=$state(comparing);
+  let activeTab=$state<typeof tabs[number]>('SEQ'),theme=$state<string>(initialDesign==='pollen'?'light':comparing||designReview?'strata':'abyss'),zoom=$state('fit'),scale=$state(1),phone=$state(false),reduceMotion=$state(false),systemMotion=$state(false),welcomeDismissed=$state(comparing);
   let contextIndex=$state<number|null>(null),contextSource=$state(1),learnLow=$state(0),learnHigh=$state(100),learnPerPatch=$state(false),learnOmni=$state(true),copiedValue=$state<number|null>(null),lcdIndex=$state<number|null>(null);
   let midiInputs=$state<readonly {id:string;name:string}[]>([]),midiOutputs=$state<readonly {id:string;name:string}[]>([]),midiId=$state(''),midiOutputId=$state(''),midiStatus=$state('MIDI disconnected'),inputStatus=$state('Audio input disconnected'),inputConnected=$state(false),devicePending=$state(false);
   let settingsDialog:HTMLDialogElement,welcomeDialog:HTMLDialogElement,aboutDialog:HTMLDialogElement,helpDialog:HTMLDialogElement,manualDialog:HTMLDialogElement,editorDialog:HTMLDialogElement;
@@ -145,8 +207,11 @@
   function normalized(index:number,value:number){const p=parameters[index];value=Math.max(p.min,Math.min(p.max,value));return 'scale' in p&&p.scale==='log'?Math.log(value/p.min)/Math.log(p.max/p.min):((value-p.min)/(p.max-p.min))**p.skew;}
   const format=(index:number)=>{const p=parameters[index];return p.name.toUpperCase()+' '+values[index].toLocaleString(undefined,{maximumFractionDigits:2})+(p.unit?' '+p.unit:'');};
   function panic(){compact?.releaseLocks();safe(()=>{bridge.panic();keyboardStrip?.reset();});}
-  async function togglePower(){pending=true;error='';try{if(powered)keyboardStrip?.reset();const audio=await bridge.setPower(!powered);powered=audio.powered;patches=bridge.getPatches();keys=bridge.getKeyboardBank(octave);status=powered?'Ready. Play the keys or press Play.':'Audio is off';if(!powered){playing=false;scope?.paint();midiInputs=[];midiOutputs=[];midiId='';midiOutputId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{pending=false;}}
-  function loadPatch(at:number){safe(()=>{values=Array.from(bridge.loadPatch(at));selectedPatch=at;libraryMode=false;currentSound={...currentSound,id:'',project:false,name:patches[at]?.name??'Init',description:patches[at]?.description??'',parentIds:[]};});}
+  async function togglePower(){pending=true;error='';try{if(powered)keyboardStrip?.reset();const audio=await bridge.setPower(!powered);powered=audio.powered;patches=bridge.getPatches();keys=bridge.getKeyboardBank(octave);status=powered?'Ready. Play the keys or press Play.':'Audio is off';if(!powered){playing=false;scope?.paint();creature?.level(0,0,.6,0,0,0);midiInputs=[];midiOutputs=[];midiId='';midiOutputId='';midiStatus='MIDI disconnected';inputConnected=false;inputStatus='Audio input disconnected';}}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{pending=false;}}
+  function loadPatch(at:number){safe(()=>{
+    values=Array.from(bridge.loadPatch(at));selectedPatch=at;basicSound(at);
+    requestStamp=bridge.soundStamp();awaitingStamp=true;
+  });}
   async function connectMidi(){devicePending=true;try{midiInputs=await bridge.connectMidi();midiId=midiInputs[0]?.id??'';midiOutputs=bridge.getMidiOutputs();midiStatus='MIDI connected';error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
   function selectMidiOutput(event:Event){const select=event.currentTarget as HTMLSelectElement;safe(()=>{bridge.selectMidiOutput(select.value);midiOutputId=select.value;});select.value=midiOutputId;}
   async function connectInput(){devicePending=true;try{inputStatus=await bridge.connectInput();inputConnected=true;error='';}catch(cause){error=cause instanceof Error?cause.message:String(cause);}finally{devicePending=false;}}
@@ -160,16 +225,19 @@
     scale=zoom==='fit'?Math.max(minimum,Math.min(Number(l['zoom-max']),window.innerWidth/parseFloat(l['panel-width']),available)):Number(zoom);
   }
   let preferenceRevision=0;
-  function restorePreferences(saved:Record<string,unknown>){if(comparing){reduceMotion=saved.reduceMotion===true;return;}perform=saved.perform===true;if(['strata','light','classic','night','highContrast'].includes(String(saved.theme)))theme=String(saved.theme);if(saved.zoom==='fit'||[.75,1,1.25,1.5,1.75,2].includes(Number(saved.zoom)))zoom=String(saved.zoom);reduceMotion=saved.reduceMotion===true;welcomeDismissed=saved.welcomeDismissed===true;if(!explicitAppearance)oscillatorAppearance=parseOscillatorAppearance(typeof saved.oscillatorAppearance==='string'?saved.oscillatorAppearance:null);}
+  function restorePreferences(saved:Record<string,unknown>){if(comparing){reduceMotion=saved.reduceMotion===true;return;}perform=saved.perform===true;if(['abyss','strata','light','classic','night','highContrast'].includes(String(saved.theme)))theme=String(saved.theme);if(saved.zoom==='fit'||[.75,1,1.25,1.5,1.75,2].includes(Number(saved.zoom)))zoom=String(saved.zoom);reduceMotion=saved.reduceMotion===true;welcomeDismissed=saved.welcomeDismissed===true;if(!explicitAppearance)oscillatorAppearance=parseOscillatorAppearance(typeof saved.oscillatorAppearance==='string'?saved.oscillatorAppearance:null);}
   function preferences(){if(comparing)return;preferenceRevision++;const saved={theme,perform,zoom,reduceMotion,welcomeDismissed,oscillatorAppearance};try{localStorage.setItem('natura.ui.v1',JSON.stringify(saved));}catch{/* The fast startup mirror is optional. */}void uiStorage.setSetting('ui.v1',saved).catch(()=>{/* File exports remain available when site storage is denied. */});}
 
   function updateStudyUrl(){if(!designReview)return;const url=new URL(window.location.href);url.searchParams.set('design',organicStudy?oscillatorStyle:'classic');if(organicStudy&&oscillatorStyle==='strata')url.searchParams.set('appearance',oscillatorAppearance);else url.searchParams.delete('appearance');history.replaceState(history.state,'',url);}
   function changeAppearance(appearance:OscillatorAppearance){oscillatorAppearance=appearance;preferences();updateStudyUrl();}
-  function applyPreferences(){if(comparing)document.documentElement.dataset.direction=direction;if(reduceMotion||systemMotion)scope?.paint();document.documentElement.dataset.theme=theme;document.documentElement.dataset.reduceMotion=String(reduceMotion||systemMotion);preferences();fit();}
+  function applyPreferences(){if(!comparing)direction=theme==='abyss'?'abyss':'';
+    if(direction)document.documentElement.dataset.direction=direction;else delete document.documentElement.dataset.direction;
+    if(reduceMotion||systemMotion)scope?.paint();document.documentElement.dataset.theme=theme;document.documentElement.dataset.reduceMotion=String(reduceMotion||systemMotion);preferences();fit();}
   function dismissWelcome(){welcomeDismissed=true;preferences();welcomeDialog.close();}
   async function firstAction(action:'browse'|'demo'|'midi'){
     const fresh=!welcomeDismissed;
     if(settingsDialog.open)settingsDialog.close();
+    if(fresh&&theme==='abyss')perform=true;
     dismissWelcome();
     if(action==='browse'){await openLibrary('browse');return;}
     if(!powered)await togglePower();
@@ -216,6 +284,10 @@
     const media=matchMedia('(prefers-reduced-motion: reduce)'),motion=()=>{systemMotion=media.matches;applyPreferences();};motion();media.addEventListener('change',motion);window.addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);
     const initialRevision=preferenceRevision;void storedPreferences.then(saved=>{if(!legacyPreferences&&saved&&preferenceRevision===initialRevision){restorePreferences(saved);applyPreferences();if(welcomeDismissed&&welcomeDialog.open)welcomeDialog.close();}else if(!saved)preferences();}).catch(()=>{/* Preferences remain usable without IndexedDB. */});
     if(!welcomeDismissed&&!phone)show(welcomeDialog);
+    const cutoff=index('filter.cutoff'),emphasis=index('filter.emphasis'),drive=index('master.drive');
+    const fxDrive=index('fx.drive.enabled'),wet=index('fx.drive.mix'),gain=index('fx.drive.amount');
+    const delay=index('fx.delay.enabled'),echo=index('fx.delay.mix'),reverb=index('fx.reverb.enabled'),space=index('fx.reverb.mix');
+    const live=(i:number)=>normalized(i,data[LIVE_OFFSET+i]);
     const data=new Float64Array(TELEMETRY_WIDTH);let raf=0,lastErrorCount=0,lastText=0,running=false,paintSlot=-1,meterSlot=-1;
     function paint(now:number){
       const slot=visualFrameSlot(now,tokens.motion['visual-hz']);if(slot===paintSlot){raf=requestAnimationFrame(paint);return;}paintSlot=slot;
@@ -234,11 +306,21 @@
         for(const [note,node] of keyButtons){const active=String(!!((data[NOTE_OFFSET+(note>>>5)]>>>(note&31))&1));if(node.dataset.playing!==active){node.dataset.playing=active;node.setAttribute('aria-pressed',active);}}
         for(const [at,node] of patternPads){const state=at===data[TIMING_OFFSET+3]?'queued':at===data[TIMING_OFFSET+2]?'current':sequenceState?.filled[at]?'filled':'empty';if(node.dataset.status!==state)node.dataset.status=state;}}
         let nextValues:number[]|undefined;for(let i=0;i<parameters.length;i++)if(values[i]!==data[80+i]){nextValues??=values.slice();nextValues[i]=data[80+i];}if(nextValues)values=nextValues;
+        followSound(data[SOUND_OFFSET],data[SOUND_OFFSET+1],data[39]);
+        if(creature&&continuous&&!phone&&!(reduceMotion||systemMotion)){
+          creature.level(data[1],data[2],live(cutoff),live(emphasis),
+            Math.max(live(drive),live(fxDrive)*live(gain)*live(wet)),
+            Math.max(live(delay)*live(echo),live(reverb)*live(space)));
+        }
         if(selectedPatch!==data[39])selectedPatch=data[39];if(octave!==data[42]){octave=data[42];keys=bridge.getKeyboardBank(octave);}
         if(continuous&&!(reduceMotion||systemMotion)){scope.paint(data);pilot.style.opacity=String(Math.min(1,.4+data[1]));}
         if(continuous){const peak=Math.min(1,data[1]);outputMeter.style.transform='scaleX('+peak+')';const level=peak>.891?'clip':peak>.501?'hot':'normal';if(outputMeter.dataset.level!==level)outputMeter.dataset.level=level;const clipping=String(peak>.891);if(clipLed.dataset.active!==clipping){clipLed.dataset.active=clipping;clipLed.setAttribute('aria-label',peak>.891?'Clip detected':'No clip');}}
         if(now-lastText>100){lastText=now;write(frameText,Math.trunc(data[0]).toLocaleString());write(peakText,data[1].toFixed(4));write(noteText,String(data[36]));write(levelText,data[37].toFixed(4));write(activeText,String(data[40]));write(stealsText,String(data[41]));write(keyboardText,'C'+data[42]+' · velocity '+data[43]);write(gapsText,String(data[44]));write(positionText,(data[TIMING_OFFSET+10]?'Count-in':running?'Playing':'Stopped')+' · '+data[TIMING_OFFSET+8].toFixed(1)+' BPM · quarter '+data[TIMING_OFFSET+1].toFixed(2)+' · '+(data[TIMING_OFFSET+2]+1)+':'+(data[TIMING_OFFSET+4]+1));}
         if(data[38]>lastErrorCount){error='A note queue overflowed. Press All notes off and try again.';lastErrorCount=data[38];}
+      }
+      if(!phone&&!document.hidden){
+        if(topModal==='welcome-overlay')cover?.paint(now);
+        else if(!topModal)creature?.paint(now);
       }
       raf=requestAnimationFrame(paint);
     }
@@ -374,7 +456,7 @@
           <section class="performance-surface" aria-label="Performance">
             <div class="portrait">
               {#if direction==='pollen'}<PollenPrint/>
-              {:else if direction==='abyss'}<AbyssForm/>
+              {:else if direction==='abyss'}<AbyssForm bind:this={creature} code={soundCode} reduced={reduceMotion||systemMotion}/>
               {:else}<Habitat family={libraryMode?currentSound.category:''}/>{/if}
               <div class="sound-caption">
                 <span class="folio">{libraryMode?currentSound.category:'Studio patch'}{libraryMode&&currentSound.tags.length?'  /  '+currentSound.tags.slice(0,2).join('  ·  '):''}</span>
@@ -441,7 +523,7 @@
           {:else if activeTab==='TUNE'}<TuningPanel {bridge} {powered} revision={modState?.revision??0} recording={sequenceState?.recording??false}>{@render bank(parameters.filter(p=>p.group==='MIDI'||p.id==='master.reference').map(p=>p.id),'deck-knobs','s')}
           </TuningPanel>
           {/if}
-          {#if libraryVisited||activeTab==='BROWSER'}<div hidden={activeTab!=='BROWSER'} class="library-mount"><LibraryPanel {ensurePower} {bridge} {powered} {values} current={currentSound} onCurrent={libraryCurrent} bind:this={libraryPanel} bind:slots={compareSounds}/></div>{/if}
+          {#if libraryVisited||activeTab==='BROWSER'}<div hidden={activeTab!=='BROWSER'} class="library-mount"><LibraryPanel abyss={direction==='abyss'} {ensurePower} {bridge} {powered} {values} current={currentSound} onCurrent={libraryCurrent} bind:this={libraryPanel} bind:slots={compareSounds}/></div>{/if}
         </div>
       </div>
       <KeyboardStrip wheel={values[index('controllers.wheel')]} {bridge} {powered} {keys} {registerKey} {safe} {octave} bind:this={keyboardStrip}/>
@@ -459,7 +541,7 @@
   </nav><button onclick={()=>settingsDialog.close()}>Close settings</button></header>
   {#if error}<p class="error" role="alert">{error}</p>{/if}<button disabled={!powered} onclick={panic}>All notes off</button>
   {#if designReview}<div class="study-settings"><label class="inline-label"><input type="checkbox" checked={organicStudy} onchange={(event)=>{organicStudy=event.currentTarget.checked;updateStudyUrl();}}/>Organic oscillator study</label><label>Oscillator design<select aria-label="Oscillator design" value={oscillatorStyle} onchange={(event)=>{oscillatorStyle=oscillatorStudy(event.currentTarget.value);updateStudyUrl();}} disabled={!organicStudy}>{#each oscillatorStudies as study}<option value={study.id}>{study.name}</option>{/each}</select></label>{#if oscillatorStyle==='strata'}<label>Strata appearance<select aria-label="Strata appearance" value={oscillatorAppearance} onchange={(event)=>changeAppearance(parseOscillatorAppearance(event.currentTarget.value))} disabled={!organicStudy}>{#each oscillatorAppearances as appearance}<option value={appearance.id}>{appearance.name}</option>{/each}</select></label>{/if}</div>{/if}
-  <div class="settings-grid" id="prefs-display"><section><h3>DISPLAY</h3>{#if fixedPalette}<label>Theme<select disabled aria-label="Theme"><option>{direction==='pollen'?'Pollen':'Abyss'}</option></select></label>{:else}<label>Theme<select aria-label="Theme" bind:value={theme} onchange={applyPreferences}><option value="strata">Strata</option><option value="light">Strata Light</option><option value="classic">Classic</option><option value="night">Night</option><option value="highContrast">High Contrast</option></select></label>{/if}<label>Panel zoom<select aria-label="Panel zoom" bind:value={zoom} onchange={applyPreferences}><option value="fit">Fit window</option>{#each [.75,1,1.25,1.5,1.75,2] as at}<option value={String(at)}>{at*100}%</option>{/each}</select></label><label class="inline-label"><input type="checkbox" aria-label="Reduce Motion" bind:checked={reduceMotion} onchange={applyPreferences}/>Reduce Motion</label><button onclick={fullscreen}>Fullscreen</button><button onclick={()=>show(welcomeDialog)}>Show first-run tips</button><button onclick={()=>show(helpDialog)}>Keyboard shortcuts</button><button onclick={()=>show(manualDialog)}>Open help</button></section>
+  <div class="settings-grid" id="prefs-display"><section><h3>DISPLAY</h3>{#if fixedPalette}<label>Theme<select disabled aria-label="Theme"><option>{direction==='pollen'?'Pollen':'Abyss'}</option></select></label>{:else}<label>Theme<select aria-label="Theme" bind:value={theme} onchange={applyPreferences}>{#if !comparing}<option value="abyss">Abyss</option>{/if}<option value="strata">Strata</option><option value="light">Strata Light</option><option value="classic">Classic</option><option value="night">Night</option><option value="highContrast">High Contrast</option></select></label>{/if}<label>Panel zoom<select aria-label="Panel zoom" bind:value={zoom} onchange={applyPreferences}><option value="fit">Fit window</option>{#each [.75,1,1.25,1.5,1.75,2] as at}<option value={String(at)}>{at*100}%</option>{/each}</select></label><label class="inline-label"><input type="checkbox" aria-label="Reduce Motion" bind:checked={reduceMotion} onchange={applyPreferences}/>Reduce Motion</label><button onclick={fullscreen}>Fullscreen</button><button onclick={()=>show(welcomeDialog)}>Show first-run tips</button><button onclick={()=>show(helpDialog)}>Keyboard shortcuts</button><button onclick={()=>show(manualDialog)}>Open help</button></section>
     <section><h3>AUDIO &amp; MIDI</h3><button disabled={!powered||devicePending} onclick={connectMidi}>Connect MIDI</button>{#if midiInputs.length}<label>MIDI input<select aria-label="MIDI input" bind:value={midiId} onchange={()=>safe(()=>bridge.selectMidi(midiId))}>{#each midiInputs as input}<option value={input.id}>{input.name}</option>{/each}</select></label><button onclick={()=>{bridge.disconnectMidi();midiInputs=[];midiOutputs=[];midiStatus='MIDI disconnected';}}>Disconnect MIDI</button>{/if}{#if midiOutputs.length}<label>MIDI clock output<select aria-label="MIDI clock output" value={midiOutputId} onchange={selectMidiOutput}><option value="">None</option>{#each midiOutputs as output}<option value={output.id}>{output.name}</option>{/each}</select></label>{/if}<p data-testid="midi-status">{midiStatus}</p><button disabled={!powered||devicePending||inputConnected} onclick={connectInput}>Connect audio input</button>{#if inputConnected}<button onclick={()=>{bridge.disconnectInput();inputConnected=false;inputStatus='Audio input disconnected';}}>Disconnect audio input</button>{/if}<p data-testid="input-status">{inputStatus}</p><small>For external audio: select External, enable the fifth mixer channel, raise its level and hold a note. Use headphones.</small><a href="/benchmark.html" target="_blank" rel="noreferrer">Measure engine CPU silently ↗</a><div class="patch-row"><button disabled={!powered} aria-label="Play" onclick={()=>safe(()=>bridge.transport('play'))}>Play</button><button disabled={!powered} aria-label="Stop" onclick={()=>safe(()=>bridge.transport('stop'))}>Stop</button></div>{@render bank(['quality.mode','master.limiter',...parameters.filter(p=>p.group==='Clock Reference'||p.group==='Transport').map(p=>p.id)],'settings-controls','s')}</section></div>
   <details><summary>Diagnostics</summary>{@render bank(parameters.filter(p=>p.group==='Diagnostics').map(p=>p.id),'settings-controls','s')}</details>
   <SystemSettings {bridge} {powered} active={topModal==='settings-overlay'} onInput={(label)=>{inputConnected=label!==null;inputStatus=label??'Audio input disconnected';}}/>
@@ -468,7 +550,9 @@
 </dialog>
 <dialog onkeydown={trapFocus} id="welcome-overlay" onclose={()=>{welcomeDismissed=true;preferences();syncDialogs();}} aria-hidden={topModal&&topModal!=='welcome-overlay'?true:undefined} bind:this={welcomeDialog} class="panel-dialog welcome-dialog" aria-labelledby="welcome-title">
   <div class="welcome-cover">
-    <Habitat/>
+    {#if direction==='abyss'}
+      {#if topModal==='welcome-overlay'}<AbyssForm bind:this={cover} code={welcomeDismissed?soundCode:introCode} reduced={reduceMotion||systemMotion}/>{/if}
+    {:else}<Habitat/>{/if}
     <button aria-label="Close first-run tips" onclick={dismissWelcome}><PanelIcon name="close"/></button>
     <div class="introduction">
       <img src="/brand/wordmark-bone.svg" alt="NATURA"/>
@@ -494,7 +578,7 @@
       <p><b>Breed</b>Cross sounds. Keep your picks.</p>
     </div>
     <div class="start-row">
-      <button onclick={dismissWelcome}>Open instrument <PanelIcon name="next"/></button>
+      <button onclick={()=>{if(!welcomeDismissed&&theme==='abyss')perform=true;dismissWelcome();}}>Open instrument <PanelIcon name="next"/></button>
       <button onclick={()=>firstAction('browse')}><PanelIcon name="bank"/>Browse Presets</button>
       <button onclick={()=>firstAction('midi')}>Connect MIDI</button>
     </div>

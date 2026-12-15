@@ -242,3 +242,27 @@ html[data-direction=abyss] {
 [data-direction=abyss] .instrument .piano-key:is([data-playing=true],[aria-pressed=true],:active):not(:disabled) {
   background:linear-gradient(var(--abyss-violet),var(--abyss-ice));color:var(--abyss-ground);
 }
+
+/* The selected instrument uses the same specimen in the silent first audition,
+   the living performance view and the small, still selection portraits. */
+html[data-theme=abyss] body {background:var(--abyss-ground);}
+[data-direction=abyss] .welcome-dialog {
+  --instrument-bark:var(--abyss-ground);--instrument-fern:var(--abyss-ice);
+  --instrument-dusk:var(--abyss-line);--instrument-gleam:var(--abyss-lilac);
+  --instrument-dial-ink:var(--abyss-white);
+}
+[data-direction=abyss] .welcome-cover .abyss-form {
+  inset:50% 0 auto auto;transform:translateY(-50%);width:62%;height:auto;pointer-events:none;
+}
+[data-direction=abyss] .welcome-cover .introduction {position:relative;pointer-events:none;}
+[data-direction=abyss] .introduction :is(select,button) {pointer-events:auto;}
+[data-direction=abyss] .introduction img {filter:brightness(1.25);}
+[data-direction=abyss] .welcome-cover .folio {color:var(--abyss-muted);}
+[data-direction=abyss] .offspring {
+  display:block;width:var(--abyss-larva-width);height:var(--abyss-larva-height);
+  flex:none;pointer-events:none;object-fit:contain;border-radius:var(--radius-button);background:var(--abyss-ground);
+}
+[data-direction=abyss] .child-header .offspring {width:var(--comparison-height);height:var(--size-lcd-height);}
+[data-direction=abyss] .child-header {gap:var(--space-xs);}
+[data-direction=abyss] .child-header span {white-space:nowrap;}
+[data-direction=abyss] .child-header small {text-align:right;}

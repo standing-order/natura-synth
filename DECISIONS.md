@@ -1,5 +1,15 @@
 # Engineering decisions
 
+## 2026-12-14 · Living Abyss portraits
+
+The player selected Abyss. Use it for new visits, keep explicit display preferences, and retain the full Design view and the comparison URLs. Keep the instrument silent until the player requests audio. Performance, first sound selection, browsing, breeding and comparison share the same illustrated organisms.
+
+Each sound has a stable portrait. Factory voices use their existing IDs and sound families. New children alternate the two parents' silhouettes, blend their proportions and light, then vary the result by child ID. Mutations stay in the same family and scale their visible variation with Amount. These are art choices, not a claim that every illustrated feature corresponds to a DSP gene. C++ reports the actual pair selected for each later-generation child, including repeated parents. No additional draw is taken from the sound generator's random sequence.
+
+Keep the saved representation small and optional. The portable document reader accepts a bounded hexadecimal metadata field. The UI understands a version and one 21-byte portrait, or a version and three portraits for an Evolve base and its two captured sounds. Missing and unrecognized records use the legacy sound ID. A transient number, retained beside the undo history, connects UI metadata to an acknowledged sound change. It never enters the serialized session. An implementation with a smaller screen can ignore the field or use just the form and ink values.
+
+Original procedural drawings are cached and shared. A separate illustration worker draws stills when available. The UI animates those drawings on the existing paint loop using meter levels, live controls and the engine's Evolve value through EngineBridge. WebGL 2 has a Canvas 2D fallback. Reduce Motion holds stills while manual Evolve changes remain visible. Hidden views pause animation. No renderer, graphics library or new sound calculation runs on the audio thread.
+
 ## 2026-12-14 · Three playable directions for instrument review
 
 The Phase 1 design review lives on an opt-in comparison branch. A valid compare URL starts silently in Perform with a separate switcher. Keep the default entry, welcome, display preferences and audio engine intact. The switcher changes presentation in place. It must never load a sound, reset an edit or start playback. Only the player's explicit demo action loads the same introductory phrase as the welcome screen.

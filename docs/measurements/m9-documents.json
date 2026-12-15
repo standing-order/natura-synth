@@ -6,7 +6,7 @@
     "bytes": 316806,
     "sha256": "e4125d00efcc81f5b4ea2dc0b659b214105a45983cab7ca4c79e67905cec2735",
     "textCharacters": 3286,
-    "sourceSha256": "dd5a8ac5da1382230e283f3a1e7336d333a42df46a88bfbe32ce3e5fc670e648"
+    "sourceSha256": "7bc9d558db9b5938a83ae5a474ee6ec2d5dd5e59cac7a3938edf449d2e5515e6"
   },
   {
     "id": "user-manual",
@@ -15,7 +15,7 @@
     "bytes": 1159041,
     "sha256": "1add1fafe3840464dd88d8792e57f3c3bdf6f4e4fa64a2a489acc80ee255bca0",
     "textCharacters": 94528,
-    "sourceSha256": "dd5a8ac5da1382230e283f3a1e7336d333a42df46a88bfbe32ce3e5fc670e648"
+    "sourceSha256": "7bc9d558db9b5938a83ae5a474ee6ec2d5dd5e59cac7a3938edf449d2e5515e6"
   },
   {
     "id": "sound-design-guide",
@@ -24,7 +24,7 @@
     "bytes": 68196,
     "sha256": "fa9db480087fe6bac31d69009183040b9c82803363445ba3177a322cda7045be",
     "textCharacters": 20765,
-    "sourceSha256": "dd5a8ac5da1382230e283f3a1e7336d333a42df46a88bfbe32ce3e5fc670e648"
+    "sourceSha256": "7bc9d558db9b5938a83ae5a474ee6ec2d5dd5e59cac7a3938edf449d2e5515e6"
   },
   {
     "id": "groove-guide",
@@ -33,7 +33,7 @@
     "bytes": 54631,
     "sha256": "87fb4dfd1eb315861d17039ddd1ecf3b700f7fe3eafbe2cdb48e5f545f4c3fdc",
     "textCharacters": 12077,
-    "sourceSha256": "dd5a8ac5da1382230e283f3a1e7336d333a42df46a88bfbe32ce3e5fc670e648"
+    "sourceSha256": "7bc9d558db9b5938a83ae5a474ee6ec2d5dd5e59cac7a3938edf449d2e5515e6"
   },
   {
     "id": "preset-guide",
@@ -42,7 +42,7 @@
     "bytes": 72334,
     "sha256": "6316ae9b2b9f63a2a62d45ee5bb7dd90c9853673dc12697d10241cfcde80cf39",
     "textCharacters": 19893,
-    "sourceSha256": "dd5a8ac5da1382230e283f3a1e7336d333a42df46a88bfbe32ce3e5fc670e648"
+    "sourceSha256": "7bc9d558db9b5938a83ae5a474ee6ec2d5dd5e59cac7a3938edf449d2e5515e6"
   },
   {
     "id": "midi-implementation",
@@ -51,7 +51,7 @@
     "bytes": 39559,
     "sha256": "79ac939fe7528de2084c9b4eca46d903eb15079ffd65ee6b3a4b1a33323f3bb9",
     "textCharacters": 2252,
-    "sourceSha256": "dd5a8ac5da1382230e283f3a1e7336d333a42df46a88bfbe32ce3e5fc670e648"
+    "sourceSha256": "7bc9d558db9b5938a83ae5a474ee6ec2d5dd5e59cac7a3938edf449d2e5515e6"
   },
   {
     "id": "tester-guide",
@@ -60,6 +60,6 @@
     "bytes": 31450,
     "sha256": "1126e777eb321e65b46b25b4c90cdd31d1bd340d9d6fdb5fa412944da4afd9a8",
     "textCharacters": 2233,
-    "sourceSha256": "dd5a8ac5da1382230e283f3a1e7336d333a42df46a88bfbe32ce3e5fc670e648"
+    "sourceSha256": "7bc9d558db9b5938a83ae5a474ee6ec2d5dd5e59cac7a3938edf449d2e5515e6"
   }
 ]

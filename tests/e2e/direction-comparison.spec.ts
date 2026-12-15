@@ -74,8 +74,8 @@ test('comparison links open silently in Perform and leave the regular first visi
   await expect(welcome).toBeVisible();
   await button(page,'Open instrument').click();
   await expect(comparison(page)).toHaveCount(0);
-  await expect(button(page,'Perform sound')).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-theme','strata');
+  await expect(button(page,'Design sound')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','abyss');
 });
 
 test('Pollen fader follows the pointer at fit zoom, and its value carries over to the rotary',async({page})=>{

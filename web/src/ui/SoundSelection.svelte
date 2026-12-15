@@ -2,11 +2,13 @@
   import type {EngineBridge,PatternChild} from '../bridge/EngineBridge';
   import type {SoundMetadata,LibraryEntry} from '../store/library';
   import {selection} from '../generated/selection';
+  import {identity,inherit} from './abyss/identity';
+  import Portrait from './abyss/Portrait.svelte';
   import PanelIcon from './PanelIcon.svelte';
 
   type Child=PatternChild&{metadata:SoundMetadata;number:number};
-  let {bridge,powered,current,entries,slots,onCurrent,onRefresh,emphasis,busy=$bindable(false),parentB=$bindable(),browseParent}:{
-    bridge:EngineBridge;powered:boolean;current:SoundMetadata;entries:LibraryEntry[];
+  let {bridge,powered,current,entries,abyss=false,slots,onCurrent,onRefresh,emphasis,busy=$bindable(false),parentB=$bindable(),browseParent}:{
+    abyss?:boolean;bridge:EngineBridge;powered:boolean;current:SoundMetadata;entries:LibraryEntry[];
     slots:(SoundMetadata|undefined)[];onCurrent:(metadata:SoundMetadata)=>void;
     onRefresh:()=>Promise<void>;emphasis:'mutate'|'breed';busy?:boolean;parentB:string;browseParent:()=>void
   }=$props();
@@ -16,7 +18,9 @@
   let children=$state<Child[]>([]),kept=$state<string[]>([]),generation=$state(0);
   let protectedAll=$derived(locks.length===selection.genes.length);
   let candidates=$derived(entries.filter(e=>!e.project));
-  let firstParent=$derived(parentB==='compare'?slots[0]?.name:current.name);
+  const first=$derived(parentB==='compare'?slots[0]:current);
+  const firstParent=$derived(first?.name??current.name);
+  const second=$derived(parentB==='compare'?slots[1]:entries.find(e=>e.id===parentB));
   let grid=$state<HTMLDivElement>();
   let breed:HTMLButtonElement,mutate:HTMLButtonElement;
   export function focusAction(key:'mutate'|'breed'){
@@ -31,16 +35,23 @@
     try{
       const parent=current;
       const selected=children.filter(child=>kept.includes(child.metadata.id));
-      const ids=(kind===2?selected.map(child=>child.metadata.id):kind===1&&parentB==='compare'?
-        slots.map(s=>s?.id??''):[parent.id,...(kind===1?[parentB]:[])]).filter(Boolean);
+      const left=kind===1&&parentB==='compare'?slots[0]??parent:parent;
+      const right=kind===1?second:undefined;
+      const variation=amount/selection.amountMaximum;
       const result=await bridge.generateSounds(kind,parentB,amount,locks.reduce((n,i)=>n|(1<<i),0),perParameter,selected,text=>message=text);
       generation++;
-      children=result.children.map((child,i)=>({
-        ...child,number:i+1,
-        metadata:{...parent,project:false,id:crypto.randomUUID(),
+      children=result.children.map((child,i)=>{
+        // The actual pair is selected by C++ and may include the same parent twice.
+        const [a,b]=child.parentIndices?child.parentIndices.map(n=>selected[n].metadata):[left,right];
+        const id=crypto.randomUUID();
+        return {...child,number:i+1,metadata:{...a,project:false,id,
+          organism:inherit(id,a,b,variation,i),
           name:kind===0?parent.name+' variation':`Generation ${generation} · Child ${i+1}`,
-          parentIds:ids,createdAt:new Date().toISOString(),needsListeningReview:true,rating:0,favorite:false}
-      }));
+          description:b?`Bred from ${a.name} × ${b.name}`:`Mutated from ${a.name} · ${amount}%`,
+          tags:b?a.tags.filter(tag=>b.tags.includes(tag)):a.tags,
+          parentIds:[a.id,b?.id??''].filter(Boolean),createdAt:new Date().toISOString(),
+          needsListeningReview:true,rating:0,favorite:false}};
+      });
       kept=[];
       if(kind===0){
         await bridge.applySound(children[0],children[0].metadata,false);
@@ -134,6 +145,12 @@
     </div>
     {#if !children.length}
       <div class="guide">
+        {#if abyss}
+          <div class="parents" aria-hidden="true">
+            <Portrait code={identity(first??current)}/>
+            {#if second&&emphasis==='breed'}<strong>+</strong><Portrait code={identity(second)}/>{/if}
+          </div>
+        {:else}
         <svg class="fern" viewBox="0 0 140 110" fill="none" stroke="currentColor" aria-hidden="true">
           <path d="M21 99C43 96 55 63 75 49C92 38 97 34 109 15M51 75Q82 61 109 72M67 55Q55 37 56 17M88 40Q111 41 118 48M38 89Q41 74 31 57"/>
           {#each [[109,15,31],[56,17,-13],[109,72,111],[118,48,116],[31,57,-19],[66,55,60],[85,42,16]] as leaf}
@@ -144,6 +161,7 @@
           <path d="M42 85q25 5 51 3M56 70Q75 55 98 55M65 54Q46 45 45 26"/>
           <g fill="currentColor"><circle cx="93" cy="88" r="2"/><circle cx="98" cy="55" r="2"/><circle cx="45" cy="26" r="2"/></g>
         </svg>
+        {/if}
         <div>
           <h3>Start with {firstParent}</h3>
           <p><strong>Mutate</strong> makes one variation. <strong>Breed</strong> crosses two sounds and gives you eight to compare.</p>
@@ -157,6 +175,7 @@
           {@const saved=kept.includes(child.metadata.id)}
           <article class:loaded class:saved style:--slot={index}>
             <div class="child-header">
+              {#if abyss}<Portrait code={identity(child.metadata)}/>{/if}
               <span>Child {child.number}{saved?' · Kept':''}</span>
               <small title={'DC '+child.stats.dc.toFixed(5)}>{(20*Math.log10(child.stats.peak)).toFixed(1)} dBFS</small>
             </div>
@@ -232,6 +251,9 @@
   .guide h3 {font:500 var(--size-heading) var(--font-display);letter-spacing:normal;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .guide p {margin-top:var(--space-xs);color:var(--color-muted);font-size:var(--size-section)}
   .guide strong {color:var(--color-active)}
+  .parents {display:flex;align-items:center;gap:var(--space-xs)}
+  .parents :global(.offspring) {width:var(--size-scope-width);height:var(--size-scope-height)}
+  .guide>div:last-child {min-width:0}
   .fern {height:100%;flex:none;color:var(--color-time)}
   .sound-children {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--space-xs)}
   article {

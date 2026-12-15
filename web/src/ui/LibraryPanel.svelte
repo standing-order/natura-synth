@@ -2,6 +2,8 @@
   import {onMount} from 'svelte';
   import type {EngineBridge} from '../bridge/EngineBridge';
   import type {LibraryEntry,SoundMetadata} from '../store/library';
+  import {identity,evolved,baseCode} from './abyss/identity';
+  import Portrait from './abyss/Portrait.svelte';
   import SoundSelection from './SoundSelection.svelte';
   import ParameterControl from './ParameterControl.svelte';
   import PanelIcon from './PanelIcon.svelte';
@@ -42,7 +44,7 @@
     if(stack.clientHeight) active=Math.max(0,Math.min(sections.length-1,Math.round(stack.scrollTop/stack.clientHeight)));
     if(active!==0&&choosingParent)closeParentBrowser();
   }
-  let {bridge,powered,current,onCurrent,values,ensurePower,slots=$bindable<(SoundMetadata|undefined)[]>([])}:{bridge:EngineBridge;ensurePower:()=>Promise<boolean>;powered:boolean;current:SoundMetadata;onCurrent:(metadata:SoundMetadata)=>void;values:number[];slots?:(SoundMetadata|undefined)[]}=$props();
+  let {bridge,powered,current,onCurrent,values,ensurePower,abyss=false,slots=$bindable<(SoundMetadata|undefined)[]>([])}:{abyss?:boolean;bridge:EngineBridge;ensurePower:()=>Promise<boolean>;powered:boolean;current:SoundMetadata;onCurrent:(metadata:SoundMetadata)=>void;values:number[];slots?:(SoundMetadata|undefined)[]}=$props();
   let entries=$state<LibraryEntry[]>([]),query=$state(''),category=$state(''),tag=$state(''),author=$state(''),favorites=$state(false),recent=$state(false),selected=$state(''),withPattern=$state(false),busy=$state(false),message=$state(''),error=$state(''),backupDue=$state(false);
   let name=$state(''),saveAuthor=$state(''),saveCategory=$state('Bass'),description=$state(''),tags=$state('');
   $effect(()=>{selected=current.id;name=current.name;saveAuthor=current.author;saveCategory=current.category;description=current.description;tags=current.tags.join(', ');});
@@ -144,9 +146,9 @@
       message=`Loaded ${entry.name} · ${entry.project?'Full project':demoPattern?'Demo pattern loaded':'Current pattern kept'}`;
     });
   }
-  export async function save(asNew=false,project=current.project??false){await run(async()=>{const metadata={...current,name,author:saveAuthor,category:saveCategory,description,tags:tags.split(',').map(t=>t.trim()).filter(Boolean),id:asNew||!current.id||current.id.startsWith('factory-')?crypto.randomUUID():current.id,createdAt:asNew||!current.createdAt?new Date().toISOString():current.createdAt};display(await bridge.saveDocument(project,metadata));await refresh();message='Saved to this browser’s user library. Export or back up to keep an independent copy.';});}
+  export async function save(asNew=false,project=current.project??false){await run(async()=>{const metadata={...current,organism:identity(current),name,author:saveAuthor,category:saveCategory,description,tags:tags.split(',').map(t=>t.trim()).filter(Boolean),id:asNew||!current.id||current.id.startsWith('factory-')?crypto.randomUUID():current.id,createdAt:asNew||!current.createdAt?new Date().toISOString():current.createdAt};display(await bridge.saveDocument(project,metadata));await refresh();message='Saved to this browser’s user library. Export or back up to keep an independent copy.';});}
   function download(blob:Blob,filename:string){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  async function exportFile(project:boolean){await run(async()=>download(await bridge.exportDocument(project,{...current,name,author:saveAuthor,category:saveCategory,description,tags:tags.split(',').map(t=>t.trim()).filter(Boolean)}),(name||'Natura')+(project?'.naturaproj':'.natura')));}
+  async function exportFile(project:boolean){await run(async()=>download(await bridge.exportDocument(project,{...current,organism:identity(current),name,author:saveAuthor,category:saveCategory,description,tags:tags.split(',').map(t=>t.trim()).filter(Boolean)}),(name||'Natura')+(project?'.naturaproj':'.natura')));}
   export async function importFile(file:File){await run(async()=>{if(file.name.toLowerCase().endsWith('.zip')){if(file.size>128*1024*1024)throw Error('Choose a library backup smaller than 128 MB.');const count=await bridge.restoreLibrary(new Uint8Array(await file.arrayBuffer()));message=`Restored ${count} user documents.`;await refresh();}else{if(file.size>2*1024*1024)throw Error('Choose a Natura file smaller than 2 MB.');display(await bridge.importDocument(await file.text(),withPattern));message='Imported into the instrument. Save As to add it to your library.';}});}
   async function annotation(entry:LibraryEntry,changes:{favorite?:boolean;rating?:number}){await run(async()=>{await bridge.annotateSound(entry.id,changes);if(current.id===entry.id)onCurrent({...current,...changes,name,author:saveAuthor,category:saveCategory,description,tags:tags.split(',').map(t=>t.trim()).filter(Boolean)});await refresh();});}
   async function slot(index:0|1,capture:boolean){await run(async()=>{if(capture){await bridge.captureCompare(index);slots[index]={...current};message=`Captured ${index?'B':'A'}: ${current.name}.`;}else{await bridge.recallCompare(index);if(slots[index])display(slots[index]!);compare=index;message=`Comparing ${index?'B':'A'}; the current pattern continues.`;}});}
@@ -245,6 +247,7 @@
 
       <section class="details" aria-label="Sound details">
         <div class="row">
+          {#if abyss&&active===0}<Portrait code={identity(shown)}/>{/if}
           <h3 title={shown.name}>{shown.name}</h3>
           {#if detail}
             <button class="heart" title={detail.favorite?'Remove from favorites':'Add to favorites'} aria-label="Favorite sound" disabled={pending} aria-pressed={detail.favorite} onclick={()=>annotation(detail!,{favorite:!detail!.favorite})}>
@@ -290,7 +293,7 @@
     </div>
 
     <div class="library-page">
-      <SoundSelection bind:this={selectionPanel} {bridge} powered={powered&&!busy} {current} {entries} {slots} {browseParent} bind:parentB
+      <SoundSelection {abyss} bind:this={selectionPanel} {bridge} powered={powered&&!busy} {current} {entries} {slots} {browseParent} bind:parentB
         emphasis={focusAction==='mutate'?'mutate':'breed'} bind:busy={breeding} onCurrent={display} onRefresh={refresh}/>
     </div>
 
@@ -301,6 +304,7 @@
           {@const key=i?'B':'A'}
           <div class="row">
             <button onclick={()=>slot(i as 0|1,true)}>Capture {key}</button>
+            {#if abyss&&active===2&&slots[i]}<Portrait code={identity(slots[i]!)}/>{/if}
             <button class="slot" disabled={!slots[i]} aria-pressed={compare===i} onclick={()=>slot(i as 0|1,false)}>
               Listen {key}{slots[i]?' · '+slots[i]!.name:''}
             </button>
@@ -311,8 +315,8 @@
       <fieldset class="morph" disabled={!powered||pending}>
         <legend>Evolve</legend>
         <div class="row">
-          <button class="primary" disabled={!slots[0]||!slots[1]} onclick={()=>run(async()=>{await bridge.enableEvolve(true);message='Evolve is active. Moving another sound control commits the blend.';})}>Enable Evolve from A/B</button>
-          <button onclick={()=>run(async()=>{await bridge.enableEvolve(false);message='Evolve disabled. The base sound is restored.';})}>Disable Evolve</button>
+          <button class="primary" disabled={!slots[0]||!slots[1]} onclick={()=>run(async()=>{await bridge.enableEvolve(true);onCurrent({...current,organism:evolved(current,slots[0]!,slots[1]!)});message='Evolve is active. Moving another sound control commits the blend.';})}>Enable Evolve from A/B</button>
+          <button onclick={()=>run(async()=>{await bridge.enableEvolve(false);onCurrent({...current,organism:baseCode(identity(current))});message='Evolve disabled. The base sound is restored.';})}>Disable Evolve</button>
         </div>
         <ParameterControl parameter={evolveParameter} value={values[evolveIndex]} disabled={!powered||pending} begin={()=>bridge.beginGesture(evolveParameter.id)} end={()=>bridge.endGesture(evolveParameter.id)} change={(value)=>bridge.setParameter(evolveParameter.id,value)} assign={(source)=>bridge.assignModulation(source,evolveIndex)}/>
         <div class="row endpoints"><span>A · {slots[0]?.name??'Empty'}</span><span>B · {slots[1]?.name??'Empty'}</span></div>
@@ -322,7 +326,7 @@
         <div class="row">
           <button onclick={()=>bridge.undo()}>Undo</button>
           <button onclick={()=>bridge.redo()}>Redo</button>
-          <button onclick={()=>run(async()=>{bridge.loadPatch(0);display({...current,id:'',project:false,name:'Init',description:'One saw, an open filter and a fast envelope.',parentIds:[]});compare=null;message='Initialized the sound. Current pattern kept.';})}>Init sound</button>
+          <button onclick={()=>run(async()=>{bridge.loadPatch(0);display({...current,id:'',organism:undefined,project:false,name:'Init',description:'One saw, an open filter and a fast envelope.',parentIds:[]});compare=null;message='Initialized the sound. Current pattern kept.';})}>Init sound</button>
         </div>
         <p>Capture A and B to enable Evolve. Sweep between them, or lock the blend to a step. Switches flip halfway.</p>
       </fieldset>
@@ -489,6 +493,7 @@
   .files input::file-selector-button {font:inherit;color:var(--color-text);background:var(--color-lcd);border:var(--size-rule) solid var(--color-line);border-radius:var(--radius-button);min-height:var(--size-hit);cursor:pointer}
   .files :is(input,textarea):focus-visible {outline:var(--size-focus) solid var(--color-active);outline-offset:var(--size-rule)}
   .slot {flex:1;display:block;overflow:hidden;text-overflow:ellipsis}
+  .compare .row :global(.offspring) {height:var(--size-hit);width:var(--size-control)}
   .compare .endpoints {justify-content:space-between;color:var(--color-time)}
   .morph :global(.parameter>small) {display:none}
   .morph :global(.parameter label) {display:grid;grid-template-columns:auto 1fr}
