@@ -1,5 +1,15 @@
 # Human listening review
 
+## Milestone 10 · Soft Voltage · December 14
+
+The player wants the entire arc of the groove to hold up, from the exposed, almost vocal opening through the dense drum section. A round bass note should breathe into the answering reed. The brighter answer should keep its identity while it opens. The kick needs a clear attack without pushing the bass away. Echoes should hold the space between notes.
+
+We found that 40 factory recipes sent fractional mix amounts to controls that expect percent. A native test now checks the intended levels in the recipes and the shipped files. A second test checks the intermediate ladder tracking settings through preset and project recall. At A5 with the cutoff set to 440 Hz at A4, the four positions now produce 440, 554.365, 698.456 and 880 Hz.
+
+The [listening page](../web/public/renders/m10-depth/index.html) has an original nine-part mix, the same four pitched parts alone, and four-bar solos. The [mix sheet](../web/public/renders/m10-depth/INDEX.md) documents the projects. The factory comparison uses one-bar guide phrases from 4bf9968 and the refreshed recipes, with the same native renderer and seed 123. Fixed gain matches each pair within 0.04 LU. Warm Pad's tail grew from 0.501 to 1.387 seconds and Pluck's from 0.992 to 2.869 seconds.
+
+Listening verdict pending. At 0:08, does the bright answer sound related to the reed? At 0:19, can you still follow the bass under the kick? At 0:46, does the space feel alive between notes? At 1:06, does the reed still carry the groove? Check the last section on speakers as well as headphones. Record any thinness, masking or overly regular accents before approving the bank.
+
 ## Milestone 10 · Mac tester round prepared; owner verdicts pending
 
 The owner selected a Mac with usual headphones/speakers for this round. No new individual sound, groove or visual approval has been received. The [M10 review page](https://natura-synth-934tqwlhb-campus-chaos.vercel.app/renders/m10/) provides fifteen unchanged reference clips, all 64 factory verdicts initially pending, local notes and an explicit JSON download. Exported test-fixture data is not owner feedback. Attach the completed review in the project chat so its specific observations can be logged here with the tested source/setup, measured reproduction, fix and retest. Final visual work remains deferred.

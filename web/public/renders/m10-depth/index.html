@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Soft Voltage · Natura Synth</title>
+  <link rel="stylesheet" href="/help/tokens.css">
+  <link rel="stylesheet" href="/help/help.css">
+  <style>
+    body {display:block}
+    main {margin:auto}
+    header {flex-wrap:wrap;gap:var(--space-md)}
+    article {border-top:var(--line);padding-block:var(--space-lg)}
+    audio {display:block;width:100%;margin-block:var(--space-sm)}
+    h2 {margin-top:0}
+    h3 {margin:0}
+    small {margin-bottom:var(--space-sm)}
+    .layers {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--size-fx-card)),1fr));gap:var(--space-lg)}
+    .layers p {margin-block:var(--space-xs)}
+  </style>
+</head>
+<body>
+  <header><a href="/">NATURA SYNTH</a> <a href="Soft-Voltage.zip" download>Download the nine instruments</a></header>
+  <main>
+    <h1>Soft Voltage</h1>
+    <small>48 bars · 124 BPM · 1:33</small>
+    <p>First a low pulse, then a reed answering it. Listen for the brass answering on the same note. All nine parts come from Natura, right down to the kick and the hiss of the hats.</p>
+    <audio aria-label="Full mix" controls preload="metadata" src="Soft-Voltage.mp3"></audio>
+    <p><strong>0:08</strong> First brass call &nbsp; · &nbsp; <strong>0:19</strong> Kick enters &nbsp; · &nbsp; <strong>0:46</strong> Drums drop out &nbsp; · &nbsp; <strong>1:06</strong> Full groove</p>
+    <p><a href="Soft-Voltage.mp3" download>Save the mix</a> &nbsp; · &nbsp; <a href="#layers">Hear each part</a> &nbsp; · &nbsp; <a href="#comparison">Compare the factory sounds</a></p>
+    <article>
+      <h2>Without drums</h2>
+      <p>Undertow, Throat, Flare and Estuary at the same levels as the full mix. Follow the echoes through the gap at 0:46.</p>
+      <audio aria-label="Four voices without drums" controls preload="metadata" src="Voices.mp3"></audio>
+    </article>
+    <article id="comparison">
+      <h2>Before and after</h2>
+      <p>Two existing factory sounds, with the original effect settings first and the corrected settings second. The notes are identical. Each pair is matched within 0.04 LU.</p>
+      <audio aria-label="Warm Pad and Pluck before and after" controls preload="metadata" src="FX-comparison.mp3"></audio>
+      <p>Warm Pad at <strong>0:00</strong> and <strong>0:03.5</strong>. Pluck at <strong>0:08.5</strong> and <strong>0:12.5</strong>. Listen past the last note.</p>
+    </article>
+    <article id="layers">
+      <h2>Inside the mix</h2>
+      <p>Each clip plays a four-bar phrase at its mix level. Some parts enter after a rest. Starting a clip pauses the previous one.</p>
+      <div class="layers">
+        <section><h3>Undertow</h3><p>Swelling bass</p><audio aria-label="Undertow" controls preload="metadata" src="solo/02-undertow.mp3"></audio></section>
+        <section><h3>Throat</h3><p>Low reed</p><audio aria-label="Throat" controls preload="metadata" src="solo/06-throat.mp3"></audio></section>
+        <section><h3>Flare</h3><p>Brass and tape echoes</p><audio aria-label="Flare" controls preload="metadata" src="solo/07-flare.mp3"></audio></section>
+        <section><h3>Estuary</h3><p>Moving chords</p><audio aria-label="Estuary" controls preload="metadata" src="solo/08-estuary.mp3"></audio></section>
+        <section><h3>Kiln</h3><p>Falling kick</p><audio aria-label="Kiln" controls preload="metadata" src="solo/01-kiln.mp3"></audio></section>
+        <section><h3>Palm</h3><p>Backbeat</p><audio aria-label="Palm" controls preload="metadata" src="solo/04-palm.mp3"></audio></section>
+        <section><h3>Mica</h3><p>Open and closed hats</p><audio aria-label="Mica" controls preload="metadata" src="solo/03-mica.mp3"></audio></section>
+        <section><h3>Husk</h3><p>Wooden knock</p><audio aria-label="Husk" controls preload="metadata" src="solo/05-husk.mp3"></audio></section>
+        <section><h3>Silt</h3><p>Breathing noise</p><audio aria-label="Silt" controls preload="metadata" src="solo/09-silt.mp3"></audio></section>
+      </div>
+    </article>
+    <article>
+      <h2>Play these sounds</h2>
+      <p><a href="Soft-Voltage.zip" download>Download the presets and projects</a> and unzip the folder. In <a href="/">Natura</a>, power on and choose <strong>Save &amp; files</strong>. Import one file at a time. Choose a <strong>.natura</strong> file to play a sound or a <strong>.naturaproj</strong> file for its full part. Try Throat first and open the cutoff with the mod wheel.</p>
+    </article>
+  </main>
+  <script>
+    const players = document.querySelectorAll('audio')
+    for (const current of players) current.addEventListener('play', () => {
+      for (const other of players) if (other !== current) other.pause()
+    })
+  </script>
+</body>
+</html>

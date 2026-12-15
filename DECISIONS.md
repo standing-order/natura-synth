@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## 2026-12-14 · Factory effects, tracking and Soft Voltage
+
+The factory authoring code passes physical parameter values. The rack converts each mix from percent to a fraction once. Correct the 52 under-scaled mix settings in the 40 affected factory recipes and regenerate their shipped documents. Never guess that a small mix in a user document is a unit error. Keep existing sessions, user banks and the global signal path unchanged. Four ensemble depths and one decay required local adjustments to satisfy the existing sound checks.
+
+Derive the engine's choice step from the declared evenly spaced option values. Fail generation if that assumption stops holding. Compare the selector's current value at the engine's float precision. This preserves all four ladder tracking positions without a schema change.
+
+Use an original nine-part study to test stereo depth, dynamics and recall across the whole arrangement. Each part runs in an ordinary single-instrument Natura project. Keep the drumless print at the same gains. Combining the nine stereo renders with fixed faders lets the player hear the instrument's own dynamics and space. Keep the reference recording and uncompressed stems out of the repository. No changes to Abyss, no multitimbral engine and no hardware implementation.
+
 ## 2026-12-14 · Living Abyss portraits
 
 The player selected Abyss. Use it for new visits, keep explicit display preferences, and retain the full Design view and the comparison URLs. Keep the instrument silent until the player requests audio. Performance, first sound selection, browsing, breeding and comparison share the same illustrated organisms.

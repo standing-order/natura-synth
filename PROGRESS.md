@@ -1,5 +1,16 @@
 # Natura Synth progress
 
+## Milestone 10 · Sound depth · December 14
+
+The [Soft Voltage listening study](web/public/renders/m10-depth/INDEX.md) includes nine original instruments, nine complete single-part projects, the mix, the pitched parts alone, four-bar auditions and a level-matched factory comparison. The preview serves these under `/renders/m10-depth/` outside the offline cache. The original full-resolution stems and WAVs are local in `renders/m10/sound-depth/`. The player's reference stays private.
+
+Engine changes [3f6f4aa](https://github.com/standing-order/natura-synth/commit/3f6f4aa) and [5249c3e](https://github.com/standing-order/natura-synth/commit/5249c3e) preserve one-third and two-thirds key tracking and restore the intended effect levels in 40 factory sounds. Offline package `e3e634e5ee64dcba0684` contains 168 files and 7,293,332 bytes.
+
+- All 163 native tests, 45 web unit tests, 46 muted browser checks in Chrome and Firefox and 128 factory fitness measurements passed. Svelte, generated files, docs, 120 locked package licenses and production build passed.
+- Native and WASM output agreed on 396 core, 60 tuning and 240 MTS cases, 102 library documents and 29 library exports. All nine four-bar demos and nine full projects matched byte for byte in both engines. Each full part has 4,483,419 stereo frames, 48 kHz and 24-bit PCM with zero event errors. The gained stems sum to the exact WAV mix.
+- Both muted browsers played all 12 clips one at a time, downloaded the matching archive and imported all 18 documents. The page fit 390 and 1280 CSS pixels. The WAV mix measures −14.6 LUFS and −1.4 dBTP. The mono fold-down across the first 93 seconds lost 0.02 dB below 80 Hz relative to mean channel power.
+- Native 4× offline benchmarks over 60 seconds after a ten-second warm-up used 2.42% of one core on patch 0 and 21.67% on FX 9. These figures describe individual fixtures. Live CPU, Apple M1 acceptance, existing output observations, physical playback and the [listening verdict](docs/SOUND_REVIEW.md) remain open. Phase 1 continues.
+
 ## Milestone 10 · Living Abyss, December 14
 
 [Play the private preview](https://natura-synth-j13a9fe31-campus-chaos.vercel.app/) · [Watch the 34-second performance](docs/screens/m10-abyss/abyss.mp4) · [Solar Undercurrent preset](docs/screens/m10-abyss/Solar-Undercurrent.natura) · [All 64 portraits](docs/screens/m10-abyss/collection.png)
