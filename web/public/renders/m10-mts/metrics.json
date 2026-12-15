@@ -1,6 +1,6 @@
 {
-  "engineSha256": "3fc5a77d81bdde0a24ab1a7fa15c25d714a5089befac5f0f9cd27ee2f7becfa7",
-  "nativeRendererSha256": "dacab7c961f7ab449fe886f7249aa51500cf8e39a4acf5bf9c73f8c73fa15782",
+  "engineSha256": "80e3681aa3e46a6bd515efa9ce9746c73941783797b935d18205821e2e271c4b",
+  "nativeRendererSha256": "3260ac5e3ca0b6c86164c0ab930fe9b0f28740c0d60da0f3ed4845e2be5dbfc3",
   "rate": 48000,
   "oversampling": 8,
   "seed": 123,
@@ -16,17 +16,17 @@
       "sampleRate": 48000,
       "bits": 24,
       "channels": 2,
-      "frames": 126921,
+      "frames": 169417,
       "contentFrames": 102857,
-      "peak": 0.568818,
-      "wallSeconds": 0.372045,
+      "peak": 0.519041,
+      "wallSeconds": 0.467841,
       "eventErrors": 0,
-      "seconds": 2.6441875,
-      "peakDbFS": -4.9005291140848515,
-      "rmsDbFS": -24.440121780172337,
-      "dc": 0.0000012811762123875608,
-      "sha256": "04fba90c92080db3f7f9ce9bb5e719dc28e940e662ac3fa0a4525952f49ffd33",
-      "documentSha256": "26fd17144f1256781f95709f7940dab5a20c892fcf27e4839b2e22ca674085c0"
+      "seconds": 3.529520833333333,
+      "peakDbFS": -5.695972618259474,
+      "rmsDbFS": -26.71328436685219,
+      "dc": 4.052765913097261e-7,
+      "sha256": "ba74e84d123fd1dfe6f7956de7b5a199cc8b5fa6694070920db2038e24274c3d",
+      "documentSha256": "13f6fc9e03e9049e55a6c8792d92aa074aecaecb8973cf35487fb1159b718501"
     },
     {
       "id": "master-snapshot",
@@ -36,17 +36,17 @@
       "sampleRate": 48000,
       "bits": 24,
       "channels": 2,
-      "frames": 126921,
+      "frames": 177609,
       "contentFrames": 102857,
-      "peak": 0.5636,
-      "wallSeconds": 0.464184,
+      "peak": 0.511849,
+      "wallSeconds": 0.479604,
       "eventErrors": 0,
-      "seconds": 2.6441875,
-      "peakDbFS": -4.980587485841083,
-      "rmsDbFS": -24.39903156974522,
-      "dc": 0.0000013798424547850538,
-      "sha256": "78fdd95576c495463552525b27299dfafd58df829ca0ea963ec18c01ae430f1c",
-      "documentSha256": "54ced37777a18dc44bd512b7b1ba6a60a5c1307ea31272a456c658b53a850442"
+      "seconds": 3.7001875,
+      "peakDbFS": -5.817163028239825,
+      "rmsDbFS": -26.773928755194326,
+      "dc": 1.793525852568215e-7,
+      "sha256": "6920a02f8d8236054822ef0d04d845252bd7167dde0e8ba42bca1f360dee6124",
+      "documentSha256": "795653ccc003afb20c1592341dd9a09a0fd110d4d2f7e69bfa671192d6b181c8"
     }
   ]
 }

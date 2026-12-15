@@ -38,14 +38,21 @@ inline bool factoryRecipe(unsigned index,Document& d){
   if(c==0){set(Param::osc1_range,1);set(Param::osc2_range,1);set(Param::filter_cutoff,220+v*65);set(Param::filter_emphasis,2.5+.35*v);set(Param::filter_drive,.8+.2*v);set(Param::filter_contour,2.5);}
   if(c==1){set(Param::filter_cutoff,1500+v*550);set(Param::filter_emphasis,2+.3*v);set(Param::voice_glide,.025+.01*v);set(Param::voice_glidelegato,1);if(v==4||v==6){set(Param::osc2_sync,1);set(Param::osc2_tune,4+v*.3);}}
   if(c==2||c==3||c==5||c==6){set(Param::voice_mode,2);set(Param::voice_polyphony,8);set(Param::voice_spread,.7);set(Param::osc2_tune,-.04-.01*v);}
-  if(c==2||c==6){set(Param::ampenv_attack,.08+.025*v);set(Param::ampenv_release,.7+.08*v);set(Param::filterenv_attack,.12+.02*v);set(Param::filterenv_sustain,.5);set(Param::fx_ensemble_enabled,1);set(Param::fx_ensemble_mix,.22);set(Param::fx_reverb_enabled,1);set(Param::fx_reverb_mix,.12);}
-  if(c==3||c==4){set(Param::osc1_shape,v%2?0:1);set(Param::osc1_fm,.15+.15*v);set(Param::filter_cutoff,1800+v*700);set(Param::filter_contour,2.2);set(Param::filterenv_decay,.12+.02*v);set(Param::ampenv_decay,.18+.03*v);set(Param::ampenv_sustain,.18);set(Param::ampenv_release,.18);set(Param::fx_delay_enabled,1);set(Param::fx_delay_mix,.1);}
+  // Recipe values are in physical units. Rack mix controls take percentages.
+  if(c==2||c==6){set(Param::ampenv_attack,.08+.025*v);set(Param::ampenv_release,.7+.08*v);set(Param::filterenv_attack,.12+.02*v);set(Param::filterenv_sustain,.5);set(Param::fx_ensemble_enabled,1);set(Param::fx_ensemble_mix,22);set(Param::fx_reverb_enabled,1);set(Param::fx_reverb_mix,12);}
+  // Reduce pitch excursion on four pads and strings so chords and the C3
+  // audition both meet the level targets at the same output gain.
+  if(c==2&&v<2)set(Param::fx_ensemble_depth,30);
+  if(c==6&&(v==0||v==2))set(Param::fx_ensemble_depth,20);
+  if(c==3||c==4){set(Param::osc1_shape,v%2?0:1);set(Param::osc1_fm,.15+.15*v);set(Param::filter_cutoff,1800+v*700);set(Param::filter_contour,2.2);set(Param::filterenv_decay,.12+.02*v);set(Param::ampenv_decay,.18+.03*v);set(Param::ampenv_sustain,.18);set(Param::ampenv_release,.18);set(Param::fx_delay_enabled,1);set(Param::fx_delay_mix,10);}
+  // Give Missing Link a longer body to meet loudness targets while preserving attack headroom.
+  if(c==3&&v==0)set(Param::ampenv_decay,.28);
   if(c==5){set(Param::ampenv_attack,.025+.01*v);set(Param::filterenv_attack,.04);set(Param::filter_contour,2.6);set(Param::filter_cutoff,1300+v*450);set(Param::mixer_osc2,3);}
   if(c==6){set(Param::osc1_shape,4);set(Param::osc1_width,.4);set(Param::filter_cutoff,1700+v*400);}
-  if(c==7){set(Param::filter_emphasis,4+.25*v);set(Param::filter_contour,3);set(Param::filterenv_decay,.11+.02*v);set(Param::ampenv_sustain,.4);set(Param::fx_delay_enabled,1);set(Param::fx_delay_mix,.1);}
+  if(c==7){set(Param::filter_emphasis,4+.25*v);set(Param::filter_contour,3);set(Param::filterenv_decay,.11+.02*v);set(Param::ampenv_sustain,.4);set(Param::fx_delay_enabled,1);set(Param::fx_delay_mix,10);}
   if(c==8){set(Param::osc1_shape,0);set(Param::osc1_range,1+v%2);set(Param::osc1_fm,.3+.25*v);set(Param::mixer_noise_enabled,1);set(Param::mixer_noise,.15+.1*v);set(Param::filter_contour,4);set(Param::filterenv_decay,.07+.02*v);set(Param::ampenv_decay,.11+.025*v);set(Param::ampenv_sustain,.15);set(Param::ampenv_release,.08);set(Param::mixer_osc2,0);}
-  if(c==9){set(Param::osc1_fm,.5+v*.25);set(Param::mixer_noise_enabled,1);set(Param::mixer_noise,.4+.15*v);set(Param::filter_mode,v%2);set(Param::filter_cutoff,1200+v*900);set(Param::fx_phaser_enabled,1);set(Param::fx_phaser_mix,.25);set(Param::ampenv_release,.7);}
-  if(c==10){set(Param::osc1_shape,0);set(Param::osc1_range,1);set(Param::osc2_range,1);set(Param::ampenv_attack,.03+.01*v);set(Param::ampenv_sustain,.8);set(Param::ampenv_release,1.2);set(Param::filterenv_attack,.3);set(Param::filterenv_sustain,.6);set(Param::filter_cutoff,600+v*180);set(Param::fx_reverb_enabled,1);set(Param::fx_reverb_mix,.1);}
+  if(c==9){set(Param::osc1_fm,.5+v*.25);set(Param::mixer_noise_enabled,1);set(Param::mixer_noise,.4+.15*v);set(Param::filter_mode,v%2);set(Param::filter_cutoff,1200+v*900);set(Param::fx_phaser_enabled,1);set(Param::fx_phaser_mix,25);set(Param::ampenv_release,.7);}
+  if(c==10){set(Param::osc1_shape,0);set(Param::osc1_range,1);set(Param::osc2_range,1);set(Param::ampenv_attack,.03+.01*v);set(Param::ampenv_sustain,.8);set(Param::ampenv_release,1.2);set(Param::filterenv_attack,.3);set(Param::filterenv_sustain,.6);set(Param::filter_cutoff,600+v*180);set(Param::fx_reverb_enabled,1);set(Param::fx_reverb_mix,10);}
   set(Param::clock_tempo,c==0?104:c==7?126:112);set(Param::seq_enabled,1);
   constexpr std::array<Param,4> targets{Param::filter_cutoff,Param::filter_contour,Param::lfo1_rate,Param::ampenv_release};constexpr std::array<std::string_view,4> labels{"Timbre","Contour","Motion","Tail"};
   for(unsigned m=0;m<4;m++){const auto i=natura::index(targets[m]);const double center=mod::normalized(i,s.values[i]),low=std::max(0.,center-.2),high=std::min(1.,center+.2);s.plan.setMacro(m,0,i,low,high,(low+high)*.5);s.plan.label(m,labels[m].data(),labels[m].size());s.values[natura::index(Param::macro1_value)+m]=.5;}

@@ -151,6 +151,36 @@ TEST_CASE("Evolve interpolates continuous values switches discrete genes and fad
   a->project=true;std::string error;const auto text=patch::Documents::write(*a);REQUIRE(patch::Documents::read(text,*b,error));CHECK(a->session==b->session);
   auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));REQUIRE(engine->restoreSession(a->session));engine->setPower(true);engine->noteOn(48,100);for(unsigned i=0;i<100;i++){REQUIRE(engine->setParameter(index(Param::selection_evolve),i/99.f*parameters[index(Param::selection_evolve)].maximum));REQUIRE(engine->render(128));CHECK(std::isfinite(engine->peak()));}auto state=std::make_unique<Session>();engine->captureSession(*state);CHECK(state->morph.active);REQUIRE(engine->setParameter(index(Param::filter_cutoff),1200));engine->captureSession(*state);CHECK_FALSE(state->morph.active);
 }
+TEST_CASE("Factory effect depths reach the rack in percent units","[m10][factory][mix-units]"){
+  const auto root=std::filesystem::path(__FILE__).parent_path().parent_path().parent_path();
+  auto d=std::make_unique<patch::Document>(),published=std::make_unique<patch::Document>();
+  for(unsigned i=0;i<patch::factoryNames.size();++i){
+    REQUIRE(patch::factoryRecipe(i,*d));
+    const auto& values=d->session.values;
+    const auto& category=d->metadata.category;
+    INFO(d->metadata.name);
+    std::ifstream file(root/"web/public/presets"/(d->metadata.id+".natura"));
+    REQUIRE(file.good());
+    std::string text((std::istreambuf_iterator<char>(file)),{}),error;
+    REQUIRE(patch::Documents::read(text,*published,error));
+    const auto check=[&](Param enabled,Param mix,double fraction){
+      REQUIRE(values[index(enabled)]==1);
+      CHECK(mod::normalized(index(mix),values[index(mix)])==Catch::Approx(fraction));
+      CHECK(published->session.values[index(enabled)]==values[index(enabled)]);
+      CHECK(published->session.values[index(mix)]==values[index(mix)]);
+    };
+    if(category=="Pad"||category=="Strings"){
+      check(Param::fx_ensemble_enabled,Param::fx_ensemble_mix,.22);
+      check(Param::fx_reverb_enabled,Param::fx_reverb_mix,.12);
+    }else if(category=="Keys"||category=="Pluck"||category=="Sequence"){
+      check(Param::fx_delay_enabled,Param::fx_delay_mix,.10);
+    }else if(category=="FX"){
+      check(Param::fx_phaser_enabled,Param::fx_phaser_mix,.25);
+    }else if(category=="Drone"){
+      check(Param::fx_reverb_enabled,Param::fx_reverb_mix,.10);
+    }
+  }
+}
 TEST_CASE("Factory files retain 64 original recipes and pass both audible fitness checks","[m8][factory]"){
   const auto root=std::filesystem::path(__FILE__).parent_path().parent_path().parent_path();auto d=std::make_unique<patch::Document>();auto engine=std::make_unique<Engine>();selection::SoundFitness meter;double minimum=1,maximum=0,dc=0;unsigned count=0;
   for(unsigned i=0;i<64;i++){const std::string id="factory-"+(i<10?std::string("0"):std::string{})+std::to_string(i);std::ifstream input(root/"web/public/presets"/(id+".natura"));REQUIRE(input.good());std::string text((std::istreambuf_iterator<char>(input)),{}),error;REQUIRE(patch::Documents::read(text,*d,error));CHECK(d->metadata.name==patch::factoryNames[i]);CHECK(d->metadata.needsListeningReview);for(const auto& label:d->session.plan.labels)CHECK(label[0]!=0);
