@@ -1,5 +1,31 @@
 # Natura Synth progress
 
+## Milestone 10 · Living Abyss, December 14
+
+[Play the private preview](https://natura-synth-j13a9fe31-campus-chaos.vercel.app/) · [Watch the 34-second performance](docs/screens/m10-abyss/abyss.mp4) · [Solar Undercurrent preset](docs/screens/m10-abyss/Solar-Undercurrent.natura) · [All 64 portraits](docs/screens/m10-abyss/collection.png)
+
+Abyss is the default for a new visit. [Perform](docs/screens/m10-abyss/living-perform.png) shows a living portrait, with motion and light driven by the audio meters, tone, effects and modulation. Settings retains existing display choices and supports Reduce Motion. The C++ audio engine stays independent of the renderer. A sound or project can carry a compact visual identity without requiring a particular screen.
+
+1. Start **Play a Demo** with Night Pollinator. Listen for the pulse, watch the trailing strands, then stop and let the glow fade. Try Cutoff and Emphasis.
+2. Load Tar Pit, choose **Breed**, select Solar Spine as the second parent and generate eight children. [Audition the siblings](docs/screens/m10-abyss/living-child.png) over the same phrase. Keep a favorite and reload it. Its markings and parent references should return.
+3. Try **Mutate** on one child and undo the edit. Use **Evolve** to capture two sounds and sweep through them. The changing light follows the live blend. The video captures the running instrument with added captions. It shows the two parents, a sweep, two children and the final 75% mutation. To play that exact mutation, turn on Power and drag the exported preset onto the instrument. New generations will vary.
+
+The [instrument source](https://github.com/standing-order/natura-synth/commit/517d6189081e3153f7c34b7d6a654a1df6e379b7) and the subsequent [test reader correction](https://github.com/standing-order/natura-synth/commit/9f3f42250c71b301d3dbfa090cbcd13ebeb4a49a) produced the same Vercel package `44466a4e83ca36f06243`, 168 files and 7,294,086 bytes. All local file hashes matched. The first URL opened in signed-in Chrome with the silent Night Pollinator cover and no console errors. The preview is private. Production is unchanged.
+
+Local evidence
+
+- [Eight examples](docs/screens/m10-abyss/selection.png) span seven body types. All 64 factory portraits had distinct codes and rasterizations. At 960 × 600 each preset matched its browser thumbnail and fit horizontally. Two successive generations yielded 16 different identities. A second-generation child retained its portrait and parent IDs after transfer from Chrome to a fresh Firefox profile without WebGL or OffscreenCanvas. Chrome also reopened offline and loaded Solar Spine. The offline check selects the named result because the same search finds children of that parent.
+- The broader muted Chrome and Firefox suite passed 52/52. After refining the child captions, the final instrument passed 20/20 focused Abyss and library cases across those browsers. Checks covered Reduce Motion, saving a child, undoing a mutation, committing a blend, switching sounds and undoing back to the blend. The exported video preset was reimported and reacted to a played C3.
+- 161/161 native tests and 45/45 web unit tests passed. Svelte reported zero errors or warnings. Generated files, documentation and 120 locked package licenses passed their checks. Native and WASM output matched for 396 core, 60 tuning and 240 MTS cases. The library comparison matched 102 documents and 29 PCM24 exports. The engine SHA-256 is `3fc5a77d81bdde0a24ab1a7fa15c25d714a5089befac5f0f9cd27ee2f7becfa7`.
+- The [initial hosted test](https://github.com/standing-order/natura-synth/actions/runs/49435472157/job/152171155442) read two fields relative to the former end of the telemetry buffer. It misread the quarter-note counter as control errors and stopped after 10.005 seconds. The corrected test uses the same forward offsets as the profiler, checked against the UI layout. No threshold changed. A muted local smoke test observed 7,504 blocks in 20.011 seconds with no misses, clock difference or output underruns.
+- The [corrected GitHub run](https://github.com/standing-order/natura-synth/actions/runs/49436009572) passed its native job and its [ten-minute clock check](docs/measurements/m10-abyss-clock.json) on commit `9f3f422`. With the full effects fixture active for 600.405 seconds, 225,152 audio blocks completed with zero missed blocks, zero clock difference, zero event errors and zero virtual output underruns. The broader browser job was still running when this review was recorded. The [preceding comparison](https://github.com/standing-order/natura-synth/actions/runs/49424168722/job/152132046618) had six WebKit failures in sequencing, MIDI learn and oscillator comparison. The current branch still needs its own result.
+
+The [first M3 observation](docs/measurements/m10-living-abyss.json) measured 5.32% of one core for the UI and 60.00 animation callbacks per second in Sequencer. There were no missed blocks or reported underruns. The artwork updates at up to 30 Hz while playing and 18 Hz at rest. Browser callback cadence does not measure physical display delivery.
+
+The [three-view M3 repeat](docs/measurements/m10-abyss-perform.json) used the same 48 kHz full effects fixture, 4× oversampling, 1280 × 800 viewport and muted Chrome. Each view ran for 30 seconds after a ten-second warm-up. The UI used 5.01% in Sequencer, 5.12% in Effects and 5.59% in Browser. All three exceeded the 5% target. Animation callbacks averaged 60.00–60.03 per second with zero missed audio blocks, event errors, control errors or reported output underruns.
+
+Milestone 10 remains open. The 5% UI target, reference hardware, physical playback, listening review and remaining release checks still require acceptance. No Phase 2 work or hardware port started.
+
 ## Milestone 10 · Instrument design comparison, December 14
 
 [Open the private comparison](https://natura-synth-kiclunc6i-campus-chaos.vercel.app/?compare=pollen) · [Three performance panels](docs/screens/m10-directions/comparison.png) · [Tested source](https://github.com/standing-order/natura-synth/commit/f67afecd65c318f83ad5e1e55674f58b797db55c) · [GitHub checks](https://github.com/standing-order/natura-synth/actions/runs/49424168722)
