@@ -37,7 +37,12 @@ export interface SequenceState {
   recording:boolean;quantize:number;recordErrors:number;songMode:boolean;songLoop:boolean;songPosition:number;songRunning:boolean;
   song:{pattern:number;repeats:number;transpose:number}[];undoCount:number;redoCount:number;
 }
-export interface PatternChild {snapshot:Float64Array;stats:{peak:number;rms:number;pre:number;dc:number;pass:boolean;frames:number};}
+export interface PatternChild {
+  snapshot:Float64Array;
+  stats:{peak:number;rms:number;pre:number;dc:number;pass:boolean;frames:number};
+  /** The two actual parent slots within the supplied kept sounds, in crossover order. */
+  parentIndices?:[number,number];
+}
 export interface SelectionResult {children:PatternChild[];parent:PatternChild['stats'];rejected:number;}
 export interface TuningInfo {scaleLoaded:boolean;mappingLoaded:boolean;degrees:number;mapSize:number;first:number;last:number;reference:number;frequency:number;mapped:number;external:boolean;}
 export interface MtsStatus {status:'disconnected'|'waiting'|'following'|'paused'|'error';name:string;message:string;}
@@ -51,6 +56,8 @@ export interface EngineBridge {
   disconnectMtsEsp():void;
   mtsEspStatus():MtsStatus;
   library():Promise<LibraryEntry[]>;
+  /** Stamp of the most recently acknowledged sound load or Evolve change. */
+  soundStamp():number;
   loadSound(id:string,withPattern:boolean):Promise<SoundMetadata>;
   importDocument(text:string,withPattern:boolean):Promise<SoundMetadata>;
   saveDocument(project:boolean,metadata:SoundMetadata):Promise<LibraryEntry>;

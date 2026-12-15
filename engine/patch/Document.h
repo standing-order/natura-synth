@@ -6,6 +6,8 @@ namespace natura::patch {
 struct Metadata {
   std::string id,name{"Untitled"},author{"DJ Natural Selection"},category{"Bass"},description,createdAt;
   std::vector<std::string> tags,parentIds;unsigned rating{};bool favorite{},needsListeningReview{true};
+  // Optional display identity. An empty string keeps legacy documents byte-for-byte unchanged.
+  std::string organism;
   bool operator==(const Metadata&)const=default;
 };
 struct Document {Session session{};Metadata metadata{};bool project{},demo{true};};
@@ -49,10 +51,19 @@ public:
     if(!v||v->type!=V::Object)return false;for(auto pair:{std::pair{"id",&m.id},{"name",&m.name},{"author",&m.author},{"category",&m.category},{"description",&m.description},{"createdAt",&m.createdAt}}){const auto* s=v->get(pair.first);if(!s||s->type!=V::String||s->text.size()>2048||s->text.find('\0')!=std::string::npos)return false;*pair.second=s->text;}
     if(m.name.empty()||m.name.size()>128||m.id.size()>128||!integer(v->get("rating"),m.rating)||m.rating>5||!boolean(v->get("favorite"),m.favorite)||!boolean(v->get("needsListeningReview"),m.needsListeningReview))return false;
     constexpr std::array<std::string_view,11> categories{"Bass","Lead","Pad","Keys","Pluck","Brass","Strings","Sequence","Percussion","FX","Drone"};bool category=false;for(auto c:categories)category|=m.category==c;if(!category)return false;
-    for(auto pair:{std::pair{"tags",&m.tags},{"parentIds",&m.parentIds}}){const auto* a=v->get(pair.first);if(!a||a->type!=V::Array||a->array.size()>16)return false;pair.second->clear();for(const auto& s:a->array){if(s.type!=V::String||s.text.empty()||s.text.size()>128)return false;pair.second->push_back(s.text);}}return true;
+    for(auto pair:{std::pair{"tags",&m.tags},{"parentIds",&m.parentIds}}){const auto* a=v->get(pair.first);if(!a||a->type!=V::Array||a->array.size()>16)return false;pair.second->clear();for(const auto& s:a->array){if(s.type!=V::String||s.text.empty()||s.text.size()>128)return false;pair.second->push_back(s.text);}}
+    m.organism.clear();
+    if(const auto* id=v->get("organism");id&&id->type==V::String&&validOrganism(id->text))m.organism=id->text;
+    return true;
   }
-  static V metadata(const Metadata& m){V v=V::map();for(const auto& pair:{std::pair{"id",&m.id},{"name",&m.name},{"author",&m.author},{"category",&m.category},{"description",&m.description},{"createdAt",&m.createdAt}})v.set(pair.first,V(*pair.second));for(const auto& pair:{std::pair{"tags",&m.tags},{"parentIds",&m.parentIds}}){V a=V::list();for(const auto& s:*pair.second)a.array.emplace_back(std::string_view(s));v.set(pair.first,std::move(a));}v.set("rating",V(double(m.rating)));v.set("favorite",V(m.favorite));v.set("needsListeningReview",V(m.needsListeningReview));return v;}
+  static V metadata(const Metadata& m){V v=V::map();for(const auto& pair:{std::pair{"id",&m.id},{"name",&m.name},{"author",&m.author},{"category",&m.category},{"description",&m.description},{"createdAt",&m.createdAt}})v.set(pair.first,V(*pair.second));for(const auto& pair:{std::pair{"tags",&m.tags},{"parentIds",&m.parentIds}}){V a=V::list();for(const auto& s:*pair.second)a.array.emplace_back(std::string_view(s));v.set(pair.first,std::move(a));}v.set("rating",V(double(m.rating)));v.set("favorite",V(m.favorite));v.set("needsListeningReview",V(m.needsListeningReview));
+    if(validOrganism(m.organism))v.set("organism",V(m.organism));
+    return v;
+  }
 private:
+  static bool validOrganism(std::string_view id){
+    return !id.empty()&&id.size()<=128&&id.find_first_not_of("0123456789abcdef")==std::string_view::npos;
+  }
   static V tuningJson(const tuning::State& t){
     if(t.table.external){V v=V::map(),data=V::map(),pitch=V::list(),mapped=V::list();pitch.array.push_back(numbers(t.table.pitch));mapped.array.push_back(numbers(t.table.mapped));for(unsigned c=0;c<16;c++){pitch.array.push_back(numbers(t.table.channelPitch[c]));mapped.array.push_back(numbers(t.table.channelMapped[c]));}data.set("pitch",std::move(pitch));data.set("mapped",std::move(mapped));v.set("mtsEsp",std::move(data));return v;}
     V v=V::map(),scale=V::list(),m=V::map(),degrees=V::list();

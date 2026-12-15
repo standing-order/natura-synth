@@ -78,6 +78,8 @@ export class WebEngineBridge implements EngineBridge {
   private readonly pendingTargets=new Map<number,{sequence:number;target:ModulationState['macros'][number]['targets'][number]}>();
   private storedMappingRevision=0;
   private requestId=0;
+  private lastSoundStamp=0;
+  soundStamp():number{return this.lastSoundStamp;}
   private readonly documentRun=crypto.randomUUID();
   private requests=new Map<number,{resolve:(text:string)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
   private editorRequests=new Map<number,{resolve:(values:Float64Array|undefined)=>void;reject:(cause:Error)=>void;timeout:ReturnType<typeof setTimeout>}>();
@@ -354,7 +356,15 @@ export class WebEngineBridge implements EngineBridge {
   removeSongEntry(at:number):void{this.seq(19,at);}setSongLoop(enabled:boolean):void{this.seq(20,Number(enabled));}setSongMode(enabled:boolean):void{this.seq(21,Number(enabled));}
   private editorRequest(action:string,extra:Record<string,unknown>={}):Promise<Float64Array|undefined>{
     if(!this.powered||!this.node)return Promise.reject(new Error('Turn POWER on first.'));
-    const id=++this.requestId;return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{this.editorRequests.delete(id);reject(new Error('The audio host did not acknowledge the request.'));},10000);this.editorRequests.set(id,{resolve,reject,timeout});this.node!.port.postMessage({type:'editor-request',id,action,...extra});});
+    const id=++this.requestId;
+    return new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>{this.editorRequests.delete(id);reject(new Error('The audio host did not acknowledge the request.'));},10000);
+      this.editorRequests.set(id,{resolve:values=>{
+        if(action==='document'||action==='evolve')this.lastSoundStamp=id;
+        resolve(values);
+      },reject,timeout});
+      this.node!.port.postMessage({type:'editor-request',id,action,...extra});
+    });
   }
   private async snapshot():Promise<Float64Array>{const data=await this.editorRequest('snapshot');if(!data)throw Error('The engine snapshot was empty.');return data;}
   async importMidi(bytes:Uint8Array,pattern:number):Promise<void>{await this.editorRequest('midi',{bytes,pattern});}
@@ -490,6 +500,7 @@ export class WebEngineBridge implements EngineBridge {
     const patch = this.patches.find(p => p.index === index);
     if (!patch || !this.powered) throw new Error('Turn POWER on before loading a basic patch.');
     const sequence = this.send(Op.Patch, index, 0);
+    this.lastSoundStamp=0;
     // Patch values and retained transport settings come from C++ telemetry.
     for(let i=0;i<parameters.length;i++)this.pending[i]=sequence;
     return parameters.map(p => this.values.get(p.id)!);
@@ -641,7 +652,7 @@ export class WebEngineBridge implements EngineBridge {
     this.monitorEngineCpu(false);this.liveLoad=undefined;
     this.cancelBenchmark();this.cancelEditorJob();if(this.recordingPoll)clearInterval(this.recordingPoll);this.recordingWorker?.terminate();this.rejectRecording?.(new Error('The audio engine closed.'));this.rejectRecordingReady?.(new Error('The audio engine closed.'));this.recordingWorker=undefined;this.recordingResult=undefined;for(const request of this.editorRequests.values()){clearTimeout(request.timeout);request.reject(new Error('The audio engine closed.'));}this.editorRequests.clear(); this.disconnectInput(); this.disconnectMidi();
     this.node?.disconnect(); await this.context?.close();
-    this.context = undefined;this.clockMapper=undefined; this.node = undefined; this.initialization = undefined; this.powered = false;
+    this.context = undefined;this.clockMapper=undefined; this.node = undefined; this.initialization = undefined; this.powered = false;this.lastSoundStamp=0;
     for(const request of this.requests.values()){clearTimeout(request.timeout);request.reject(new Error('The audio engine closed.'));}this.requests.clear();
   }
 }

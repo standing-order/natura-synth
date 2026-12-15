@@ -1,5 +1,5 @@
 import { instantiate, type WasmEngine } from './abi';
-import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH, STATE_OFFSET, MIDI_WIDTH } from '../web/src/audio/ring';
+import { Ring, Op, COMMAND_WIDTH, TELEMETRY_WIDTH, STATE_OFFSET, SOUND_OFFSET, MIDI_WIDTH } from '../web/src/audio/ring';
 import { modulation } from '../web/src/generated/modulation';
 import type { BasicPatch, AuditionKey, ModulationState } from '../web/src/bridge/EngineBridge';
 import { QuantumWatchdog } from './quantum-watchdog';
@@ -49,6 +49,7 @@ class NaturaProcessor extends AudioWorkletProcessor {
     if(setup.liveLoad)this.liveLoad=new Int32Array(setup.liveLoad);
     this.engine = instantiate(setup.module, sampleRate);
     if(this.engine.natura_telemetry_count()!==TELEMETRY_WIDTH)throw new Error('Telemetry layout mismatch');
+    this.snapshot[SOUND_OFFSET+1]=-1;
     this.engineTelemetry=new Float64Array(this.engine.memory.buffer,this.engine.natura_telemetry(),TELEMETRY_WIDTH);
     this.midiView=new Float64Array(this.engine.memory.buffer,this.engine.natura_midi_output(),256*MIDI_WIDTH);
     this.stateBuffer=new Uint8Array(this.engine.memory.buffer,this.engine.natura_state_buffer(),this.engine.natura_state_capacity());
@@ -68,12 +69,12 @@ class NaturaProcessor extends AudioWorkletProcessor {
         if(this.commands)for(let i=0;i<255&&this.commands.read(this.command);i++)this.apply(this.command);
         let ok=true,values:Float64Array|undefined;
         if(data.action==='snapshot'){const count=this.engine.natura_snapshot_export();values=new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),count).slice();ok=count>0;}
-        if(data.action==='document'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_document_apply(data.values.length,Number(data.project),Number(data.withPattern));}}
+        if(data.action==='document'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_document_apply(data.values.length,Number(data.project),Number(data.withPattern),data.id);}}
         if(data.action==='tuning-info')values=new Float64Array(this.engine.memory.buffer,this.engine.natura_tuning_info(),10).slice();
         if(data.action==='mts'){ok=data.values.length===4352;if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_mts_apply(data.values.length);}}
         if(data.action==='tuning'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_tuning_apply(data.values.length,Number(data.reset));}}
         if(data.action==='identity')ok=!!this.engine.natura_sound_identity(data.scope);
-        if(data.action==='evolve'){if(data.enabled)for(let i=0;i<2;i++){const parent=data.parents[i];if(parent.length>this.engine.natura_snapshot_capacity()){ok=false;break;}new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),parent.length).set(parent);if(!this.engine.natura_evolve_parent(parent.length,i)){ok=false;break;}}if(ok)ok=!!this.engine.natura_evolve_enable(Number(data.enabled));}
+        if(data.action==='evolve'){if(data.enabled)for(let i=0;i<2;i++){const parent=data.parents[i];if(parent.length>this.engine.natura_snapshot_capacity()){ok=false;break;}new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),parent.length).set(parent);if(!this.engine.natura_evolve_parent(parent.length,i)){ok=false;break;}}if(ok)ok=!!this.engine.natura_evolve_enable(Number(data.enabled),data.id);}
         if(data.action==='pattern'){ok=data.values.length<=this.engine.natura_snapshot_capacity();if(ok){new Float64Array(this.engine.memory.buffer,this.engine.natura_snapshot_buffer(),data.values.length).set(data.values);ok=!!this.engine.natura_pattern_apply(data.values.length,data.pattern);}}
         if(data.action==='midi'){ok=data.bytes.length<=this.engine.natura_midi_file_capacity();if(ok){new Uint8Array(this.engine.memory.buffer,this.engine.natura_midi_file_buffer(),data.bytes.length).set(data.bytes);ok=!!this.engine.natura_pattern_midi_import(data.bytes.length,data.pattern);}}
         if(data.action==='record-start'){this.recordShared=!!data.buffer;this.recording=data.buffer?new PcmRing(data.buffer):createPcmRing(sampleRate,false);this.recording.store(2,1);}

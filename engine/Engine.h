@@ -99,11 +99,17 @@ public:
   bool restoreSession(const Session& from)noexcept;
   bool applyTuning(const tuning::State& state,bool reset=false,bool live=false)noexcept;
   const tuning::State& tuningState()const noexcept{return tuning_;}
-  bool applyPrepared(const Session& from,bool project,bool withPattern)noexcept;
-  bool enableEvolve(const Session& a,const Session& b,bool enabled)noexcept;
+  bool applyPrepared(const Session& from,bool project,bool withPattern,unsigned stamp=0)noexcept;
+  bool enableEvolve(const Session& a,const Session& b,bool enabled,unsigned stamp=0)noexcept;
+  unsigned soundStamp()const noexcept{return soundStamp_;}
+  double evolveAmount()const noexcept {
+    if(!morph_.active)return -1;
+    constexpr auto i=index(Param::selection_evolve);
+    return morphAmount_>=0?morphAmount_:mod::normalized(i,targets_[i]);
+  }
   bool setSoundScope(unsigned scope)noexcept;
-  void beginEdit()noexcept{history_.begin([&](Session& s){captureSession(s);});}
-  void endEdit()noexcept{const auto undo=history_.undoCount(),redo=history_.redoCount();history_.end([&](Session& s){captureSession(s);});if(undo!=history_.undoCount()||redo!=history_.redoCount())++sequenceRevision_;}
+  void beginEdit()noexcept{history_.begin(soundStamp_,[&](Session& s){captureSession(s);});}
+  void endEdit()noexcept{const auto undo=history_.undoCount(),redo=history_.redoCount();history_.end(soundStamp_,[&](Session& s){captureSession(s);});if(undo!=history_.undoCount()||redo!=history_.redoCount())++sequenceRevision_;}
   bool undo()noexcept;bool redo()noexcept;
   unsigned undoCount()const noexcept{return history_.undoCount();}unsigned redoCount()const noexcept{return history_.redoCount();}
   const seq::Song& song()const noexcept{return song_;}const seq::SongPlayer& songPlayer()const noexcept{return songPlayer_;}
@@ -175,7 +181,7 @@ private:
   std::array<Event,256> forecastEvents_{};unsigned forecastEventCount_{};bool forecasting_{},applyingTempo_{};
   seq::Editor editor_{};seq::Recorder recorder_{};seq::Song song_{};seq::SongPlayer songPlayer_{};
   History history_{};unsigned seed_{1};bool songMode_{},restoring_{},recordTake_{},pendingPatchEdit_{};
-  unsigned mappingScope_{1};
+  unsigned mappingScope_{1},soundStamp_{};
   Session prepared_{};
   selection::Morph morph_{};mod::Plan morphPlan_{};Values morphValues_{},morphArpValues_{};std::uint64_t morphEpoch_{},morphOutputEpoch_{1};double morphAmount_{-1};bool morphSide_{};
   void updateMorph()noexcept;

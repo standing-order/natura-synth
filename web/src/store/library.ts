@@ -1,5 +1,5 @@
 // project is host document context; the portable writer stores kind in format.
-export interface SoundMetadata {id:string;name:string;author:string;category:string;tags:string[];description:string;rating:number;favorite:boolean;parentIds:string[];createdAt:string;needsListeningReview:boolean;project?:boolean;}
+export interface SoundMetadata {id:string;name:string;author:string;category:string;tags:string[];description:string;rating:number;favorite:boolean;parentIds:string[];organism?:string;createdAt:string;needsListeningReview:boolean;project?:boolean;}
 export interface LibraryEntry extends SoundMetadata {project:boolean;factory:boolean;lastUsed:number;url?:string;}
 export interface StoredDocument {id:string;text:string;entry:LibraryEntry;}
 let opening:Promise<IDBDatabase>|undefined;

@@ -9,7 +9,7 @@
 namespace natura {
 namespace {constexpr unsigned internal=16;struct ScopedEdit {Engine& engine;explicit ScopedEdit(Engine& e)noexcept:engine(e){engine.beginEdit();}~ScopedEdit(){engine.endEdit();}};}
 bool Engine::prepare(double rate,unsigned factor) noexcept {
-  tuning_={};morph_.active=false;morphAmount_=-1;morphEpoch_=0;morphSide_=false;mappingScope_=1;
+  tuning_={};morph_.active=false;morphAmount_=-1;morphEpoch_=0;morphSide_=false;mappingScope_=1;soundStamp_=0;
   if(!std::isfinite(rate)||rate<44100||rate>192000||(factor!=2&&factor!=4&&factor!=8))return false;
   if(!history_.prepare()||!effects_.prepare(rate))return false;
   fxOutput_.prepare(rate);fxBlend_={};
@@ -187,7 +187,7 @@ bool Engine::loadBasicPatch(unsigned patch) noexcept {
   applyPatch(patch,false);return true;
 }
 void Engine::applyPatch(unsigned patch,bool queued)noexcept {
-  mappingScope_=patch+1;
+  mappingScope_=patch+1;soundStamp_=0;
   oldBank_=bank_;oldValues_=values_;oldValueEpoch_=valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;patch_=patch;
   for(unsigned i=0;i<parameters.size();i++){
     const bool retained=i==index(Param::quality_mode)||parameters[i].id.starts_with("clock.")||parameters[i].id.starts_with("seq.");
@@ -490,20 +490,21 @@ bool Engine::applyTuning(const tuning::State& state,bool reset,bool live)noexcep
   if(reset){const bool wasRestoring=restoring_;restoring_=true;for(auto p:{Param::master_reference,Param::master_tune})setParameter(index(p),definition(p).initial);restoring_=wasRestoring;}
   if(!live){++stateRevision_;endEdit();}return true;
 }
-bool Engine::undo()noexcept {const auto* state=history_.undo();return state&&restoreSession(*state);}
-bool Engine::redo()noexcept {const auto* state=history_.redo();return state&&restoreSession(*state);}
-bool Engine::applyPrepared(const Session& s,bool project,bool withPattern)noexcept {
+bool Engine::undo()noexcept {const auto* state=history_.undo(soundStamp_);return state&&restoreSession(*state);}
+bool Engine::redo()noexcept {const auto* state=history_.redo(soundStamp_);return state&&restoreSession(*state);}
+bool Engine::applyPrepared(const Session& s,bool project,bool withPattern,unsigned stamp)noexcept {
   if(recorder_.armed)return false;
   beginEdit();captureSession(prepared_);
   if(project)prepared_=s;else if(!patch::mergeSound(prepared_,s,withPattern)){endEdit();return false;}
+  soundStamp_=stamp;
   oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;crossfade_=crossfadeLength_;
   restoreSession(prepared_);if(morph_.active)selection::morphValues(morph_,mod::normalized(index(Param::selection_evolve),values_[index(Param::selection_evolve)]),values_,morphValues_);bank_.remap(oldBank_,Topology::from(morph_.active?morphValues_:targets_),soundValues());bank_.setTuning(tuning_.table);bank_.setPlan(morph_.active?morphPlan_:pendingPlan_);topologyDirty_=planDirty_=false;endEdit();return true;
 }
-bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled)noexcept {
+bool Engine::enableEvolve(const Session& a,const Session& b,bool enabled,unsigned stamp)noexcept {
   if(recorder_.armed)return false;
   if(morph_.active){updateMorph();}
   oldBank_=bank_;oldValues_=morph_.active?morphValues_:values_;oldValueEpoch_=morph_.active?morphOutputEpoch_:valueEpoch_;oldExpressions_=expressions_;
-  beginEdit();captureSession(prepared_);prepared_.morph.active=enabled;
+  beginEdit();captureSession(prepared_);prepared_.morph.active=enabled;soundStamp_=stamp;
   if(enabled){prepared_.morph.a=selection::snapshotSound(a);prepared_.morph.b=selection::snapshotSound(b);prepared_.values[index(Param::selection_evolve)]=0;}
   restoreSession(prepared_);if(enabled)selection::morphValues(morph_,0,values_,morphValues_);const auto& live=enabled?morphValues_:values_;bank_.remap(oldBank_,Topology::from(live),live);bank_.setTuning(tuning_.table);bank_.setPlan(enabled?morphPlan_:pendingPlan_);planDirty_=topologyDirty_=false;crossfade_=crossfadeLength_;endEdit();return true;
 }

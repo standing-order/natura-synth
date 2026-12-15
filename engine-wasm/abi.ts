@@ -83,7 +83,7 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_document_read:(size:number)=>number;
   natura_document_error:()=>number;
   natura_document_write:(size:number,project:number,metadataBytes:number)=>number;
-  natura_document_apply:(size:number,project:number,withPattern:number)=>number;
+  natura_document_apply:(size:number,project:number,withPattern:number,stamp:number)=>number;
   natura_tuning_import:(size:number,payloadBytes:number)=>number;
   natura_tuning_apply:(size:number,reset:number)=>number;
   natura_mts_apply:(size:number)=>number;
@@ -98,7 +98,7 @@ export interface WasmEngine extends WebAssembly.Exports {
   natura_sound_match:(rms:number)=>number;
   natura_sound_matched:(rms:number)=>number;
   natura_evolve_parent:(size:number,slot:number)=>number;
-  natura_evolve_enable:(enabled:number)=>number;
+  natura_evolve_enable:(enabled:number,stamp:number)=>number;
   natura_sound_identity:(scope:number)=>number;
   natura_snapshot_export:()=>number;
   natura_snapshot_import:(size:number)=>number;

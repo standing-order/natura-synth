@@ -25,18 +25,30 @@ struct Session {
 class History {
 public:
   bool prepare()noexcept {if(!states_)states_.reset(new(std::nothrow) Session[capacity]);start_=cursor_=count_=depth_=0;return states_!=nullptr;}
-  template<class Capture>void begin(Capture&& capture)noexcept {if(!states_)return;if(depth_++==0)capture(states_[(start_+cursor_)%capacity]);}
-  template<class Capture>void end(Capture&& capture)noexcept {
-    if(!depth_||--depth_)return;
-    capture(scratch_);if(scratch_==states_[(start_+cursor_)%capacity])return;
-    if(cursor_==capacity-1){start_=(start_+1)%capacity;--cursor_;}
-    states_[(start_+(++cursor_))%capacity]=scratch_;count_=cursor_;
+  template<class Capture>void begin(unsigned stamp,Capture&& capture)noexcept {
+    if(!states_||depth_++!=0)return;
+    const auto slot=(start_+cursor_)%capacity;
+    capture(states_[slot]);stamps_[slot]=stamp;
   }
-  const Session* undo()noexcept {if(depth_||!cursor_)return nullptr;return &states_[(start_+--cursor_)%capacity];}
-  const Session* redo()noexcept {if(depth_||cursor_==count_)return nullptr;return &states_[(start_+ ++cursor_)%capacity];}
+  template<class Capture>void end(unsigned stamp,Capture&& capture)noexcept {
+    if(!depth_||--depth_)return;
+    const auto before=(start_+cursor_)%capacity;
+    capture(scratch_);if(stamp==stamps_[before]&&scratch_==states_[before])return;
+    if(cursor_==capacity-1){start_=(start_+1)%capacity;--cursor_;}
+    const auto after=(start_+(++cursor_))%capacity;
+    states_[after]=scratch_;stamps_[after]=stamp;count_=cursor_;
+  }
+  const Session* undo(unsigned& stamp)noexcept {if(depth_||!cursor_)return nullptr;--cursor_;return current(stamp);}
+  const Session* redo(unsigned& stamp)noexcept {if(depth_||cursor_==count_)return nullptr;++cursor_;return current(stamp);}
   unsigned undoCount()const noexcept{return cursor_;}unsigned redoCount()const noexcept{return count_-cursor_;}bool active()const noexcept{return depth_!=0;}
 private:
   static constexpr unsigned capacity=seq::historyDepth+1;
+  // Host presentation keys follow undo slots, but never enter a portable Session.
+  std::array<unsigned,capacity> stamps_{};
+  const Session* current(unsigned& stamp)const noexcept {
+    const auto slot=(start_+cursor_)%capacity;
+    stamp=stamps_[slot];return &states_[slot];
+  }
   std::unique_ptr<Session[]> states_{};Session scratch_{};unsigned start_{},cursor_{},count_{},depth_{};
 };
 }

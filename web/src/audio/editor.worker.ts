@@ -1,4 +1,5 @@
 import { instantiate,type WasmEngine } from '../../../engine-wasm/abi';
+import type {PatternChild} from '../bridge/EngineBridge';
 import {sequencer} from '../generated/sequencer';
 import { PcmRing } from './pcm-ring';
 import {selection} from '../generated/selection';
@@ -26,11 +27,20 @@ self.onmessage=async({data}:MessageEvent<Request>)=>{
       put(data.left??data.snapshot);if(!e.natura_sound_base((data.left??data.snapshot).length))throw Error('Parent A could not be read.');const parent=await audition();if(!parent.pass)throw Error('Parent A must be audible, below −1 dBFS before the limiter and free of sustained DC.');
       if(data.right){put(data.right);if(!e.natura_sound_second(data.right.length))throw Error('Parent B could not be read.');}
       for(let i=0;i<(data.kept?.length??0);i++){put(data.kept![i]);if(!e.natura_sound_parent(i,data.kept![i].length))throw Error('A kept sound could not be read.');}
-      const children:{snapshot:Float64Array;stats:Awaited<ReturnType<typeof audition>>}[]=[];let rejected=0;const target=data.kind===0?1:8;
+      const children:PatternChild[]=[];let rejected=0;const target=data.kind===0?1:8;
       for(let attempt=0;attempt<selection.attempts&&children.length<target;attempt++){
-        if(!e.natura_sound_candidate(data.kind??0,(1<<(data.kept?.length??0))-1,data.amount??selection.amountInitial,data.locks??0,Number(data.perParameter),(data.seed??1)+attempt*7919)){rejected++;continue;}
+        const candidate=e.natura_sound_candidate(data.kind??0,(1<<(data.kept?.length??0))-1,data.amount??selection.amountInitial,data.locks??0,Number(data.perParameter),(data.seed??1)+attempt*7919);
+        if(!candidate){rejected++;continue;}
         let stats=await audition();if(!stats.pass){rejected++;continue;}for(let pass=0;pass<selection.matchPasses&&!e.natura_sound_matched(parent.rms);pass++){if(!e.natura_sound_match(parent.rms))break;stats=await audition();}
-        if(!stats.pass||!e.natura_sound_matched(parent.rms)){rejected++;continue;}const snapshot=candidateData(e);if(children.some(c=>c.snapshot.every((n,i)=>n===snapshot[i]))){rejected++;continue;}children.push({snapshot,stats});self.postMessage({type:'selection-progress',completed:children.length,total:target,rejected});await pause();
+        if(!stats.pass||!e.natura_sound_matched(parent.rms)){rejected++;continue;}const snapshot=candidateData(e);if(children.some(c=>c.snapshot.every((n,i)=>n===snapshot[i]))){rejected++;continue;}
+        const child:PatternChild={snapshot,stats};
+        if(data.kind===2){
+          // The engine returns its two kept slots in bits 1–3 and 4–6.
+          const a=(candidate>>>1)&7,b=(candidate>>>4)&7;
+          if(!data.kept?.[a]||!data.kept[b])throw Error('Missing parent for the generated sound.');
+          child.parentIndices=[a,b];
+        }
+        children.push(child);self.postMessage({type:'selection-progress',completed:children.length,total:target,rejected});await pause();
       }
       if(children.length!==target)throw Error(`Only ${children.length} sounds passed the one-second safety and loudness checks. Use gentler mutation or different parents.`);self.postMessage({type:'complete',children,parent,rejected});return;
     }

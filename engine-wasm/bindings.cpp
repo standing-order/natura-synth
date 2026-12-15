@@ -10,8 +10,8 @@
 namespace {
 natura::Engine engine;natura::OfflineHost editor;std::array<char,natura::mod::stateBytes> state;
 constexpr unsigned liveOffset=80+natura::parameters.size(),sourceOffset=liveOffset+natura::parameters.size(),stateOffset=sourceOffset+natura::mod::sourceCount;
-constexpr unsigned timingOffset=stateOffset+4;
-std::array<double,timingOffset+16> telemetry{};
+constexpr unsigned timingOffset=stateOffset+4,soundOffset=timingOffset+16;
+std::array<double,soundOffset+2> telemetry{};
 constexpr unsigned seqWidth=10+natura::seq::songEntries*3+6+natura::seq::chordNotes+natura::seq::patternCount+natura::seq::patternFields.size()+natura::seq::lockCount+natura::seq::stepCount*(natura::seq::stepFields.size()+natura::seq::polyphony+1+natura::seq::laneCount+natura::seq::lockCount*2);
 std::array<double,seqWidth> seqState{};
 std::array<double,256*4> midiOutput{};
@@ -154,18 +154,23 @@ const double* natura_tuning_info(){
   info={double(t.scaleLoaded),double(t.mappingLoaded),double(t.scale.count),double(t.mapping.count),double(t.mapping.first),double(t.mapping.last),double(t.mapping.reference),t.mapping.frequency,double(mapped),double(t.table.external)};return info.data();
 }
 int natura_sound_identity(unsigned scope){return engine.setSoundScope(scope);}
-int natura_document_apply(unsigned size,unsigned project,unsigned withPattern){return editor.read(size)&&engine.applyPrepared(editor.staging,project!=0,withPattern!=0);}
+int natura_document_apply(unsigned size,unsigned project,unsigned withPattern,unsigned stamp){return editor.read(size)&&engine.applyPrepared(editor.staging,project!=0,withPattern!=0,stamp);}
 int natura_sound_base(unsigned size){if(!editor.read(size))return 0;natura::selection::flattenSound(editor.staging,sounds.base);editor.staging=sounds.base;return 1;}
 int natura_sound_second(unsigned size){if(!editor.read(size))return 0;natura::selection::flattenSound(editor.staging,sounds.second);return 1;}
 int natura_sound_parent(unsigned slot,unsigned size){return editor.read(size)&&sounds.parent(slot,editor.staging);}
-int natura_sound_candidate(unsigned kind,unsigned kept,double amount,unsigned locks,unsigned perParameter,unsigned seed){return sounds.candidate(editor.staging,kind,kept,amount,locks,perParameter!=0,seed);}
+int natura_sound_candidate(unsigned kind,unsigned kept,double amount,unsigned locks,unsigned perParameter,unsigned seed){
+  std::array<unsigned,2> parents{};
+  if(!sounds.candidate(editor.staging,kind,kept,amount,locks,perParameter!=0,seed,&parents))return 0;
+  // Keep bit zero as success. For subsequent generations, pack two 3-bit kept slots.
+  return int(1u|(parents[0]<<1)|(parents[1]<<4));
+}
 int natura_sound_fitness(unsigned rate){return sounds.fitness.begin(engine,editor.staging,rate);}
 unsigned natura_sound_render(){return sounds.fitness.render(engine);}
 double natura_sound_value(unsigned kind){return sounds.fitness.value(kind);}
 int natura_sound_match(double rms){return sounds.fitness.match(editor.staging,rms);}
 int natura_sound_matched(double rms){return sounds.fitness.matched(rms);}
 int natura_evolve_parent(unsigned size,unsigned slot){if(slot>1||!editor.read(size))return 0;if(slot)sounds.second=editor.staging;else sounds.base=editor.staging;return 1;}
-int natura_evolve_enable(unsigned enabled){return engine.enableEvolve(sounds.base,sounds.second,enabled!=0);}
+int natura_evolve_enable(unsigned enabled,unsigned stamp){return engine.enableEvolve(sounds.base,sounds.second,enabled!=0,stamp);}
 unsigned natura_snapshot_export(){return editor.snapshot(engine);}
 int natura_snapshot_import(unsigned size){return editor.read(size)&&engine.restoreSession(editor.staging);}
 int natura_pattern_apply(unsigned size,unsigned pattern){return editor.read(size)&&editor.applyPattern(engine,pattern);}
@@ -192,6 +197,7 @@ const double* natura_telemetry(){return telemetry.data();}
 unsigned natura_telemetry_count(){return telemetry.size();}
 void natura_update_telemetry(){
   for(unsigned bank=0;bank<4;bank++)telemetry[timingOffset+12+bank]=engine.heldMask(bank);
+  telemetry[soundOffset]=engine.soundStamp();telemetry[soundOffset+1]=engine.evolveAmount();
   telemetry[1]=engine.peak();telemetry[2]=engine.rms();
   for(unsigned i=0;i<32;i++){telemetry[4+i]=engine.left()[i*4];telemetry[48+i]=engine.voiceLevel(i);}
   telemetry[36]=engine.note();telemetry[37]=engine.voiceLevel();telemetry[38]=engine.eventErrors();telemetry[39]=engine.patch();
