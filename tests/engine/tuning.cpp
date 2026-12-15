@@ -64,6 +64,35 @@ TEST_CASE("Live tuning and unmapped transitions meet the click residual gate","[
   const double residual=20*std::log10(measurement::highpassPeak(audio));std::cout<<"M10_TUNING clickResidualDb="<<residual<<'\n';CHECK(residual<-50);CHECK(e->activeVoices()==0);
 }
 
+TEST_CASE("Ladder key tracking keeps all four positions through preset and project recall","[tuning][documents]"){
+  auto engine=std::make_unique<Engine>();REQUIRE(engine->prepare(48000));
+  auto source=std::make_unique<patch::Document>(),restored=std::make_unique<patch::Document>();
+  const auto track=index(Param::filter_keytrack);
+  REQUIRE(engine->setParameter(index(Param::voice_dna),0));
+  REQUIRE(engine->setParameter(index(Param::filter_contour),0));
+  REQUIRE(engine->setParameter(index(Param::filter_cutoff),440));
+  for(double amount:{0.,1./3,2./3,1.}){
+    CAPTURE(amount);
+    REQUIRE(engine->setParameter(track,static_cast<float>(amount)));
+    CHECK(engine->target(track)==Catch::Approx(amount).margin(1e-7));
+    engine->captureSession(source->session);
+    for(bool project:{false,true}){
+      CAPTURE(project);
+      source->project=project;
+      std::string error;
+      REQUIRE(patch::Documents::read(patch::Documents::write(*source),*restored,error));
+      REQUIRE(engine->setParameter(track,amount<.5?1:0));
+      REQUIRE(engine->restoreSession(restored->session));
+      CHECK(engine->target(track)==Catch::Approx(amount).margin(1e-7));
+    }
+    engine->captureSession(restored->session);
+    const auto& values=restored->session.values;
+    MonoVoice voice;voice.prepare(48000,4);
+    voice.noteOn(81,100,false,values,0,0,false);voice.beginFrame(values);
+    CHECK(voice.cutoff()==Catch::Approx(440*std::exp2(amount)).margin(.001));
+  }
+}
+
 TEST_CASE("Tuned oscillator frequencies glide and keytracking agree at all rates and qualities","[tuning]"){
   tuning::State tuning;std::string error;REQUIRE(tuning::readScale(five,tuning,error));double worst=0;
   Values v;for(unsigned i=0;i<parameters.size();i++)v[i]=parameters[i].initial;

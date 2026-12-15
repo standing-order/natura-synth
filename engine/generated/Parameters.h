@@ -38,7 +38,7 @@ inline constexpr std::array<Parameter, 230> parameters {{
   {"filter.cutoff", 20.0f, 20000.0f, 1600.0f, 5.0f, 0.25f, true, true, true, true, 0, 1.0f, 0.0f},
   {"filter.emphasis", 0.0f, 10.0f, 1.0f, 10.0f, 1.0f, false, true, true, true, 0, 1.0f, 0.0f},
   {"filter.contour", -8.0f, 8.0f, 2.0f, 10.0f, 1.0f, false, true, true, true, 0, 1.0f, 0.0f},
-  {"filter.keytrack", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, true, 0, 1.0f, 1.0f},
+  {"filter.keytrack", 0.0f, 1.0f, 0.0f, 5.0f, 1.0f, false, false, true, true, 0, 1.0f, 0.3333333333333333f},
   {"filter.drive", 0.0f, 10.0f, 0.0f, 10.0f, 1.0f, false, true, true, true, 0, 1.0f, 0.0f},
   {"filter.basscomp", 0.0f, 1.0f, 0.5f, 10.0f, 1.0f, false, true, true, true, 0, 1.0f, 0.0f},
   {"filter.mode", 0.0f, 3.0f, 0.0f, 5.0f, 1.0f, false, false, true, true, 0, 1.0f, 1.0f},

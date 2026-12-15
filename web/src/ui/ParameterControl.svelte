@@ -10,7 +10,9 @@
   const uid=$props.id();
   let normalized = $derived(parameter.scale==='log'?Math.log(value/parameter.min)/Math.log(parameter.max/parameter.min):((value-parameter.min)/(parameter.max-parameter.min))**parameter.skew);
   let position = $derived(normalized*100);
-  let display = $derived(parameter.options?.find(option=>option.value===value)?.label??(parameter.marks ? parameter.marks[Math.round(value)] : value.toLocaleString(undefined,{maximumFractionDigits: value<1?4:2})+(parameter.unit?' '+parameter.unit:'')));
+  // Compare at engine precision, then give the select the original JSON option value.
+  let selectedOption = $derived(parameter.options?.find(option=>Math.fround(option.value)===Math.fround(value)));
+  let display = $derived(selectedOption?.label??(parameter.marks ? parameter.marks[Math.round(value)] : value.toLocaleString(undefined,{maximumFractionDigits: value<1?4:2})+(parameter.unit?' '+parameter.unit:'')));
   let legend=$derived(label??(presentation==='knob'?parameter.shortName??parameter.name:parameter.name));
   let strataLegend=$derived(legend.length<=3?legend:legend.charAt(0)+legend.slice(1).toLowerCase());
   // Static panel formatting and arc geometry only; full engine values retain their units below.
@@ -90,7 +92,7 @@
         {#each parameter.options as option}
           {@const at=(option.value-parameter.min)/(parameter.max-parameter.min)}
           {@const a=knobPoint(at,26)}{@const b=knobPoint(at,29)}
-          <path class="strata-detent" class:current={option.value===value} d={'M'+a.x+' '+a.y+'L'+b.x+' '+b.y}/>
+          <path class="strata-detent" class:current={option===selectedOption} d={'M'+a.x+' '+a.y+'L'+b.x+' '+b.y}/>
         {/each}
       {/if}
       {#if strataZero!==null}{@const zero=knobPoint(strataZero,23)}<circle class="strata-zero" cx={zero.x} cy={zero.y} r="1"/>{/if}
@@ -135,7 +137,7 @@
     <label><span>{botanical&&botanicalVariant==='strata'?strataLegend:legend}</span>
       <div class:rotary-select={presentation==='knob'}>
         {#if presentation==='knob'}{#if botanical}{@render botanicalKnob()}{:else}{@render machinedKnob()}{/if}{/if}
-        <select {disabled} aria-label={parameter.name} value={value} onchange={(e)=>{begin();change(Number(e.currentTarget.value));end();}}>{#each parameter.options as option}<option value={option.value}>{option.label}</option>{/each}</select>
+        <select {disabled} aria-label={parameter.name} value={selectedOption?.value??value} onchange={(e)=>{begin();change(Number(e.currentTarget.value));end();}}>{#each parameter.options as option}<option value={option.value}>{option.label}</option>{/each}</select>
       </div>
       {#if presentation==='knob'}<output class="detent-value" aria-hidden="true">{display}</output>{/if}
     </label>
