@@ -3,7 +3,13 @@ import {readFileSync} from 'node:fs';
 import {instantiate} from '../../engine-wasm/abi';
 import {parameters} from '../../web/src/generated/parameters';
 import {modulation} from '../../web/src/generated/modulation';
-import {NOTE_OFFSET,TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,STATE_OFFSET,SOUND_OFFSET} from '../../web/src/audio/ring';
+import {NOTE_OFFSET,TELEMETRY_WIDTH,LIVE_OFFSET,SOURCE_OFFSET,STATE_OFFSET,TIMING_OFFSET,SOUND_OFFSET} from '../../web/src/audio/ring';
+import {telemetryLayout} from '../../tools/telemetry-layout.mjs';
+import definitions from '../../params/parameters.json';
+
+it('the clock and profiling tools read the same state and sequencer offsets as the UI',()=>{
+  expect(telemetryLayout(definitions)).toEqual({state:STATE_OFFSET,timing:TIMING_OFFSET});
+});
 it('history restores the sound stamp and the normalized Evolve telemetry',()=>{
   const e=instantiate(new WebAssembly.Module(readFileSync('web/public/engine/natura-wasm.wasm')),48000);
   const data=new Float64Array(e.memory.buffer,e.natura_telemetry(),TELEMETRY_WIDTH);

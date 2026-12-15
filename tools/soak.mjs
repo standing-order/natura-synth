@@ -5,8 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { assessSoak,soakAcceptanceModes } from './soak-acceptance.mjs';
+import {telemetryLayout} from './telemetry-layout.mjs';
 const uiTokens=JSON.parse(readFileSync('brand/tokens.json','utf8'));
 const definitions=JSON.parse(readFileSync('params/parameters.json','utf8'));
+const layout=telemetryLayout(definitions);
 const fxIndices=['fx.bypass',...definitions.effects.modules.flatMap(m=>[m.parameters[0],m.parameters.find(id=>id.endsWith('.mix'))])].map(id=>definitions.parameters.findIndex(p=>p.id===id));
 const fullEffects=s=>s.fxTargets[0]<.5&&s.fxTargets.slice(1).every(value=>value>0);
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -61,11 +63,13 @@ try{
   else if(sequence>=0){await page.getByRole('button',{name:'Step editor',exact:true}).click();await page.getByRole('combobox',{name:'Test project',exact:true}).selectOption(String(sequence));await page.getByRole('button',{name:'Load test project',exact:true}).click();await page.getByRole('button',{name:'Play',exact:true}).click();}
   else {await page.getByRole('button',{name:'Settings',exact:true}).click();await page.getByText('Diagnostics',{exact:true}).click();await page.getByRole('checkbox',{name:'Loop demo phrase',exact:true}).check();await page.getByRole('button',{name:'Close settings',exact:true}).click();await page.getByRole('tab',{name:'BROWSER',exact:true}).click();await page.getByRole('button',{name:'Play phrase',exact:true}).click();}
   await page.waitForFunction(expected=>document.querySelector('[data-testid="active-voices"]')?.textContent===String(expected),expectedVoices);
-  const read=()=>page.evaluate(fxIndices=>{
+  const read=()=>page.evaluate(({fxIndices,layout})=>{
     const context=window.__soakContext,buffer=window.__soakTelemetry,indices=new Int32Array(buffer,0,4),width=(buffer.byteLength-16)/(256*8),head=Atomics.load(indices,0),slot=(head+255)%256,data=new Float64Array(buffer,16+slot*width*8,width);
     const stats=context.playbackStats||context.playoutStats;
-    return {fxTargets:fxIndices.map(i=>data[80+i]),contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],patch:data[39],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],controlErrors:data[width-17],sequencerRunning:data[width-16]===1,pattern:data[width-14],step:data[width-12],playbackStats:stats?.toJSON?.()||null};
-  },fxIndices);
+    return {fxTargets:fxIndices.map(i=>data[80+i]),contextSeconds:context.currentTime,sampleRate:context.sampleRate,baseLatency:context.baseLatency,outputLatency:context.outputLatency||0,frames:data[0],quanta:data[3],patch:data[39],activeVoices:data[40],missedQuanta:data[44],hostOffset:data[45],hostFrame:data[46],eventErrors:data[38],
+      controlErrors:data[layout.state+3],sequencerRunning:data[layout.timing]===1,
+      pattern:data[layout.timing+2],step:data[layout.timing+4],playbackStats:stats?.toJSON?.()||null};
+  },{fxIndices,layout});
   if(uiTab)await page.getByRole('tab',{name:uiTab,exact:true}).click();
   const experimentStyle=process.env.SOAK_UI_CSS?await page.addStyleTag({path:process.env.SOAK_UI_CSS}):undefined;
   if(warmupSeconds)await page.waitForTimeout(warmupSeconds*1000);
